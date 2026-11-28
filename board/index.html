@@ -145,13 +145,24 @@
     font-family:var(--font-display);font-weight:600}
   .b-band .meta{color:var(--ink-400);font-size:.88rem;margin-top:.2rem}
   .b-band .clockline{display:flex;justify-content:space-between;align-items:baseline;margin-top:.6rem}
-  .b-band .bigclock{font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums}
-  .b-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));
+  .b-band .bigclock{font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums}
+  /* next-departure hero (2026-11-28, SEG-33/TO-04): the sign grammar —
+     one departure owns the page. Benchmark: SMART's stop sign at
+     12 Mile & Greenfield, where the next arrival takes half the
+     display and everything else is subordinate. */
+  .b-hero{border:var(--rule) var(--paper-1);background:var(--ink-900);
+    padding:14px 16px;margin:12px 0 0}
+  .b-hero .h-k{font-size:.75rem;font-weight:700;letter-spacing:.14em;color:var(--ink-400)}
+  .b-hero .h-t{font-size:3.6rem;font-weight:700;line-height:1.05;
+    font-variant-numeric:tabular-nums;margin:.15rem 0}
+  .b-hero .h-r{font-size:1.02rem}
+  @media (max-width:480px){.b-hero .h-t{font-size:2.7rem}}
+  .b-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
     gap:8px;margin:10px 0}
   .b-tile{border:var(--rule) var(--paper-1);background:var(--ink-900);
     padding:.55rem .6rem}
   .b-tile .rt{font-weight:700;font-size:.92rem}
-  .b-tile .nx{font-size:1.45rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .b-tile .nx{font-size:1.85rem;font-weight:700;font-variant-numeric:tabular-nums}
   .b-tile .sub{font-size:.78rem;color:var(--ink-400)}
   .b-tile.dark{border-color:var(--ink-500);background:var(--ink-900);color:var(--ink-400)}
   /* established-empty (UDLA-2 section 5): the check completed inside
@@ -167,7 +178,7 @@
   .b-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:.2rem 0 .5rem}
   .b-col{border:1px solid var(--line-dark);background:var(--ink-900);
     padding:.5rem .6rem}
-  .b-col .cd{font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .b-col .cd{font-size:1.55rem;font-weight:700;font-variant-numeric:tabular-nums}
   .b-col .ck{font-size:.83rem;color:var(--ink-400)}
   .b-col.canceled{color:var(--ink-400);text-decoration:line-through}
   .b-bays{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
@@ -240,6 +251,11 @@
     </div>
     <div class="banner" id="b-banner" hidden></div>
     <div class="alertline" id="b-alert" hidden></div>
+    <div class="b-hero" id="b-hero" hidden>
+      <div class="h-k">NEXT DEPARTURE</div>
+      <div class="h-t mono" id="b-hero-t">—</div>
+      <div class="h-r" id="b-hero-r"></div>
+    </div>
     <div class="b-strip" id="b-strip"></div>
     <div id="b-groups"></div>
     <p class="note" id="b-note"></p>
@@ -252,7 +268,7 @@
   </section>
 
   <footer class="fine">
-<p class="build-stamp">PAGE STAMP — Published: 2026-11-21 17:28 EST · Agent: Minion · Authorized: J. Spencer Smith, directive of 2026-11-21 (field defect fix — search ranks by distance and matches number words, so SMART 710 Nine Mile Crosstown surfaces)</p>
+<p class="build-stamp">PAGE STAMP — Published: 2026-11-28 · Agent: Muse · Authorized: Justin Spencer Smith, Authorizing Director (departure board design optimization — next-departure hero added, departure type scaled up, page clock demoted; benchmarked against SMART&rsquo;s stop sign at 12 Mile &amp; Greenfield)</p>
 <p class="note">Times: DDOT and SMART from the published timetables (DDOT feed S1000182 · SMART feed S1000147);
       SMART live estimates from Swiftly trip updates and the publisher&rsquo;s trip-delay join, checked against the
       published SMART schedule. Positions: DDOT via Clever Devices BusTime, SMART via Swiftly, QLINE via its public
@@ -803,6 +819,22 @@ function renderB(place, distM, nowMs){
   var aline = alertsLine(place), al = $('b-alert');
   al.hidden = aline.hidden; al.textContent = aline.text;
   al.className = 'alertline' + (aline.kind ? ' ' + aline.kind : '');
+
+  // next-departure hero: the soonest non-canceled departure owns the top
+  var hero = $('b-hero'), rNext = null;
+  for (var hi = 0; hi < res.rows.length; hi++){
+    if (res.rows[hi].state !== 'canceled'){ rNext = res.rows[hi]; break; }
+  }
+  if (rNext){
+    var htt = timeText(rNext.effSec - nowSec, fmtClockSec(rNext.effSec));
+    $('b-hero-t').textContent = htt;
+    $('b-hero-r').innerHTML = '<b>' + esc(routeLabel(rNext.rid)) + '</b>' +
+      (rNext.head ? ' · ' + esc(rNext.head) : '') +
+      (htt !== fmtClockSec(rNext.effSec) ? ' — ' + esc(fmtClockSec(rNext.effSec)) : '') +
+      ' · ' + agencyName(rNext.agency) + ' ' +
+      (rNext.state === 'live' ? '<span class="tag live">LIVE</span>' : '<span class="tag">SCHEDULED</span>');
+    hero.hidden = false;
+  } else hero.hidden = true;
 
   // group by agency|route|headsign, in first-departure order
   var groups = {}, order = [];
