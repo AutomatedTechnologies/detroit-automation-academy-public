@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geist — iPhone Exchange Protocol · Detroit Automation Academy</title>
+<meta name="description" content="Geist is a guided web workflow for exchanging iPhones: back up both devices, verify both backups, then detach, erase, restore, and verify — so each person's data moves with them, not with the hardware.">
+<meta property="og:title" content="Geist — iPhone Exchange Protocol">
+<meta property="og:description" content="A sequenced, verified workflow for swapping iPhones. No wipe before verified backup — for both sides.">
+<meta property="og:type" content="website">
+<style>
+  :root { --ink:#1a1a1a; --line:#c9c9c9; --panel:#f6f4ef; --accent:#0b5394; --dark:#14202b; --bad:#8b1a1a; --good:#1d6b35; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; color:var(--ink); background:#fff; }
+  header { background:var(--dark); color:#f2efe9; padding:14px 18px; }
+  header h1 { margin:0; font-size:24px; font-weight:normal; letter-spacing:.02em; }
+  header p { margin:4px 0 0; font-size:13.5px; color:#cfd6dc; max-width:72em; line-height:1.5; }
+  header a { color:#9fc3e8; }
+  main { padding:14px 18px 8px; max-width:980px; margin:0 auto; }
+  h2 { font-size:18px; font-weight:normal; margin:0 0 6px; }
+  p, li { font-size:14.5px; line-height:1.5; }
+  .rule { border:2px solid var(--bad); background:#fdf3f3; padding:10px 14px; margin:12px 0; }
+  .rule strong { color:var(--bad); }
+  .bar-wrap { background:var(--panel); border:1px solid var(--line); padding:10px 12px; margin:12px 0; position:sticky; top:0; z-index:5; }
+  .bar { height:14px; background:#e4e0d6; border:1px solid var(--line); }
+  .bar > div { height:100%; background:var(--accent); width:0%; transition:width .25s; }
+  .bar-meta { display:flex; flex-wrap:wrap; gap:8px 20px; font-size:13.5px; margin-top:6px; align-items:center; }
+  .bar-meta button { font:inherit; font-size:13.5px; padding:2px 10px; cursor:pointer; }
+  fieldset.phase { border:1px solid var(--line); margin:14px 0; padding:10px 14px 12px; background:#fff; }
+  fieldset.phase legend { font-size:16.5px; padding:0 6px; }
+  fieldset.phase.locked { opacity:.55; background:var(--panel); }
+  .gate { display:inline-block; font-size:12.5px; border:1px solid var(--line); padding:1px 8px; border-radius:999px; margin-left:8px; vertical-align:middle; }
+  .gate.pass { border-color:var(--good); color:var(--good); }
+  .gate.wait { color:#666; }
+  .item { display:block; font-size:14.5px; line-height:1.45; margin:7px 0; cursor:pointer; }
+  .item input { margin-right:8px; }
+  .warn { border-left:4px solid var(--bad); background:#fdf3f3; padding:6px 10px; font-size:14px; margin:8px 0; }
+  .note { font-size:13.5px; color:#444; }
+  .record { border:1px solid var(--line); background:var(--panel); padding:10px 14px; margin:14px 0; }
+  .record label { display:block; font-size:13.5px; margin:8px 0 2px; }
+  .record input, .record select { font:inherit; font-size:14px; width:100%; padding:4px 6px; border:1px solid var(--line); background:#fff; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
+  @media (max-width:640px){ .grid{grid-template-columns:1fr;} }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0; }
+  .actions button { font:inherit; font-size:14.5px; padding:6px 14px; cursor:pointer; }
+  #export-out { width:100%; min-height:180px; font-family:ui-monospace,Menlo,monospace; font-size:12.5px; display:none; }
+  footer { border-top:1px solid var(--line); margin-top:16px; padding:10px 18px 20px; font-size:13px; color:#444; max-width:980px; margin-left:auto; margin-right:auto; line-height:1.55; }
+  footer a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Geist — the iPhone exchange protocol</h1>
+  <p>Two people exchange iPhones. Each person's data, accounts, phone number, and settings move
+     with the person — not with the hardware. Geist sequences Apple's own backup, erase, and restore
+     tools with a verification gate between every step. A Detroit Automation Academy project.
+     <a href="/">Back to the Academy</a></p>
+</header>
+<main>
+  <div class="rule"><strong>The governing rule: no wipe before verified backup — for both sides.</strong>
+    Erase is the only irreversible step. A phase stays locked until the gate before it passes, and the
+    erase phase stays locked until both backups have passed all five verification checks. Until erase,
+    either party can walk away with their phone exactly as it was. Progress is saved only in this
+    browser, on this device — nothing you enter here is sent anywhere.</div>
+
+  <div class="bar-wrap" role="group" aria-label="Swap progress">
+    <div class="bar"><div id="bar-fill"></div></div>
+    <div class="bar-meta">
+      <span id="bar-text">0 of 0 steps checked</span>
+      <span id="gate-text"></span>
+      <button type="button" id="btn-reset">Reset swap</button>
+    </div>
+  </div>
+
+  <section class="record" aria-label="Swap record">
+    <h2>Swap record</h2>
+    <p class="note">Device identifiers and gate results only. Never enter passwords, passcodes,
+      backup passwords, or verification codes — here or anywhere in this workflow.</p>
+    <div class="grid">
+      <div>
+        <label>Party A name <input id="f-pa-name" autocomplete="off"></label>
+        <label>Device A — model <input id="f-da-model" placeholder="e.g. iPhone 15 Pro, 256 GB" autocomplete="off"></label>
+        <label>Device A — serial or IMEI <input id="f-da-serial" autocomplete="off"></label>
+        <label>Device A — iOS version <input id="f-da-ios" placeholder="e.g. 26.1" autocomplete="off"></label>
+        <label>Party A carrier path
+          <select id="f-pa-carrier">
+            <option value="">— choose —</option>
+            <option>Carrier Activation (fresh eSIM)</option>
+            <option>Carrier QR code / carrier app</option>
+            <option>Physical SIM moves with owner</option>
+            <option>Re-sequenced eSIM Quick Transfer (chosen at Phase 0)</option>
+          </select></label>
+      </div>
+      <div>
+        <label>Party B name <input id="f-pb-name" autocomplete="off"></label>
+        <label>Device B — model <input id="f-db-model" placeholder="e.g. iPhone 13, 128 GB" autocomplete="off"></label>
+        <label>Device B — serial or IMEI <input id="f-db-serial" autocomplete="off"></label>
+        <label>Device B — iOS version <input id="f-db-ios" placeholder="e.g. 26.1" autocomplete="off"></label>
+        <label>Party B carrier path
+          <select id="f-pb-carrier">
+            <option value="">— choose —</option>
+            <option>Carrier Activation (fresh eSIM)</option>
+            <option>Carrier QR code / carrier app</option>
+            <option>Physical SIM moves with owner</option>
+            <option>Re-sequenced eSIM Quick Transfer (chosen at Phase 0)</option>
+          </select></label>
+      </div>
+    </div>
+    <label>Terms
+      <select id="f-terms">
+        <option value="">— choose —</option>
+        <option>Permanent exchange</option>
+        <option>Term-limited exchange</option>
+      </select></label>
+    <label>Session date <input id="f-date" type="date"></label>
+  </section>
+
+  <div id="phases"></div>
+
+  <div class="actions">
+    <button type="button" id="btn-export">Generate swap record</button>
+    <button type="button" id="btn-download" disabled>Download record (.txt)</button>
+  </div>
+  <textarea id="export-out" readonly aria-label="Generated swap record"></textarea>
+
+  <section>
+    <h2>What a backup does not carry</h2>
+    <p>Apple Pay cards and Wallet keys, Face ID / Touch ID enrolment, and the eSIM itself never travel
+      in any backup — they are re-done by hand in Phase 7. Apps and purchased media re-download; the
+      backup carries the record of what was installed, not the apps themselves. A backup also restores
+      only onto the same or a newer iOS, which is why Phase 1 updates both phones first. The full
+      protocol — failure modes, abort conditions, privacy and custody rules — is the Geist protocol
+      document, held with the project record at the Academy.</p>
+  </section>
+</main>
+<footer>
+  Geist v1.0 — a Detroit Automation Academy project. Geist orchestrates Apple's native mechanisms
+  (iCloud Backup, encrypted computer backup, Quick Start, eSIM transfer, Erase All Content and
+  Settings); no third-party tool can perform a system backup, erase, or restore on iOS, and this page
+  does not claim to. Follow Apple's own on-screen instructions at each system step.
+</footer>
+<script>
+"use strict";
+var PHASES = [
+ { n:0, name:"Pair and consent", gate:"G0", items:[
+   ["Both parties agree to the exchange and the terms recorded above",""],
+   ["Hardware condition recorded for both devices (screen, back glass, battery health %)",""],
+   ["Photographs of both devices taken, front and back, screens off",""],
+   ["Storage rule passes both ways: each home device fits the other party's backup plus 10 GB spare","hard"],
+   ["Neither device is carrier-locked against the other party's carrier (Settings → General → About → Carrier Lock)","hard"],
+   ["Neither device carries a management profile a party does not control (Settings → General → VPN & Device Management)","hard"],
+   ["A carrier path is named above for each party — arranged before swap day, not improvised","hard"] ]},
+ { n:1, name:"Prepare", gate:"G1", items:[
+   ["Both devices updated to the latest iOS for their model, and restarted","hard"],
+   ["Apple Watch unpaired on both sides, if any (unpairing backs the Watch up to the iPhone)",""],
+   ["iCloud sync states recorded for each party: Photos, Messages, Keychain, Health — on or off",""],
+   ["Each party can receive two-factor codes after their number moves (second trusted number added if needed)","hard"],
+   ["Both devices charged above 80% or on power; cables and, for local backup, a computer with free space ready",""] ]},
+ { n:2, name:"Freeze and back up", gate:"G2 — verification", items:[
+   ["Freeze started: both parties stop creating data they care about on the devices",""],
+   ["Party A — iCloud Backup completed (Back Up Now), finish time noted","route"],
+   ["Party A — encrypted local backup completed, or iCloud confirmed as sole route","route"],
+   ["Party B — iCloud Backup completed (Back Up Now), finish time noted","route"],
+   ["Party B — encrypted local backup completed, or iCloud confirmed as sole route","route"],
+   ["A backup: COMPLETED without error, timestamp after the freeze","hard"],
+   ["A backup: ENCRYPTED where required (a local backup without encryption holds no passwords, Keychain, or Health)","hard"],
+   ["A backup: IDENTIFIED — date and size recorded, matching what restore will offer","hard"],
+   ["B backup: COMPLETED without error, timestamp after the freeze","hard"],
+   ["B backup: ENCRYPTED where required (a local backup without encryption holds no passwords, Keychain, or Health)","hard"],
+   ["B backup: IDENTIFIED — date and size recorded, matching what restore will offer","hard"],
+   ["Both parties state the verification pass aloud. This is the last free abort point.","hard"] ]},
+ { n:3, name:"Detach identity", gate:"G3", items:[
+   ["Party A signed out of iCloud and Find My turned off on Device A","hard"],
+   ["Party B signed out of iCloud and Find My turned off on Device B","hard"],
+   ["eSIM / SIM plan for each party re-confirmed against the carrier path recorded above",""] ]},
+ { n:4, name:"Erase — point of no return", gate:"G4", warn:"From the first erase, the backups are the only copies of both parties' data outside iCloud sync. Both parties stay present until Gate G5 passes.", items:[
+   ["Device A erased (Settings → General → Transfer or Reset → Erase All Content and Settings); eSIM choice made and noted","hard"],
+   ["Device B erased the same way; eSIM choice made and noted","hard"],
+   ["Both devices sit at the Hello setup screen",""] ]},
+ { n:5, name:"Exchange and restore", gate:"G5", items:[
+   ["Hardware exchanged: each party now holds their new device; physical SIMs moved with their owners",""],
+   ["Party A restored onto Device B from the verified backup (date and size match the Phase 2 record)","hard"],
+   ["Party B restored onto Device A from the verified backup (date and size match the Phase 2 record)","hard"],
+   ["Party A cellular line active on Device B with the correct number","hard"],
+   ["Party B cellular line active on Device A with the correct number","hard"],
+   ["Both devices signed in under the correct owner's Apple Account","hard"] ]},
+ { n:6, name:"Verify the swap", gate:"G6", items:[
+   ["A: test call and test message placed; number correct",""],
+   ["A: Photos and Messages present, including the most recent pre-freeze items (or still downloading — noted)",""],
+   ["A: Health history present — the canary for a correct encrypted backup","hard"],
+   ["A: passwords / passkeys present; one saved-password sign-in works",""],
+   ["B: test call and test message placed; number correct",""],
+   ["B: Photos and Messages present, including the most recent pre-freeze items (or still downloading — noted)",""],
+   ["B: Health history present — the canary for a correct encrypted backup","hard"],
+   ["B: passwords / passkeys present; one saved-password sign-in works",""],
+   ["Both: Apple Watch re-paired and syncing, if any",""],
+   ["Both: Wallet cards re-added and bank-verified",""],
+   ["Both: Find My ON under the new holder's account — Activation Lock bound to the correct owner","hard"],
+   ["Both: no trace of the other party's data, accounts, or Apple Account remains on either device","hard"] ]},
+ { n:7, name:"Close", gate:"Close", items:[
+   ["Swap record generated (button below) and confirmed by both parties",""],
+   ["Backup disposition set for each backup: iCloud backups retained until the follow-up re-check; any local backup on the other party's computer deleted in its owner's presence, or handed over",""],
+   ["Each party removed the handed-over device from their Apple Account device list, if it still appears",""],
+   ["24–48 hour follow-up re-check done: downloads complete, Watch syncing, no open defects — swap Resolved","hard"] ]}
+];
+var KEY = "geist-swap-v1";
+var state = { checks:{}, fields:{} };
+try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved && saved.checks) state = saved; } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+function phaseDone(i){ return PHASES[i].items.every(function(_,j){ return state.checks[i+"-"+j]; }); }
+function unlocked(i){ for (var k=0;k<i;k++) if (!phaseDone(k)) return false; return true; }
+var host = document.getElementById("phases");
+PHASES.forEach(function(ph,i){
+  var fs = document.createElement("fieldset"); fs.className="phase"; fs.id="phase-"+i;
+  var lg = document.createElement("legend");
+  lg.textContent = "Phase "+ph.n+" — "+ph.name;
+  var g = document.createElement("span"); g.className="gate wait"; g.id="gate-"+i; g.textContent = ph.gate; lg.appendChild(g);
+  fs.appendChild(lg);
+  if (ph.warn){ var w=document.createElement("div"); w.className="warn"; w.textContent=ph.warn; fs.appendChild(w); }
+  ph.items.forEach(function(it,j){
+    var lab=document.createElement("label"); lab.className="item";
+    var cb=document.createElement("input"); cb.type="checkbox"; cb.id="cb-"+i+"-"+j;
+    cb.checked = !!state.checks[i+"-"+j];
+    cb.addEventListener("change", function(){ state.checks[i+"-"+j]=cb.checked; save(); render(); });
+    lab.appendChild(cb); lab.appendChild(document.createTextNode(it[0])); fs.appendChild(lab);
+  });
+  host.appendChild(fs);
+});
+var FIELDS = ["f-pa-name","f-da-model","f-da-serial","f-da-ios","f-pa-carrier","f-pb-name","f-db-model","f-db-serial","f-db-ios","f-pb-carrier","f-terms","f-date"];
+FIELDS.forEach(function(id){
+  var el=document.getElementById(id);
+  if (state.fields[id]) el.value = state.fields[id];
+  el.addEventListener("input", function(){ state.fields[id]=el.value; save(); });
+});
+function render(){
+  var total=0, done=0;
+  PHASES.forEach(function(ph,i){
+    var un = unlocked(i);
+    var fs = document.getElementById("phase-"+i);
+    fs.classList.toggle("locked", !un);
+    ph.items.forEach(function(_,j){
+      total++; if (state.checks[i+"-"+j]) done++;
+      document.getElementById("cb-"+i+"-"+j).disabled = !un;
+    });
+    var g=document.getElementById("gate-"+i);
+    if (phaseDone(i)){ g.className="gate pass"; g.textContent=ph.gate+" — passed"; }
+    else { g.className="gate wait"; g.textContent=ph.gate+(un?" — in progress":" — locked"); }
+  });
+  document.getElementById("bar-fill").style.width = total ? (100*done/total) : 0;
+  document.getElementById("bar-text").textContent = done+" of "+total+" steps checked";
+  var next = PHASES.findIndex(function(_,i){ return !phaseDone(i); });
+  document.getElementById("gate-text").textContent = next===-1 ? "All gates passed — generate the swap record below." : ("Current gate: "+PHASES[next].gate+" (Phase "+PHASES[next].n+")");
+}
+document.getElementById("btn-reset").addEventListener("click", function(){
+  if (!confirm("Clear every check and field for this swap?")) return;
+  state = { checks:{}, fields:{} }; save();
+  FIELDS.forEach(function(id){ document.getElementById(id).value=""; });
+  PHASES.forEach(function(ph,i){ ph.items.forEach(function(_,j){ document.getElementById("cb-"+i+"-"+j).checked=false; }); });
+  document.getElementById("export-out").style.display="none";
+  document.getElementById("btn-download").disabled = true;
+  render();
+});
+function recordText(){
+  function v(id){ return (state.fields[id]||"").trim() || "—"; }
+  var lines = [];
+  lines.push("GEIST SWAP RECORD — detroitautomationacademy.com/geist/");
+  lines.push("Session date: "+v("f-date"));
+  lines.push("");
+  lines.push("Party A: "+v("f-pa-name")+"   Device A: "+v("f-da-model")+"   Serial/IMEI: "+v("f-da-serial")+"   iOS: "+v("f-da-ios"));
+  lines.push("Party A carrier path: "+v("f-pa-carrier"));
+  lines.push("Party B: "+v("f-pb-name")+"   Device B: "+v("f-db-model")+"   Serial/IMEI: "+v("f-db-serial")+"   iOS: "+v("f-db-ios"));
+  lines.push("Party B carrier path: "+v("f-pb-carrier"));
+  lines.push("Terms: "+v("f-terms"));
+  lines.push("");
+  PHASES.forEach(function(ph,i){
+    lines.push("Phase "+ph.n+" — "+ph.name+" ["+ph.gate+": "+(phaseDone(i)?"PASSED":"not passed")+"]");
+    ph.items.forEach(function(it,j){ lines.push("  ["+(state.checks[i+"-"+j]?"x":" ")+"] "+it[0]); });
+  });
+  lines.push("");
+  lines.push("Status: "+(PHASES.every(function(_,i){ return phaseDone(i); }) ? "Resolved — all gates passed" : "Working — swap not closed"));
+  lines.push("No passwords, passcodes, backup passwords, or verification codes are recorded in this document, by design.");
+  return lines.join("\n");
+}
+document.getElementById("btn-export").addEventListener("click", function(){
+  var out=document.getElementById("export-out");
+  out.value = recordText(); out.style.display="block";
+  document.getElementById("btn-download").disabled = false;
+});
+document.getElementById("btn-download").addEventListener("click", function(){
+  var blob = new Blob([recordText()], {type:"text/plain"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "geist-swap-record.txt"; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+});
+render();
+</script>
+</body>
+</html>
