@@ -362,6 +362,31 @@
         "recompiled": false,
         "complete": false
       }
+    },
+    {
+      "category": "Audio",
+      "datePublished": "2026-11-29",
+      "description": "Spotify's own desktop client for macOS, build 1.2.20.1216 — the installer in Spotify's archived Spotify-10.13-14.dmg, the last installer Spotify published for macOS 10.13 High Sierra (and 10.14); its Info.plist reads 1.2.20.1216, verified by DM-03 from the artifact itself. (Change 0089 registered this listing as 1.2.20.1218 before the artifact was acquired; DM-03's verification corrected the version to what the bytes carry.) This is a third-party listing, not an Academy build: the client is Spotify AB's, unmodified, under Spotify's own license, and it carries no Academy audit entry. It is in the catalog because the vendor's current download page no longer works on High Sierra at all — its scripts use JavaScript the High Sierra Safari cannot parse — so the page cannot deliver any client to this OS. A Spotify account is required, as with any Spotify client. The Academy does not mirror this binary. The artifact has been acquired and verified from its own Info.plist, and its size and SHA-256 are pinned in the registry. Spotify has withdrawn this file from its own CDN, so the download is served from the Wayback Machine's archived copy of Spotify's own file; the registry's hash pin, not the transport, is the integrity guarantee. Status is testing, pending the G-2 rig install.",
+      "downloadURL": "https://web.archive.org/web/20241231220059id_/https://download.scdn.co/Spotify-10.13-14.dmg",
+      "iconURL": "https://detroitautomationacademy.com/store/icons/spotify.png",
+      "id": "spotify",
+      "license": "Proprietary — Spotify AB",
+      "minMacOS": "10.13",
+      "name": "Spotify",
+      "sha256": "91fea9b90391c5d59647c3160cdefedf869528a5fed6d6701de59094540e50b1",
+      "sizeBytes": 125106243,
+      "sourceURL": "https://www.spotify.com/us/download/other/",
+      "status": "testing",
+      "tagline": "Music streaming — the last Spotify client for High Sierra.",
+      "version": "1.2.20.1216",
+      "buildNotes": "Spotify 1.2.20.1216 — the client in the last installer Spotify published for macOS 10.13/10.14 (the archived Spotify-10.13-14.dmg), listed because the vendor's download page cannot run on High Sierra's Safari (its JavaScript fails to parse there; the failure was observed on the owner's rig on 2026-11-29). Third-party client by Spotify AB, unmodified, no Academy audit entry; a Spotify account is required. Artifact state, stated plainly: the artifact has been acquired and verified from its own Info.plist (bundle com.spotify.client, version 1.2.20.1216, LSMinimumSystemVersion 10.13.0 — DM-03 verification, 2026-11-29), and this build is pinned in the registry at 125,106,243 bytes, SHA-256 91fea9b90391c5d59647c3160cdefedf869528a5fed6d6701de59094540e50b1. Version correction, stated plainly: change 0089 registered this listing as 1.2.20.1218 before the artifact was acquired; DM-03's verification found the artifact is 1.2.20.1216 (the 1218 string occurs zero times in it), and the registered version was corrected from 1218 to 1216 on that evidence in this change. Spotify has withdrawn this file from its own CDN, so the download is served from the Wayback Machine's archived copy of Spotify's own file; the registry's hash pin, not the transport, is the integrity guarantee — verify the download against the pinned SHA-256. Status is testing: the runtime verdict is the owner's, at the Air sitting — install Spotify from this listing; the install is the test.",
+      "bundleId": "com.spotify.client",
+      "audit": {
+        "disassembled": false,
+        "scanned": false,
+        "recompiled": false,
+        "complete": false
+      }
     }
   ],
   "catalogVersion": 1,
