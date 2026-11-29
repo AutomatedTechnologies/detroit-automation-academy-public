@@ -362,6 +362,31 @@
         "recompiled": false,
         "complete": false
       }
+    },
+    {
+      "category": "Audio",
+      "datePublished": "2026-11-29",
+      "description": "Spotify's own desktop client for macOS, build 1.2.20.1218 — the last version that runs on macOS 10.13 High Sierra (and 10.14). This is a third-party listing, not an Academy build: the client is Spotify AB's, unmodified, under Spotify's own license, and it carries no Academy audit entry. It is in the catalog because the vendor's current download page no longer works on High Sierra at all — its scripts use JavaScript the High Sierra Safari cannot parse — so the page cannot deliver any client to this OS. A Spotify account is required, as with any Spotify client. The Academy does not mirror this binary; the download is served from Spotify's own CDN and the registry will pin its SHA-256 the moment the archived artifact is in hand (see the build notes for the current artifact state).",
+      "downloadURL": "https://download.scdn.co/Spotify-10.13-14.dmg",
+      "iconURL": "https://detroitautomationacademy.com/store/icons/spotify.png",
+      "id": "spotify",
+      "license": "Proprietary — Spotify AB",
+      "minMacOS": "10.13",
+      "name": "Spotify",
+      "sha256": null,
+      "sizeBytes": null,
+      "sourceURL": "https://www.spotify.com/us/download/other/",
+      "status": "testing",
+      "tagline": "Music streaming — the last Spotify client for High Sierra.",
+      "version": "1.2.20.1218",
+      "buildNotes": "Spotify 1.2.20.1218 — the last Spotify client for macOS 10.13/10.14, listed because the vendor's download page cannot run on High Sierra's Safari (its JavaScript fails to parse there; the failure was observed on the owner's rig on 2026-11-29). Third-party client by Spotify AB, unmodified, no Academy audit entry; a Spotify account is required. Artifact state, stated plainly: Spotify has withdrawn this file from its CDN (the download address returned 404 on 2026-11-29) and the archived copy was rate-limited when the Academy went to fetch it, so the registry does not yet carry this build's size or SHA-256 — they are pinned by a follow-up registration the moment the artifact is in hand and verified against its own Info.plist. Until then, treat this listing as the registration of the client, not a verified download. The runtime verdict is the owner's, at the Air sitting — install Spotify from this listing; the install is the test.",
+      "bundleId": "com.spotify.client",
+      "audit": {
+        "disassembled": false,
+        "scanned": false,
+        "recompiled": false,
+        "complete": false
+      }
     }
   ],
   "catalogVersion": 1,
