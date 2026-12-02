@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://www.detroitautomationacademy.com https://automatedtechnologies.github.io; media-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://nowcoast.noaa.gov; font-src 'self'; connect-src 'self' https://www.detroitautomationacademy.com https://automatedtechnologies.github.io https://nowcoast.noaa.gov; media-src 'self'; object-src 'none'; base-uri 'self'">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Live Transit Detroit — Real-Time DDOT Bus Tracker in 3D</title>
@@ -1103,11 +1103,6 @@
           <div id="trip-search-results"></div>
         </div>
       </div>
-      <div id="wx-overlay" hidden role="region" aria-label="Weather overlay">
-        <div class="wx-head">
-          <div class="wx-cond"><span id="wx-cond"><strong>Detroit</strong> · loading…</span><br><span class="wx-sub" id="wx-cond-sub"></span></div>
-          <button id="wx-close" aria-label="Close weather overlay">✕</button>
-        </div>
         <div id="wx-map" aria-label="NEXRAD radar over Detroit"></div>
         <div class="wx-foot"><span>Radar: NOAA nowCoast (NEXRAD)</span><a href="/weather/">Full weather →</a></div>
       </div>
@@ -1273,8 +1268,7 @@
   }, 10000);
 })();
 </script>
-<script type="module" src="live-transit.js?v=20261123-1321"></script>
-<script src="weather-overlay.js?v=20261127-2"></script>
+<script type="module" src="live-transit.js?v=20261202-dee1"></script>
 <script src="assets/measure.js?v=20261023-o2" defer></script>
 </body>
 </html>

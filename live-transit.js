@@ -966,6 +966,20 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
   var pmPins = [];         // station pin meshes (zoom-scaled with the stop family)
   var pmLabel = null, pmTether = null;
   var pmVisible = false; // OFF by default: user enables via pm-toggle
+
+  // Dee Phase 0 (2026-12-02, Director rulings 1-2): inline weather layer.
+  // wxGroup is a THREE.Group on the People Mover pattern: own toggle
+  // (#wx-btn), own visibility, independent of the route machinery. The
+  // drape is a static latest-frame NEXRAD image (NOAA nowCoast WMS
+  // base_reflectivity_mosaic) on a ground plane whose corners run through
+  // project(), so it is registered to the street grid by construction.
+  // No geolocation call, no external library (Weather Overlay v2 design).
+  var wxGroup = null;      // THREE.Group: ground-plane NEXRAD drape
+  var wxDrapeMat = null;   // drape material (texture applied on load)
+  var wxFrameTime = null;  // TIME of the frame on the plane (WMS-advertised)
+  var wxLoadStarted = false;
+  var WX_EXTENT = { lonW: -83.55, lonE: -82.85, latS: 42.15, latN: 42.65 };
+  var NOWCOAST_WMS = 'https://nowcoast.noaa.gov/geoserver/observations/weather_radar/wms';
   var belleIsleLabel = null, belleIsleTether = null; // island landmass label (static layer)
   var waterLabels = [];    // project 16 place labels {sprite, tether} (Detroit River / Windsor / Lake St. Clair)
   var PM_DECK_Y = 140;     // elevated guideway: floats above the highest DDOT route deck (~110)
@@ -973,6 +987,95 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
   function project(lat, lon) {
     return [(lon - proj.lon0) * proj.mLon, -(lat - proj.lat0) * proj.mLat];
   }
+
+  // --- Dee inline weather drape (Phase 0, step 1: static latest frame) ---
+  function deeWxGetMapUrl(timeIso) {
+    var u = NOWCOAST_WMS + '?service=WMS&version=1.3.0&request=GetMap' +
+      '&layers=base_reflectivity_mosaic&styles=&crs=EPSG:4326' +
+      '&bbox=' + WX_EXTENT.latS + ',' + WX_EXTENT.lonW + ',' + WX_EXTENT.latN + ',' + WX_EXTENT.lonE +
+      '&width=1024&height=732&format=image/png&transparent=true';
+    if (timeIso) u += '&time=' + encodeURIComponent(timeIso);
+    return u;
+  }
+  function deeWxLoadFrame() {
+    if (wxLoadStarted || !wxDrapeMat) return;
+    wxLoadStarted = true;
+    function applyFrame(timeIso) {
+      wxFrameTime = timeIso || null;
+      var loader = new THREE.TextureLoader();
+      loader.setCrossOrigin('anonymous');
+      loader.load(deeWxGetMapUrl(timeIso), function (tex) {
+        if (wxDrapeMat.map) wxDrapeMat.map.dispose();
+        wxDrapeMat.map = tex;
+        wxDrapeMat.needsUpdate = true;
+      }, undefined, function () { wxLoadStarted = false; });
+    }
+    // Frame honesty: the frame TIME is read from the WMS capabilities and
+    // is never newer than the latest time the WMS advertises. The group
+    // layer (base_reflectivity_mosaic) carries no TIME dimension of its
+    // own in the current capabilities; its CONUS child layer does, and
+    // that is the mosaic the group renders over Detroit.
+    fetch(NOWCOAST_WMS + '?service=WMS&version=1.3.0&request=GetCapabilities')
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
+      .then(function (xml) {
+        var doc = new DOMParser().parseFromString(xml, 'text/xml');
+        var layers = doc.getElementsByTagName('Layer');
+        var byName = {};
+        for (var i = 0; i < layers.length; i++) {
+          var nm = layers[i].getElementsByTagName('Name')[0];
+          if (!nm) continue;
+          var dims = layers[i].getElementsByTagName('Dimension');
+          for (var j = 0; j < dims.length; j++) {
+            if (dims[j].getAttribute('name') === 'time') {
+              byName[nm.textContent] = dims[j].textContent.split(',').map(function (s) { return s.trim(); });
+            }
+          }
+        }
+        var times = byName['base_reflectivity_mosaic'] || byName['conus_base_reflectivity_mosaic'] || null;
+        applyFrame(times && times.length ? times[times.length - 1] : null);
+      })
+      .catch(function () { applyFrame(null); });
+  }
+  function buildWxDrape() {
+    if (wxGroup) return;
+    wxGroup = new THREE.Group();
+    wxGroup.name = 'dee-wx-drape';
+    var nw = project(WX_EXTENT.latN, WX_EXTENT.lonW);
+    var se = project(WX_EXTENT.latS, WX_EXTENT.lonE);
+    var w = se[0] - nw[0], h = se[1] - nw[1];
+    wxDrapeMat = new THREE.MeshBasicMaterial({
+      transparent: true, opacity: 0.8, depthWrite: false,
+      polygonOffset: true, polygonOffsetFactor: -1
+    });
+    var drape = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wxDrapeMat);
+    drape.rotation.x = -Math.PI / 2;
+    // y=4: just above the ground plane (0), below street tiers (14-16),
+    // route decks (~66) and vehicles. renderOrder under vehicles/labels.
+    drape.position.set(nw[0] + w / 2, 4, nw[1] + h / 2);
+    drape.renderOrder = 1;
+    drape.frustumCulled = false;
+    wxGroup.add(drape);
+    wxGroup.visible = false;
+    scene.add(wxGroup);
+    var btn = document.getElementById('wx-btn');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        wxGroup.visible = !wxGroup.visible;
+        btn.setAttribute('aria-pressed', wxGroup.visible ? 'true' : 'false');
+        if (wxGroup.visible) deeWxLoadFrame();
+      });
+    }
+  }
+  // Verification hook (the window.__db / __flMatcherStats pattern):
+  // WX-03 / CG-05 read the drape state from the served page.
+  window.__deeWx = function () {
+    return {
+      group: !!wxGroup,
+      visible: !!(wxGroup && wxGroup.visible),
+      frameTime: wxFrameTime,
+      extent: WX_EXTENT
+    };
+  };
 
   // --- fleet data: vehicle number -> model, dimensions, seating ----------------
   var fleetData = null;
@@ -13144,6 +13247,7 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
         ground.rotation.x = -Math.PI / 2;
         ground.position.set(gnw[0] + gw / 2, 0, gnw[1] + gh / 2);
         scene.add(ground);
+        buildWxDrape(); // Dee Phase 0: wxGroup drape (hidden until #wx-btn)
         // Core bounds in meters for the partition test (midpoint-in-core).
         var cnw = project(STREET_BOUNDS.latN, STREET_BOUNDS.lonW);
         var cse = project(STREET_BOUNDS.latS, STREET_BOUNDS.lonE);
