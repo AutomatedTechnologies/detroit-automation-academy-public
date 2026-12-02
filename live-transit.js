@@ -970,14 +970,13 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
   // Dee Phase 0 (2026-12-02, Director rulings 1-2): inline weather layer.
   // wxGroup is a THREE.Group on the People Mover pattern: own toggle
   // (#wx-btn), own visibility, independent of the route machinery. The
-  // drape is a static latest-frame NEXRAD image (NOAA nowCoast WMS
+  // drape is an animated NEXRAD loop (NOAA nowCoast WMS
   // base_reflectivity_mosaic) on a ground plane whose corners run through
   // project(), so it is registered to the street grid by construction.
   // No geolocation call, no external library (Weather Overlay v2 design).
   var wxGroup = null;      // THREE.Group: ground-plane NEXRAD drape
   var wxDrapeMat = null;   // drape material (texture applied on load)
   var wxFrameTime = null;  // TIME of the frame on the plane (WMS-advertised)
-  var wxLoadStarted = false;
   var WX_EXTENT = { lonW: -83.55, lonE: -82.85, latS: 42.15, latN: 42.65 };
   var NOWCOAST_WMS = 'https://nowcoast.noaa.gov/geoserver/observations/weather_radar/wms';
   var belleIsleLabel = null, belleIsleTether = null; // island landmass label (static layer)
@@ -988,7 +987,34 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
     return [(lon - proj.lon0) * proj.mLon, -(lat - proj.lat0) * proj.mLat];
   }
 
-  // --- Dee inline weather drape (Phase 0, step 1: static latest frame) ---
+  // --- Dee inline weather (Phase 0, steps 1-3: animated drape + conditions) ---
+  // Step 2: frame-loop animation over the last ~75 minutes of nowCoast
+  // frames with a 5-minute window slide. Step 3: NWS conditions line
+  // appended inline to the top status strip (#map-live). Step 4: this
+  // layer runs NO geolocation call and never prompts — the engine's
+  // locate handler is the page's only location path (verified, see the
+  // Phase 0 completion record).
+  var WX_CAPS_URL = NOWCOAST_WMS + '?service=WMS&version=1.3.0&request=GetCapabilities';
+  var WX_WINDOW_MS = 75 * 60 * 1000;   // last ~75 minutes of frames
+  var WX_MAX_FRAMES = 18;              // design cap (texture-memory guard)
+  var WX_CYCLE_MS = 700;               // per-frame dwell
+  var WX_HOLD_MS = 1400;               // hold on the latest frame
+  var WX_REFRESH_MS = 5 * 60 * 1000;   // slide + conditions refresh
+  var WX_SLOW_FIRST_MS = 2000;         // first-frame load slower than this -> stride 2
+  var wxFrames = [];        // [{time, tex, failed}] in chronological order
+  var wxCapsTimes = null;   // last capabilities TIME list (strings)
+  var wxCapsAt = 0;         // ms epoch of last capabilities fetch
+  var wxStride = 1;         // 2 = every second frame (slow-load fallback)
+  var wxPreloading = false;
+  var wxAnimTimer = null;   // setTimeout chain handle
+  var wxAnimIdx = 0;
+  var wxOn = false;
+  var wxTimersStarted = false;
+  var wxCond = null;        // {parts:[...]} or null = chain dead ("weather —")
+  var wxCoverage = null;    // {sampled, opaque} alpha grid-sample of the latest frame, or null
+  var wxSampledTime = null; // TIME of the frame wxCoverage was sampled from
+  var wxCondStarted = false;
+
   function deeWxGetMapUrl(timeIso) {
     var u = NOWCOAST_WMS + '?service=WMS&version=1.3.0&request=GetMap' +
       '&layers=base_reflectivity_mosaic&styles=&crs=EPSG:4326' +
@@ -997,25 +1023,12 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
     if (timeIso) u += '&time=' + encodeURIComponent(timeIso);
     return u;
   }
-  function deeWxLoadFrame() {
-    if (wxLoadStarted || !wxDrapeMat) return;
-    wxLoadStarted = true;
-    function applyFrame(timeIso) {
-      wxFrameTime = timeIso || null;
-      var loader = new THREE.TextureLoader();
-      loader.setCrossOrigin('anonymous');
-      loader.load(deeWxGetMapUrl(timeIso), function (tex) {
-        if (wxDrapeMat.map) wxDrapeMat.map.dispose();
-        wxDrapeMat.map = tex;
-        wxDrapeMat.needsUpdate = true;
-      }, undefined, function () { wxLoadStarted = false; });
-    }
-    // Frame honesty: the frame TIME is read from the WMS capabilities and
-    // is never newer than the latest time the WMS advertises. The group
-    // layer (base_reflectivity_mosaic) carries no TIME dimension of its
-    // own in the current capabilities; its CONUS child layer does, and
-    // that is the mosaic the group renders over Detroit.
-    fetch(NOWCOAST_WMS + '?service=WMS&version=1.3.0&request=GetCapabilities')
+
+  // Capabilities TIME list, cached 5 minutes (aligned with the slide).
+  function deeWxFetchTimes() {
+    var now = Date.now();
+    if (wxCapsTimes && (now - wxCapsAt) < WX_REFRESH_MS) return Promise.resolve(wxCapsTimes);
+    return fetch(WX_CAPS_URL)
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
       .then(function (xml) {
         var doc = new DOMParser().parseFromString(xml, 'text/xml');
@@ -1031,11 +1044,286 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
             }
           }
         }
-        var times = byName['base_reflectivity_mosaic'] || byName['conus_base_reflectivity_mosaic'] || null;
-        applyFrame(times && times.length ? times[times.length - 1] : null);
-      })
-      .catch(function () { applyFrame(null); });
+        // Frame honesty: times come only from what the WMS advertises.
+        // The group layer carries no TIME dimension of its own in the
+        // current capabilities; its CONUS child layer does, and that is
+        // the mosaic the group renders over Detroit.
+        var times = byName['base_reflectivity_mosaic'] || byName['conus_base_reflectivity_mosaic'] || [];
+        wxCapsTimes = times; wxCapsAt = Date.now();
+        return times;
+      });
   }
+
+  // Window selection: the last ~75 minutes, at most WX_MAX_FRAMES,
+  // honouring the current stride. The latest advertised frame is
+  // always included and is always the last element.
+  function deeWxSelectTimes(times) {
+    if (!times || !times.length) return [];
+    var latest = new Date(times[times.length - 1]).getTime();
+    var win = times.filter(function (t) { return (latest - new Date(t).getTime()) <= WX_WINDOW_MS; });
+    if (!win.length) win = [times[times.length - 1]];
+    if (win.length > WX_MAX_FRAMES * wxStride) win = win.slice(win.length - WX_MAX_FRAMES * wxStride);
+    var out = [];
+    for (var i = 0; i < win.length; i += wxStride) out.push(win[i]);
+    if (out[out.length - 1] !== win[win.length - 1]) out.push(win[win.length - 1]);
+    return out.slice(-WX_MAX_FRAMES);
+  }
+
+  function deeWxLoadTexture(timeIso) {
+    return new Promise(function (resolve) {
+      var loader = new THREE.TextureLoader();
+      loader.setCrossOrigin('anonymous');
+      loader.load(deeWxGetMapUrl(timeIso),
+        function (tex) { resolve(tex); },
+        undefined,
+        function () { resolve(null); });
+    });
+  }
+
+  // Preload the selected window (concurrency 4). Slow-load fallback:
+  // if the first texture takes longer than WX_SLOW_FIRST_MS and we are
+  // still at stride 1, switch to stride 2 and drop every second
+  // not-yet-loaded frame (the design's "frame count halves" guard,
+  // applied on measured load time). Textures for times that leave the
+  // window are disposed by the slide, never here.
+  function deeWxPreload(times, done) {
+    var queue = times.filter(function (t) {
+      return !wxFrames.some(function (f) { return f.time === t && !f.failed; });
+    });
+    if (!queue.length) { done(); return; }
+    wxPreloading = true;
+    var idx = 0, active = 0, firstDone = false;
+    function pump() {
+      while (active < 4 && idx < queue.length) {
+        (function (t) {
+          active++;
+          var t0 = Date.now();
+          deeWxLoadTexture(t).then(function (tex) {
+            active--;
+            if (!firstDone) {
+              firstDone = true;
+              if (wxStride === 1 && (Date.now() - t0) > WX_SLOW_FIRST_MS) {
+                wxStride = 2;
+                // Halve what remains: keep every second queued frame,
+                // always keeping the newest queued frame.
+                var rest = queue.slice(idx);
+                var kept = rest.filter(function (_, k) { return k % 2 === 0; });
+                if (kept[kept.length - 1] !== rest[rest.length - 1]) kept.push(rest[rest.length - 1]);
+                queue = queue.slice(0, idx).concat(kept);
+              }
+            }
+            var rec = null;
+            for (var i = 0; i < wxFrames.length; i++) if (wxFrames[i].time === t) rec = wxFrames[i];
+            if (!rec) { rec = { time: t, tex: null, failed: false }; wxFrames.push(rec); }
+            if (tex) { rec.tex = tex; rec.failed = false; } else { rec.failed = true; }
+            wxFrames.sort(function (a, b) { return new Date(a.time) - new Date(b.time); });
+            pump();
+            if (idx >= queue.length && active === 0) { wxPreloading = false; done(); }
+          });
+        })(queue[idx++]);
+      }
+      if (!queue.length) { wxPreloading = false; done(); }
+    }
+    pump();
+  }
+
+  // Empty-radar state (visual-acceptance remedy, 2026-12-02): sample the
+  // latest frame's alpha on a 32x32 grid. Reflectivity is transparent
+  // where there is no echo, so a clear-weather frame samples 0 opaque —
+  // that is the data saying "nothing", and the conditions line must say
+  // so too. Sampling is best-effort: any failure (e.g. a tainted canvas)
+  // leaves wxCoverage null and the line unchanged, never a guess.
+  function deeWxSampleCoverage(tex) {
+    try {
+      var img = tex && tex.image;
+      if (!img || !img.width || !img.height) return;
+      var S = 32;
+      var cv = document.createElement('canvas');
+      cv.width = S; cv.height = S;
+      var cx = cv.getContext('2d', { willReadFrequently: true });
+      if (!cx) return;
+      cx.drawImage(img, 0, 0, S, S);
+      var d = cx.getImageData(0, 0, S, S).data;
+      var opaque = 0;
+      for (var i = 3; i < d.length; i += 4) if (d[i] > 0) opaque++;
+      wxCoverage = { sampled: S * S, opaque: opaque };
+    } catch (e) { wxCoverage = null; }
+  }
+
+  function deeWxApplyFrame(i) {
+    var ready = wxFrames.filter(function (f) { return f.tex; });
+    if (!ready.length || !wxDrapeMat) return;
+    wxAnimIdx = ((i % ready.length) + ready.length) % ready.length;
+    var f = ready[wxAnimIdx];
+    if (wxDrapeMat.map !== f.tex) { wxDrapeMat.map = f.tex; wxDrapeMat.needsUpdate = true; }
+    wxFrameTime = f.time;
+    // Sample coverage once per latest frame (not on every cycle step).
+    if (wxAnimIdx === ready.length - 1 && wxSampledTime !== f.time) {
+      wxSampledTime = f.time;
+      deeWxSampleCoverage(f.tex);
+    }
+    deeWxRenderCond();
+  }
+
+  function deeWxAnimStep() {
+    if (!wxOn) { wxAnimTimer = null; return; }
+    var ready = wxFrames.filter(function (f) { return f.tex; });
+    if (ready.length) {
+      var next = (wxAnimIdx + 1) % ready.length;
+      deeWxApplyFrame(next);
+      var dwell = (next === ready.length - 1) ? WX_HOLD_MS : WX_CYCLE_MS;
+      // The hold belongs on the latest frame: when the frame just
+      // applied IS the latest, the next step waits WX_HOLD_MS.
+      if (wxAnimIdx === ready.length - 1) dwell = WX_HOLD_MS;
+      wxAnimTimer = setTimeout(deeWxAnimStep, dwell);
+    } else {
+      wxAnimTimer = setTimeout(deeWxAnimStep, WX_CYCLE_MS);
+    }
+  }
+  function deeWxStartAnim() {
+    if (wxAnimTimer) return;
+    // Start on the latest frame, then cycle.
+    var ready = wxFrames.filter(function (f) { return f.tex; });
+    if (ready.length) deeWxApplyFrame(ready.length - 1);
+    wxAnimTimer = setTimeout(deeWxAnimStep, WX_HOLD_MS);
+  }
+  function deeWxStopAnim() {
+    if (wxAnimTimer) { clearTimeout(wxAnimTimer); wxAnimTimer = null; }
+  }
+
+  // Ensure the window is loaded; start/refresh animation if toggled on.
+  function deeWxEnsureFrames() {
+    deeWxFetchTimes()
+      .then(function (times) {
+        var sel = deeWxSelectTimes(times);
+        if (!sel.length) return;
+        deeWxPreload(sel, function () { if (wxOn) deeWxStartAnim(); });
+      })
+      .catch(function () {
+        // Capabilities unreachable: fall back to a single un-timed
+        // latest frame (the WMS default), as step 1 did. The frame
+        // time is then honestly unknown (null), never invented.
+        if (!wxFrames.length) {
+          deeWxLoadTexture(null).then(function (tex) {
+            if (tex) { wxFrames = [{ time: null, tex: tex, failed: false }]; wxFrameTime = null; if (wxOn) deeWxStartAnim(); }
+          });
+        }
+      });
+  }
+
+  // 5-minute slide: refetch the advertised times (cache has expired by
+  // construction), preload the new window, dispose textures whose
+  // times have left the window (superseded textures are disposed, the
+  // session cache keeps everything still in the window).
+  function deeWxSlide() {
+    deeWxFetchTimes()
+      .then(function (times) {
+        var sel = deeWxSelectTimes(times);
+        if (!sel.length) return;
+        var keep = {};
+        sel.forEach(function (t) { keep[t] = true; });
+        wxFrames = wxFrames.filter(function (f) {
+          if (f.time === null || keep[f.time]) return true;
+          if (f.tex) f.tex.dispose();
+          return false;
+        });
+        deeWxPreload(sel, function () {
+          // Keep the loop honest after the slide: if the texture on
+          // the plane left the window, jump to the latest frame.
+          var ready = wxFrames.filter(function (f) { return f.tex; });
+          if (wxOn && ready.length && wxDrapeMat && wxDrapeMat.map &&
+              !ready.some(function (f) { return f.tex === wxDrapeMat.map; })) {
+            deeWxApplyFrame(ready.length - 1);
+          }
+        });
+      })
+      .catch(function () { /* keep the current window; next slide retries */ });
+  }
+
+  // --- Step 3: conditions line, inline in the top status strip ---
+  function deeWxCondEl() {
+    var host = document.getElementById('map-live');
+    if (!host) return null;
+    var el = document.getElementById('dee-wx-cond');
+    if (!el) {
+      el = document.createElement('span');
+      el.id = 'dee-wx-cond';
+      el.className = 'dee-wx-cond';
+      host.appendChild(el);
+    }
+    return el;
+  }
+  function deeWxRenderCond() {
+    var el = deeWxCondEl();
+    if (!el) return;
+    var txt;
+    if (wxCond && wxCond.parts.length) txt = wxCond.parts.join(' · ');
+    else txt = 'weather —';
+    if (wxOn && wxFrameTime) {
+      var ft = new Date(wxFrameTime);
+      if (!isNaN(ft)) {
+        txt += ' · radar ' + ft.toLocaleTimeString();
+        if (wxCoverage && wxCoverage.opaque === 0) txt += ' · no precipitation in view';
+      }
+    }
+    el.textContent = '· ' + txt;
+    el.title = txt;
+  }
+  function deeWxHop(url) {
+    return fetch(url, { headers: { 'Accept': 'application/geo+json' } })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+  }
+  // NWS chain points -> stations -> latest, r.ok checked per hop
+  // (deeWxHop). A missing field degrades only that field; a dead chain
+  // renders "weather —" and the radar is unaffected (separate path).
+  function deeWxLoadConditions() {
+    var NWS = 'https://api.weather.gov';
+    var DET = '42.3314,-83.0458'; // Detroit (the map's default view)
+    deeWxHop(NWS + '/points/' + DET)
+      .then(function (p) {
+        var u = p && p.properties && p.properties.observationStations;
+        if (!u) throw new Error('no stations hop');
+        return deeWxHop(u);
+      })
+      .then(function (s) {
+        var f = s && s.features && s.features[0];
+        var id = f && f.properties && f.properties.stationIdentifier;
+        if (!id) throw new Error('no station id');
+        return deeWxHop(NWS + '/stations/' + id + '/observations/latest');
+      })
+      .then(function (o) {
+        var p = (o && o.properties) || {};
+        function val(x) { return (x && x.value !== null && x.value !== undefined) ? x.value : null; }
+        var parts = [];
+        var tc = val(p.temperature);
+        if (tc !== null) parts.push(Math.round(tc * 9 / 5 + 32) + '°F');
+        if (p.textDescription) parts.push(p.textDescription);
+        var wsp = val(p.windSpeed), wdir = val(p.windDirection);
+        if (wsp !== null) {
+          var mph = Math.round(wsp * 0.621371);
+          var wind = 'wind ';
+          if (wdir !== null) {
+            var dirs = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+            wind += dirs[Math.round((((wdir % 360) + 360) % 360) / 22.5) % 16] + ' ';
+          }
+          parts.push(wind + mph + ' mph');
+        }
+        if (p.timestamp) {
+          var t = new Date(p.timestamp);
+          if (!isNaN(t)) parts.push(t.toLocaleTimeString());
+        }
+        wxCond = { parts: parts };
+        deeWxRenderCond();
+      })
+      .catch(function () { wxCond = null; deeWxRenderCond(); });
+  }
+  function deeWxStartTimers() {
+    if (wxTimersStarted) return;
+    wxTimersStarted = true;
+    // Slide + conditions share the 5-minute refresh, aligned.
+    setInterval(function () { deeWxSlide(); deeWxLoadConditions(); }, WX_REFRESH_MS);
+  }
+
   function buildWxDrape() {
     if (wxGroup) return;
     wxGroup = new THREE.Group();
@@ -1055,16 +1343,50 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
     drape.renderOrder = 1;
     drape.frustumCulled = false;
     wxGroup.add(drape);
+    // Registration outline (visual-acceptance remedy, 2026-12-02): a
+    // reflectivity-only drape is invisible in clear weather (the frame
+    // is transparent where there is no echo), so registration to the
+    // street grid is proven by this loop tracing the plane's four
+    // corners — the same project() corners — in the Sunrise accent
+    // (#E780A5, full opacity), as a child of wxGroup so it toggles
+    // with the group and sits at the plane's own height (y=4).
+    var outlineGeom = new THREE.BufferGeometry();
+    outlineGeom.setAttribute('position', new THREE.BufferAttribute(new Float32Array([
+      nw[0], 4, nw[1],  se[0], 4, nw[1],  se[0], 4, se[1],  nw[0], 4, se[1]
+    ]), 3));
+    var wxOutline = new THREE.LineLoop(outlineGeom,
+      new THREE.LineBasicMaterial({ color: 0xE780A5, opacity: 1 }));
+    wxOutline.renderOrder = 2;
+    wxOutline.frustumCulled = false;
+    wxGroup.add(wxOutline);
     wxGroup.visible = false;
     scene.add(wxGroup);
     var btn = document.getElementById('wx-btn');
     if (btn) {
       btn.addEventListener('click', function () {
-        wxGroup.visible = !wxGroup.visible;
-        btn.setAttribute('aria-pressed', wxGroup.visible ? 'true' : 'false');
-        if (wxGroup.visible) deeWxLoadFrame();
+        wxOn = !wxOn;
+        wxGroup.visible = wxOn;
+        btn.setAttribute('aria-pressed', wxOn ? 'true' : 'false');
+        if (wxOn) {
+          // Frame cache survives toggle-off (session): re-toggling is
+          // instant; the slide timer keeps the window fresh meanwhile.
+          deeWxEnsureFrames();
+          deeWxStartTimers();
+          if (wxFrames.some(function (f) { return f.tex; })) deeWxStartAnim();
+        } else {
+          deeWxStopAnim();
+        }
+        deeWxRenderCond();
       });
     }
+    // Conditions line lives in the chrome whether or not the drape is
+    // on (the radar frame time joins it only while the overlay is on).
+    if (!wxCondStarted) {
+      wxCondStarted = true;
+      deeWxLoadConditions();
+      deeWxStartTimers();
+    }
+    deeWxRenderCond();
   }
   // Verification hook (the window.__db / __flMatcherStats pattern):
   // WX-03 / CG-05 read the drape state from the served page.
@@ -1073,7 +1395,14 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
       group: !!wxGroup,
       visible: !!(wxGroup && wxGroup.visible),
       frameTime: wxFrameTime,
-      extent: WX_EXTENT
+      extent: WX_EXTENT,
+      frames: wxFrames.filter(function (f) { return f.tex; }).length,
+      frameTimes: wxFrames.filter(function (f) { return f.tex; }).map(function (f) { return f.time; }),
+      stride: wxStride,
+      animating: !!wxAnimTimer,
+      conditions: (wxCond && wxCond.parts.length) ? wxCond.parts.join(' · ') : 'weather —',
+      coverage: wxCoverage,
+      outline: !!(wxGroup && wxGroup.children.some(function (c) { return c.isLineLoop; }))
     };
   };
 
@@ -4709,6 +5038,7 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
           locateBtn.setAttribute('aria-pressed', 'false');
           if (err && err.code === 1) showToast('Location access denied — allow it in your browser settings to use this.');
           else if (err && err.code === 3) showToast('Location took too long — please try again.');
+          else if (err && err.code === 2) showToast('Location unavailable — please try again.');
           else showToast('Could not get your location — please try again.');
         },
         { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }

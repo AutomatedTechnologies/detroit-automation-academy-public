@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://nowcoast.noaa.gov; font-src 'self'; connect-src 'self' https://www.detroitautomationacademy.com https://automatedtechnologies.github.io https://nowcoast.noaa.gov; media-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://nowcoast.noaa.gov; font-src 'self'; connect-src 'self' https://www.detroitautomationacademy.com https://automatedtechnologies.github.io https://nowcoast.noaa.gov https://api.weather.gov; media-src 'self'; object-src 'none'; base-uri 'self'">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Live Transit Detroit — Real-Time DDOT Bus Tracker in 3D</title>
@@ -556,6 +556,32 @@
   .trip-search-hit b { font-size: .82rem; font-weight: 600; }
   .trip-search-hit span { font-size: .72rem; color: #9F9F9F; }
   .filter-btn[aria-pressed="true"] { background: #767676; border-color: #767676; color: var(--stage); }
+  /* Dee DAADV3 altitude tokens (spec: dee-daadv3-color-reincorporation-v1.md).
+     Chrome/identity only, never a data colormap. Low Orbit stops 1 and 3 are
+     APPROXIMATE in the source: they appear only inside the map-bar gradient
+     sweep below, never printed as values. */
+  :root {
+    --dee-ink:#14202B;
+    --dee-alt-0-1:#FEE2CE; --dee-alt-0-2:#FDD2C7; --dee-alt-0-3:#FCA3A4; --dee-alt-0-4:#E780A5;
+    --dee-alt-2k-1:#B7E3FB; --dee-alt-2k-2:#ABE8FD; --dee-alt-2k-3:#B7CAFA; --dee-alt-2k-4:#E4C3EA;
+    --dee-alt-11k-1:#64C5FC; --dee-alt-11k-2:#59BEFD; --dee-alt-11k-3:#4D9EF4; --dee-alt-11k-4:#3A86EB;
+    --dee-alt-50k-1:#6F96F0; --dee-alt-50k-2:#628DEC; --dee-alt-50k-3:#626ACE; --dee-alt-50k-4:#4854B7;
+    --dee-alt-100k-1:#21569E; --dee-alt-100k-2:#174A8D; --dee-alt-100k-3:#123E82; --dee-alt-100k-4:#0D306F;
+    --dee-alt-400k-1:#3C458E; --dee-alt-400k-2:#113870; --dee-alt-400k-3:#122B66; --dee-alt-400k-4:#0E2356;
+  }
+  .map-bar { border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, var(--dee-alt-0-3), var(--dee-alt-2k-1), var(--dee-alt-11k-1), var(--dee-alt-50k-3), var(--dee-alt-100k-1), var(--dee-alt-400k-1), var(--dee-alt-400k-3), var(--dee-alt-400k-4)) 1; }
+  /* Dee Phase 0 completion (DAADV3 color, Sunrise band, READ tokens only,
+     spec dee-daadv3-color-reincorporation-v1.md): Weather toggle active
+     state and the inline conditions line. Ink #14202B on #FCA3A4 = 8.6:1,
+     on #FEE2CE = 13.4:1 (spec contrast pairs). Chrome only, never data. */
+  #wx-btn[aria-pressed="true"] { background: var(--dee-alt-0-3); border-color: var(--dee-alt-0-4); color: var(--dee-ink); }
+  #wx-btn[aria-pressed="true"] .filter-ico { color: var(--dee-ink); }
+  /* Transit/route map-bar controls (spec Section 4a): Karman stop 1 is the
+     programme identity blue for layers with no altitude. White on #21569E
+     = 7.3:1 (computed); ink on it is 2.3:1 and is never used. */
+  #filter-btn[aria-expanded="true"], #trip-btn[aria-pressed="true"], #ride-btn[aria-pressed="true"] { background: var(--dee-alt-100k-1); border-color: var(--dee-alt-100k-2); color: #FFFFFF; }
+  #filter-btn[aria-expanded="true"] .filter-ico, #trip-btn[aria-pressed="true"] .filter-ico, #ride-btn[aria-pressed="true"] .filter-ico { color: #FFFFFF; }
+  .map-live .dee-wx-cond { display: inline-block; flex: none; background: var(--dee-alt-0-1); border: 1px solid var(--dee-alt-0-2); color: var(--dee-ink); border-radius: 999px; padding: .08rem .55rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw; }
   .filter-btn[aria-pressed="true"] .filter-ico { color: var(--stage); }
   .map-hint b { color: #F2F2F2; font-weight: 600; }
   .trip-note { font-size: .78rem; color: #9F9F9F; margin: .35rem 0 0; }
@@ -1268,7 +1294,7 @@
   }, 10000);
 })();
 </script>
-<script type="module" src="live-transit.js?v=20261202-dee1"></script>
+<script type="module" src="live-transit.js?v=20261202-dee2"></script>
 <script src="assets/measure.js?v=20261023-o2" defer></script>
 </body>
 </html>
