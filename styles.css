@@ -1121,3 +1121,14 @@ body.v2-article input, body.v2-article button, body.v2-article select, body.v2-a
   border-bottom: var(--rule-hair) var(--ink-800);
   padding: 5px 2px;
 }
+
+/* SR-CHROME footer centering (Director directive 2026-12-03): the stamped
+   footer block spans the full viewport while page content sits in the
+   1080px wrap. Constrain it to the same wrap so its margins center. */
+.footer .sr-chrome-foot {
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
