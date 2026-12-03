@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-03T18:30:22.000Z",
+ "generated_at": "2026-12-03T19:20:30.000Z",
  "nature": "snapshot",
- "snapshot_note": "One-off snapshot at generated_at until an hourly regeneration run is wired; do not treat as live. Regenerate: re-run this generator.",
+ "snapshot_note": "Snapshot at generated_at; regenerated hourly by the estate feed-collect workflow. Do not treat as live between snapshots.",
  "place": "Detroit, MI (point 42.3314,-83.0458)",
  "sources": {
   "point": "https://api.weather.gov/points/42.3314,-83.0458",
@@ -15,11 +15,11 @@
   "gridX": 66,
   "gridY": 34
  },
- "forecast_generated_at": "2026-12-03T18:30:28+00:00",
+ "forecast_generated_at": "2026-12-03T19:00:30+00:00",
  "current_period": {
   "number": 1,
   "name": "This Afternoon",
-  "startTime": "2026-12-03T13:00:00-05:00",
+  "startTime": "2026-12-03T14:00:00-05:00",
   "endTime": "2026-12-03T18:00:00-05:00",
   "isDaytime": true,
   "temperature": 56,
@@ -29,17 +29,17 @@
    "unitCode": "wmoUnit:percent",
    "value": 0
   },
-  "windSpeed": "5 to 9 mph",
+  "windSpeed": "5 to 8 mph",
   "windDirection": "SW",
   "icon": "https://api.weather.gov/icons/land/day/bkn?size=medium",
   "shortForecast": "Mostly Cloudy",
-  "detailedForecast": "Mostly cloudy. High near 56, with temperatures falling to around 54 in the afternoon. Southwest wind 5 to 9 mph."
+  "detailedForecast": "Mostly cloudy. High near 56, with temperatures falling to around 54 in the afternoon. Southwest wind 5 to 8 mph."
  },
  "periods": [
   {
    "number": 1,
    "name": "This Afternoon",
-   "startTime": "2026-12-03T13:00:00-05:00",
+   "startTime": "2026-12-03T14:00:00-05:00",
    "endTime": "2026-12-03T18:00:00-05:00",
    "isDaytime": true,
    "temperature": 56,
@@ -49,11 +49,11 @@
     "unitCode": "wmoUnit:percent",
     "value": 0
    },
-   "windSpeed": "5 to 9 mph",
+   "windSpeed": "5 to 8 mph",
    "windDirection": "SW",
    "icon": "https://api.weather.gov/icons/land/day/bkn?size=medium",
    "shortForecast": "Mostly Cloudy",
-   "detailedForecast": "Mostly cloudy. High near 56, with temperatures falling to around 54 in the afternoon. Southwest wind 5 to 9 mph."
+   "detailedForecast": "Mostly cloudy. High near 56, with temperatures falling to around 54 in the afternoon. Southwest wind 5 to 8 mph."
   },
   {
    "number": 2,
@@ -305,15 +305,15 @@
  ],
  "observation": {
   "station": "KDTW",
-  "timestamp": "2026-12-03T17:45:00+00:00",
+  "timestamp": "2026-12-03T19:00:00+00:00",
   "temperature_c": 13,
   "dewpoint_c": 7,
-  "wind_direction_deg": 260,
-  "wind_speed_kmh": 18.504,
+  "wind_direction_deg": null,
+  "wind_speed_kmh": null,
   "wind_gust_kmh": null,
-  "barometric_pressure_pa": 101828.7,
+  "barometric_pressure_pa": 101794.84,
   "relative_humidity_pct": 66.934299400772,
-  "text_description": ""
+  "text_description": "Clear"
  },
  "active_alerts_count": 0,
  "active_alerts": []
