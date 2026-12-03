@@ -136,8 +136,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          submodules: recursive
-          fetch-depth: 0
+          # Shallow checkout (deploy-race fix, 2026-12-03): nothing in
+          # this job reads git history — the V5-T5c gate and the
+          # deployment copy consume the working tree only — and the
+          # repo carries no submodules (.gitmodules absent, so the old
+          # `submodules: recursive` was a no-op). fetch-depth: 0 pulled
+          # the full history of a ~5.7 GiB repo on every run: the
+          # Checkout step measured 218-313 s of each 3.8-5.4 min build
+          # job (runs 47168090861, 47167558765, 47166520771,
+          # 2026-12-03), which is what made every deploy outlast the
+          # ~2.9 min feed cadence and produced the success/cancelled
+          # alternation in the `pages` concurrency group. Depth 1
+          # checks out the identical tip tree in seconds (the verify
+          # job's depth-2 checkout of this repo measures 3 s).
+          fetch-depth: 1
 
       - name: Verify deploy manifest against checkout (V5-T5c)
         run: |
@@ -294,4 +306,3 @@ jobs:
           gh label create ci-cd --color B60205 --description "CI/CD pipeline alarms" --force || true
           gh issue create --title "[post-deploy] ${stage} failed${cities:+ — }${cities} @ ${GITHUB_SHA:0:7}" --body-file issue-body.md --label ci-cd || \
             gh issue create --title "[post-deploy] ${stage} failed @ ${GITHUB_SHA:0:7}" --body-file issue-body.md
-
