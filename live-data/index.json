@@ -1,0 +1,153 @@
+{
+ "generated_at": "2026-12-03T18:30:22.000Z",
+ "base_url": "https://www.detroitautomationacademy.com",
+ "data_origin": "https://automatedtechnologies.github.io/detroit-live-data",
+ "note": "Static JSON on GitHub Pages. No key required. Files under live-data/ are served from both origins; use the copy with the later generated_at.",
+ "count": 16,
+ "endpoints": [
+  {
+   "name": "Discovery index",
+   "url": "https://www.detroitautomationacademy.com/live-data/index.json",
+   "data_origin_url": "https://automatedtechnologies.github.io/detroit-live-data/live-data/index.json",
+   "format": "JSON",
+   "auth": "none",
+   "refresh": "regenerated with the endpoint set",
+   "source_of_record": "this generator"
+  },
+  {
+   "name": "Status / health",
+   "url": "https://www.detroitautomationacademy.com/live-data/status.json",
+   "data_origin_url": "https://automatedtechnologies.github.io/detroit-live-data/live-data/status.json",
+   "format": "JSON",
+   "auth": "none",
+   "refresh": "~5 min with feed publisher",
+   "source_of_record": "vehicles/alerts/trip-updates sources"
+  },
+  {
+   "name": "Vehicles (all agencies)",
+   "url": "https://www.detroitautomationacademy.com/live-data/vehicles.json",
+   "data_origin_url": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json",
+   "format": "JSON",
+   "auth": "none",
+   "refresh": "~5 min, 30-min heartbeat",
+   "source_of_record": "estate feed publisher"
+  },
+  {
+   "name": "Vehicles \u2014 DDOT",
+   "url": "https://www.detroitautomationacademy.com/live-data/vehicles-ddot.json",
+   "data_origin_url": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles-ddot.json",
+   "format": "JSON",
+   "auth": "none",
+   "refresh": "~5 min with feed publisher",
+   "source_of_record": "vehicles.json filtered"
+  },
+  {
+   "name": "Vehicles \u2014 SMART",
+   "url": "https://www.detroitautomationacademy.com/live-data/vehicles-smart.json",
+   "data_origin_url": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles-smart.json",
+   "format": "JSON",
+   "auth": "none",
+   "refresh": "~5 min with feed publisher",
+   "source_of_record": "vehicles.json filtered"
+  },
+  {
+   "name": "Vehicles \u2014 QLINE",
+   "url": "https://www.detroitautomationacademy.com/live-data/vehicles-qline.json",
+   "data_origin_url": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles-qline.json",
+   "format": "JSON",
+   "auth": "none",
+   "refresh": "~5 min with feed publisher",
+   "source_of_record": "vehicles.json filtered"
+  },
+  {
+   "name": "Alerts",
+   "url": "https://www.detroitautomationacademy.com/live-data/alerts.json",
+   "data_origin_url": "https://automatedtechnologies.github.io/detroit-live-data/live-data/alerts.json",
+   "format": "JSON",
+   "auth": "none",
+   "refresh": "~5 min with feed publisher",
+   "source_of_record": "estate feed publisher"
+  },
+  {
+   "name": "Routes (unified registry)",
+   "url": "https://www.detroitautomationacademy.com/live-data/routes.json",
+   "data_origin_url": "https://automatedtechnologies.github.io/detroit-live-data/live-data/routes.json",
+   "format": "JSON",
+   "auth": "none",
+   "refresh": "on source change",
+   "source_of_record": "route-meta.json + qline-3d.json + peoplemover-3d.json"
+  },
+  {
+   "name": "Stops (unified registry)",
+   "url": "https://www.detroitautomationacademy.com/live-data/stops.json",
+   "data_origin_url": "https://automatedtechnologies.github.io/detroit-live-data/live-data/stops.json",
+   "format": "JSON",
+   "auth": "none",
+   "refresh": "on source change",
+   "source_of_record": "ddot/smart/qline routes-3d + peoplemover-3d stations"
+  },
+  {
+   "name": "Trip updates (unified)",
+   "url": "https://www.detroitautomationacademy.com/live-data/trip-updates.json",
+   "data_origin_url": "https://automatedtechnologies.github.io/detroit-live-data/live-data/trip-updates.json",
+   "format": "JSON",
+   "auth": "none",
+   "refresh": "~5 min with feed publisher",
+   "source_of_record": "estate feed publisher"
+  },
+  {
+   "name": "Trip updates \u2014 SMART",
+   "url": "https://www.detroitautomationacademy.com/live-data/smart-trip-updates.json",
+   "data_origin_url": "https://automatedtechnologies.github.io/detroit-live-data/live-data/smart-trip-updates.json",
+   "format": "JSON",
+   "auth": "none",
+   "refresh": "~5 min with feed publisher",
+   "source_of_record": "estate feed publisher"
+  },
+  {
+   "name": "Adherence",
+   "url": "https://www.detroitautomationacademy.com/live-data/adherence.json",
+   "data_origin_url": "https://automatedtechnologies.github.io/detroit-live-data/live-data/adherence.json",
+   "format": "JSON",
+   "auth": "none",
+   "refresh": "~5 min with feed publisher",
+   "source_of_record": "estate feed publisher"
+  },
+  {
+   "name": "Weather \u2014 Dee snapshot",
+   "url": "https://www.detroitautomationacademy.com/live-data/weather.json",
+   "data_origin_url": "https://automatedtechnologies.github.io/detroit-live-data/live-data/weather.json",
+   "format": "JSON",
+   "auth": "none",
+   "refresh": "snapshot \u2014 hourly when regeneration is wired",
+   "source_of_record": "NWS api.weather.gov (DTX)"
+  },
+  {
+   "name": "Publications index",
+   "url": "https://www.detroitautomationacademy.com/live-data/publications.json",
+   "data_origin_url": "https://automatedtechnologies.github.io/detroit-live-data/live-data/publications.json",
+   "format": "JSON",
+   "auth": "none",
+   "refresh": "snapshot \u2014 on publish",
+   "source_of_record": "feed.xml + sitemap.xml"
+  },
+  {
+   "name": "RSS feed",
+   "url": "https://www.detroitautomationacademy.com/feed.xml",
+   "data_origin_url": null,
+   "format": "RSS 2.0 XML",
+   "auth": "none",
+   "refresh": "on publish",
+   "source_of_record": "estate publisher"
+  },
+  {
+   "name": "Logged history dataset",
+   "url": "https://github.com/smit4786/forge-line-transit-data",
+   "data_origin_url": null,
+   "format": "JSONL (forge-line.telemetry/v1)",
+   "auth": "none",
+   "refresh": "appended every 5 min",
+   "source_of_record": "forge-line-transit-data repository"
+  }
+ ]
+}

@@ -4,68 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Transit API — Detroit Automation Academy</title>
-<meta name="description" content="Documentation for the Detroit Automation Academy's live transit data: DDOT and QLINE vehicle positions and DDOT service alerts as static JSON. Plus the licensed Navigation API — computed journeys across the whole Detroit network.">
+<meta name="description" content="Documentation for the Detroit Automation Academy live transit data: DDOT, SMART and QLINE vehicle positions and DDOT service alerts as static JSON, plus the licensed Navigation API. Contract re-derived from the live feed on 2026-12-03.">
 <link rel="icon" type="image/webp" href="assets/logo.webp">
 <link rel="stylesheet" href="styles.css?v=20261123-1427">
 <style>
-  .api-hero { padding: 4.5rem 0 2rem; }
-  .api-hero h1 { font-family: "Space Grotesk", sans-serif; font-size: 2.4rem; margin: .4rem 0 1rem; color: #f2f2f2; letter-spacing: .01em; }
-  .endpoint { background: var(--gray-20); border: 1px solid rgba(242, 242, 242, .14); border-radius: 14px; padding: 1.25rem 1.4rem; margin: 1.5rem 0; }
-  .endpoint-head { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-bottom: .8rem; }
-  .method { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .06em; background: #a4a4a4; color: #101010; border-radius: 6px; padding: .3rem .6rem; }
-  .endpoint-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; color: #f2f2f2; word-break: break-all; }
-  .kv { display: grid; grid-template-columns: 11rem 1fr; gap: .4rem 1rem; font-size: .92rem; margin: .6rem 0 0; }
-  .kv dt { color: #9f9f9f; }
-  .kv dd { margin: 0; color: #f2f2f2; }
-  pre.code { background: #0b0b0b; border: 1px solid rgba(242, 242, 242, .14); border-radius: 12px; padding: 1.1rem 1.25rem; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem; line-height: 1.55; color: #dbdbdb; margin: 1rem 0 1.5rem; }
-  pre.code .k { color: #b4b4b4; }
-  table.fields { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 1rem 0 1.75rem; }
-  table.fields th { text-align: left; font-family: "Space Grotesk", sans-serif; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: #9f9f9f; padding: .55rem .7rem; border-bottom: 1px solid rgba(242, 242, 242, .2); }
-  table.fields td { padding: .55rem .7rem; border-bottom: 1px solid rgba(242, 242, 242, .08); vertical-align: top; }
-  table.fields td:first-child { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #b4b4b4; white-space: nowrap; }
-  table.fields td:nth-child(2) { color: #9f9f9f; white-space: nowrap; }
-  .callout { border-left: 3px solid #767676; background: rgba(118, 118, 118, .07); border-radius: 0 10px 10px 0; padding: .9rem 1.1rem; margin: 1.25rem 0; font-size: .92rem; }
-  .callout p { margin: 0; }
-  .api-section { padding: 2.5rem 0; border-top: 1px solid rgba(242, 242, 242, .1); }
-  .api-section h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.5rem; color: #f2f2f2; margin: 0 0 .8rem; }
-  .api-section h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.05rem; color: #f2f2f2; margin: 1.6rem 0 .4rem; }
-  a code, p code, li code, td code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; background: rgba(242, 242, 242, .08); border-radius: 5px; padding: .1em .4em; color: #f2f2f2; }
-  @media (max-width: 640px) {
-    .kv { grid-template-columns: 1fr; }
-    .api-hero h1 { font-size: 1.9rem; }
-  }
+:root{--api-ink:#111111;--api-body:#222222;--api-muted:#4a4a4a;--api-card:#f2f2f2;--api-accent:#21569e;--api-code-bg:#0b0b0b;--api-code-key:#ffd166;--api-error:#7a1f1f}
+::selection{background:#21569e;color:#ffffff}
+pre.code ::selection{background:#ffd166;color:#111111}
+.api-hero{padding:4.5rem 0 2rem}.api-hero h1{font-family:"Space Grotesk",sans-serif;font-size:2.4rem;margin:.4rem 0 1rem;color:#111111}
+.api-section h2,.api-section h3{color:#111111}.api-section p,.api-section li{color:#222222}
+.endpoint{background:#f2f2f2;border:1px solid #4a4a4a;border-radius:14px;padding:1.25rem 1.4rem;margin:1.5rem 0}
+.endpoint-head{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:.8rem}
+.method{font-weight:700;font-size:.8rem;letter-spacing:.06em;background:#111111;color:#ffffff;border-radius:6px;padding:.3rem .6rem}
+.badge{font-weight:700;font-size:.75rem;letter-spacing:.05em;border-radius:6px;padding:.3rem .6rem}
+.badge-live{background:#21569e;color:#ffffff}.badge-preview{background:#ffd166;color:#111111}.badge-retired{background:#7a1f1f;color:#ffffff}
+.endpoint-path{font-family:ui-monospace,Menlo,monospace;font-size:1.02rem;color:#111111;word-break:break-all}
+.kv{display:grid;grid-template-columns:11rem 1fr;gap:.4rem 1rem;font-size:.92rem;margin:.6rem 0 0}
+.kv dt{color:#4a4a4a;font-weight:600}.kv dd{margin:0;color:#222222}
+a{color:#21569e}code{color:#111111;background:#f2f2f2;padding:.1rem .3rem;border-radius:4px}
+pre.code{background:#0b0b0b;border-radius:12px;padding:1.1rem 1.25rem;overflow-x:auto;font-size:.82rem;line-height:1.55;color:#ffffff;margin:1rem 0 1.5rem}
+pre.code code{color:#ffffff;background:transparent;padding:0}pre.code .k{color:#ffd166}
+table.fields{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0 1.75rem}
+table.fields th{text-align:left;color:#111111;border-bottom:2px solid #111111;padding:.45rem .5rem}
+table.fields td{color:#222222;border-bottom:1px solid #4a4a4a;padding:.45rem .5rem;vertical-align:top}
+table.fields td:first-child{color:#111111;font-weight:600}table.fields td:nth-child(2){color:#4a4a4a}
+.example-note{color:#4a4a4a;font-weight:400;font-size:.85rem}.fine{color:#4a4a4a}
+@media(max-width:640px){.kv{grid-template-columns:1fr}table.fields{font-size:.82rem}}
 </style>
-<link rel="canonical" href="https://www.detroitautomationacademy.com/api.html">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Detroit Automation Academy">
-<meta property="og:title" content="Transit API — Detroit Automation Academy">
-<meta property="og:description" content="Documentation for the Detroit Automation Academy's live transit data: DDOT and QLINE vehicle positions and alerts as static JSON.">
-<meta property="og:url" content="https://www.detroitautomationacademy.com/api.html">
-<meta property="og:image" content="https://www.detroitautomationacademy.com/assets/logo.webp">
-<meta property="og:image:alt" content="Detroit Automation Academy — Forge D logo">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Transit API — Detroit Automation Academy">
-<meta name="twitter:description" content="Documentation for the Detroit Automation Academy's live transit data: DDOT and QLINE vehicle positions and DDOT service alerts as static JSON.">
-<meta name="twitter:image" content="https://www.detroitautomationacademy.com/assets/logo.webp">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebAPI",
-  "name": "Detroit Automation Academy Transit API",
-  "url": "https://www.detroitautomationacademy.com/api.html",
-  "description": "Live DDOT and QLINE vehicle data from the Detroit Automation Academy, published as static JSON.",
-  "provider": {
-    "@type": "Organization",
-    "name": "Detroit Automation Academy",
-    "url": "https://www.detroitautomationacademy.com/"
-  }
-}
-</script>
-  <link rel="alternate" type="application/rss+xml" title="Detroit Automation Academy — RSS feed" href="/feed.xml">
 </head>
 <body>
-
 <!-- SR-CHROME:HEADER schema-v11 -->
 <div id="daa-nav" class="sr-chrome">
 <style>
@@ -94,270 +61,164 @@
 <script src="/nav.js?v=20261118-0810"></script>
 
 <main>
-  <section class="api-hero">
-    <div class="wrap">
-      <p class="kicker">Developer documentation</p>
-      <h1>The transit <span class="accent">API.</span></h1>
-      <div class="prose">
-        <p>This is the live data feed behind the academy&rsquo;s <a href="live-transit.html">Live Transit map</a> and the bus count on the <a href="live-transit.html">Live Transit page</a>: Detroit Department of Transportation (DDOT) bus positions, QLINE streetcar positions, and DDOT service alerts, published as static JSON files on this site. A GitHub Actions workflow collects the agency feeds — the keys never leave Actions — and the academy&rsquo;s publisher turns the collected feeds into the finished files on this site. Positions poll continuously and publish about every five minutes; the map dead-reckons between updates. No key required.</p>
-        <p>Base URL: <code>https://automatedtechnologies.github.io/detroit-live-data</code></p>
-        <p>Fallback base URL: <code>https://www.detroitautomationacademy.com</code></p>
-        <p>Both origins serve identical files. The data origin publishes in about 30 seconds; this site&rsquo;s copy can lag during deploys. Fetch the data origin first, and if you check both, use the copy with the later <code>generated_at</code>.</p>
-      </div>
-    </div>
-  </section>
+<section class="api-hero"><div class="wrap"><p class="kicker">Detroit Automation Academy — Data</p><h1>Transit API</h1>
+<p>Live Detroit transit data as static JSON — <strong>DDOT, SMART and QLINE</strong> vehicle positions and DDOT service alerts — plus the licensed Navigation API. No key is required for the free feed. This page was rebuilt on 2026-12-03 and its contract was re-derived from the live files on that date (see the live example below).</p>
+<p><strong>What changed in this edition:</strong> SMART vehicles are documented as part of <code>vehicles.json</code> (they are — see the correction below); six previously undocumented vehicle fields and the top-level <code>routes_dark</code> array are now documented; examples are refreshed to a real 2026-12-03 response; and all text and highlight colors meet WCAG AA contrast (≥4.5:1).</p>
+<p><strong>New endpoints added 2026-12-03 (before publication, by Director directive):</strong> a discovery index, a status/health file, unified route and stop registries, per-agency vehicle files, documented trip-updates and adherence contracts, a sourced Dee weather snapshot, and a JSON publications index — all static JSON under <code>live-data/</code>, generated from the estate's own data by <code>generate_estate_api_endpoints.py</code>. Endpoints that mirror live data name their regeneration cadence on the card; snapshot endpoints are labelled <span class="badge badge-preview">SNAPSHOT</span> in the card and in the file itself.</p></div></section>
 
-  <section class="api-section">
-    <div class="wrap">
-      <h2>Endpoints</h2>
-      <div class="endpoint">
-        <div class="endpoint-head">
-          <span class="method">GET</span>
-          <span class="endpoint-path">https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json</span>
-        </div>
-        <dl class="kv">
-          <dt>Fallback</dt><dd><code>https://www.detroitautomationacademy.com/live-data/vehicles.json</code> — the same file on this site; it can lag during deploys, so prefer the data origin above and use the copy with the later <code>generated_at</code>.</dd>
-          <dt>Parameters</dt><dd>None.</dd>
-          <dt>Refresh</dt><dd>The publisher runs about every 5 minutes and republishes the file when the underlying data has changed (and at least every 30 minutes as a liveness heartbeat). GitHub Pages may serve a cached copy for up to 10 minutes. Judge freshness by <code>generated_at</code>, never by fetch time.</dd>
-          <dt>CORS</dt><dd>Served by GitHub Pages with <code>Access-Control-Allow-Origin: *</code> — call it directly from browser JavaScript.</dd>
-          <dt>Auth</dt><dd>None to read. The upstream DDOT key is a secret of the collection workflow and never appears in the published files.</dd>
-        </dl>
-      </div>
-
-      <h3>Example response <span style="color:#9f9f9f;font-weight:400;font-size:.85rem;">(real response, 2026-10-15; trimmed to 1 of 4 vehicles)</span></h3>
-<pre class="code">{
-  "generated_at": "2026-10-16T00:00:29.484Z",
-  "count": 4,
-  "vehicles": [
-    {
-      "agency": "qline",
-      "route_id": "QLINE",
-      "vehicle_id": "287",
-      "lat": 42.33913040161133,
-      "lon": -83.05245971679688,
-      "bearing": 154,
-      "speed_mph": null,
-      "updated_at": "2026-10-15T23:59:59.000Z"
-    }
+<section class="api-section"><div class="wrap"><h2>Free data feed — live</h2>
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><span class="badge badge-live">LIVE · NO KEY</span><span class="endpoint-path">https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json</span></div>
+<dl class="kv"><dt>Fallback</dt><dd><code>https://www.detroitautomationacademy.com/live-data/vehicles.json</code> — the same file on this site; it can lag during deploys, so prefer the data origin and use the copy with the later <code>generated_at</code>.</dd>
+<dt>Format</dt><dd>Static JSON. Positions poll continuously and publish about every 5 minutes, with a 30-minute heartbeat.</dd>
+<dt>Agencies</dt><dd><code>ddot</code>, <code>smart</code>, <code>qline</code> — all three are present in the <code>vehicles</code> array.</dd></dl>
+<h3>Example response <span class="example-note">(real response, fetched 2026-12-03 18:13 UTC; trimmed transparently to 1 of 294 vehicles — live count at fetch: SMART 154, DDOT 136, QLINE 4; routes_dark trimmed to 1 of 12)</span></h3>
+<pre class="code"><code>{
+  <span class="k">"generated_at"</span>: "2026-12-03T18:13:15.367Z",
+  <span class="k">"count"</span>: 294,
+  <span class="k">"vehicles"</span>: [
+    { <span class="k">"agency"</span>: "smart", <span class="k">"route_id"</span>: "492", <span class="k">"trip_id"</span>: "3575020",
+      <span class="k">"direction_id"</span>: 0, <span class="k">"vehicle_id"</span>: "3760",
+      <span class="k">"lat"</span>: 42.475830078125, <span class="k">"lon"</span>: -83.12374114990234,
+      <span class="k">"bearing"</span>: 178, <span class="k">"speed_mph"</span>: 27,
+      <span class="k">"updated_at"</span>: "2026-12-03T18:12:53.000Z",
+      <span class="k">"destination"</span>: "Jason Hargrove Transit Center",
+      <span class="k">"service_status"</span>: "in_service", <span class="k">"age_sec"</span>: 22, <span class="k">"quality"</span>: "ok" }
   ],
-  "sources": {
-    "ddot":  { "ok": true, "at": "2026-10-16T00:00:29.484Z", "vehicles": 0, "batches_ok": 4, "batches_failed": 0 },
-    "smart": { "ok": true, "at": "2026-10-16T00:00:29.484Z", "vehicles": 141 },
-    "qline": { "ok": true, "at": "2026-10-16T00:00:29.484Z", "vehicles": 4 }
+  <span class="k">"routes_dark"</span>: [
+    { <span class="k">"agency"</span>: "ddot", <span class="k">"route_id"</span>: "46", <span class="k">"route_short_name"</span>: "46",
+      <span class="k">"route_long_name"</span>: "Southfield", <span class="k">"trips_today"</span>: 22,
+      <span class="k">"window_minutes"</span>: 447, <span class="k">"window_source"</span>: "gtfs-schedule",
+      <span class="k">"attribution_basis"</span>: "complete" }
+  ],
+  <span class="k">"sources"</span>: {
+    "ddot":  { "ok": true, "at": "2026-12-03T18:13:15.367Z", "vehicles": 136, "batches_ok": 4, "batches_failed": 0, "unmatched": 0 },
+    "smart": { "ok": true, "at": "2026-12-03T18:13:15.367Z", "vehicles": 154, "unmatched": 42 },
+    "qline": { "ok": true, "at": "2026-12-03T18:13:15.367Z", "vehicles": 4, "unmatched": 0 }
   }
-}</pre>
+}</code></pre>
+<p><strong>Correction (2026-12-03):</strong> the previous edition stated SMART positions were “never part of this file's vehicles array.” That was false against the live file. SMART vehicles are records in <code>vehicles</code>, carry <code>trip_id</code> and <code>direction_id</code>, and are counted in <code>count</code>.</p>
+<h3>Top-level fields</h3><table class="fields"><tr><th>Field</th><th>Type</th><th>Meaning</th></tr>
+<tr><td>generated_at</td><td>string (UTC ISO 8601)</td><td>When this file was generated.</td></tr>
+<tr><td>count</td><td>integer</td><td>Number of objects in <code>vehicles</code>.</td></tr>
+<tr><td>vehicles</td><td>array</td><td>Live vehicle snapshots (fields below).</td></tr>
+<tr><td>routes_dark</td><td>array</td><td>Routes with scheduled service today but no live vehicle reporting in the window. Fields: <code>agency</code>, <code>route_id</code>, <code>route_short_name</code>, <code>route_long_name</code>, <code>trips_today</code>, <code>window_minutes</code>, <code>window_source</code>, <code>attribution_basis</code>.</td></tr>
+<tr><td>sources</td><td>object</td><td>Per-agency status keyed <code>ddot</code>/<code>smart</code>/<code>qline</code>: <code>ok</code>, <code>at</code>, <code>vehicles</code> (count), <code>unmatched</code> (positions not matched to a route/trip); DDOT also carries <code>batches_ok</code>/<code>batches_failed</code>. A failed or unconfigured source adds a <code>reason</code>, and the not-configured state adds <code>"configured": false</code>.</td></tr></table>
+<h3>Vehicle fields (presence in the 2026-12-03 live file, n=294)</h3><table class="fields"><tr><th>Field</th><th>Type</th><th>Meaning / presence</th></tr>
+<tr><td>agency</td><td>string</td><td><code>ddot</code>, <code>smart</code> or <code>qline</code>. 294/294.</td></tr>
+<tr><td>route_id</td><td>string</td><td>GTFS route id; <code>QLINE</code> for the streetcar. 294/294.</td></tr>
+<tr><td>vehicle_id</td><td>string</td><td>Agency vehicle identifier. 294/294.</td></tr>
+<tr><td>lat / lon</td><td>number</td><td>WGS84 position. 294/294.</td></tr>
+<tr><td>bearing</td><td>number | null</td><td>Compass heading in degrees, or null. 294/294 (value may be null).</td></tr>
+<tr><td>speed_mph</td><td>number | null</td><td>Reported speed, or null when the feed does not report it (the QLINE record in the live fetch carried null). 294/294.</td></tr>
+<tr><td>updated_at</td><td>string | null</td><td>Vehicle timestamp as reported by the agency feed (ISO 8601). 294/294.</td></tr>
+<tr><td>destination</td><td>string | null</td><td>Destination/headsign text where the feed reports it. 248/294 at fetch (DDOT 136/136, SMART 112/154, QLINE 0/4).</td></tr>
+<tr><td>service_status</td><td>string</td><td><code>in_service</code> (252) or <code>not_in_service</code> (42) at fetch. 294/294. <em>Newly documented 2026-12-03.</em></td></tr>
+<tr><td>age_sec</td><td>number</td><td>Age of the position in seconds at generation. 294/294. <em>Newly documented.</em></td></tr>
+<tr><td>quality</td><td>string</td><td>Position quality flag: <code>ok</code> (275), <code>speed-mismatch</code> (12), <code>stale-ts</code> (7) at fetch. 294/294. <em>Newly documented.</em></td></tr>
+<tr><td>trip_id</td><td>string</td><td>GTFS trip id. SMART only at fetch: 154/154 SMART, 0 other. <em>Newly documented.</em></td></tr>
+<tr><td>direction_id</td><td>number</td><td>GTFS direction (0/1). SMART only at fetch: 154/154 SMART. <em>Newly documented.</em></td></tr>
+<tr><td>service_label</td><td>string</td><td>Human-readable service label; at fetch only <code>"Not in service"</code>, on 42 records (matching <code>not_in_service</code>). <em>Newly documented.</em></td></tr></table>
+</div>
 
-      <h3>Top-level fields</h3>
-      <table class="fields">
-        <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-        <tbody>
-          <tr><td>generated_at</td><td>string</td><td>ISO 8601 UTC timestamp of when the publisher generated this file. The file is only republished when the data changes (30-minute heartbeat aside), so this is the freshness clock for everything in it.</td></tr>
-          <tr><td>count</td><td>integer</td><td>Number of vehicle objects in <code>vehicles</code>.</td></tr>
-          <tr><td>vehicles</td><td>array</td><td>Live vehicle snapshots (fields below).</td></tr>
-          <tr><td>sources</td><td>object</td><td>Per-agency feed status, keyed <code>ddot</code>, <code>smart</code>, <code>qline</code>: <code>ok</code>, <code>at</code>, and either <code>vehicles</code> (a count) or a <code>reason</code>. Two states are named explicitly: <code>sources.ddot</code> carries <code>"configured": false</code> with a reason when the collection workflow lacks the upstream DDOT key — DDOT vehicles are then absent while other agencies still publish; <code>sources.smart</code> reports the status of the SMART display leg built from the Swiftly GTFS-Realtime feed: SMART vehicle positions are displayed in the Live Transit Detroit application only and are never part of this file's <code>vehicles</code> array or of the public JSON contract — the <code>vehicles</code> count under <code>sources.smart</code> counts positions published to the application's display payload, not records in this file.</td></tr>
-        </tbody>
-      </table>
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><span class="badge badge-live">LIVE · NO KEY</span><span class="endpoint-path">https://automatedtechnologies.github.io/detroit-live-data/live-data/alerts.json</span></div>
+<dl class="kv"><dt>Fallback</dt><dd><code>https://www.detroitautomationacademy.com/live-data/alerts.json</code></dd><dt>Refresh</dt><dd>Same schedule as vehicles.json: about every 5 minutes when the alert set or a source state changes, with the same 30-minute heartbeat.</dd></dl>
+<h3>Example response <span class="example-note">(real response, fetched 2026-12-03; not trimmed — the live file contained exactly 1 alert)</span></h3>
+<pre class="code"><code>{
+  <span class="k">"generated_at"</span>: "2026-12-03T17:50:23.712Z", <span class="k">"count"</span>: 1,
+  <span class="k">"alerts"</span>: [{ <span class="k">"id"</span>: "ddot-3eb416223e", <span class="k">"agency"</span>: "ddot",
+    <span class="k">"header"</span>: "DDOT service bulletin",
+    <span class="k">"description"</span>: "Please board outside of closure area: WB Michigan between Washington &amp; Cass- alternative boarding at RPTC or Cass &amp; Lafayette.",
+    <span class="k">"effect"</span>: null, <span class="k">"cause"</span>: null,
+    <span class="k">"active_period"</span>: { "start": null, "end": null },
+    <span class="k">"routes"</span>: [], <span class="k">"stops"</span>: [], <span class="k">"url"</span>: null,
+    <span class="k">"source"</span>: "bustime", <span class="k">"fetched_at"</span>: "2026-12-03T17:50:23.712Z", <span class="k">"kind"</span>: "realtime" }],
+  <span class="k">"sources"</span>: [{ "agency": "ddot", "kind": "realtime", "via": "bustime",
+    "fetched_at": "2026-12-03T17:50:23.712Z", "ok": true, "status": "ok", "alerts": 1 }]
+}</code></pre>
+<h3>Fields</h3><table class="fields"><tr><th>Field</th><th>Type</th><th>Meaning</th></tr>
+<tr><td>generated_at / count</td><td>string / integer</td><td>Generation time (UTC); number of alerts.</td></tr>
+<tr><td>alerts[].id, agency, header, description</td><td>string</td><td>Bulletin id, agency (<code>ddot</code> in live data), headline and body.</td></tr>
+<tr><td>alerts[].effect / cause</td><td>string | null</td><td>Currently null — the BusTime bulletin feed does not carry GTFS-RT effect/cause values.</td></tr>
+<tr><td>alerts[].active_period</td><td>object</td><td><code>{start, end}</code> as reported; either may be null (both null in the 2026-12-03 live alert).</td></tr>
+<tr><td>alerts[].routes / stops</td><td>array</td><td>Affected route / stop ids; may be empty.</td></tr>
+<tr><td>alerts[].url, source, fetched_at, kind</td><td>string | null / string</td><td>Source URL if any; source system (<code>bustime</code>); fetch time (UTC); kind (<code>realtime</code>).</td></tr>
+<tr><td>sources</td><td>array</td><td>Per-agency status as an <em>array</em> (in vehicles.json it is an object): <code>agency</code>, <code>kind</code>, <code>via</code>, <code>fetched_at</code>, <code>ok</code>, <code>status</code>, <code>alerts</code>; failures add <code>reason</code> / <code>"configured": false</code>.</td></tr></table></div>
 
-      <h3>Vehicle fields</h3>
-      <table class="fields">
-        <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-        <tbody>
-          <tr><td>agency</td><td>string</td><td><code>ddot</code> or <code>qline</code>.</td></tr>
-          <tr><td>route_id</td><td>string</td><td>GTFS route id: the route number for DDOT vehicles (the feed covers all 37 DDOT routes), or <code>QLINE</code> for the streetcar.</td></tr>
-          <tr><td>vehicle_id</td><td>string</td><td>Agency vehicle number.</td></tr>
-          <tr><td>lat / lon</td><td>number</td><td>WGS84 position in decimal degrees.</td></tr>
-          <tr><td>bearing</td><td>number</td><td>Compass heading in degrees, or <code>null</code> when the feed does not report it.</td></tr>
-          <tr><td>speed_mph</td><td>number</td><td>Reported speed in miles per hour, or <code>null</code> when the feed does not report it.</td></tr>
-          <tr><td>destination</td><td>string</td><td>DDOT records only: the destination text reported by the BusTime feed, or <code>null</code>. QLINE records do not carry this field.</td></tr>
-          <tr><td>updated_at</td><td>string</td><td>Vehicle timestamp as reported by the agency feed (ISO 8601; DDOT timestamps are agency-local time without an offset). <code>null</code> when the feed reports none.</td></tr>
-        </tbody>
-      </table>
-      <div class="endpoint">
-        <div class="endpoint-head">
-          <span class="method">GET</span>
-          <span class="endpoint-path">https://automatedtechnologies.github.io/detroit-live-data/live-data/alerts.json</span>
-        </div>
-        <dl class="kv">
-          <dt>Fallback</dt><dd><code>https://www.detroitautomationacademy.com/live-data/alerts.json</code> — the same file on this site; it can lag during deploys, so prefer the data origin above and use the copy with the later <code>generated_at</code>.</dd>
-          <dt>Parameters</dt><dd>None.</dd>
-          <dt>Refresh</dt><dd>Rebuilt on the same schedule as <code>vehicles.json</code>: about every 5 minutes when the alert set or a source state changes, with the same 30-minute heartbeat.</dd>
-          <dt>CORS</dt><dd>Served by GitHub Pages with <code>Access-Control-Allow-Origin: *</code>.</dd>
-          <dt>Auth</dt><dd>None to read.</dd>
-        </dl>
-      </div>
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><span class="badge badge-live">LIVE · NO KEY</span><span class="endpoint-path">/feed.xml</span></div>
+<dl class="kv"><dt>Format</dt><dd>RSS 2.0, newest first: The Signal, Live Transit Detroit, Detroit 2126 and Notes. Each item carries title, link, guid, publication date, category, description and a <code>content:encoded</code> body. Verified live 2026-12-03: channel <code>lastBuildDate</code> in the fetched file was Fri, 16 Oct 2026 12:00:00 -0400 — consumers should read item dates, not assume the channel date is current.</dd><dt>Display</dt><dd>Browsers render it via the declared <code>/feed.xsl</code> stylesheet; feed readers receive raw XML.</dd><dt>Refresh</dt><dd>Regenerated when a new article publishes; no polling schedule.</dd></dl></div>
+</div></section>
 
-      <h3>Example response <span style="color:#9f9f9f;font-weight:400;font-size:.85rem;">(real response, 2026-10-15)</span></h3>
-<pre class="code">{
-  "generated_at": "2026-10-15T19:51:06.386Z",
-  "count": 0,
-  "alerts": [],
-  "sources": [
-    {
-      "agency": "ddot",
-      "kind": "realtime",
-      "via": "bustime",
-      "fetched_at": "2026-10-15T19:51:06.386Z",
-      "ok": false,
-      "status": "error",
-      "alerts": 0,
-      "reason": "DDOT_BUSTIME_KEY secret not configured",
-      "configured": false
-    }
-  ]
-}</pre>
+<section class="api-section"><div class="wrap"><h2>Retired endpoints</h2><p><span class="badge badge-retired">RETIRED 2026-10-15</span> <code>forge-line-live-proxy.netlify.app/api/vehicles</code> and <code>/api/alerts</code> — do not build against them; use the static files above. The proxy returned HTTP 503 <code>usage_exceeded</code> on every path.</p>
+<h2>Error behavior — free feed</h2><ul><li><strong>Old generated_at:</strong> static files never error on a failed build; the previous file stays in place. Treat contents as of <code>generated_at</code>.</li><li><strong>Source <code>"ok": false</code>:</strong> that agency leg failed or is not configured (<code>reason</code> says which); other agencies still publish.</li><li><strong>Non-200 / network failure:</strong> back off, retry after 60 seconds.</li><li><strong>Empty vehicles array:</strong> valid — no vehicles reporting (common late at night).</li></ul>
+<h2>Commercial use — free feed</h2><p>Personal, student and community use is free with attribution: <em>Live transit data: Detroit Automation Academy (detroitautomationacademy.com)</em>. Commercial use is licensed by AUTOMATEDTECHNOLOGIES — start via the <a href="/inquire.html">Contact page</a>.</p></div></section>
 
-      <h3>Alerts top-level fields</h3>
-      <table class="fields">
-        <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-        <tbody>
-          <tr><td>generated_at</td><td>string</td><td>ISO 8601 UTC timestamp of when the publisher generated this file.</td></tr>
-          <tr><td>count</td><td>integer</td><td>Number of alert objects in <code>alerts</code>.</td></tr>
-          <tr><td>alerts</td><td>array</td><td>Active DDOT service bulletins (fields below).</td></tr>
-          <tr><td>sources</td><td>array</td><td>Per-agency feed status as an array (in <code>vehicles.json</code> it is an object). Each entry carries <code>agency</code>, <code>kind</code>, <code>via</code>, <code>fetched_at</code>, <code>ok</code>, <code>status</code> (<code>ok</code> or <code>error</code>), and <code>alerts</code> (a count); a failed or unconfigured source adds a <code>reason</code>, and the not-configured state adds <code>"configured": false</code>.</td></tr>
-        </tbody>
-      </table>
 
-      <h3>Bulletin fields</h3>
-      <table class="fields">
-        <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-        <tbody>
-          <tr><td>id</td><td>string</td><td>Bulletin id from the BusTime feed.</td></tr>
-          <tr><td>agency</td><td>string</td><td><code>ddot</code>.</td></tr>
-          <tr><td>header</td><td>string</td><td>Bulletin headline.</td></tr>
-          <tr><td>description</td><td>string</td><td>Bulletin detail text.</td></tr>
-          <tr><td>effect / cause</td><td>string</td><td>Currently always <code>null</code> — the BusTime bulletin feed does not carry GTFS-RT effect/cause values.</td></tr>
-          <tr><td>active_period</td><td>object</td><td><code>{start, end}</code>: <code>start</code> is the bulletin timestamp reported by the BusTime feed (agency-local ISO 8601, or <code>null</code>); <code>end</code> is currently always <code>null</code>.</td></tr>
-          <tr><td>routes / stops</td><td>array</td><td>Route ids and stop ids the bulletin applies to.</td></tr>
-          <tr><td>url</td><td>string</td><td>Currently always <code>null</code>.</td></tr>
-          <tr><td>source</td><td>string</td><td><code>bustime</code>.</td></tr>
-          <tr><td>fetched_at</td><td>string</td><td>When the publisher fetched this bulletin (the file&rsquo;s <code>generated_at</code>).</td></tr>
-          <tr><td>kind</td><td>string</td><td><code>realtime</code>.</td></tr>
-        </tbody>
-      </table>
+<section class="api-section"><div class="wrap"><h2>Estate endpoints — new, live</h2>
+<p>Generated static JSON, served from the same <code>live-data/</code> directory as the feed above (data origin and this site serve identical paths). No key required. Staged for publication with this page on 2026-12-03; examples below are the real generated files from the 2026-12-03 build run (live-mirror counts move with the feed).</p>
 
-      <div class="endpoint">
-        <div class="endpoint-head">
-          <span class="method">GET</span>
-          <span class="endpoint-path">/feed.xml</span>
-        </div>
-        <dl class="kv">
-          <dt>Format</dt><dd>RSS 2.0 feed of the academy&rsquo;s publishing, newest first: The Signal editions and specials, Live Transit Detroit installments, Detroit 2126, and Notes. Each item carries the article&rsquo;s title, link, publication date, category, and description, plus a <code>content:encoded</code> body with links back to the article and its section hub.</dd>
-          <dt>Parameters</dt><dd>None.</dd>
-          <dt>Refresh</dt><dd>Regenerated from <code>sitemap.xml</code> and each page&rsquo;s own metadata when a new article publishes. Point a feed reader at the URL and new pieces arrive as they publish; there is no polling schedule.</dd>
-          <dt>CORS</dt><dd>Served by GitHub Pages with <code>Access-Control-Allow-Origin: *</code>.</dd>
-          <dt>Auth</dt><dd>None. No key required.</dd>
-          <dt>Display</dt><dd>Feed readers receive the raw RSS XML. Opened in a browser, the feed renders as a formatted page via <code>/feed.xsl</code>, the XSLT stylesheet the feed declares &mdash; the stylesheet affects browser display only.</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><span class="badge badge-live">LIVE · NO KEY</span><span class="endpoint-path">https://www.detroitautomationacademy.com/live-data/index.json</span></div>
+<dl class="kv"><dt>Purpose</dt><dd>Discovery index: machine-readable catalog of every estate endpoint — name, URL, format, auth, refresh, source of record. Start here.</dd><dt>Refresh</dt><dd>Regenerated whenever the endpoint set changes.</dd><dt>Fields</dt><dd><code>generated_at</code>, <code>base_url</code>, <code>data_origin</code>, <code>note</code>, <code>count</code> (16 at build), <code>endpoints[]</code> with <code>name</code>, <code>url</code>, <code>data_origin_url</code>, <code>format</code>, <code>auth</code>, <code>refresh</code>, <code>source_of_record</code> (16/16 each at build).</dd></dl></div>
 
-  <section class="api-section">
-    <div class="wrap">
-      <h2>Retired endpoints</h2>
-      <div class="prose">
-        <p>The live data used to be served by a proxy at <code>forge-line-live-proxy.netlify.app</code>. <strong>Those endpoints were retired on 2026-10-15</strong> — the proxy&rsquo;s hosting quota was exhausted (it returned HTTP 503 <code>usage_exceeded</code> on every path) and the feed moved to the static files above. Do not build against them:</p>
-        <ul>
-          <li><code>GET https://forge-line-live-proxy.netlify.app/api/vehicles</code> — retired 2026-10-15; use <code>https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json</code> instead.</li>
-          <li><code>GET https://forge-line-live-proxy.netlify.app/api/alerts</code> — retired 2026-10-15; use <code>https://automatedtechnologies.github.io/detroit-live-data/live-data/alerts.json</code> instead.</li>
-          <li><code>GET https://forge-line-live-proxy.netlify.app/healthz</code> — retired 2026-10-15; the static files need no health endpoint — check <code>generated_at</code>.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><span class="badge badge-live">LIVE · NO KEY</span><span class="endpoint-path">https://www.detroitautomationacademy.com/live-data/status.json</span></div>
+<dl class="kv"><dt>Purpose</dt><dd>Status / health for the static feed — the replacement for a health endpoint: per-source <code>ok</code>, vehicle counts and source timestamps, plus alert, trip-update and adherence summaries.</dd><dt>Refresh</dt><dd>Regenerated with the feed publisher (about every 5 minutes). Judge freshness by each source's own <code>generated_at</code>.</dd>
+<dt>Example (build run, 2026-12-03)</dt><dd><code>overall_ok: true</code>; vehicles count 290 (DDOT 133, SMART 153, QLINE 4 in that run); alerts count 1; SMART trip updates 560; adherence SMART trips 233.</dd>
+<dt>Fields</dt><dd><code>generated_at</code>, <code>nature</code>, <code>overall_ok</code>, <code>vehicles{generated_at, age_sec_at_generation, count, by_agency, sources}</code>, <code>alerts{generated_at, count, sources}</code>, <code>trip_updates{generated_at, count, sources}</code>, <code>smart_trip_updates{generated_at, count, source}</code>, <code>adherence{generated_at, smart_trips, ddot_missed_stops}</code>.</dd></dl></div>
 
-  <section class="api-section">
-    <div class="wrap">
-      <h2>Rate-limit etiquette</h2>
-      <div class="prose">
-        <ul>
-          <li>Poll at most <strong>once per minute</strong>. Positions poll continuously and publish about every five minutes; the map dead-reckons between updates — matching that cadence is plenty.</li>
-          <li>The files are rebuilt about every 5 minutes, so faster polling returns the same file; use <code>generated_at</code> to detect genuinely new data instead of re-polling.</li>
-          <li>Cache responses client-side. Don&rsquo;t fan out one page view into many parallel requests.</li>
-          <li>The published files are the whole interface — there is no key to ask for and nothing upstream to bypass; the agency key exists only inside the collection workflow.</li>
-        </ul>
-      </div>
-      <div class="callout">
-        <p>Building a student project or a community tool? The 5-minute cadence is the intended use. If you need something the feed doesn&rsquo;t offer, the logged history below may already have it.</p>
-      </div>
-      <div class="prose">
-        <p>Use of these files — and of the logged history dataset below — is governed by &sect;6 of the <a href="/terms.html">Terms of Service</a>.</p>
-      </div>
-    </div>
-  </section>
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><span class="badge badge-live">LIVE · NO KEY</span><span class="endpoint-path">https://www.detroitautomationacademy.com/live-data/routes.json</span></div>
+<dl class="kv"><dt>Purpose</dt><dd>Unified route registry across all four networks, derived from <code>route-meta.json</code>, <code>qline-3d.json</code> and <code>peoplemover-3d.json</code>, with each route's <code>dark_at_generation</code> flag mirrored from <code>routes_dark</code>.</dd><dt>Refresh</dt><dd>Regenerated when the GTFS-derived sources change.</dd>
+<dt>Counts (build run)</dt><dd>84 routes: DDOT 37, SMART 45, QLINE 1, People Mover 1. The People Mover entry carries <code>route_id: null</code> — its source carries no route id, and none is invented for it.</dd>
+<dt>Fields</dt><dd><code>agency</code>, <code>route_id</code>, <code>route_short_name</code>, <code>route_long_name</code>, <code>source</code> (84/84); <code>feed_version</code> (DDOT/SMART, 82/84); <code>dark_at_generation</code> (83/84); <code>color</code>/<code>group</code> (QLINE only). Top level also carries the full <code>routes_dark</code> array from the source vehicles file (11 entries at build).</dd></dl></div>
 
-  <section class="api-section">
-    <div class="wrap">
-      <h2>Commercial use</h2>
-      <div class="prose">
-        <p>Personal, student, and community use is free with attribution: <em>Live transit data: Detroit Automation Academy (detroitautomationacademy.com)</em>. Building something commercial on this data — a product, a service, a paid integration? Talk to us first: <a href="/inquire.html">Contact page</a>. Commercial use is licensed by AUTOMATEDTECHNOLOGIES; one conversation sets the terms.</p>
-      </div>
-    </div>
-  </section>
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><span class="badge badge-live">LIVE · NO KEY</span><span class="endpoint-path">https://www.detroitautomationacademy.com/live-data/stops.json</span></div>
+<dl class="kv"><dt>Purpose</dt><dd>Unified stop registry from the stops in <code>ddot-routes-3d.json</code>, <code>smart-routes-3d.json</code>, <code>qline-3d.json</code> and the People Mover stations.</dd><dt>Refresh</dt><dd>Regenerated when the routes-3d sources change.</dd>
+<dt>Counts (build run)</dt><dd>10,642 stops: DDOT 5,124, SMART 5,437, QLINE 68, People Mover 13.</dd>
+<dt>Fields</dt><dd><code>agency</code>, <code>stop_id</code>, <code>name</code>, <code>lat</code>, <code>lon</code>, <code>x</code>, <code>z</code>, <code>routes</code>, <code>source</code> — 10,642/10,642 each. The sources carry projected <code>x</code>/<code>z</code> only; <code>lat</code>/<code>lon</code> are derived with each source's own projection (the inverse of the projection the Live Transit engine uses) and the method is stated in the file.</dd>
+<dt>Id warning</dt><dd>Key stops by <code>(agency, stop_id)</code>: 8 raw stop ids are shared across agencies. Separately, trip-update and adherence files use GTFS stop ids that are a <em>different namespace</em> from these routes-3d ids for DDOT — do not join them without a mapping. Both warnings are carried in the file itself.</dd></dl></div>
 
-  <section class="api-section">
-    <div class="wrap">
-      <h2>Navigation API — licensed</h2>
-      <div class="prose">
-        <p>The feed above publishes data. The <strong>Navigation API</strong> computes on it: door-to-door transit journeys across the whole Detroit network — DDOT, SMART, QLINE, and the People Mover as one network — planned by the same native engine that powers Live Transit Detroit, plus the full route and stop registry, live vehicle positions where the network publishes them, and service alerts. One network, one key, every agency.</p>
-        <p>Commercial use of the Navigation API is licensed by <strong>AUTOMATEDTECHNOLOGIES</strong>:</p>
-        <ul>
-          <li><strong>Pilot license — $1,250 per quarter.</strong> One API key, 10,000 journey computations a day, every endpoint.</li>
-          <li><strong>Annual license — $7,500 per year.</strong> The same surface, billed once a year.</li>
-          <li><strong>Integration &amp; support — $125 per hour.</strong> Direct help wiring the API into your product.</li>
-          <li><strong>Free tier — no key.</strong> 100 journey computations a day for personal, student, and community use, with attribution. The free data feed above is unchanged: still keyless, still free — not repriced and not gated.</li>
-        </ul>
-        <p>Endpoints: <code>GET /api/v1/journeys</code> (origin &rarr; destination itineraries with exact departure times, boarding stops, and headsigns), <code>/api/v1/routes</code>, <code>/api/v1/stops</code> (including arrival boards), <code>/api/v1/vehicles</code>, and <code>/api/v1/alerts</code> — every response in the same envelope discipline as the feed, with a <code>generated_at</code> freshness clock and per-source state.</p>
-        <p>How licensing works: licenses are issued by hand, per customer — there is no self-serve signup. Invoicing is by AUTOMATEDTECHNOLOGIES (Stripe once activated; manual invoicing until then), and your API key is issued when the license is signed, together with connection details. To start: <a href="/inquire.html">Contact page</a>.</p>
-      </div>
-    </div>
-  </section>
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><span class="badge badge-live">LIVE · NO KEY</span><span class="endpoint-path">https://www.detroitautomationacademy.com/live-data/vehicles-ddot.json · vehicles-smart.json · vehicles-qline.json</span></div>
+<dl class="kv"><dt>Purpose</dt><dd>Per-agency filtered views of the live <code>vehicles</code> array — same records, same envelope discipline (<code>generated_at</code> is the source file's own timestamp, plus <code>agency</code>, <code>count</code>, <code>vehicles</code> and a <code>field_presence</code> map).</dd><dt>Refresh</dt><dd>Regenerated with the feed publisher (about every 5 minutes).</dd><dt>Counts (build run)</dt><dd>DDOT 133, SMART 153, QLINE 4 — sum 290, reconciling exactly with the source file's <code>count</code>.</dd></dl></div>
 
-  <section class="api-section">
-    <div class="wrap">
-      <h2>Logged history dataset</h2>
-      <div class="prose">
-        <p>A public log of this feed&rsquo;s snapshots, appended every 5 minutes, runs from 2026-10-03 — the raw material for headway analysis, reliability scores, and arrival predictions. Vehicle objects in the log use exactly the same field names as the live endpoint above, so code written against the live feed reads the history without translation.</p>
-        <ul>
-          <li>Repository: <a href="https://github.com/smit4786/forge-line-transit-data">github.com/smit4786/forge-line-transit-data</a></li>
-          <li>Format: <code>forge-line.telemetry/v1</code>, documented in the repo&rsquo;s <a href="https://github.com/smit4786/forge-line-transit-data/blob/main/SCHEMA.md">SCHEMA.md</a></li>
-          <li>Day index: <code>https://raw.githubusercontent.com/smit4786/forge-line-transit-data/main/data/index.json</code></li>
-          <li>One day of polls: <code>https://raw.githubusercontent.com/smit4786/forge-line-transit-data/main/data/2026-10-03.jsonl</code> <span style="color:#9f9f9f;">(replace the date)</span></li>
-        </ul>
-        <p>Failed polls are never logged as empty records — a gap in a day&rsquo;s file means that poll failed, not that zero buses were running.</p>
-      </div>
-    </div>
-  </section>
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><span class="badge badge-live">LIVE · NO KEY</span><span class="endpoint-path">https://www.detroitautomationacademy.com/live-data/trip-updates.json · smart-trip-updates.json · adherence.json</span></div>
+<dl class="kv"><dt>Purpose</dt><dd>Trip updates and schedule adherence, already published by the feed publisher and now part of the documented contract. <code>trip-updates.json</code> is the unified file (at build: count 0, every source reporting <code>state: "no-tu-source"</code> — an honest empty, documented as such); <code>smart-trip-updates.json</code> carries the SMART GTFS-Realtime trips; <code>adherence.json</code> carries per-trip adherence and DDOT missed-stop detections.</dd><dt>Refresh</dt><dd>About every 5 minutes with the feed publisher.</dd>
+<dt>SMART trip-update fields</dt><dd>Per trip (560/560 at build): <code>trip_id</code>, <code>route_id</code>, <code>direction_id</code>, <code>start_date</code>, <code>start_time</code>, <code>schedule_relationship</code>, <code>vehicle_id</code>, <code>updated_at</code>, <code>stop_time_updates[]</code>. Per stop-time update (12,604/12,604): <code>stop_id</code>, <code>stop_sequence</code>, <code>arrival_time</code>, <code>arrival_delay_sec</code>, <code>departure_time</code>, <code>departure_delay_sec</code>, <code>schedule_relationship</code> (times are epoch seconds; delays may be null).</dd>
+<dt>Adherence fields</dt><dd><code>smart.trips</code> is an object keyed by trip id (233 trips at build), each with <code>route_id</code>, <code>direction_id</code>, <code>vehicle_id</code>, <code>headsign</code>, <code>state</code>, <code>delay_sec</code>, <code>next_stop_id</code>, <code>next_stop_eta</code>, <code>in_service</code>, <code>method</code> (<code>tu-static-join</code>), <code>updated_at</code> — 233/233 each. <code>ddot.missed_stops[]</code> (5 at build): <code>agency</code>, <code>route_id</code>, <code>direction_id</code>, <code>stop_id</code>, <code>vehicle_id</code>, <code>detected_at</code>, <code>method</code> (<code>track-dwell</code>), <code>inference</code>. Note the stop-id namespace warning on <code>stops.json</code> above.</dd></dl></div>
 
-  <section class="api-section">
-    <div class="wrap">
-      <h2>Error behavior</h2>
-      <div class="prose">
-        <ul>
-          <li><strong>Old <code>generated_at</code></strong> — the files are static, so a failed or delayed build leaves the previous file in place rather than returning an error. If <code>generated_at</code> is well past the ~5-minute publish cadence, treat the contents as of that timestamp and keep retrying on your normal cadence.</li>
-          <li><strong>A source reports <code>"ok": false</code></strong> — that agency&rsquo;s leg failed or is not configured (its <code>reason</code> says which); the other agencies&rsquo; data still publishes. Check <code>sources</code> before concluding the whole feed is down.</li>
-          <li><strong>Non-200 or network failure</strong> — back off and retry after 60 seconds. Don&rsquo;t hammer the files; they only change every few minutes anyway.</li>
-          <li><strong>Empty <code>vehicles</code> array</strong> — valid response, no vehicles currently reporting on the covered routes (common late at night).</li>
-        </ul>
-        <p>File-level timestamps (<code>generated_at</code>, <code>fetched_at</code>) are UTC; vehicle and bulletin timestamps are reported as the agency feeds give them. Route coverage may expand as feeds are added; check <code>sources</code> to see which agencies are live.</p>
-      </div>
-    </div>
-  </section>
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><span class="badge badge-preview">SNAPSHOT</span><span class="endpoint-path">https://www.detroitautomationacademy.com/live-data/weather.json</span></div>
+<dl class="kv"><dt>Purpose</dt><dd>Dee weather snapshot for Detroit (point 42.3314, -83.0458), derived live at build time from the National Weather Service — the same government source family Dee uses: DTX gridpoint forecast, the KDTW latest observation, and active alerts for Wayne County zone MIZ076. The NEXRAD radar drape Dee renders is a viewing layer and is not redistributed here.</dd>
+<dt>Nature</dt><dd><strong>Snapshot, not live.</strong> The file declares <code>"nature": "snapshot"</code> in-file; treat its values as of its <code>generated_at</code> until an hourly regeneration run is wired.</dd>
+<dt>Example (real build-run values, 2026-12-03)</dt><dd>Current period: “Mostly Cloudy”, 56 °F, wind SW 5 to 10 mph. KDTW observation 2026-12-03T17:45Z: temperature 13 °C, dewpoint 7 °C, wind 260° at 18.5 km/h, humidity 66.9%. Active Wayne County alerts at build: 0.</dd>
+<dt>Fields</dt><dd><code>generated_at</code>, <code>nature</code>, <code>place</code>, <code>sources</code>, <code>grid{office, gridX, gridY}</code>, <code>forecast_generated_at</code>, <code>current_period</code> and <code>periods[]</code> (NWS period objects, carried as sourced), <code>observation{station, timestamp, temperature_c, dewpoint_c, wind_direction_deg, wind_speed_kmh, wind_gust_kmh, barometric_pressure_pa, relative_humidity_pct, text_description}</code>, <code>active_alerts_count</code>, <code>active_alerts[]</code>. If a source cannot be fetched at build time, the field is omitted and the file says so — never filled in.</dd></dl></div>
 
-  <section class="api-section">
-    <div class="wrap">
-      <p class="kicker">Attribution</p>
-      <h2>Built by <span class="accent">Detroit Automation Academy.</span></h2>
-      <div class="prose">
-        <p>Live vehicle data: DDOT via Clever Devices BusTime; QLINE via its public GTFS-RT feed. Route shapes and stops: DDOT and QLINE GTFS.</p>
-        <p class="fine">This feed is a community resource, published from the academy&rsquo;s own repository — please follow the rate-limit etiquette above so it stays fast for everyone.</p>
-      </div>
-    </div>
-  </section>
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><span class="badge badge-live">LIVE · NO KEY</span><span class="endpoint-path">https://www.detroitautomationacademy.com/live-data/publications.json</span></div>
+<dl class="kv"><dt>Purpose</dt><dd>JSON sibling of the RSS feed: the publications index derived from <code>feed.xml</code>, plus the full <code>sitemap.xml</code> URL list.</dd><dt>Refresh</dt><dd>Snapshot regenerated when a new article publishes; the file declares its nature in-file.</dd>
+<dt>Counts (build run)</dt><dd>28 publications; 74 sitemap URLs. Fields per publication (28/28 each): <code>title</code>, <code>link</code>, <code>guid</code>, <code>pub_date</code>, <code>category</code>, <code>description</code>. The file also carries the feed channel's <code>lastBuildDate</code> as sourced (16 Oct 2026 in the fetched feed — read item dates, as with the RSS feed).</dd></dl></div>
+</div></section>
+
+<section class="api-section"><div class="wrap"><h2>Navigation API — licensed / preview</h2>
+<p>The Navigation API computes door-to-door journeys across DDOT, SMART, QLINE and the People Mover as one network, plus the route/stop registry, live vehicles and alerts. <strong>Status as of 2026-12-03: licensed preview.</strong> There is no public base URL, no self-serve signup and no publicly callable example in the estate's live files, so the cards below document the licensed surface and its licensing terms exactly as previously published, and mark every unverified element as <em>preview — confirm on licence issue</em>. No parameter or error code is presented as a live-verified contract.</p>
+<ul><li><strong>Pilot licence — $1,250 per quarter.</strong> One API key, 10,000 journey computations a day, every endpoint.</li><li><strong>Annual licence — $7,500 per year.</strong> Same surface, billed once a year.</li><li><strong>Integration &amp; support — $125 per hour.</strong></li><li><strong>Free tier — no key.</strong> 100 journey computations a day for personal, student and community use, with attribution. The free data feed above is unchanged: still keyless, still free.</li></ul>
+<p><strong>Journeys today:</strong> journey planning on this site runs client-side in the browser (the estate's planner machinery — <code>raptor.js</code> / <code>raptor-v2.js</code> over the published timetable and registry files above). There is no server-side journeys endpoint on GitHub Pages, and none is documented as live here; the licensed server surface below remains preview until a server exists.</p>
+<p>Licences are issued by hand, per customer. Invoicing is by AUTOMATEDTECHNOLOGIES (Stripe once activated; manual invoicing until then); the API key and connection details (including the base URL) are issued when the licence is signed. Start via the <a href="/inquire.html">Contact page</a>.</p>
+
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><span class="badge badge-preview">LICENSED PREVIEW</span><span class="endpoint-path">/api/v1/journeys</span></div><dl class="kv"><dt>Purpose</dt><dd>Origin → destination itineraries with exact departure times, boarding stops and headsigns.</dd><dt>Auth</dt><dd>API key issued on licence (free tier: no key, 100 computations/day). Header name: <em>preview — confirm on licence issue</em>.</dd><dt>Parameters</dt><dd><em>Preview — not live-verified:</em> origin and destination (place/stop identifiers or coordinates), departure/arrival time intent. Exact parameter names are issued with connection details.</dd><dt>Example</dt><dd><code>GET /api/v1/journeys</code> — request/response example: <em>withheld as preview; a verified example will be published when a licensed sandbox response can be shown.</em></dd><dt>Errors</dt><dd><em>Preview:</em> expect the feed's envelope discipline (<code>generated_at</code> + per-source state); specific HTTP/error codes are <em>not yet published</em> and must be confirmed on licence issue.</dd></dl></div>
+
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><span class="badge badge-preview">LICENSED PREVIEW</span><span class="endpoint-path">/api/v1/routes</span></div><dl class="kv"><dt>Purpose</dt><dd>Full route registry for the combined network.</dd><dt>Auth</dt><dd>As /journeys.</dd><dt>Parameters</dt><dd><em>Preview:</em> optional agency / route filtering — exact names issued with connection details.</dd><dt>Example / Errors</dt><dd>Preview — see /journeys card; no verified public example exists as of 2026-12-03.</dd></dl></div>
+
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><span class="badge badge-preview">LICENSED PREVIEW</span><span class="endpoint-path">/api/v1/stops</span></div><dl class="kv"><dt>Purpose</dt><dd>Stop registry, including arrival boards.</dd><dt>Auth</dt><dd>As /journeys.</dd><dt>Parameters</dt><dd><em>Preview:</em> stop identifier / search / arrival-board intent — exact names issued with connection details.</dd><dt>Example / Errors</dt><dd>Preview — see /journeys card.</dd></dl></div>
+
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><span class="badge badge-preview">LICENSED PREVIEW</span><span class="endpoint-path">/api/v1/vehicles</span></div><dl class="kv"><dt>Purpose</dt><dd>Live vehicle positions where the network publishes them. The keyless equivalent available today is the free <code>vehicles.json</code> documented above — use it unless you hold a licence.</dd><dt>Auth</dt><dd>As /journeys.</dd><dt>Parameters / Example / Errors</dt><dd>Preview — see /journeys card.</dd></dl></div>
+
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><span class="badge badge-preview">LICENSED PREVIEW</span><span class="endpoint-path">/api/v1/alerts</span></div><dl class="kv"><dt>Purpose</dt><dd>Service alerts for the combined network. Keyless equivalent available today: free <code>alerts.json</code> above (DDOT bulletins).</dd><dt>Auth</dt><dd>As /journeys.</dd><dt>Parameters / Example / Errors</dt><dd>Preview — see /journeys card.</dd></dl></div>
+</div></section>
+
+<section class="api-section"><div class="wrap"><h2>Related surfaces — not part of this API contract</h2><p><strong>Dee / weather (shipped 2026-12-02)</strong> now has a documented data endpoint: <code>live-data/weather.json</code> (see the Estate endpoints section above) — a sourced NWS snapshot, labelled as a snapshot in-file and on its card. The viewing surfaces remain <a href="/weather/">/weather/</a> and the <a href="live-transit.html">Live Transit map</a>.</p>
+<h2>Logged history dataset</h2><p>Public snapshots appended every 5 minutes from 2026-10-03: repository <a href="https://github.com/smit4786/forge-line-transit-data">github.com/smit4786/forge-line-transit-data</a>, format <code>forge-line.telemetry/v1</code> (see its SCHEMA.md), day index <code>https://raw.githubusercontent.com/smit4786/forge-line-transit-data/main/data/index.json</code>, one day at <code>…/data/2026-10-03.jsonl</code> (replace the date). Failed polls are never logged as empty records. Note: live vehicle objects now carry the 2026-12-03 fields above; older log days predate them.</p>
+<h2>Attribution</h2><p>Live vehicle data: DDOT via Clever Devices BusTime; SMART via its licensed Swiftly GTFS-Realtime feed; QLINE via its public GTFS-RT feed. Route shapes and stops: agency GTFS.</p>
+<p class="fine">Page stamp — Modernized: 2026-12-03 · Contract re-derived from live files fetched 2026-12-03 · Endpoints expansion added 2026-12-03 · Prepared for Director approval; not yet published.</p></div></section>
+
 </main>
-
 <footer class="footer">
-<div class="wrap"><p class="build-stamp" style="font-size:.78rem;color:#444;border:1px solid #000;padding:.5rem .75rem;margin:1rem 0;">PAGE STAMP — Published: 2026-11-11 11:20 EST · Agent: Forge · Authorized: J. Spencer Smith, directive of 2026-11-10</p></div>
+<div class="wrap"><p class="build-stamp" style="font-size:.78rem;color:#444;border:1px solid #000;padding:.5rem .75rem;margin:1rem 0;">PAGE STAMP — Modernized build prepared 2026-12-03 · Segment Coordinator · Director directive of 2026-12-03 · NOT YET PUBLISHED — awaiting Director approval</p></div>
 <!-- SR-CHROME:FOOTER schema-v11 -->
 <div class="sr-chrome-foot">
 <nav class="sr-lanegrid" aria-label="Site"><div class="sr-lane"><h3>Ride</h3><ul><li><a href="/live-transit.html">Live Map</a></li><li><a href="/board/">Departure Board</a></li><li><a href="/cities/">Cities</a></li><li><a href="/live-transit-detroit/">Live Transit Detroit stories</a></li><li><a href="/live-transit/terms/">Live Transit Terms</a></li></ul></div><div class="sr-lane"><h3>Read</h3><ul><li><a href="/signal/">The Signal</a></li><li><a href="/notes/">Notes</a></li><li><a href="/press/">The Press</a></li><li><a href="/feed/">Latest</a></li><li><a href="/watch/">Watch</a></li><li><a href="/the-index/">The Index</a></li></ul></div><div class="sr-lane"><h3>Software</h3><ul><li><a href="/software/">Software</a></li><li><a href="/arcadia">Arcadia</a></li><li><a href="/api.html">API</a></li><li><a href="/registry/">Registry</a></li></ul></div><div class="sr-lane"><h3>Learn & work</h3><ul><li><a href="/programs.html">Programs</a></li><li><a href="/curriculum/online-safety/">Online Safety</a></li><li><a href="/apple-learning-coach/">Coach Profile</a></li><li><a href="/partners.html">Partners</a></li><li><a href="/services.html">Services</a></li><li><a href="/press/media-kit.html">Media Kit</a></li></ul></div><div class="sr-lane"><h3>Trust</h3><ul><li><a href="/inquire.html">Contact</a></li><li><a href="/find.html">Find</a></li><li><a href="/dashboard.html">Status</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms of Service</a></li></ul></div></nav>

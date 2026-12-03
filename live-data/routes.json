@@ -1,0 +1,901 @@
+{
+ "generated_at": "2026-12-03T18:30:22.000Z",
+ "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
+ "sources": {
+  "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
+  "qline": "qline-3d.json (repo copy)",
+  "peoplemover": "peoplemover-3d.json (repo copy)",
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-03T18:28:00.329Z"
+ },
+ "count": 84,
+ "by_agency": {
+  "ddot": 37,
+  "smart": 45,
+  "qline": 1,
+  "peoplemover": 1
+ },
+ "routes_dark": [
+  {
+   "agency": "ddot",
+   "route_id": "46",
+   "route_short_name": "46",
+   "route_long_name": "Southfield",
+   "trips_today": 22,
+   "window_minutes": 462,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "ddot",
+   "route_id": "47",
+   "route_short_name": "47",
+   "route_long_name": "Tireman",
+   "trips_today": 35,
+   "window_minutes": 498,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "smart",
+   "route_id": "200",
+   "route_short_name": "200",
+   "route_long_name": "Michigan Local",
+   "trips_today": 25,
+   "window_minutes": 513,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "255",
+   "route_short_name": "255",
+   "route_long_name": "Ford Rd Express",
+   "trips_today": 4,
+   "window_minutes": 452,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "420",
+   "route_short_name": "420",
+   "route_long_name": "Southfield",
+   "trips_today": 28,
+   "window_minutes": 457,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "530",
+   "route_short_name": "530",
+   "route_long_name": "Schoenherr",
+   "trips_today": 4,
+   "window_minutes": 463,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "620",
+   "route_short_name": "620",
+   "route_long_name": "Charlevoix",
+   "trips_today": 4,
+   "window_minutes": 432,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "635",
+   "route_short_name": "635",
+   "route_long_name": "East Jefferson",
+   "trips_today": 4,
+   "window_minutes": 448,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "805",
+   "route_short_name": "805",
+   "route_long_name": "Grand River P&R",
+   "trips_today": 6,
+   "window_minutes": 488,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "830",
+   "route_short_name": "830",
+   "route_long_name": "Downriver P&R",
+   "trips_today": 6,
+   "window_minutes": 454,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "851",
+   "route_short_name": "851",
+   "route_long_name": "W Bloomfield-Farmington Hls P&R",
+   "trips_today": 6,
+   "window_minutes": 477,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  }
+ ],
+ "routes": [
+  {
+   "agency": "ddot",
+   "route_id": "1",
+   "route_short_name": "1",
+   "route_long_name": "Vernor",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "10",
+   "route_short_name": "10",
+   "route_long_name": "Greenfield",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "11",
+   "route_short_name": "11",
+   "route_long_name": "Clairmount",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "12",
+   "route_short_name": "12",
+   "route_long_name": "Conant",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "13",
+   "route_short_name": "13",
+   "route_long_name": "Conner",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "15",
+   "route_short_name": "15",
+   "route_long_name": "Chicago-Davison",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "16",
+   "route_short_name": "16",
+   "route_long_name": "Dexter",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "17",
+   "route_short_name": "17",
+   "route_long_name": "Eight Mile",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "18",
+   "route_short_name": "18",
+   "route_long_name": "Fenkell",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "19",
+   "route_short_name": "19",
+   "route_long_name": "Fort",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "2",
+   "route_short_name": "2",
+   "route_long_name": "Michigan",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "23",
+   "route_short_name": "23",
+   "route_long_name": "Hamilton",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "27",
+   "route_short_name": "27",
+   "route_long_name": "Joy",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "29",
+   "route_short_name": "29",
+   "route_long_name": "Linwood",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "3",
+   "route_short_name": "3",
+   "route_long_name": "Grand River",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "30",
+   "route_short_name": "30",
+   "route_long_name": "Livernois",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "31",
+   "route_short_name": "31",
+   "route_long_name": "Mack",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "32",
+   "route_short_name": "32",
+   "route_long_name": "McNichols",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "38",
+   "route_short_name": "38",
+   "route_long_name": "Plymouth",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "39",
+   "route_short_name": "39",
+   "route_long_name": "Puritan",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "4",
+   "route_short_name": "4",
+   "route_long_name": "Woodward",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "40",
+   "route_short_name": "40",
+   "route_long_name": "Russell",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "41",
+   "route_short_name": "41",
+   "route_long_name": "Schaefer",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "42",
+   "route_short_name": "42",
+   "route_long_name": "Mid-City Loop",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "43",
+   "route_short_name": "43",
+   "route_long_name": "Schoolcraft",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "46",
+   "route_short_name": "46",
+   "route_long_name": "Southfield",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": true
+  },
+  {
+   "agency": "ddot",
+   "route_id": "47",
+   "route_short_name": "47",
+   "route_long_name": "Tireman",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": true
+  },
+  {
+   "agency": "ddot",
+   "route_id": "5",
+   "route_short_name": "5",
+   "route_long_name": "Van Dyke-Lafayette",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "52",
+   "route_short_name": "52",
+   "route_long_name": "Chene",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "54",
+   "route_short_name": "54",
+   "route_long_name": "Wyoming",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "6",
+   "route_short_name": "6",
+   "route_long_name": "Gratiot",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "60",
+   "route_short_name": "60",
+   "route_long_name": "Evergreen",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "67",
+   "route_short_name": "67",
+   "route_long_name": "Cadillac-Harper",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "68",
+   "route_short_name": "68",
+   "route_long_name": "Chalmers",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "7",
+   "route_short_name": "7",
+   "route_long_name": "Seven Mile",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "8",
+   "route_short_name": "8",
+   "route_long_name": "Warren",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "ddot",
+   "route_id": "9",
+   "route_short_name": "9",
+   "route_long_name": "Jefferson",
+   "feed_version": "S1000182",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "125",
+   "route_short_name": "125",
+   "route_long_name": "Fort St-Eureka Rd",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "140",
+   "route_short_name": "140",
+   "route_long_name": "Southshore",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "160",
+   "route_short_name": "160",
+   "route_long_name": "Downriver",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "200",
+   "route_short_name": "200",
+   "route_long_name": "Michigan Local",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": true
+  },
+  {
+   "agency": "smart",
+   "route_id": "210",
+   "route_short_name": "210",
+   "route_long_name": "Michigan Local",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "250",
+   "route_short_name": "250",
+   "route_long_name": "Ford Rd",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "255",
+   "route_short_name": "255",
+   "route_long_name": "Ford Rd Express",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": true
+  },
+  {
+   "agency": "smart",
+   "route_id": "261",
+   "route_short_name": "261",
+   "route_long_name": "FAST Michigan",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "275",
+   "route_short_name": "275",
+   "route_long_name": "Telegraph South",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "280",
+   "route_short_name": "280",
+   "route_long_name": "Western Wayne Crosstown",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "305",
+   "route_short_name": "305",
+   "route_long_name": "Grand River",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "350",
+   "route_short_name": "350",
+   "route_long_name": "Wixom",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "375",
+   "route_short_name": "375",
+   "route_long_name": "Telegraph North",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "405",
+   "route_short_name": "405",
+   "route_long_name": "Northwestern Hwy",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "415",
+   "route_short_name": "415",
+   "route_long_name": "Greenfield",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "420",
+   "route_short_name": "420",
+   "route_long_name": "Southfield",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": true
+  },
+  {
+   "agency": "smart",
+   "route_id": "430",
+   "route_short_name": "430",
+   "route_long_name": "Main St-Big Beaver",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "450",
+   "route_short_name": "450",
+   "route_long_name": "Woodward Local",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "460",
+   "route_short_name": "460",
+   "route_long_name": "Woodward Local",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "461",
+   "route_short_name": "461",
+   "route_long_name": "FAST Woodward",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "462",
+   "route_short_name": "462",
+   "route_long_name": "FAST Woodward",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "492",
+   "route_short_name": "492",
+   "route_long_name": "Rochester",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "494",
+   "route_short_name": "494",
+   "route_long_name": "Dequindre",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "495",
+   "route_short_name": "495",
+   "route_long_name": "John R",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "500",
+   "route_short_name": "500",
+   "route_long_name": "Mound/Hamtramck",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "510",
+   "route_short_name": "510",
+   "route_long_name": "Van Dyke",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "525",
+   "route_short_name": "525",
+   "route_long_name": "Groesbeck",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "530",
+   "route_short_name": "530",
+   "route_long_name": "Schoenherr",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": true
+  },
+  {
+   "agency": "smart",
+   "route_id": "550",
+   "route_short_name": "550",
+   "route_long_name": "Garfield",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "560",
+   "route_short_name": "560",
+   "route_long_name": "Gratiot Local",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "561",
+   "route_short_name": "561",
+   "route_long_name": "FAST Gratiot",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "610",
+   "route_short_name": "610",
+   "route_long_name": "Kercheval-Harper",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "615",
+   "route_short_name": "615",
+   "route_long_name": "Jefferson",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "620",
+   "route_short_name": "620",
+   "route_long_name": "Charlevoix",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": true
+  },
+  {
+   "agency": "smart",
+   "route_id": "635",
+   "route_short_name": "635",
+   "route_long_name": "East Jefferson",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": true
+  },
+  {
+   "agency": "smart",
+   "route_id": "710",
+   "route_short_name": "710",
+   "route_long_name": "Nine Mile Crosstown",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "730",
+   "route_short_name": "730",
+   "route_long_name": "Ten Mile Crosstown",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "740",
+   "route_short_name": "740",
+   "route_long_name": "Twelve Mile Crosstown",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "759",
+   "route_short_name": "759",
+   "route_long_name": "Highland Road",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "760",
+   "route_short_name": "760",
+   "route_long_name": "13 Mile / 14 Mile Crosstown",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "780",
+   "route_short_name": "780",
+   "route_long_name": "15 Mile Crosstown",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "790",
+   "route_short_name": "790",
+   "route_long_name": "Pontiac Crosstown",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "smart",
+   "route_id": "805",
+   "route_short_name": "805",
+   "route_long_name": "Grand River P&R",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": true
+  },
+  {
+   "agency": "smart",
+   "route_id": "830",
+   "route_short_name": "830",
+   "route_long_name": "Downriver P&R",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": true
+  },
+  {
+   "agency": "smart",
+   "route_id": "851",
+   "route_short_name": "851",
+   "route_long_name": "W Bloomfield-Farmington Hls P&R",
+   "feed_version": "S1000147",
+   "source": "route-meta.json",
+   "dark_at_generation": true
+  },
+  {
+   "agency": "qline",
+   "route_id": "QLINE",
+   "route_short_name": "QLINE",
+   "route_long_name": "QLINE",
+   "color": "#FFFFFF",
+   "group": "qline",
+   "source": "qline-3d.json",
+   "dark_at_generation": false
+  },
+  {
+   "agency": "peoplemover",
+   "route_id": null,
+   "route_short_name": null,
+   "route_long_name": "People Mover loop",
+   "note": "Source (peoplemover-3d.json) carries no route id; agency is 'Detroit Transportation Corporation'.",
+   "live": false,
+   "source": "peoplemover-3d.json"
+  }
+ ],
+ "field_presence": {
+  "agency": 84,
+  "color": 1,
+  "dark_at_generation": 83,
+  "feed_version": 82,
+  "group": 1,
+  "live": 1,
+  "note": 1,
+  "route_id": 84,
+  "route_long_name": 84,
+  "route_short_name": 84,
+  "source": 84
+ }
+}
