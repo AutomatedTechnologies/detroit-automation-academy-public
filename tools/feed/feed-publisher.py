@@ -211,6 +211,20 @@ FEED_FILES = [
     "route-meta.json",
     "adherence.json",
     "track-state.json",
+    # ESTATE API (2026-12-03, Director approval): the documented estate
+    # endpoints under live-data/, regenerated every cycle by
+    # regenerate_estate_endpoints() below from tools/api/. They are in
+    # the managed set so they seed from the tip (identical bytes = no
+    # change) and mirror to the data repo like every other feed file.
+    "index.json",
+    "status.json",
+    "routes.json",
+    "stops.json",
+    "vehicles-ddot.json",
+    "vehicles-smart.json",
+    "vehicles-qline.json",
+    "weather.json",
+    "publications.json",
 ]
 FEED_PREFIX = "live-data/"
 BUNDLE_DIRNAME = "raw-feed/current"
@@ -1332,6 +1346,75 @@ def maybe_dispatch_collect(state, bundle_collected_at):
     return f"collect dispatched (bundle age {age_txt})"
 
 
+# ---------------------------------------------------------------- estate API
+
+def regenerate_estate_endpoints(out_dir):
+    """Regenerate the documented estate API endpoints into the out dir.
+
+    ESTATE API (2026-12-03, Director approval): runs
+    tools/api/generate_estate_api_endpoints.py against this repo
+    checkout (static GTFS-derived sources) plus the live data origin,
+    writing the nine endpoint files into out_dir, where
+    diff_commit_set picks them up as part of this cycle's publish.
+    Weather is a snapshot: the generator is told to keep the seeded
+    copy while it is under ~50 minutes old, and a fresh snapshot that
+    carries an NWS error never replaces the seeded good one. Any
+    failure here is logged and the cycle continues with the seeded
+    endpoint bytes — the feed publish never fails on the API step.
+    """
+    gen_path = os.path.join(
+        HERE, "..", "api", "generate_estate_api_endpoints.py")
+    repo_root = os.path.abspath(os.path.join(HERE, "..", ".."))
+    weather_path = os.path.join(out_dir, "weather.json")
+    weather_bak = None
+    skip_weather = False
+    try:
+        if os.path.exists(weather_path):
+            with open(weather_path) as f:
+                prev = json.load(f)
+            weather_bak = weather_path + ".bak"
+            shutil.copyfile(weather_path, weather_bak)
+            gen_at = prev.get("generated_at") or ""
+            t = datetime.fromisoformat(gen_at.replace("Z", "+00:00"))
+            age = (datetime.now(timezone.utc) - t).total_seconds()
+            skip_weather = age < 3000 and "observation" in prev
+    except Exception as e:
+        log(f"estate api: weather guard unreadable ({e}); regenerating")
+    try:
+        cmd = [sys.executable, gen_path, "--repo", repo_root,
+               "--out", out_dir]
+        if skip_weather:
+            cmd.append("--skip-weather")
+        proc = subprocess.run(cmd, capture_output=True, text=True,
+                              timeout=240)
+        if proc.returncode != 0:
+            log("estate api: generator FAILED "
+                f"rc={proc.returncode}: {(proc.stderr or '')[-400:]}")
+            return "estate api: generator failed; seeded bytes kept"
+        # A weather snapshot carrying an error never replaces a good one.
+        try:
+            with open(weather_path) as f:
+                new_weather = json.load(f)
+            if weather_bak and ("error" in new_weather
+                                or "observation" not in new_weather):
+                shutil.copyfile(weather_bak, weather_path)
+                log("estate api: new weather snapshot errored; "
+                    "seeded snapshot restored")
+        except Exception as e:
+            log(f"estate api: weather check failed ({e})")
+        return "estate api: endpoints regenerated"
+    except Exception as e:
+        log(f"estate api: regeneration failed ({e}); seeded bytes kept")
+        return "estate api: failed; seeded bytes kept"
+    finally:
+        for junk in (weather_bak, os.path.join(out_dir, "_validation.json")):
+            if junk and os.path.exists(junk):
+                try:
+                    os.remove(junk)
+                except OSError:
+                    pass
+
+
 # ---------------------------------------------------------------- main
 
 def process_bundle(state, mode, raw_head):
@@ -1375,6 +1458,7 @@ def process_bundle(state, mode, raw_head):
         log(bulletin_carry_forward(manifest, out_dir))
         if merged_dir:
             _write_recovered_marker(manifest, out_dir)
+        log(regenerate_estate_endpoints(out_dir))
         changes, deletions = diff_commit_set(out_dir, tip_feed)
         built_stats = veh_stats(os.path.join(out_dir, "vehicles.json"))
         log(
