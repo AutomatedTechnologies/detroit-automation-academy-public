@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-03T20:35:58.000Z",
+ "generated_at": "2026-12-03T20:38:49.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-03T20:32:48.946Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-03T20:35:39.538Z"
  },
  "count": 84,
  "by_agency": {
@@ -16,12 +16,22 @@
  },
  "routes_dark": [
   {
+   "agency": "ddot",
+   "route_id": "39",
+   "route_short_name": "39",
+   "route_long_name": "Puritan",
+   "trips_today": 32,
+   "window_minutes": 575,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
    "agency": "smart",
    "route_id": "255",
    "route_short_name": "255",
    "route_long_name": "Ford Rd Express",
    "trips_today": 4,
-   "window_minutes": 576,
+   "window_minutes": 579,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -31,7 +41,7 @@
    "route_short_name": "415",
    "route_long_name": "Greenfield",
    "trips_today": 29,
-   "window_minutes": 557,
+   "window_minutes": 560,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -41,17 +51,7 @@
    "route_short_name": "530",
    "route_long_name": "Schoenherr",
    "trips_today": 4,
-   "window_minutes": 587,
-   "window_source": "gtfs-schedule",
-   "attribution_basis": "vp-attributed"
-  },
-  {
-   "agency": "smart",
-   "route_id": "635",
-   "route_short_name": "635",
-   "route_long_name": "East Jefferson",
-   "trips_today": 4,
-   "window_minutes": 572,
+   "window_minutes": 590,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   }
@@ -235,7 +235,7 @@
    "route_long_name": "Puritan",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -703,7 +703,7 @@
    "route_long_name": "East Jefferson",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "smart",
