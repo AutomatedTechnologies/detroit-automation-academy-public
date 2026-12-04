@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-04T10:32:32.000Z",
+ "generated_at": "2026-12-04T10:35:23.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-04T10:29:08.108Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-04T10:32:03.316Z"
  },
  "count": 84,
  "by_agency": {
@@ -94,6 +94,16 @@
    "window_minutes": 300,
    "window_source": "gtfs-schedule-inferred",
    "attribution_basis": "complete"
+  },
+  {
+   "agency": "smart",
+   "route_id": "780",
+   "route_short_name": "780",
+   "route_long_name": "15 Mile Crosstown",
+   "trips_today": 37,
+   "window_minutes": 32,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
   }
  ],
  "routes": [
@@ -797,7 +807,7 @@
    "route_long_name": "15 Mile Crosstown",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
