@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-04T23:10:38.000Z",
+ "generated_at": "2026-12-04T23:13:30.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-04T23:07:26.777Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-04T23:10:16.440Z"
  },
  "count": 84,
  "by_agency": {
@@ -15,6 +15,16 @@
   "peoplemover": 1
  },
  "routes_dark": [
+  {
+   "agency": "ddot",
+   "route_id": "42",
+   "route_short_name": "42",
+   "route_long_name": "Mid-City Loop",
+   "trips_today": 28,
+   "window_minutes": 715,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
   {
    "agency": "smart",
    "route_id": "255",
@@ -31,7 +41,7 @@
    "route_short_name": "420",
    "route_long_name": "Southfield",
    "trips_today": 28,
-   "window_minutes": 736,
+   "window_minutes": 739,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -271,7 +281,7 @@
    "route_long_name": "Mid-City Loop",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
