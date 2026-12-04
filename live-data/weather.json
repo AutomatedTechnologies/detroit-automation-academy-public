@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T10:46:48.000Z",
+ "generated_at": "2026-12-04T11:38:33.000Z",
  "nature": "snapshot",
  "snapshot_note": "Snapshot at generated_at; regenerated hourly by the estate feed-collect workflow. Do not treat as live between snapshots.",
  "place": "Detroit, MI (point 42.3314,-83.0458)",
@@ -15,49 +15,30 @@
   "gridX": 66,
   "gridY": 34
  },
- "forecast_generated_at": "2026-12-04T08:51:28+00:00",
+ "forecast_generated_at": "2026-12-04T11:01:59+00:00",
  "current_period": {
   "number": 1,
-  "name": "Overnight",
-  "startTime": "2026-12-04T03:00:00-05:00",
-  "endTime": "2026-12-04T06:00:00-05:00",
-  "isDaytime": false,
-  "temperature": 43,
+  "name": "Today",
+  "startTime": "2026-12-04T06:00:00-05:00",
+  "endTime": "2026-12-04T18:00:00-05:00",
+  "isDaytime": true,
+  "temperature": 57,
   "temperatureUnit": "F",
   "temperatureTrend": null,
   "probabilityOfPrecipitation": {
    "unitCode": "wmoUnit:percent",
-   "value": 5
+   "value": 99
   },
-  "windSpeed": "5 mph",
-  "windDirection": "E",
-  "icon": "https://api.weather.gov/icons/land/night/ovc?size=medium",
-  "shortForecast": "Cloudy",
-  "detailedForecast": "Cloudy, with a low around 43. East wind around 5 mph."
+  "windSpeed": "5 to 14 mph",
+  "windDirection": "SE",
+  "icon": "https://api.weather.gov/icons/land/day/rain,100/rain,90?size=medium",
+  "shortForecast": "Light Rain",
+  "detailedForecast": "Rain after 8am. Cloudy. High near 57, with temperatures falling to around 55 in the afternoon. Southeast wind 5 to 14 mph, with gusts as high as 26 mph. Chance of precipitation is 100%. New rainfall amounts between a tenth and quarter of an inch possible."
  },
  "periods": [
   {
    "number": 1,
-   "name": "Overnight",
-   "startTime": "2026-12-04T03:00:00-05:00",
-   "endTime": "2026-12-04T06:00:00-05:00",
-   "isDaytime": false,
-   "temperature": 43,
-   "temperatureUnit": "F",
-   "temperatureTrend": null,
-   "probabilityOfPrecipitation": {
-    "unitCode": "wmoUnit:percent",
-    "value": 5
-   },
-   "windSpeed": "5 mph",
-   "windDirection": "E",
-   "icon": "https://api.weather.gov/icons/land/night/ovc?size=medium",
-   "shortForecast": "Cloudy",
-   "detailedForecast": "Cloudy, with a low around 43. East wind around 5 mph."
-  },
-  {
-   "number": 2,
-   "name": "Friday",
+   "name": "Today",
    "startTime": "2026-12-04T06:00:00-05:00",
    "endTime": "2026-12-04T18:00:00-05:00",
    "isDaytime": true,
@@ -75,8 +56,8 @@
    "detailedForecast": "Rain after 8am. Cloudy. High near 57, with temperatures falling to around 55 in the afternoon. Southeast wind 5 to 14 mph, with gusts as high as 26 mph. Chance of precipitation is 100%. New rainfall amounts between a tenth and quarter of an inch possible."
   },
   {
-   "number": 3,
-   "name": "Friday Night",
+   "number": 2,
+   "name": "Tonight",
    "startTime": "2026-12-04T18:00:00-05:00",
    "endTime": "2026-12-05T06:00:00-05:00",
    "isDaytime": false,
@@ -94,7 +75,7 @@
    "detailedForecast": "A chance of rain before 9pm. Mostly cloudy. Low around 47, with temperatures rising to around 49 overnight. Southwest wind 6 to 10 mph, with gusts as high as 22 mph. Chance of precipitation is 40%. New rainfall amounts less than a tenth of an inch possible."
   },
   {
-   "number": 4,
+   "number": 3,
    "name": "Saturday",
    "startTime": "2026-12-05T06:00:00-05:00",
    "endTime": "2026-12-05T18:00:00-05:00",
@@ -110,10 +91,10 @@
    "windDirection": "NNW",
    "icon": "https://api.weather.gov/icons/land/day/bkn?size=medium",
    "shortForecast": "Mostly Cloudy",
-   "detailedForecast": "Mostly cloudy, with a high near 53. North northwest wind 5 to 8 mph."
+   "detailedForecast": "Mostly cloudy. High near 53, with temperatures falling to around 48 in the afternoon. North northwest wind 5 to 8 mph."
   },
   {
-   "number": 5,
+   "number": 4,
    "name": "Saturday Night",
    "startTime": "2026-12-05T18:00:00-05:00",
    "endTime": "2026-12-06T06:00:00-05:00",
@@ -132,7 +113,7 @@
    "detailedForecast": "Cloudy, with a low around 42. East northeast wind around 7 mph."
   },
   {
-   "number": 6,
+   "number": 5,
    "name": "Sunday",
    "startTime": "2026-12-06T06:00:00-05:00",
    "endTime": "2026-12-06T18:00:00-05:00",
@@ -148,10 +129,10 @@
    "windDirection": "ESE",
    "icon": "https://api.weather.gov/icons/land/day/rain,40/rain,100?size=medium",
    "shortForecast": "Rain",
-   "detailedForecast": "Rain after 7am. Cloudy, with a high near 58. Chance of precipitation is 100%."
+   "detailedForecast": "Rain after 7am. Cloudy, with a high near 58. East southeast wind 6 to 15 mph, with gusts as high as 31 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible."
   },
   {
-   "number": 7,
+   "number": 6,
    "name": "Sunday Night",
    "startTime": "2026-12-06T18:00:00-05:00",
    "endTime": "2026-12-07T06:00:00-05:00",
@@ -167,10 +148,10 @@
    "windDirection": "SW",
    "icon": "https://api.weather.gov/icons/land/night/rain,100/rain,90?size=medium",
    "shortForecast": "Rain",
-   "detailedForecast": "Rain. Cloudy, with a low around 41."
+   "detailedForecast": "Rain. Cloudy, with a low around 41. Chance of precipitation is 100%."
   },
   {
-   "number": 8,
+   "number": 7,
    "name": "Monday",
    "startTime": "2026-12-07T06:00:00-05:00",
    "endTime": "2026-12-07T18:00:00-05:00",
@@ -189,7 +170,7 @@
    "detailedForecast": "A chance of rain before 7am. Partly sunny, with a high near 46."
   },
   {
-   "number": 9,
+   "number": 8,
    "name": "Monday Night",
    "startTime": "2026-12-07T18:00:00-05:00",
    "endTime": "2026-12-08T06:00:00-05:00",
@@ -208,7 +189,7 @@
    "detailedForecast": "Partly cloudy, with a low around 30."
   },
   {
-   "number": 10,
+   "number": 9,
    "name": "Tuesday",
    "startTime": "2026-12-08T06:00:00-05:00",
    "endTime": "2026-12-08T18:00:00-05:00",
@@ -227,7 +208,7 @@
    "detailedForecast": "Sunny, with a high near 41."
   },
   {
-   "number": 11,
+   "number": 10,
    "name": "Tuesday Night",
    "startTime": "2026-12-08T18:00:00-05:00",
    "endTime": "2026-12-09T06:00:00-05:00",
@@ -246,7 +227,7 @@
    "detailedForecast": "Mostly clear, with a low around 30."
   },
   {
-   "number": 12,
+   "number": 11,
    "name": "Wednesday",
    "startTime": "2026-12-09T06:00:00-05:00",
    "endTime": "2026-12-09T18:00:00-05:00",
@@ -265,7 +246,7 @@
    "detailedForecast": "Mostly sunny, with a high near 42."
   },
   {
-   "number": 13,
+   "number": 12,
    "name": "Wednesday Night",
    "startTime": "2026-12-09T18:00:00-05:00",
    "endTime": "2026-12-10T06:00:00-05:00",
@@ -284,7 +265,7 @@
    "detailedForecast": "A slight chance of rain between 1am and 4am, then a slight chance of rain and snow. Partly cloudy, with a low around 32."
   },
   {
-   "number": 14,
+   "number": 13,
    "name": "Thursday",
    "startTime": "2026-12-10T06:00:00-05:00",
    "endTime": "2026-12-10T18:00:00-05:00",
@@ -301,19 +282,38 @@
    "icon": "https://api.weather.gov/icons/land/day/snow,20?size=medium",
    "shortForecast": "Slight Chance Rain And Snow",
    "detailedForecast": "A slight chance of rain and snow. Partly sunny, with a high near 42."
+  },
+  {
+   "number": 14,
+   "name": "Thursday Night",
+   "startTime": "2026-12-10T18:00:00-05:00",
+   "endTime": "2026-12-11T06:00:00-05:00",
+   "isDaytime": false,
+   "temperature": 33,
+   "temperatureUnit": "F",
+   "temperatureTrend": null,
+   "probabilityOfPrecipitation": {
+    "unitCode": "wmoUnit:percent",
+    "value": 24
+   },
+   "windSpeed": "6 mph",
+   "windDirection": "WSW",
+   "icon": "https://api.weather.gov/icons/land/night/rain,20/bkn?size=medium",
+   "shortForecast": "Slight Chance Light Rain then Mostly Cloudy",
+   "detailedForecast": "A slight chance of rain before 7pm. Mostly cloudy, with a low around 33."
   }
  ],
  "observation": {
   "station": "KDTW",
-  "timestamp": "2026-12-04T10:14:00+00:00",
-  "temperature_c": 8.3,
-  "dewpoint_c": 7.2,
-  "wind_direction_deg": 0,
-  "wind_speed_kmh": 0,
+  "timestamp": "2026-12-04T10:53:00+00:00",
+  "temperature_c": 7.8,
+  "dewpoint_c": 6.7,
+  "wind_direction_deg": 60,
+  "wind_speed_kmh": 9.36,
   "wind_gust_kmh": null,
-  "barometric_pressure_pa": 102070,
-  "relative_humidity_pct": 92.782035663943,
-  "text_description": "Fog and Fog/Mist"
+  "barometric_pressure_pa": 102000,
+  "relative_humidity_pct": 92.7542403083,
+  "text_description": ""
  },
  "active_alerts_count": 0,
  "active_alerts": []
