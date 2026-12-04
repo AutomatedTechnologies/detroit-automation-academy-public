@@ -35,6 +35,14 @@
   }
   .warn-block h2 { margin-top: 0; }
   .warn-block ul { margin-bottom: 0; }
+  .correction-notice {
+    border: 2px solid #111;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+  }
+  .correction-notice h2 { margin-top: 0; margin-bottom: 0.5rem; font-size: 1.1rem; }
+  .correction-notice p { margin-bottom: 0.5rem; }
+  .correction-notice p:last-child { margin-bottom: 0; }
   .dl-facts { margin: 1.5rem 0; }
   .dl-facts dt { font-weight: 700; margin-top: 0.6rem; }
   .dl-facts dd { margin-left: 0; }
@@ -83,6 +91,13 @@
     <div class="wrap">
       <p class="kicker">Software · macOS Legacy Uplift Program</p>
       <h1>KisMac — <span class="accent">Test Build</span></h1>
+
+      <div class="correction-notice">
+        <h2>Verification programme retired — December 2, 2026.</h2>
+        <p>This catalog was verified on a High Sierra machine: every listing's version, hash, and transport were checked against the artifact itself. That machine has been migrated to Linux by decision of the Authorizing Director, and the verification programme is retired with it.</p>
+        <p>Listings stand exactly as last verified — no entry has been altered, and none will be re-verified. The Spotify listing remains at <strong>testing</strong>, permanently: its artifact is pinned and was installed, and its delivery path was never verified end-to-end. That is the record, and it is not going to change.</p>
+        <p>The catalog stays up as the record of what was checked, when, and how. Downloads ride their recorded transports. Nothing here is promised beyond what the record shows.</p>
+      </div>
 
       <div class="testbuild-banner">INTERNAL TEST BUILD — NOT A RELEASE</div>
 
