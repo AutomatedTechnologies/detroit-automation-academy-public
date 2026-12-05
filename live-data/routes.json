@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-05T19:35:30.000Z",
+ "generated_at": "2026-12-05T19:38:16.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-05T19:32:15.175Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-05T19:35:09.789Z"
  },
  "count": 84,
  "by_agency": {
@@ -14,7 +14,18 @@
   "qline": 1,
   "peoplemover": 1
  },
- "routes_dark": [],
+ "routes_dark": [
+  {
+   "agency": "smart",
+   "route_id": "350",
+   "route_short_name": "350",
+   "route_long_name": "Wixom",
+   "trips_today": 38,
+   "window_minutes": 480,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  }
+ ],
  "routes": [
   {
    "agency": "ddot",
@@ -455,7 +466,7 @@
    "route_long_name": "Wixom",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
