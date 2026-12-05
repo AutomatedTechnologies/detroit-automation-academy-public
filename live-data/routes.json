@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-05T01:33:47.000Z",
+ "generated_at": "2026-12-05T01:36:41.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-05T01:30:25.704Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-05T01:33:23.722Z"
  },
  "count": 84,
  "by_agency": {
@@ -15,16 +15,6 @@
   "peoplemover": 1
  },
  "routes_dark": [
-  {
-   "agency": "ddot",
-   "route_id": "39",
-   "route_short_name": "39",
-   "route_long_name": "Puritan",
-   "trips_today": 32,
-   "window_minutes": 870,
-   "window_source": "gtfs-schedule",
-   "attribution_basis": "complete"
-  },
   {
    "agency": "ddot",
    "route_id": "40",
@@ -81,7 +71,17 @@
    "route_short_name": "415",
    "route_long_name": "Greenfield",
    "trips_today": 29,
-   "window_minutes": 855,
+   "window_minutes": 858,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "420",
+   "route_short_name": "420",
+   "route_long_name": "Southfield",
+   "trips_today": 28,
+   "window_minutes": 882,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -325,7 +325,7 @@
    "route_long_name": "Puritan",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "ddot",
@@ -622,7 +622,7 @@
    "route_long_name": "Southfield",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
