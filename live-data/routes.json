@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-06T18:45:43.000Z",
+ "generated_at": "2026-12-06T18:48:31.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-06T18:42:37.630Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-06T18:45:26.804Z"
  },
  "count": 84,
  "by_agency": {
@@ -16,12 +16,32 @@
  },
  "routes_dark": [
   {
+   "agency": "ddot",
+   "route_id": "23",
+   "route_short_name": "23",
+   "route_long_name": "Hamilton",
+   "trips_today": 30,
+   "window_minutes": 405,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "ddot",
+   "route_id": "68",
+   "route_short_name": "68",
+   "route_long_name": "Chalmers",
+   "trips_today": 28,
+   "window_minutes": 400,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
    "agency": "smart",
    "route_id": "210",
    "route_short_name": "210",
    "route_long_name": "Michigan Local",
    "trips_today": 18,
-   "window_minutes": 494,
+   "window_minutes": 497,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   }
@@ -133,7 +153,7 @@
    "route_long_name": "Hamilton",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -331,7 +351,7 @@
    "route_long_name": "Chalmers",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
