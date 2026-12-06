@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-06T19:50:25.000Z",
+ "generated_at": "2026-12-06T19:53:10.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-06T19:47:16.598Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-06T19:50:07.828Z"
  },
  "count": 84,
  "by_agency": {
@@ -16,12 +16,22 @@
  },
  "routes_dark": [
   {
+   "agency": "ddot",
+   "route_id": "52",
+   "route_short_name": "52",
+   "route_long_name": "Chene",
+   "trips_today": 28,
+   "window_minutes": 410,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
    "agency": "smart",
    "route_id": "450",
    "route_short_name": "450",
    "route_long_name": "Woodward Local",
    "trips_today": 17,
-   "window_minutes": 475,
+   "window_minutes": 478,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   }
@@ -286,7 +296,7 @@
    "route_long_name": "Chene",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
