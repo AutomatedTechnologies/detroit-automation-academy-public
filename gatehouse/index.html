@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gatehouse — Detroit Automation Academy</title>
+<meta name="description" content="Gatehouse: first-party visitor analytics for detroitautomationacademy.com. No cookies, no third-party trackers, no raw IPs stored.">
+<style>
+  :root { --ink:#1a2233; --mut:#5b6577; --line:#d9dee7; --accent:#1f3864; --bg:#f7f8fa; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:20px 24px 8px; display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+  h1 { font-size:22px; margin:0; }
+  .sub { color:var(--mut); font-size:13px; }
+  .live-dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#2e9e5b; margin-right:6px; }
+  main { padding: 8px 24px 32px; display:grid; gap:16px; grid-template-columns: repeat(12, 1fr); max-width:1100px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .stat { grid-column: span 3; }
+  .stat .n { font-size:34px; font-weight:700; color:var(--accent); }
+  .stat .l { color:var(--mut); font-size:13px; text-transform:uppercase; letter-spacing:.06em; }
+  .wide { grid-column: span 6; } .full { grid-column: span 12; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); margin:0 0 10px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td, th { padding:5px 4px; border-bottom:1px solid var(--line); text-align:left; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  .bar-row { display:flex; align-items:center; gap:8px; margin:3px 0; font-size:13px; }
+  .bar-row .d { width:76px; color:var(--mut); }
+  .bar { height:14px; background:var(--accent); border-radius:3px; min-width:2px; }
+  footer { padding: 0 24px 28px; color:var(--mut); font-size:13px; max-width:1100px; }
+  @media (max-width: 800px) { .stat { grid-column: span 6; } .wide { grid-column: span 12; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gatehouse</h1>
+  <span class="sub"><span class="live-dot"></span><span id="live-n">–</span> visitors in the last 5 minutes</span>
+  <span class="sub" id="gen"></span>
+</header>
+<main>
+  <section class="card stat"><div class="n" id="s-pv">–</div><div class="l">Pageviews today</div></section>
+  <section class="card stat"><div class="n" id="s-vis">–</div><div class="l">Visitors today</div></section>
+  <section class="card stat"><div class="n" id="s-eng">–</div><div class="l">Engaged (30s+) today</div></section>
+  <section class="card stat"><div class="n" id="s-top">–</div><div class="l">Top page hits, 7 days</div></section>
+
+  <section class="card full"><h2>Last 30 days</h2><div id="series"></div></section>
+  <section class="card wide"><h2>Top pages — 7 days</h2><table id="pages"></table></section>
+  <section class="card wide"><h2>About this board</h2>
+    <p>Gatehouse is the Academy's own visitor analytics. First-party, self-hosted,
+    and built to the Academy's standard: no cookies, no third-party trackers, no raw
+    IP addresses stored — a visitor is a daily-rotating hash, forgotten tomorrow.
+    This public board shows totals only; campaign and referrer detail stays private.</p>
+  </section>
+</main>
+<footer>Data: ./summary.json, refreshed by the Gatehouse sync. <span id="foot-gen"></span></footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+function esc(s) { const d = document.createElement("div"); d.textContent = String(s == null ? "" : s); return d.innerHTML; }
+async function load() {
+  const r = await fetch("./summary.json", { cache: "no-store" });
+  if (!r.ok) return;
+  const d = await r.json();
+  $("live-n").textContent = d.live_visitors;
+  $("gen").textContent = "Updated " + new Date(d.generated_at).toLocaleString();
+  $("foot-gen").textContent = "Generated " + d.generated_at;
+  $("s-pv").textContent = d.today.pageviews;
+  $("s-vis").textContent = d.today.visitors;
+  $("s-eng").textContent = d.today.engaged;
+  $("s-top").textContent = d.top_pages_7d.length ? d.top_pages_7d[0].hits : 0;
+  const max = Math.max(1, ...d.series_30d.map(x => x.pageviews));
+  $("series").innerHTML = d.series_30d.map(x =>
+    `<div class="bar-row"><span class="d">${esc(x.day.slice(5))}</span><div class="bar" style="width:${Math.round(100 * x.pageviews / max)}%"></div><span>${x.pageviews} pv · ${x.visitors} vis</span></div>`).join("") || "<p class='sub'>No data yet.</p>";
+  $("pages").innerHTML = "<tr><th>Path</th><th class='num'>Hits</th><th class='num'>Visitors</th></tr>" +
+    d.top_pages_7d.map(x => `<tr><td>${esc(x.path)}</td><td class="num">${x.hits}</td><td class="num">${x.visitors}</td></tr>`).join("");
+}
+load(); setInterval(load, 60000);
+</script>
+</body>
+</html>
