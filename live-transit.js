@@ -2421,6 +2421,7 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
   var STREET_ENTER_DIST = 1500, STREET_EXIT_DIST = 2600;
   var STREET_MIN_Y = 45;    // camera never dips into street-level geometry
   var streetTween = null;   // {t0, dur, fromPos, toPos, fromTgt, toTgt}
+  var zoomTween = null;     // zoom-step glide (P1): {t0, dur, fromPos, toPos, fromTgt, toTgt, toDist}
   var _svDir = new THREE.Vector3();
 
   function nearestStopTo(x, z, maxR) {
@@ -2552,6 +2553,7 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
   }
 
   function glideTo(pos, tgt, dur, onDone) {
+    zoomTween = null; // a guided move supersedes any zoom-step glide (P6)
     // Reduced motion (C-10): the glide completes in place — the camera
     // lands on the destination framing and the completion directive
     // runs, exactly the state a finished tween leaves behind.
@@ -2593,10 +2595,12 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
   // Programmatic camera moves (reset, locate) cancel any in-flight glide so
   // they don't fight over the camera.
   function cancelStreetTween() {
+    zoomTween = null; // programmatic moves cancel the zoom-step glide too (P6)
     if (streetTween) { streetTween = null; if (!tripFly) controls.enabled = true; }
     setFollow(null); // any programmatic move also ends bus tracking (restores zoomToCursor)
   }
   renderer.domElement.addEventListener('pointerdown', function () {
+    zoomTween = null; // the rider's hand supersedes the zoom-step glide (P6)
     if (streetTween) { streetTween = null; if (!tripFly) controls.enabled = true; }
     setFollow(null); // user takes the camera: stop tracking the bus
   });
@@ -4087,13 +4091,161 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
   $('browse-bus-search').addEventListener('input', function () { refreshBrowseBuses(true); });
 
   // --- map navigation tools ----------------------------------------------------
-  function zoomStep(dir) {
+  // Zoom step ladder (2026-12-06, improvement draft v1, P1–P6 as
+  // authorized): every step input — rail buttons, keyboard +/-, and
+  // double-click — lands on the same log-spaced altitude rungs (P3),
+  // anchored at the input's point (screen centre for buttons/keys, P2),
+  // glides 240 ms easeOutCubic unless reduced motion (P1), and reports
+  // the new altitude on the readout chip (P5). Rail buttons repeat on
+  // press-and-hold (P4). Free wheel/pinch zoom is unchanged; the next
+  // step from a free position goes to the nearest rung in that
+  // direction. In/out are exact inverses on the ladder.
+  var ZOOM_RUNGS = [150, 320, 680, 1450, 3100, 6600, 14000, 30000, 55000];
+  // DAADV3 altitude bands for the readout chip (P5): band name and
+  // chip fill, by the distance a step lands on.
+  var ZOOM_BANDS = [
+    { max: 320, name: 'Sunrise', color: '#FDD2C7' },
+    { max: 1450, name: 'Cloud Line', color: '#ABE8FD' },
+    { max: Infinity, name: 'Cruising', color: '#59BEFD' }
+  ];
+  function zoomBandFor(dist) {
+    for (var i = 0; i < ZOOM_BANDS.length; i++) if (dist <= ZOOM_BANDS[i].max) return ZOOM_BANDS[i];
+    return ZOOM_BANDS[ZOOM_BANDS.length - 1];
+  }
+  function fmtZoomDist(d) {
+    if (d < 1000) return Math.round(d) + ' m';
+    var km = d / 1000;
+    return (km >= 10 ? Math.round(km) : Math.round(km * 10) / 10) + ' km';
+  }
+  // The rung a step in dir (+1 in, -1 out) lands on from dist, clamped
+  // to the controls' current limits (street view widens minDistance
+  // to 150 while it owns the close range). Null when already at the
+  // clamp in that direction — the press is a limit, not a step.
+  function zoomRungTarget(dist, dir) {
+    var eps = dist * 0.001;
+    var target = null, i, r;
+    if (dir > 0) {
+      for (i = ZOOM_RUNGS.length - 1; i >= 0; i--) { r = ZOOM_RUNGS[i]; if (r < dist - eps) { target = r; break; } }
+      if (target === null) target = ZOOM_RUNGS[0];
+      target = Math.max(controls.minDistance, Math.min(controls.maxDistance, target));
+      return target < dist - eps ? target : null;
+    }
+    for (i = 0; i < ZOOM_RUNGS.length; i++) { r = ZOOM_RUNGS[i]; if (r > dist + eps) { target = r; break; } }
+    if (target === null) target = ZOOM_RUNGS[ZOOM_RUNGS.length - 1];
+    target = Math.max(controls.minDistance, Math.min(controls.maxDistance, target));
+    return target > dist + eps ? target : null;
+  }
+  var zoomChipTimer = null;
+  function showZoomChip(dist, limit) {
+    var chip = $('zoom-chip');
+    if (!chip) return;
+    var band = zoomBandFor(dist);
+    var msg = fmtZoomDist(dist) + ' · ' + band.name;
+    if (limit === 'min') msg += (controls.minDistance <= 150) ? ' — Street level, closest view' : ' — closest view';
+    else if (limit === 'max') msg += ' — widest view';
+    chip.textContent = msg;
+    chip.style.background = band.color;
+    chip.hidden = false;
+    if (zoomChipTimer) clearTimeout(zoomChipTimer);
+    zoomChipTimer = setTimeout(function () { chip.hidden = true; zoomChipTimer = null; }, 1200);
+  }
+  function refreshZoomButtons() {
+    var dist = zoomTween ? zoomTween.toDist : camera.position.distanceTo(controls.target);
+    var inBtn = $('zoom-in'), outBtn = $('zoom-out');
+    if (inBtn) { if (zoomRungTarget(dist, 1) === null) inBtn.setAttribute('aria-disabled', 'true'); else inBtn.removeAttribute('aria-disabled'); }
+    if (outBtn) { if (zoomRungTarget(dist, -1) === null) outBtn.setAttribute('aria-disabled', 'true'); else outBtn.removeAttribute('aria-disabled'); }
+  }
+  // End framing for a move to absolute distance nd, holding the ground
+  // point under (cx, cy) fixed on screen — dollyAroundPoint's math
+  // with the factor resolved against the target distance. Falls back
+  // to the orbit target when no ground point resolves.
+  function zoomFraming(cx, cy, nd) {
+    var dist = camera.position.distanceTo(controls.target);
+    if (!(dist > 0)) return null;
+    var f = nd / dist;
+    var p = (typeof cx === 'number' && typeof cy === 'number') ? screenGroundPoint(cx, cy) : null;
+    if (!p) p = controls.target;
+    var pos = camera.position.clone().sub(p).multiplyScalar(f).add(p);
+    var tgt = (p !== controls.target)
+      ? controls.target.clone().sub(p).multiplyScalar(f).add(p)
+      : controls.target.clone();
+    return { pos: pos, tgt: tgt };
+  }
+  function applyZoomFraming(framing) {
+    camera.position.copy(framing.pos);
+    controls.target.copy(framing.tgt);
+    if (typeof controls.update === 'function') controls.update();
+  }
+  // One rung step anchored at (cx, cy). A press during a running glide
+  // retargets from the glide's destination rung, so rapid presses and
+  // hold-repeats step rung by rung — no queue, no overshoot.
+  function zoomStepAt(cx, cy, dir) {
     if (typeof noteZoomStep === 'function') noteZoomStep();
-    var off = camera.position.clone().sub(controls.target);
-    var len = off.length() * (dir > 0 ? 0.8 : 1.25);
-    len = Math.max(controls.minDistance, Math.min(controls.maxDistance, len));
-    off.setLength(len);
-    camera.position.copy(controls.target).add(off);
+    var fromDist = zoomTween ? zoomTween.toDist : camera.position.distanceTo(controls.target);
+    var nd = zoomRungTarget(fromDist, dir);
+    if (nd === null) {
+      // At the clamp the chip says the limit instead of silence (P5).
+      showZoomChip(fromDist, dir > 0 ? 'min' : 'max');
+      refreshZoomButtons();
+      return;
+    }
+    var framing = zoomFraming(cx, cy, nd);
+    if (!framing) return;
+    if ((typeof reducedMotion !== 'undefined') && reducedMotion) {
+      zoomTween = null;
+      applyZoomFraming(framing);
+    } else {
+      zoomTween = {
+        t0: performance.now(), dur: 240,
+        fromPos: camera.position.clone(), toPos: framing.pos,
+        fromTgt: controls.target.clone(), toTgt: framing.tgt,
+        toDist: nd
+      };
+    }
+    showZoomChip(nd, null);
+    refreshZoomButtons();
+  }
+  function stepZoomTween(now) {
+    if (!zoomTween) return;
+    var t = Math.min(1, (now - zoomTween.t0) / zoomTween.dur);
+    var e = 1 - Math.pow(1 - t, 3); // easeOutCubic
+    camera.position.lerpVectors(zoomTween.fromPos, zoomTween.toPos, e);
+    controls.target.lerpVectors(zoomTween.fromTgt, zoomTween.toTgt, e);
+    if (t >= 1) { zoomTween = null; refreshZoomButtons(); }
+  }
+  // Buttons and keys anchor at the viewport centre (P2): the ground
+  // point at the centre of the screen stays at the centre.
+  function zoomStep(dir) {
+    var r = renderer.domElement.getBoundingClientRect();
+    zoomStepAt(r.left + r.width / 2, r.top + r.height / 2, dir);
+  }
+  // Press-and-hold (P4): holding a rail button past 350 ms repeats the
+  // step at ~3 per second until release; the trailing click of a hold
+  // is suppressed, so a hold never adds a stray step on release.
+  function bindZoomHold(btn, dir) {
+    if (!btn) return;
+    var holdTimer = null, repeatTimer = null, suppressClick = false;
+    function endHold() {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      if (repeatTimer) { clearInterval(repeatTimer); repeatTimer = null; }
+    }
+    btn.addEventListener('pointerdown', function () {
+      suppressClick = false;
+      endHold();
+      holdTimer = setTimeout(function () {
+        holdTimer = null;
+        suppressClick = true;
+        zoomStep(dir);
+        repeatTimer = setInterval(function () { zoomStep(dir); }, 333);
+      }, 350);
+    });
+    btn.addEventListener('pointerup', endHold);
+    btn.addEventListener('pointerleave', endHold);
+    btn.addEventListener('pointercancel', endHold);
+    btn.addEventListener('click', function () {
+      if (suppressClick) { suppressClick = false; return; }
+      zoomStep(dir);
+    });
   }
   // Anchored dolly (project 28): the ground point under a screen
   // position, from the same raycaster the pick machinery uses,
@@ -4153,11 +4305,12 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
     controls.target.copy(homeTarget);
     camMemRefresh();
   }
-  $('zoom-in').addEventListener('click', function () { zoomStep(1); });
-  $('zoom-out').addEventListener('click', function () { zoomStep(-1); });
+  bindZoomHold($('zoom-in'), 1);
+  bindZoomHold($('zoom-out'), -1);
+  refreshZoomButtons();
   $('view-reset').addEventListener('click', resetView);
   // Double-click / double-tap zoom (project 28, P-7): one anchored step
-  // at the pointer, the 0.8 / 1.25 factors of the rail buttons (Shift = out).
+  // at the pointer, one rung of the zoom ladder (Shift = out).
   // A double-tap that lands on anything pickable is a pick, not a zoom —
   // the pointerup handler has already resolved it through the contested
   // arbitration — so the zoom stands down wherever the pick machinery
@@ -4170,7 +4323,7 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
     if (pickNearestScreenD(e.clientX, e.clientY, r, 48)) return;
     if (pickStopScreenD(e.clientX, e.clientY, r, 44)) return;
     if (pickRouteLabel(e.clientX, e.clientY, true) || pickRouteLine(e.clientX, e.clientY, true)) return;
-    dollyAroundPoint(e.clientX, e.clientY, e.shiftKey ? 1.25 : 0.8);
+    zoomStepAt(e.clientX, e.clientY, e.shiftKey ? -1 : 1);
     e.preventDefault();
   });
   // Keyboard camera (defect keyboard-camera): arrow keys pan and +/-
@@ -13941,6 +14094,7 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
         updateLOD();
         if (typeof stepTripFly === 'function') stepTripFly(performance.now());
         stepStreetTween(performance.now());
+        stepZoomTween(performance.now());
         stepStreetExtFade(performance.now());
         // Street-view handoff with hysteresis. The trip fly-through owns the
         // camera while active, so street view yields to it.

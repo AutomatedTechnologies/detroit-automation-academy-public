@@ -328,6 +328,12 @@
   body.fs-lock .nav-card,
   body.fs-lock #trip-search-results { touch-action: pan-y; overscroll-behavior: contain; }
   .map-toast { position: absolute; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 9; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem; background: rgba(16,16,16,.95); border: 1px solid rgba(118,118,118,.6); color: #F2F2F2; border-radius: 16px; padding: .55rem 1rem; font-size: .82rem; font-family: var(--font-data); max-width: calc(100% - 2rem); cursor: pointer; text-align: center; }
+  /* Zoom readout chip (P5, 2026-12-06): transient altitude readout on a
+     step — distance + DAADV3 band name, filled with the band colour
+     (set inline per band), ink text. Sits in the toast's zone, above it. */
+  #zoom-chip { position: absolute; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 10; background: #FDD2C7; color: var(--dee-ink); border: 1px solid rgba(20,32,43,.35); border-radius: 999px; padding: .3rem .8rem; font-size: .82rem; font-family: var(--font-data); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+  #zoom-chip[hidden] { display: none; }
+  .map-tools button[aria-disabled="true"] { opacity: .45; }
   .toast-btn { background: #767676; border: none; color: var(--stage); font-weight: 700; font-size: .78rem; border-radius: 999px; padding: .35rem .8rem; cursor: pointer; font-family: var(--font-data); flex: none; }
   .toast-btn-quiet { background: transparent; color: #9F9F9F; font-weight: 500; }
   .map-toast[hidden] { display: none; }
@@ -1144,6 +1150,7 @@
         <button id="tools-toggle" aria-label="Minimize map tools" aria-expanded="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       </div>
       <div class="map-toast" id="map-toast" role="status" hidden></div>
+      <div id="zoom-chip" role="status" hidden></div>
       <div id="sr-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
       <div id="alerts-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
       <div id="mogo-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -1294,7 +1301,7 @@
   }, 10000);
 })();
 </script>
-<script type="module" src="live-transit.js?v=20261202-dee2"></script>
+<script type="module" src="live-transit.js?v=20261206-zoom1"></script>
 <script src="assets/measure.js?v=20261023-o2" defer></script>
 <script src="/gatehouse.js" defer></script>
 </body>
