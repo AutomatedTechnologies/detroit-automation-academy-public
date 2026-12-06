@@ -1,6 +1,6 @@
 {
   "kind": "feed-raw-bundle/v1",
-  "collected_at": "2026-12-06T02:10:39.795Z",
+  "collected_at": "2026-12-06T02:13:58.841Z",
   "ddot": {
     "configured": true,
     "vehicle_batches": [
@@ -17,8 +17,10 @@
           "9",
           "10"
         ],
-        "ok": false,
-        "error": "fetch failed"
+        "ok": true,
+        "file": "ddot-vehicles-0.json",
+        "bytes": 13011,
+        "sha256": "4ac77a9201c5090f9eab4e7cd451c5113c20aa70bb76019421180d4d6e37f610"
       },
       {
         "routes": [
@@ -33,8 +35,10 @@
           "23",
           "27"
         ],
-        "ok": false,
-        "error": "fetch failed"
+        "ok": true,
+        "file": "ddot-vehicles-1.json",
+        "bytes": 8499,
+        "sha256": "21bce5357e514a03141e8c15dad702c6c631a04644fc076f310c198d66944047"
       },
       {
         "routes": [
@@ -49,8 +53,10 @@
           "42",
           "43"
         ],
-        "ok": false,
-        "error": "fetch failed"
+        "ok": true,
+        "file": "ddot-vehicles-2.json",
+        "bytes": 6936,
+        "sha256": "338c22cd63800492bf6b41ed11746dd58fe837c4d1cd98f0da091510759831a6"
       },
       {
         "routes": [
@@ -62,184 +68,36 @@
           "67",
           "68"
         ],
-        "ok": false,
-        "error": "fetch failed"
+        "ok": true,
+        "file": "ddot-vehicles-3.json",
+        "bytes": 4171,
+        "sha256": "d44145cecf594348d415d993ea1e6dbd274429d1c4586d8e98531f9c23ac213c"
       }
     ],
     "bulletins": {
-      "mode": "fresh",
-      "fetched_at": "2026-12-06T02:10:39.795Z",
-      "routes": {
-        "1": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "2": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "3": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "4": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "5": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "6": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "7": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "8": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "9": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "10": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "11": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "12": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "13": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "15": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "16": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "17": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "18": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "19": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "23": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "27": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "29": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "30": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "31": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "32": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "38": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "39": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "40": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "41": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "42": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "43": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "46": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "47": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "52": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "54": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "60": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "67": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        },
-        "68": {
-          "ok": false,
-          "error": "The operation was aborted due to timeout"
-        }
-      }
+      "mode": "reuse",
+      "fetched_at": "2026-12-06T02:10:39.795Z"
     }
   },
   "qline": {
     "ok": true,
     "file": "qline-vp.pb",
     "bytes": 178,
-    "sha256": "fb5e1883c900f8ba679ec1360927ebafe0af98735e246afb78ae3fb1d5118130"
+    "sha256": "8257dd56f20ad2de27070db554e0ddd5858ab9987e485dbb0617d75cf510e2ca"
   },
   "smart": {
     "active": true,
     "vp": {
       "ok": true,
       "file": "smart-vp.pb",
-      "bytes": 8166,
-      "sha256": "e7df2fcdb6159bc879739e76cb3459f843bd31b349cf45f0053525101c646afa"
+      "bytes": 8172,
+      "sha256": "d002f8088e092d502703dc1214b26786630fbf9959c571c732fee04f5c1dc01d"
     },
     "tu": {
       "ok": true,
       "file": "smart-tu.pb",
-      "bytes": 145590,
-      "sha256": "1e4f2fae6e1243a19a9d53e2d2445521677252b60c2383fa4f005169f1961151"
+      "bytes": 144733,
+      "sha256": "6c7d7b870314a53039a70093f3dad5cc82acc7f3b3b85d07f35d35758c05a5cf"
     }
   }
 }
