@@ -1,35 +1,39 @@
-# Academy License — Academy-Original Works (Revocable)
+# Licence — detroitautomationacademy.com
 
-Copyright © 2026 Justin Spencer Smith / Automated Technologies /
-Detroit Automation Academy. All rights reserved.
+December 5, 2026
 
-This license governs only works original to Automated Technologies /
-Detroit Automation Academy ("Academy works"): Academy-authored code,
-the Academy names and monochrome logo, original copy, art, and
-characters. It does NOT govern, limit, or replace any upstream
-open-source license (including GPL-2.0, GPLv3, and MIT) carried by
-any component; where a bundle contains upstream works, those works
-remain under their own licenses in full, and this license covers
-only the Academy layer.
+This website is published by **AutomatedTechnologies, doing business as
+Detroit Automation Academy** ("we," "us," or the "Academy").
 
-GRANT. The Academy grants a non-exclusive, non-transferable license
-to use Academy works as distributed through Distro or other official
-Academy channels, as shipped, for their intended purpose.
+## Crawling, reading, and indexing are welcome
 
-REVOCATION. This license is revocable at will by the Academy,
-effective on notice published at the canonical source (the Distro
-catalog and detroitautomationacademy.com). On revocation, use of the
-Academy works must cease and distributed copies of Academy-original
-assets must be removed. Revocation never reaches anything governed
-by an upstream open-source license.
+All crawlers are welcome on this site: human visitors, search indexing,
+and AI crawlers, including AI training and model ingestion. Our
+robots.txt says so, for every agent, without exception. The previous
+block of 17 named AI agents and the text-and-data-mining reservation
+formerly stated in robots.txt were withdrawn by the Director's ruling
+of December 5, 2026, and no longer apply.
 
-MARKS. The Academy names, the monochrome logo, product names
-(including Distro, Workbench, Live Transit Detroit, The Signal,
-First Look, ForgeFS), and characters (Bolt, Ada, Dash) are marks of
-the Academy, used under the founder's permission. No right to use
-any mark is granted except as it appears in an unmodified Academy
-distribution.
+## What that welcome does — and does not — grant
 
-NO OTHER RIGHTS. No sublicense, no redistribution of Academy works
-outside official channels, no derivative branding. All rights not
-expressly granted are reserved.
+Permission to crawl, read, and index this site is permission to
+*access* it. It is not a transfer of rights in what is published here.
+
+- The Services — including their software, design, text, artwork, data
+  compilations, and structure — are owned by AutomatedTechnologies or
+  its licensors and are protected by intellectual-property law. All
+  rights not expressly granted in the Terms of Service are reserved.
+- Use of the Services and their content is governed by our **Terms of
+  Service**, including the limited licence stated there and the
+  data-use rules in its §6.
+- Transit data is governed by §6 of the Terms of Service: the
+  documented data files (§6.3) and the public telemetry archive (§6.4)
+  are licensed there for personal and internal use; commercial use of
+  the data, the published files, and derived data products is reserved
+  to AutomatedTechnologies except as a separate written agreement
+  expressly grants it (§9).
+- Where a separate written agreement exists for a specific arrangement,
+  that agreement governs that arrangement; the Terms of Service govern
+  everything else.
+
+Questions: the Contact page of this website.
