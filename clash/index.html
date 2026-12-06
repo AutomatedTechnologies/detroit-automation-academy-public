@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clash of Clans — tdeal08 · Detroit Automation Academy</title>
+<meta name="description" content="The complete Clash of Clans record of tdeal08 (#QUG80GPU), Town Hall 14, Athena Legends — every hero, troop, spell, piece of equipment and achievement in the dataset, rendered in full.">
+<style>
+  :root { --ink:#1a2233; --mut:#5b6577; --line:#d9dee7; --accent:#1f3864; --bg:#f7f8fa; --card:#fff; --warn:#8a5a00; --warnbg:#fff6e0; --err:#8c1d1d; --errbg:#fdeeee; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:20px 24px 8px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; max-width:1100px; }
+  header img.badge { width:54px; height:54px; }
+  h1 { font-size:22px; margin:0; }
+  .sub { color:var(--mut); font-size:13px; }
+  .prov { padding:0 24px; max-width:1100px; color:var(--mut); font-size:13px; }
+  .prov a { color:var(--accent); }
+  main { padding: 8px 24px 32px; display:grid; gap:16px; grid-template-columns: repeat(12, 1fr); max-width:1100px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .stat { grid-column: span 3; }
+  .stat .n { font-size:30px; font-weight:700; color:var(--accent); }
+  .stat .l { color:var(--mut); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  .wide { grid-column: span 6; } .full { grid-column: span 12; }
+  .third { grid-column: span 4; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); margin:0 0 10px; }
+  h3 { font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--mut); margin:16px 0 6px; }
+  h3:first-of-type { margin-top:0; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td, th { padding:5px 4px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; white-space:nowrap; }
+  .bar { height:6px; background:var(--line); border-radius:3px; margin-top:4px; }
+  .bar i { display:block; height:6px; background:var(--accent); border-radius:3px; }
+  .note { color:var(--mut); font-size:13px; }
+  .hero-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px; }
+  .hero { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .hero .hn { font-weight:700; font-size:16px; }
+  .hero .hl { font-size:26px; font-weight:700; color:var(--accent); }
+  .hero .eq { font-size:13px; color:var(--mut); margin-top:6px; }
+  .stars { color:var(--accent); letter-spacing:2px; white-space:nowrap; }
+  .banner { grid-column: span 12; border-radius:10px; padding:12px 16px; font-size:14px; }
+  .banner.warn { background:var(--warnbg); border:1px solid var(--warn); color:var(--warn); }
+  .banner.err { background:var(--errbg); border:1px solid var(--err); color:var(--err); }
+  .banner button { margin-left:10px; }
+  .labels { display:flex; gap:14px; flex-wrap:wrap; }
+  .labels figure { margin:0; text-align:center; font-size:12px; color:var(--mut); }
+  .labels img { width:44px; height:44px; }
+  footer { padding: 0 24px 28px; color:var(--mut); font-size:13px; max-width:1100px; }
+  footer a { color:var(--accent); }
+  @media (max-width: 800px) { .stat { grid-column: span 6; } .wide, .third { grid-column: span 12; } }
+</style>
+</head>
+<body>
+<header>
+  <img class="badge" id="clan-badge" alt="Clan badge" hidden>
+  <div>
+    <h1 id="p-name">Clash of Clans</h1>
+    <div class="sub" id="p-sub">Loading the dataset…</div>
+  </div>
+</header>
+<div class="prov" id="prov"></div>
+<main id="main">
+  <div class="banner err" id="load-error" hidden>
+    The dataset could not be loaded from its source, so nothing is shown rather than something stale or invented.
+    <button type="button" id="retry">Retry</button>
+    <div class="note" id="load-error-detail"></div>
+  </div>
+  <div class="banner warn" id="stale" hidden></div>
+
+  <section class="card full" id="s-identity" hidden>
+    <h2>Player</h2>
+    <table id="identity"></table>
+    <h3>Profile labels</h3>
+    <div class="labels" id="labels"></div>
+  </section>
+
+  <section class="card stat"><div class="n" id="o-trophies">–</div><div class="l">Trophies (best <span id="o-best">–</span>)</div></section>
+  <section class="card stat"><div class="n" id="o-warstars">–</div><div class="l">War stars</div></section>
+  <section class="card stat"><div class="n" id="o-don">–</div><div class="l">Troops donated this season</div></section>
+  <section class="card stat"><div class="n" id="o-cap">–</div><div class="l">Clan Capital contributions</div></section>
+
+  <section class="card wide" id="s-league" hidden>
+    <h2>League</h2>
+    <table id="league"></table>
+  </section>
+  <section class="card wide" id="s-season" hidden>
+    <h2>Season record (API fields)</h2>
+    <table id="season"></table>
+    <p class="note">Attack and defense wins above are the API's current-season fields.
+    The lifetime totals — 2,976 multiplayer battles won and 1,771 defenses won — are in the
+    achievements record below (Conqueror, Unbreakable).</p>
+  </section>
+
+  <section class="card full" id="s-heroes" hidden>
+    <h2>Heroes — all five</h2>
+    <div class="hero-grid" id="heroes"></div>
+    <p class="note">Levels are shown against the game's global cap carried in the dataset.
+    The Minion Prince is rendered here in full — the third-party profile page this replaces never displays him.</p>
+  </section>
+
+  <section class="card wide" id="s-equip" hidden>
+    <h2>Hero equipment — full inventory</h2>
+    <table id="equip"></table>
+  </section>
+
+  <section class="card wide" id="s-pets" hidden>
+    <h2>Pets</h2>
+    <table id="pets"></table>
+    <p class="note">Mighty Yak and Unicorn are absent from the dataset — not unlocked, or not
+    returned by the API — so they are not shown as level 0. Absence is recorded as absence.</p>
+  </section>
+
+  <section class="card wide" id="s-troops" hidden>
+    <h2>Troops</h2>
+    <table id="troops"></table>
+  </section>
+
+  <section class="card wide" id="s-super" hidden>
+    <h2>Super Troops</h2>
+    <table id="super"></table>
+  </section>
+
+  <section class="card wide" id="s-spells" hidden>
+    <h2>Spells</h2>
+    <table id="spells"></table>
+  </section>
+
+  <section class="card wide" id="s-siege" hidden>
+    <h2>Siege Machines</h2>
+    <table id="siege"></table>
+    <p class="note">The Wall Wrecker is the only siege machine present in the dataset.</p>
+  </section>
+
+  <section class="card full" id="s-bb" hidden>
+    <h2>Builder Base</h2>
+    <table id="bb"></table>
+    <h3>Builder Base troops</h3>
+    <table id="bb-troops"></table>
+  </section>
+
+  <section class="card full">
+    <h2>Buildings, Defenses, Traps &amp; Walls</h2>
+    <p>Supercell's API does not publish building, defense, trap, or wall levels, and no
+    API-backed source holds them — so this page does not invent them. Of the village's
+    buildings, the dataset carries exactly one level: <strong>Clan Castle
+    <span id="cc-level">—</span></strong>, recorded in the Empire Builder achievement below.</p>
+    <p>Every other building, defense, trap, and wall level for this base is
+    <strong>not yet captured</strong>. Captured levels are kept in the Academy's Clash Base
+    Tracker; a level appears here only when a source that actually publishes it has been read.</p>
+  </section>
+
+  <section class="card full" id="s-ach" hidden>
+    <h2>Achievements — the full record</h2>
+    <p class="note">Every achievement in the dataset, with its text as recorded. Several count
+    <em>enemy</em> buildings destroyed in multiplayer battles (Mortar Mauler, Wall Buster,
+    X-Bow Exterminator, and the like) — career destruction counts from the achievements
+    record, <strong>not</strong> this player's building levels.</p>
+    <div id="ach"></div>
+  </section>
+
+  <section class="card full" id="s-house" hidden>
+    <h2>Player House</h2>
+    <table id="house"></table>
+    <p class="note">The dataset lists the house's elements by type and numeric id only; it carries no names for them.</p>
+  </section>
+</main>
+<footer>
+  <p>Source: the player's public Clash of Clans API record, mirrored by Pixel Crux in its
+  public Firebase database — <a id="src-link" href="https://pixel-crux-2959f.firebaseio.com/ccData/players/QUG80GPU/data.json">the dataset itself (JSON)</a>.
+  Values on this page are rendered exactly as fetched, in your browser, at view time; nothing is stored or altered.
+  Human-readable origin: <a href="https://pixelcrux.com/Clash_of_Clans/Profile/App?tag=QUG80GPU">Pixel Crux profile for #QUG80GPU</a>.</p>
+  <p id="foot-prov"></p>
+</footer>
+
+<script>
+"use strict";
+const DATA_URL = "https://pixel-crux-2959f.firebaseio.com/ccData/players/QUG80GPU/data.json";
+const PETS = ["L.A.S.S.I","Electro Owl","Mighty Yak","Unicorn","Frosty","Diggy","Phoenix","Spirit Fox","Angry Jelly","Sneezy"];
+const SIEGE = ["Wall Wrecker","Battle Blimp","Stone Slammer","Siege Barracks","Log Launcher","Flame Flinger","Battle Drill","Troop Launcher"];
+const $ = (id) => document.getElementById(id);
+function esc(s) { const d = document.createElement("div"); d.textContent = String(s == null ? "" : s); return d.innerHTML; }
+function fmt(n) { return typeof n === "number" ? n.toLocaleString("en-US") : esc(n); }
+function row(k, v) { return "<tr><td>" + esc(k) + "</td><td class='num'>" + v + "</td></tr>"; }
+function lvlRow(e) {
+  const pct = e.maxLevel ? Math.round(100 * e.level / e.maxLevel) : 0;
+  return "<tr><td>" + esc(e.name) + "<div class='bar'><i style='width:" + pct + "%'></i></div></td>" +
+         "<td class='num'>" + fmt(e.level) + " / " + fmt(e.maxLevel) + "</td></tr>";
+}
+function isSuper(name) { return name.indexOf("Super ") === 0 || name === "Sneaky Goblin" || name === "Rocket Balloon" || name === "Ice Hound"; }
+function stars(n) { let s = ""; for (let i = 0; i < 3; i++) s += i < n ? "★" : "☆"; return s; }
+
+async function load() {
+  $("load-error").hidden = true;
+  let d;
+  try {
+    const r = await fetch(DATA_URL, { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    d = await r.json();
+  } catch (e) {
+    $("load-error").hidden = false;
+    $("load-error-detail").textContent = "Source: " + DATA_URL + " — " + e.message;
+    return;
+  }
+  render(d);
+}
+
+function render(d) {
+  const when = new Date(d.lastGet);
+  const utc = when.toUTCString();
+  const det = when.toLocaleString("en-US", { timeZone: "America/Detroit", dateStyle: "medium", timeStyle: "short" });
+  $("prov").innerHTML = "Dataset fetched by Pixel Crux from the official Clash of Clans API at <strong>" +
+    esc(utc) + "</strong> (" + esc(det) + " Detroit). This page fetched it again just now, in your browser.";
+  $("foot-prov").textContent = "Provenance: dataset timestamp (lastGet) " + d.lastGet + " — " + utc + ".";
+  if (Date.now() - d.lastGet > 48 * 3600 * 1000) {
+    $("stale").hidden = false;
+    $("stale").textContent = "Dataset stale — last fetched " + utc + ". The values below are shown as recorded, and labelled stale.";
+  }
+
+  // Identity
+  $("p-name").textContent = d.name;
+  $("p-sub").textContent = d.tag + " · Town Hall " + d.townHallLevel + " (weapon level " + d.townHallWeaponLevel + ") · XP level " + d.expLevel;
+  if (d.clan && d.clan.badgeUrls && d.clan.badgeUrls.medium) {
+    const b = $("clan-badge"); b.src = d.clan.badgeUrls.medium; b.hidden = false;
+  }
+  let idt = "";
+  idt += row("Player", esc(d.name) + " · " + esc(d.tag));
+  idt += row("Town Hall", fmt(d.townHallLevel) + " (weapon level " + fmt(d.townHallWeaponLevel) + ")");
+  idt += row("Experience level", fmt(d.expLevel));
+  if (d.clan) idt += row("Clan", esc(d.clan.name) + " · " + esc(d.clan.tag) + " · clan level " + fmt(d.clan.clanLevel));
+  idt += row("Role", esc(d.role === "member" ? "Member" : d.role));
+  idt += row("War preference", d.warPreference === "in" ? "Opted in" : esc(d.warPreference));
+  $("identity").innerHTML = idt;
+  $("labels").innerHTML = (d.labels || []).map(l =>
+    "<figure><img src='" + esc(l.iconUrls.medium) + "' alt=''><figcaption>" + esc(l.name) + "</figcaption></figure>").join("");
+  $("s-identity").hidden = false;
+
+  // Overview stats
+  $("o-trophies").textContent = fmt(d.trophies);
+  $("o-best").textContent = fmt(d.bestTrophies);
+  $("o-warstars").textContent = fmt(d.warStars);
+  $("o-don").textContent = fmt(d.donations);
+  $("o-cap").textContent = fmt(d.clanCapitalContributions);
+
+  // League
+  let lg = "";
+  if (d.leagueTier) lg += row("League tier", esc(d.leagueTier.name));
+  lg += row("Current league group", esc(d.currentLeagueGroupTag) + " · season from " +
+    esc(new Date(d.currentLeagueSeasonId * 1000).toLocaleDateString("en-US", { timeZone: "UTC", dateStyle: "medium" })));
+  lg += row("Previous league group", esc(d.previousLeagueGroupTag) + " · season from " +
+    esc(new Date(d.previousLeagueSeasonId * 1000).toLocaleDateString("en-US", { timeZone: "UTC", dateStyle: "medium" })));
+  $("league").innerHTML = lg; $("s-league").hidden = false;
+
+  // Season record
+  $("season").innerHTML =
+    row("Attack wins (current season)", fmt(d.attackWins)) +
+    row("Defense wins (current season)", fmt(d.defenseWins)) +
+    row("Troops donated (season)", fmt(d.donations)) +
+    row("Troops received (season)", fmt(d.donationsReceived));
+  $("s-season").hidden = false;
+
+  // Heroes
+  const heroes = (d.heroes || []).filter(h => h.village === "home");
+  $("heroes").innerHTML = heroes.map(h => {
+    const eq = (h.equipment || []).map(e =>
+      "<div>" + esc(e.name) + " — " + fmt(e.level) + " / " + fmt(e.maxLevel) + "</div>").join("");
+    return "<div class='hero'><div class='hn'>" + esc(h.name) + "</div>" +
+      "<div class='hl'>" + fmt(h.level) + "</div>" +
+      "<div class='sub'>of " + fmt(h.maxLevel) + " (game cap)</div>" +
+      (eq ? "<div class='eq'>Equipped:<br>" + eq + "</div>" : "") + "</div>";
+  }).join("");
+  $("s-heroes").hidden = false;
+
+  // Equipment inventory
+  $("equip").innerHTML = (d.heroEquipment || []).filter(e => e.village === "home").map(lvlRow).join("");
+  $("s-equip").hidden = false;
+
+  // Troops split
+  const home = (d.troops || []).filter(t => t.village === "home");
+  const pets = home.filter(t => PETS.indexOf(t.name) >= 0);
+  const siege = home.filter(t => SIEGE.indexOf(t.name) >= 0);
+  const sup = home.filter(t => PETS.indexOf(t.name) < 0 && SIEGE.indexOf(t.name) < 0 && isSuper(t.name));
+  const plain = home.filter(t => PETS.indexOf(t.name) < 0 && SIEGE.indexOf(t.name) < 0 && !isSuper(t.name));
+  $("pets").innerHTML = pets.map(lvlRow).join(""); $("s-pets").hidden = false;
+  $("troops").innerHTML = plain.map(lvlRow).join(""); $("s-troops").hidden = false;
+  $("super").innerHTML = sup.map(lvlRow).join(""); $("s-super").hidden = false;
+  $("siege").innerHTML = siege.map(lvlRow).join(""); $("s-siege").hidden = false;
+
+  // Spells
+  $("spells").innerHTML = (d.spells || []).filter(s => s.village === "home").map(lvlRow).join("");
+  $("s-spells").hidden = false;
+
+  // Builder Base
+  const bbHero = (d.heroes || []).filter(h => h.village === "builderBase");
+  let bb = "";
+  bb += row("Builder Hall", fmt(d.builderHallLevel));
+  bb += row("Builder Base trophies", fmt(d.builderBaseTrophies) + " (best " + fmt(d.bestBuilderBaseTrophies) + ")");
+  if (d.builderBaseLeague) bb += row("Builder Base league", esc(d.builderBaseLeague.name));
+  bbHero.forEach(h => { bb += row(esc(h.name), fmt(h.level) + " / " + fmt(h.maxLevel)); });
+  $("bb").innerHTML = bb;
+  $("bb-troops").innerHTML = (d.troops || []).filter(t => t.village === "builderBase").map(lvlRow).join("");
+  $("s-bb").hidden = false;
+
+  // Clan Castle from the Empire Builder achievement
+  const eb = (d.achievements || []).find(a => a.name === "Empire Builder");
+  if (eb) {
+    const m = /Current Clan Castle level: (\d+)/.exec(eb.completionInfo || "");
+    if (m) $("cc-level").textContent = m[1];
+  }
+
+  // Achievements, grouped by village
+  const order = ["home", "builderBase", "clanCapital"];
+  const names = { home: "Home Village", builderBase: "Builder Base", clanCapital: "Clan Capital" };
+  let ah = "";
+  order.forEach(v => {
+    const list = (d.achievements || []).filter(a => a.village === v);
+    if (!list.length) return;
+    ah += "<h3>" + esc(names[v]) + " — " + list.length + "</h3><table>";
+    list.forEach(a => {
+      ah += "<tr><td><strong>" + esc(a.name) + "</strong><br><span class='note'>" + esc(a.info) +
+        (a.completionInfo ? "<br>" + esc(a.completionInfo) : "") + "</span></td>" +
+        "<td class='stars'>" + stars(a.stars) + "</td>" +
+        "<td class='num'>" + fmt(a.value) + " / " + fmt(a.target) + "</td></tr>";
+    });
+    ah += "</table>";
+  });
+  $("ach").innerHTML = ah; $("s-ach").hidden = false;
+
+  // Player House
+  if (d.playerHouse && d.playerHouse.elements) {
+    $("house").innerHTML = d.playerHouse.elements.map(e => row(esc(e.type), "id " + fmt(e.id))).join("");
+    $("s-house").hidden = false;
+  }
+}
+
+$("retry").addEventListener("click", load);
+load();
+</script>
+</body>
+</html>
