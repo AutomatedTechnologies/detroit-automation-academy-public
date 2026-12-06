@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-06T04:02:15.000Z",
+ "generated_at": "2026-12-06T04:05:06.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-06T03:59:08.788Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-06T04:01:56.790Z"
  },
  "count": 84,
  "by_agency": {
@@ -172,6 +172,16 @@
    "route_long_name": "Downriver",
    "trips_today": 18,
    "window_minutes": 603,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "250",
+   "route_short_name": "250",
+   "route_long_name": "Ford Rd",
+   "trips_today": 34,
+   "window_minutes": 999,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -652,7 +662,7 @@
    "route_long_name": "Ford Rd",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
