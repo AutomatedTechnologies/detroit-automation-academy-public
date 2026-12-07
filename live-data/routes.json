@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-07T10:56:16.000Z",
+ "generated_at": "2026-12-07T10:59:00.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-07T10:53:12.635Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-07T10:55:58.504Z"
  },
  "count": 84,
  "by_agency": {
@@ -37,16 +37,6 @@
   },
   {
    "agency": "ddot",
-   "route_id": "40",
-   "route_short_name": "40",
-   "route_long_name": "Russell",
-   "trips_today": 28,
-   "window_minutes": 300,
-   "window_source": "gtfs-schedule-inferred",
-   "attribution_basis": "complete"
-  },
-  {
-   "agency": "ddot",
    "route_id": "42",
    "route_short_name": "42",
    "route_long_name": "Mid-City Loop",
@@ -61,7 +51,7 @@
    "route_short_name": "47",
    "route_long_name": "Tireman",
    "trips_today": 35,
-   "window_minutes": 43,
+   "window_minutes": 45,
    "window_source": "gtfs-schedule",
    "attribution_basis": "complete"
   },
@@ -74,6 +64,16 @@
    "window_minutes": 300,
    "window_source": "gtfs-schedule-inferred",
    "attribution_basis": "complete"
+  },
+  {
+   "agency": "smart",
+   "route_id": "615",
+   "route_short_name": "615",
+   "route_long_name": "Jefferson",
+   "trips_today": 31,
+   "window_minutes": 30,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
   }
  ],
  "routes": [
@@ -273,7 +273,7 @@
    "route_long_name": "Russell",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "ddot",
@@ -705,7 +705,7 @@
    "route_long_name": "Jefferson",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
