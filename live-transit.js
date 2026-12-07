@@ -975,11 +975,7 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
   // project(), so it is registered to the street grid by construction.
   // No geolocation call, no external library (Weather Overlay v2 design).
   var wxGroup = null;      // THREE.Group: ground-plane NEXRAD drape
-  var wxDrapeMat = null;   // front drape material (the frame on the plane)
-  var wxBackMat = null;    // double-buffer material: incoming frame fades in under the front
-  var wxBackMesh = null;   // double-buffer mesh (visible only during a crossfade)
-  var wxFade = null;       // {tex, start, raf} while a crossfade runs, else null
-  var wxPendingDispose = []; // textures retired by the slide while still on the plane
+  var wxDrapeMat = null;   // drape material (texture applied on load)
   var wxFrameTime = null;  // TIME of the frame on the plane (WMS-advertised)
   var WX_EXTENT = { lonW: -83.55, lonE: -82.85, latS: 42.15, latN: 42.65 };
   var NOWCOAST_WMS = 'https://nowcoast.noaa.gov/geoserver/observations/weather_radar/wms';
@@ -1002,8 +998,6 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
   var WX_WINDOW_MS = 75 * 60 * 1000;   // last ~75 minutes of frames
   var WX_MAX_FRAMES = 18;              // design cap (texture-memory guard)
   var WX_CYCLE_MS = 700;               // per-frame dwell
-  var WX_FADE_MS = 280;                // drape frame crossfade (flicker remedy, 2026-12-06)
-  var WX_DRAPE_OPACITY = 0.8;          // drape opacity, front and back materials
   var WX_HOLD_MS = 1400;               // hold on the latest frame
   var WX_REFRESH_MS = 5 * 60 * 1000;   // slide + conditions refresh
   var WX_SLOW_FIRST_MS = 2000;         // first-frame load slower than this -> stride 2
@@ -1086,17 +1080,6 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
     });
   }
 
-  // Flicker remedy (2026-12-06): upload the texture to the GPU at load
-  // time, while it is still off-screen. A THREE.Texture is otherwise
-  // uploaded lazily on its first render bind, and that synchronous
-  // upload inside the render call was the per-step hitch the loop paid
-  // on every frame's first appearance (and again whenever texture
-  // memory pressure evicted one). Best-effort: any failure just falls
-  // back to the lazy upload.
-  function deeWxPrimeTexture(tex) {
-    try { if (tex && renderer && renderer.initTexture) renderer.initTexture(tex); } catch (e) {}
-  }
-
   // Preload the selected window (concurrency 4). Slow-load fallback:
   // if the first texture takes longer than WX_SLOW_FIRST_MS and we are
   // still at stride 1, switch to stride 2 and drop every second
@@ -1104,10 +1087,6 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
   // applied on measured load time). Textures for times that leave the
   // window are disposed by the slide, never here.
   function deeWxPreload(times, done) {
-    // Coalesce refresh ticks: a second preload while one is in flight
-    // adds nothing (the in-flight one already targets the newest
-    // window it was given) and must not stack texture loads.
-    if (wxPreloading) { done(); return; }
     var queue = times.filter(function (t) {
       return !wxFrames.some(function (f) { return f.time === t && !f.failed; });
     });
@@ -1136,7 +1115,7 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
             var rec = null;
             for (var i = 0; i < wxFrames.length; i++) if (wxFrames[i].time === t) rec = wxFrames[i];
             if (!rec) { rec = { time: t, tex: null, failed: false }; wxFrames.push(rec); }
-            if (tex) { rec.tex = tex; rec.failed = false; deeWxPrimeTexture(tex); } else { rec.failed = true; }
+            if (tex) { rec.tex = tex; rec.failed = false; } else { rec.failed = true; }
             wxFrames.sort(function (a, b) { return new Date(a.time) - new Date(b.time); });
             pump();
             if (idx >= queue.length && active === 0) { wxPreloading = false; done(); }
@@ -1171,76 +1150,12 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
     } catch (e) { wxCoverage = null; }
   }
 
-  // --- Frame display: double-buffered crossfade (flicker remedy,
-  // 2026-12-06). The old path hard-cut the front material's texture in
-  // place (map swap + needsUpdate on every 700 ms step), so each step
-  // paid a material re-init and, on a frame's first appearance, a
-  // synchronous GPU upload inside the render call. Now the incoming
-  // frame — already GPU-primed at load time — renders on the back
-  // plane and fades in over WX_FADE_MS while the front fades out; the
-  // front material's texture is replaced only at fade end, when that
-  // same texture is already on screen. The plane is never blank, the
-  // front texture is never released before its replacement is fully
-  // displayed, and no swap touches needsUpdate.
-  function deeWxIsDisplayed(tex) {
-    if (!tex) return false;
-    if (wxDrapeMat && wxDrapeMat.map === tex) return true;
-    if (wxFade && wxFade.tex === tex) return true;
-    return false;
-  }
-  function deeWxFlushPendingDispose() {
-    if (!wxPendingDispose.length) return;
-    wxPendingDispose = wxPendingDispose.filter(function (tex) {
-      if (deeWxIsDisplayed(tex)) return true;  // still on the plane; keep waiting
-      tex.dispose();
-      return false;
-    });
-  }
-  function deeWxShowFrame(tex) {
-    if (!wxDrapeMat || !tex) return;
-    if (wxFade) deeWxFinishFade();  // snap any in-flight fade to its end state first
-    if (wxDrapeMat.map === tex) return;
-    // First frame, reduced motion, or no back buffer: instant swap.
-    // The first frame also seeds the back material's map so its shader
-    // program is the front's already-compiled one from the start.
-    if (!wxDrapeMat.map || reducedMotion || !wxBackMat) {
-      wxDrapeMat.map = tex;
-      wxDrapeMat.opacity = WX_DRAPE_OPACITY;
-      if (wxBackMat && !wxBackMat.map) wxBackMat.map = tex;
-      return;
-    }
-    wxBackMat.map = tex;
-    wxBackMat.opacity = 0;
-    wxBackMesh.visible = true;
-    wxDrapeMat.opacity = WX_DRAPE_OPACITY;
-    wxFade = { tex: tex, start: performance.now(), raf: 0 };
-    wxFade.raf = requestAnimationFrame(deeWxFadeTick);
-  }
-  function deeWxFadeTick(now) {
-    if (!wxFade) return;
-    var k = (now - wxFade.start) / WX_FADE_MS;
-    if (k >= 1) { deeWxFinishFade(); return; }
-    var e = k * k * (3 - 2 * k);  // smoothstep: no velocity jump at either end
-    if (wxBackMat) wxBackMat.opacity = WX_DRAPE_OPACITY * e;
-    if (wxDrapeMat) wxDrapeMat.opacity = WX_DRAPE_OPACITY * (1 - e);
-    wxFade.raf = requestAnimationFrame(deeWxFadeTick);
-  }
-  function deeWxFinishFade() {
-    if (!wxFade) return;
-    if (wxFade.raf) cancelAnimationFrame(wxFade.raf);
-    wxDrapeMat.map = wxFade.tex;
-    wxDrapeMat.opacity = WX_DRAPE_OPACITY;
-    if (wxBackMesh) wxBackMesh.visible = false;
-    wxFade = null;
-    deeWxFlushPendingDispose();
-  }
-
   function deeWxApplyFrame(i) {
     var ready = wxFrames.filter(function (f) { return f.tex; });
     if (!ready.length || !wxDrapeMat) return;
     wxAnimIdx = ((i % ready.length) + ready.length) % ready.length;
     var f = ready[wxAnimIdx];
-    deeWxShowFrame(f.tex);
+    if (wxDrapeMat.map !== f.tex) { wxDrapeMat.map = f.tex; wxDrapeMat.needsUpdate = true; }
     wxFrameTime = f.time;
     // Sample coverage once per latest frame (not on every cycle step).
     if (wxAnimIdx === ready.length - 1 && wxSampledTime !== f.time) {
@@ -1290,7 +1205,7 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
         // time is then honestly unknown (null), never invented.
         if (!wxFrames.length) {
           deeWxLoadTexture(null).then(function (tex) {
-            if (tex) { deeWxPrimeTexture(tex); wxFrames = [{ time: null, tex: tex, failed: false }]; wxFrameTime = null; if (wxOn) deeWxStartAnim(); }
+            if (tex) { wxFrames = [{ time: null, tex: tex, failed: false }]; wxFrameTime = null; if (wxOn) deeWxStartAnim(); }
           });
         }
       });
@@ -1309,13 +1224,6 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
         sel.forEach(function (t) { keep[t] = true; });
         wxFrames = wxFrames.filter(function (f) {
           if (f.time === null || keep[f.time]) return true;
-          // Never dispose the texture that is on the plane (front, or
-          // the crossfade's incoming frame): the old path disposed it
-          // here, synchronously, and only repaired the plane after the
-          // preload finished — the drape sat on a disposed texture in
-          // between. Retire it to the pending list instead; it is
-          // disposed once a surviving frame is displayed.
-          if (f.tex && deeWxIsDisplayed(f.tex)) { wxPendingDispose.push(f.tex); return false; }
           if (f.tex) f.tex.dispose();
           return false;
         });
@@ -1327,7 +1235,6 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
               !ready.some(function (f) { return f.tex === wxDrapeMat.map; })) {
             deeWxApplyFrame(ready.length - 1);
           }
-          deeWxFlushPendingDispose();
         });
       })
       .catch(function () { /* keep the current window; next slide retries */ });
@@ -1425,7 +1332,7 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
     var se = project(WX_EXTENT.latS, WX_EXTENT.lonE);
     var w = se[0] - nw[0], h = se[1] - nw[1];
     wxDrapeMat = new THREE.MeshBasicMaterial({
-      transparent: true, opacity: WX_DRAPE_OPACITY, depthWrite: false,
+      transparent: true, opacity: 0.8, depthWrite: false,
       polygonOffset: true, polygonOffsetFactor: -1
     });
     var drape = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wxDrapeMat);
@@ -1433,25 +1340,9 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
     // y=4: just above the ground plane (0), below street tiers (14-16),
     // route decks (~66) and vehicles. renderOrder under vehicles/labels.
     drape.position.set(nw[0] + w / 2, 4, nw[1] + h / 2);
-    drape.renderOrder = 2;
+    drape.renderOrder = 1;
     drape.frustumCulled = false;
     wxGroup.add(drape);
-    // Double buffer (flicker remedy, 2026-12-06): an identical plane
-    // directly under the front one carries the incoming frame during a
-    // crossfade (deeWxShowFrame). Hidden except mid-fade; both
-    // materials are depthWrite-off, so draw order is renderOrder alone
-    // (back 1, front 2, outline 3) and the pair cannot z-fight.
-    wxBackMat = new THREE.MeshBasicMaterial({
-      transparent: true, opacity: 0, depthWrite: false,
-      polygonOffset: true, polygonOffsetFactor: -1
-    });
-    wxBackMesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wxBackMat);
-    wxBackMesh.rotation.x = -Math.PI / 2;
-    wxBackMesh.position.copy(drape.position);
-    wxBackMesh.renderOrder = 1;
-    wxBackMesh.frustumCulled = false;
-    wxBackMesh.visible = false;
-    wxGroup.add(wxBackMesh);
     // Registration outline (visual-acceptance remedy, 2026-12-02): a
     // reflectivity-only drape is invisible in clear weather (the frame
     // is transparent where there is no echo), so registration to the
@@ -1465,7 +1356,7 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
     ]), 3));
     var wxOutline = new THREE.LineLoop(outlineGeom,
       new THREE.LineBasicMaterial({ color: 0xE780A5, opacity: 1 }));
-    wxOutline.renderOrder = 3;
+    wxOutline.renderOrder = 2;
     wxOutline.frustumCulled = false;
     wxGroup.add(wxOutline);
     wxGroup.visible = false;
