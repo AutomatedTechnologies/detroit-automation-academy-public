@@ -251,6 +251,13 @@ jobs:
 
       - name: Boot smoke check
         id: smoke
+        # Step-level hard cap (gap fix, 2026-12-07): the job-level 30-min
+        # backstop did not stop this step holding the `pages` group on
+        # 2026-12-06 and 2026-12-07 (both ended by API cancellation).
+        # The step's fresh `npm install puppeteer` is the stall-prone
+        # part; 10 minutes is generous for a boot check. The standalone
+        # boot-smoke.yml remains the unqueued production check.
+        timeout-minutes: 10
         if: needs.verify.outputs.code_changed == 'true' || (github.event_name == 'workflow_dispatch' && inputs.feed_only != true)
         run: |
           set -eo pipefail
