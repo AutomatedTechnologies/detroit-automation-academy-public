@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-07T01:37:31.000Z",
+ "generated_at": "2026-12-07T01:40:15.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-07T01:34:25.183Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-07T01:37:14.254Z"
  },
  "count": 84,
  "by_agency": {
@@ -82,6 +82,16 @@
    "route_long_name": "Kercheval-Harper",
    "trips_today": 22,
    "window_minutes": 694,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "790",
+   "route_short_name": "790",
+   "route_long_name": "Pontiac Crosstown",
+   "trips_today": 25,
+   "window_minutes": 783,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   }
@@ -796,7 +806,7 @@
    "route_long_name": "Pontiac Crosstown",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
