@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-07T04:27:37.000Z",
+ "generated_at": "2026-12-07T04:30:30.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-07T04:24:21.438Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-07T04:27:21.160Z"
  },
  "count": 84,
  "by_agency": {
@@ -102,6 +102,16 @@
    "route_long_name": "Mack",
    "trips_today": 32,
    "window_minutes": 942,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "ddot",
+   "route_id": "32",
+   "route_short_name": "32",
+   "route_long_name": "McNichols",
+   "trips_today": 40,
+   "window_minutes": 1069,
    "window_source": "gtfs-schedule",
    "attribution_basis": "complete"
   },
@@ -232,6 +242,16 @@
    "route_long_name": "Michigan Local",
    "trips_today": 18,
    "window_minutes": 1051,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "261",
+   "route_short_name": "261",
+   "route_long_name": "FAST Michigan",
+   "trips_today": 37,
+   "window_minutes": 1048,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -547,7 +567,7 @@
    "route_long_name": "McNichols",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -790,7 +810,7 @@
    "route_long_name": "FAST Michigan",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
