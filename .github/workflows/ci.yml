@@ -22,6 +22,7 @@ permissions:
 jobs:
   python-lint-and-format:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     name: Python Lint & Format
 
     steps:
@@ -54,6 +55,7 @@ jobs:
 
   documentation:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     name: Documentation Validation
 
     steps:
@@ -72,6 +74,7 @@ jobs:
 
   stamp-discipline:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     name: Stamp Discipline (warn-first)
 
     steps:

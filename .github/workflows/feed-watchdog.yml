@@ -1,0 +1,53 @@
+name: Feed watchdog (served-age backstop)
+
+# Gap fix, 2026-12-07: a second, GitHub-native backstop for the live
+# transit feed, independent of both the feed-collect self-dispatch
+# chain and the VM freshness guard. The chain died silently on
+# 2026-12-07 when a phantom "queued" run blocked every successor
+# dispatch; the VM guard caught it, but only hourly and only while
+# the VM is alive. This workflow runs on the repo's own GITHUB_TOKEN
+# quota: every 30 minutes it reads the SERVED vehicles payload and
+# dispatches feed-collect if the data is older than 25 minutes and
+# no feed-collect run is already active. Backstop only — the chain
+# remains the cadence owner.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check served feed age and dispatch if stale
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eo pipefail
+          age=$(curl -sL https://www.detroitautomationacademy.com/live-data/vehicles.json | python3 -c "
+          import json,sys,datetime
+          d=json.load(sys.stdin)
+          ts=datetime.datetime.fromisoformat(d['generated_at'].replace('Z','+00:00'))
+          print(int((datetime.datetime.now(datetime.timezone.utc)-ts).total_seconds()))
+          ")
+          echo "served vehicles age: ${age}s"
+          if [ "$age" -le 1500 ]; then
+            echo "fresh (<= 25 min); nothing to do"
+            exit 0
+          fi
+          active=$(gh run list --repo "${{ github.repository }}" \
+            --workflow feed-collect.yml --limit 10 \
+            --json status \
+            --jq "[.[] | select(.status == \"in_progress\" or .status == \"pending\" or .status == \"waiting\")] | length")
+          if [ "${active:-0}" != "0" ]; then
+            echo "feed-collect already active ($active); not dispatching"
+            exit 0
+          fi
+          echo "stale and idle; dispatching feed-collect"
+          gh workflow run feed-collect.yml --repo "${{ github.repository }}" --ref main

@@ -55,6 +55,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Job-level cap (gap fix, 2026-12-07): the fallback writer had
+    # no timeout; a hung build could sit for the 6-hour default.
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

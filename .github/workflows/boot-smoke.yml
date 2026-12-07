@@ -8,11 +8,13 @@
 # without starting). Boot verification of the PRODUCTION pages
 # needs no deploy slot, so it also lives here: dispatch-only,
 # no concurrency group, starts immediately. A scheduled variant
-# is a candidate (adoption record) — not enabled by this file.
+# enabled 2026-12-07 (gap batch): hourly schedule below.
 name: Live Transit boot smoke
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
 
 permissions:
   contents: read

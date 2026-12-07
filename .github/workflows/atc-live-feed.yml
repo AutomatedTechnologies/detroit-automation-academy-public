@@ -64,5 +64,18 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # Successor guard (gap fix, 2026-12-07): same discipline as
+          # feed-collect — never dispatch while another run is active
+          # or freshly queued, and ignore "queued" runs older than
+          # 15 minutes (the phantom state that killed the transit
+          # chain on 2026-12-07; see feed-collect.yml commit a40949da).
+          others=$(gh run list --repo "${{ github.repository }}" \
+            --workflow atc-live-feed.yml --limit 15 \
+            --json databaseId,status,createdAt \
+            --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status == \"in_progress\" or .status == \"pending\" or .status == \"waiting\" or (.status == \"queued\" and ((.createdAt | fromdateiso8601) > (now - 900))))] | length")
+          if [ "${others:-0}" != "0" ]; then
+            echo "chain: $others other run(s) active or queued; not dispatching"
+            exit 0
+          fi
           sleep 150
           gh workflow run atc-live-feed.yml --ref main
