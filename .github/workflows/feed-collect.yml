@@ -57,6 +57,11 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
+    # Job-level cap (gap fix, 2026-12-07): collect had no timeout,
+    # so a hung keyed fetch could hold the feed-collect concurrency
+    # group for the 6-hour Actions default. publish/chain already
+    # carry 10 minutes; collect now matches them.
+    timeout-minutes: 10
     steps:
       - name: Checkout main (builder script)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -253,10 +258,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CHAIN_DELAY_SEC: ${{ vars.FEED_CHAIN_DELAY_SEC }}
         run: |
+          # Phantom guard (gap fix, 2026-12-07): a run stuck in
+          # "queued" for over 15 minutes is not a successor — run
+          # 47899753440 (2026-12-07) never entered the queue, both
+          # cancel endpoints refuse it (409), and every chain job
+          # deferred to it for hours, killing the cadence. Queued
+          # runs older than 15 min are ignored; a real queued run
+          # in this pipeline resolves in minutes.
           others=$(gh run list --repo "${{ github.repository }}" \
             --workflow feed-collect.yml --limit 15 \
-            --json databaseId,status \
-            --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status == \"queued\" or .status == \"pending\" or .status == \"waiting\" or .status == \"in_progress\")] | length")
+            --json databaseId,status,createdAt \
+            --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status == \"in_progress\" or .status == \"pending\" or .status == \"waiting\" or (.status == \"queued\" and ((.createdAt | fromdateiso8601) > (now - 900))))] | length")
           if [ "${others:-0}" != "0" ]; then
             echo "chain: $others other run(s) active or queued; the queued run chains onward itself"
             exit 0
