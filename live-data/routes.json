@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-07T12:24:09.000Z",
+ "generated_at": "2026-12-07T12:26:57.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-07T12:20:51.608Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-07T12:23:51.057Z"
  },
  "count": 84,
  "by_agency": {
@@ -16,22 +16,22 @@
  },
  "routes_dark": [
   {
+   "agency": "ddot",
+   "route_id": "68",
+   "route_short_name": "68",
+   "route_long_name": "Chalmers",
+   "trips_today": 34,
+   "window_minutes": 78,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
    "agency": "smart",
    "route_id": "255",
    "route_short_name": "255",
    "route_long_name": "Ford Rd Express",
    "trips_today": 4,
-   "window_minutes": 84,
-   "window_source": "gtfs-schedule",
-   "attribution_basis": "vp-attributed"
-  },
-  {
-   "agency": "smart",
-   "route_id": "415",
-   "route_short_name": "415",
-   "route_long_name": "Greenfield",
-   "trips_today": 29,
-   "window_minutes": 65,
+   "window_minutes": 87,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -41,7 +41,7 @@
    "route_short_name": "830",
    "route_long_name": "Downriver P&R",
    "trips_today": 6,
-   "window_minutes": 86,
+   "window_minutes": 89,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   }
@@ -351,7 +351,7 @@
    "route_long_name": "Chalmers",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -513,7 +513,7 @@
    "route_long_name": "Greenfield",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "smart",
