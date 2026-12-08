@@ -1,8 +1,8 @@
 # deploy-manifest.txt — GENERATED render of the Singular Reference (DAADV5 V5-T5c; absorbs V4-T8 R6).
 # Source: AutomatedTechnologies/academy-registry registry.db (page_checks census) + site tree snapshot (tools/site_tree_snapshot.json),
 # via tools/generate_deploy_manifest.py. Do not hand-edit; regenerate.
-# Registry state: schema v11 · census pages 370 · page-bearing directories 29 (computed from page_checks).
-# Site state: AutomatedTechnologies/detroit-automation-academy-public @ 6980b68177ef7e976a0ae19a569e1356d18d48bf · tree entries 1326 · tree directories 44 = deploy 37 + excluded 7.
+# Registry state: schema v11 · census pages 371 · page-bearing directories 30 (computed from page_checks).
+# Site state: AutomatedTechnologies/detroit-automation-academy-public @ 4c18c9d2e2531d8ffe9e87bd6a12c9a770d17d12 · tree entries 1346 · tree directories 45 = deploy 38 + excluded 7.
 # Rule: root *.html/*.css/*.js by glob; root .json by the reviewed allowlist (security class, R2 2026-10-23); named root files;
 # directories = page-bearing (computed) + named non-page classes (metadata / shared assets / feed data / generated endpoints).
 # A tree directory in neither the deploy set nor the exclude set fails generation and fails the deploy check — no silent drift.
@@ -44,6 +44,7 @@ dir branding
 dir cities
 dir clash
 dir curriculum
+dir domain
 dir engineering
 dir feed
 dir find

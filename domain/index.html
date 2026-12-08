@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAA · Detroit Automation Academy</title>
+<meta name="description" content="Detroit Automation Academy — the front door. The Signal, live transit, weather, programs, and the Academy's published work, one tap each.">
+<meta property="og:title" content="DAA · Detroit Automation Academy">
+<meta property="og:description" content="The Signal, live transit, weather, programs — the Academy's public surfaces, one tap each.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.detroitautomationacademy.com/domain/">
+<style>
+  :root{
+    --ink:#14202B; --ink-soft:#1a1a1a; --panel:#f6f4ef; --paper:#f2efe9;
+    --line:#c9c9c9; --karman:#21569E; --accent:#0b5394;
+    --sky:#64C5FC; --sky-soft:#B7E3FB; --sunrise:#E780A5; --warm:#FEE2CE;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--panel);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:560px;margin:0 auto;padding:2.2rem 1.1rem 2.6rem}
+  header{text-align:center;margin-bottom:1.6rem}
+  .mark{width:76px;height:76px;margin:0 auto .8rem;display:block}
+  h1{font-size:1.42rem;line-height:1.2;margin:.2rem 0 .35rem;font-weight:800;letter-spacing:.01em}
+  .sub{margin:0;color:#3c4754;font-size:.98rem;line-height:1.5}
+  .altitude{height:8px;border-radius:99px;margin:1.3rem 0 1.5rem;
+    background:linear-gradient(90deg,var(--sky) 0%,var(--sky-soft) 30%,var(--warm) 62%,var(--sunrise) 100%)}
+  nav{display:flex;flex-direction:column;gap:.7rem}
+  a.link{display:flex;align-items:center;gap:.85rem;text-decoration:none;color:var(--ink);
+    background:#ffffff;border:1.5px solid var(--ink);border-radius:14px;
+    padding:.95rem 1.05rem;box-shadow:0 1px 0 var(--ink)}
+  a.link:active{transform:translateY(1px);box-shadow:none}
+  a.link .t{font-weight:700;font-size:1.02rem;display:block}
+  a.link .d{font-size:.86rem;color:#46525f;display:block;margin-top:.12rem;line-height:1.4}
+  a.link .arrow{margin-left:auto;font-weight:800;color:var(--karman);font-size:1.15rem;flex:none}
+  a.link.primary{background:var(--karman);border-color:var(--karman);color:#ffffff;box-shadow:0 1px 0 var(--ink)}
+  a.link.primary .d{color:#d7e5f7}
+  a.link.primary .arrow{color:#ffffff}
+  a.link.dee .arrow{color:var(--sunrise)}
+  .kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);margin:1.5rem 0 .55rem}
+  footer{margin-top:2rem;text-align:center;color:#5a6672;font-size:.82rem;line-height:1.6}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="mark" viewBox="0 0 100 100" role="img" aria-label="Detroit Automation Academy mark"><rect width="100" height="100" rx="21" fill="#141414"/><path d="M35 25v50M35 25h15a25 25 0 0 1 0 50H35" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="square"/><circle cx="35" cy="25" r="4.5" fill="#fff"/><circle cx="35" cy="75" r="4.5" fill="#fff"/></svg>
+    <h1>Detroit Automation Academy</h1>
+    <p class="sub">Automation, transit data, and technical education — built in Detroit, published in the open. Every public surface, one tap each.</p>
+    <div class="altitude" aria-hidden="true"></div>
+  </header>
+
+  <nav aria-label="Academy surfaces">
+    <a class="link primary" href="/signal/edition-12/">
+      <span><span class="t">The Signal — Edition 12</span>
+      <span class="d">“Bitcoin Is Not in a Correction.” The latest edition, published December 8, 2026.</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="link" href="/signal/">
+      <span><span class="t">The Signal — all editions</span>
+      <span class="d">The Academy's publication: twelve editions, specials, and series, with the receipts attached.</span></span>
+      <span class="arrow">→</span>
+    </a>
+
+    <p class="kicker">Live Detroit</p>
+    <a class="link dee" href="/live-transit.html">
+      <span><span class="t">Live Transit — the map</span>
+      <span class="d">Dee: every Detroit bus, live, over weather radar. The Academy's own feed, verified against the street.</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="link" href="/weather/">
+      <span><span class="t">Detroit Weather</span>
+      <span class="d">The daily brief — forecast, measured against what the instruments recorded.</span></span>
+      <span class="arrow">→</span>
+    </a>
+
+    <p class="kicker">The Academy</p>
+    <a class="link" href="/programs.html">
+      <span><span class="t">Programs</span>
+      <span class="d">Robotics, drones, automation &amp; IoT, and Apple Code + Create.</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="link" href="/clash/">
+      <span><span class="t">Clash of Clans — tdeal08</span>
+      <span class="d">The complete Town Hall 14 dataset, rendered whole — the front end the data deserved.</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="link" href="/inquire.html">
+      <span><span class="t">Contact</span>
+      <span class="d">Reach the Academy.</span></span>
+      <span class="arrow">→</span>
+    </a>
+  </nav>
+
+  <footer>
+    <p>© 2026 AutomatedTechnologies d/b/a Detroit Automation Academy<br>
+    <a href="/">detroitautomationacademy.com</a></p>
+  </footer>
+</div>
+</body>
+</html>
