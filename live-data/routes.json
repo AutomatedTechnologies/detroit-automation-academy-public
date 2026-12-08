@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-08T06:32:00.000Z",
+ "generated_at": "2026-12-08T06:34:46.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-08T06:28:54.306Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-08T06:31:41.637Z"
  },
  "count": 84,
  "by_agency": {
@@ -51,6 +51,16 @@
    "route_short_name": "11",
    "route_long_name": "Clairmount",
    "trips_today": 32,
+   "window_minutes": 300,
+   "window_source": "gtfs-schedule-inferred",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "ddot",
+   "route_id": "12",
+   "route_short_name": "12",
+   "route_long_name": "Conant",
+   "trips_today": 35,
    "window_minutes": 300,
    "window_source": "gtfs-schedule-inferred",
    "attribution_basis": "complete"
@@ -301,7 +311,7 @@
    "route_long_name": "Conant",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
