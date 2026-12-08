@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-08T21:58:26.000Z",
+ "generated_at": "2026-12-08T22:01:17.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-08T21:55:09.923Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-08T21:58:07.482Z"
  },
  "count": 84,
  "by_agency": {
@@ -21,7 +21,27 @@
    "route_short_name": "140",
    "route_long_name": "Southshore",
    "trips_today": 32,
-   "window_minutes": 658,
+   "window_minutes": 661,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "255",
+   "route_short_name": "255",
+   "route_long_name": "Ford Rd Express",
+   "trips_today": 4,
+   "window_minutes": 662,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "420",
+   "route_short_name": "420",
+   "route_long_name": "Southfield",
+   "trips_today": 28,
+   "window_minutes": 667,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   }
@@ -421,7 +441,7 @@
    "route_long_name": "Ford Rd Express",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
@@ -502,7 +522,7 @@
    "route_long_name": "Southfield",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
