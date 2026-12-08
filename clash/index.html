@@ -4,13 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clash of Clans — tdeal08 · Detroit Automation Academy</title>
-<meta name="description" content="The complete Clash of Clans record of tdeal08 (#QUG80GPU), Town Hall 14, Athena Legends — every hero, troop, spell, piece of equipment and achievement in the dataset, rendered in full.">
+<meta name="description" content="The complete Clash of Clans record of tdeal08 (#QUG80GPU), Town Hall 14, Athena Legends — rendered from the Academy's captured dataset of December 6, 2026: every hero, troop, spell, piece of equipment, building and achievement in the record.">
 <style>
-  :root { --ink:#1a2233; --mut:#5b6577; --line:#d9dee7; --accent:#1f3864; --bg:#f7f8fa; --card:#fff; --warn:#8a5a00; --warnbg:#fff6e0; --err:#8c1d1d; --errbg:#fdeeee; }
+  :root { --ink:#1a2233; --mut:#5b6577; --line:#d9dee7; --accent:#1f3864; --bg:#f7f8fa; --card:#fff; --warn:#8a5a00; --warnbg:#fff6e0; }
   * { box-sizing: border-box; }
   body { margin:0; font: 15px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
-  header { padding:20px 24px 8px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; max-width:1100px; }
-  header img.badge { width:54px; height:54px; }
+  header { padding:20px 24px 8px; max-width:1100px; }
   h1 { font-size:22px; margin:0; }
   .sub { color:var(--mut); font-size:13px; }
   .prov { padding:0 24px; max-width:1100px; color:var(--mut); font-size:13px; }
@@ -20,16 +19,13 @@
   .stat { grid-column: span 3; }
   .stat .n { font-size:30px; font-weight:700; color:var(--accent); }
   .stat .l { color:var(--mut); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
-  .wide { grid-column: span 6; } .full { grid-column: span 12; }
-  .third { grid-column: span 4; }
+  .wide { grid-column: span 6; } .full { grid-column: span 12; } .third { grid-column: span 4; }
   h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); margin:0 0 10px; }
   h3 { font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--mut); margin:16px 0 6px; }
   h3:first-of-type { margin-top:0; }
   table { width:100%; border-collapse:collapse; font-size:14px; }
   td, th { padding:5px 4px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
   td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; white-space:nowrap; }
-  .bar { height:6px; background:var(--line); border-radius:3px; margin-top:4px; }
-  .bar i { display:block; height:6px; background:var(--accent); border-radius:3px; }
   .note { color:var(--mut); font-size:13px; }
   .hero-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px; }
   .hero { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
@@ -39,11 +35,6 @@
   .stars { color:var(--accent); letter-spacing:2px; white-space:nowrap; }
   .banner { grid-column: span 12; border-radius:10px; padding:12px 16px; font-size:14px; }
   .banner.warn { background:var(--warnbg); border:1px solid var(--warn); color:var(--warn); }
-  .banner.err { background:var(--errbg); border:1px solid var(--err); color:var(--err); }
-  .banner button { margin-left:10px; }
-  .labels { display:flex; gap:14px; flex-wrap:wrap; }
-  .labels figure { margin:0; text-align:center; font-size:12px; color:var(--mut); }
-  .labels img { width:44px; height:44px; }
   footer { padding: 0 24px 28px; color:var(--mut); font-size:13px; max-width:1100px; }
   footer a { color:var(--accent); }
   @media (max-width: 800px) { .stat { grid-column: span 6; } .wide, .third { grid-column: span 12; } }
@@ -51,288 +42,105 @@
 </head>
 <body>
 <header>
-  <img class="badge" id="clan-badge" alt="Clan badge" hidden>
-  <div>
-    <h1 id="p-name">Clash of Clans</h1>
-    <div class="sub" id="p-sub">Loading the dataset…</div>
-  </div>
+  <h1>Clash of Clans — tdeal08</h1>
+  <div class="sub">Town Hall 14 · Athena Legends · the record as captured December 6, 2026</div>
 </header>
-<div class="prov" id="prov"></div>
-<main id="main">
-  <div class="banner err" id="load-error" hidden>
-    The dataset could not be loaded from its source, so nothing is shown rather than something stale or invented.
-    <button type="button" id="retry">Retry</button>
-    <div class="note" id="load-error-detail"></div>
-  </div>
-  <div class="banner warn" id="stale" hidden></div>
+<div class="prov">Rendered from the Academy's own captured record — the dataset snapshot and building levels held in the Academy's Clash Base Tracker. Nothing on this page is fetched live; the provenance is at the foot of the page.</div>
+<main>
+  <div class="banner warn"><strong>Captured record, not a live feed.</strong> Until December 8, 2026 this page fetched the player's dataset live from Pixel Crux's public Firebase mirror. That mirror now returns <em>null</em> for this player — the record is gone at the source — so the page renders the Academy's captured copy of the same dataset (December 6, 2026) instead of hanging on a loading message. Figures below are the captured values, dated; nothing is refreshed and nothing is invented.</div>
 
-  <section class="card full" id="s-identity" hidden>
+  <section class="card full">
     <h2>Player</h2>
-    <table id="identity"></table>
-    <h3>Profile labels</h3>
-    <div class="labels" id="labels"></div>
+    <table>
+      <tr><td>Name</td><td><strong>tdeal08</strong> · #QUG80GPU</td></tr>
+      <tr><td>Town Hall</td><td>14 (weapon level 1)</td></tr>
+      <tr><td>Experience level</td><td>148</td></tr>
+      <tr><td>Clan</td><td>Athena Legends · #2YYY9RU98 · clan level 12 · role: Member</td></tr>
+      <tr><td>War preference</td><td>In</td></tr>
+      <tr><td>Profile labels</td><td>Clan Wars · Base Designing · Teacher</td></tr>
+    </table>
   </section>
 
-  <section class="card stat"><div class="n" id="o-trophies">–</div><div class="l">Trophies (best <span id="o-best">–</span>)</div></section>
-  <section class="card stat"><div class="n" id="o-warstars">–</div><div class="l">War stars</div></section>
-  <section class="card stat"><div class="n" id="o-don">–</div><div class="l">Troops donated this season</div></section>
-  <section class="card stat"><div class="n" id="o-cap">–</div><div class="l">Clan Capital contributions</div></section>
+  <section class="card stat"><div class="n">52</div><div class="l">Trophies (best 3,240)</div></section>
+  <section class="card stat"><div class="n">232</div><div class="l">War stars</div></section>
+  <section class="card stat"><div class="n">102</div><div class="l">Troops donated this season</div></section>
+  <section class="card stat"><div class="n">71,700</div><div class="l">Clan Capital contributions</div></section>
 
-  <section class="card wide" id="s-league" hidden>
-    <h2>League</h2>
-    <table id="league"></table>
+  <section class="card wide">
+    <h2>League &amp; season</h2>
+    <table>
+      <tr><td>League</td><td>Valkyrie League 14</td></tr>
+      <tr><td>Trophies</td><td>52 · best 3,240</td></tr>
+      <tr><td>Donations / received</td><td>102 / 0 (dataset season fields)</td></tr>
+    </table>
+    <p class="note">The dataset's current-season attack/defense win fields carried 0 and are not shown as records. The lifetime totals — 2,976 multiplayer battles won and 1,771 defenses won — are in the achievements record below (Conqueror, Unbreakable).</p>
   </section>
-  <section class="card wide" id="s-season" hidden>
-    <h2>Season record (API fields)</h2>
-    <table id="season"></table>
-    <p class="note">Attack and defense wins above are the API's current-season fields.
-    The lifetime totals — 2,976 multiplayer battles won and 1,771 defenses won — are in the
-    achievements record below (Conqueror, Unbreakable).</p>
-  </section>
-
-  <section class="card full" id="s-heroes" hidden>
-    <h2>Heroes — all five</h2>
-    <div class="hero-grid" id="heroes"></div>
-    <p class="note">Levels are shown against the game's global cap carried in the dataset.
-    The Minion Prince is rendered here in full — the third-party profile page this replaces never displays him.</p>
-  </section>
-
-  <section class="card wide" id="s-equip" hidden>
-    <h2>Hero equipment — full inventory</h2>
-    <table id="equip"></table>
-  </section>
-
-  <section class="card wide" id="s-pets" hidden>
-    <h2>Pets</h2>
-    <table id="pets"></table>
-    <p class="note">Mighty Yak and Unicorn are absent from the dataset — not unlocked, or not
-    returned by the API — so they are not shown as level 0. Absence is recorded as absence.</p>
-  </section>
-
-  <section class="card wide" id="s-troops" hidden>
-    <h2>Troops</h2>
-    <table id="troops"></table>
-  </section>
-
-  <section class="card wide" id="s-super" hidden>
-    <h2>Super Troops</h2>
-    <table id="super"></table>
-  </section>
-
-  <section class="card wide" id="s-spells" hidden>
-    <h2>Spells</h2>
-    <table id="spells"></table>
-  </section>
-
-  <section class="card wide" id="s-siege" hidden>
-    <h2>Siege Machines</h2>
-    <table id="siege"></table>
-    <p class="note">The Wall Wrecker is the only siege machine present in the dataset.</p>
-  </section>
-
-  <section class="card full" id="s-bb" hidden>
+  <section class="card wide">
     <h2>Builder Base</h2>
-    <table id="bb"></table>
+    <table>
+      <tr><td>Builder Hall</td><td>5</td></tr>
+      <tr><td>Trophies</td><td>512 · best 512 · Clay League V</td></tr>
+      <tr><td>Battle Machine</td><td>1 / 35</td></tr>
+    </table>
     <h3>Builder Base troops</h3>
-    <table id="bb-troops"></table>
+    <table><tr><th>Name</th><th class="num">Level</th><th class="num">Max</th></tr><tr><td>Raged Barbarian</td><td class="num">3</td><td class="num">20</td></tr><tr><td>Sneaky Archer</td><td class="num">5</td><td class="num">20</td></tr><tr><td>Boxer Giant</td><td class="num">1</td><td class="num">20</td></tr><tr><td>Beta Minion</td><td class="num">4</td><td class="num">20</td></tr><tr><td>Bomber</td><td class="num">1</td><td class="num">20</td></tr><tr><td>Baby Dragon</td><td class="num">1</td><td class="num">20</td></tr><tr><td>Cannon Cart</td><td class="num">1</td><td class="num">20</td></tr></table>
   </section>
 
   <section class="card full">
-    <h2>Buildings, Defenses, Traps &amp; Walls</h2>
-    <p>Supercell's API does not publish building, defense, trap, or wall levels, and no
-    API-backed source holds them — so this page does not invent them. Of the village's
-    buildings, the dataset carries exactly one level: <strong>Clan Castle
-    <span id="cc-level">—</span></strong>, recorded in the Empire Builder achievement below.</p>
-    <p>Every other building, defense, trap, and wall level for this base is
-    <strong>not yet captured</strong>. Captured levels are kept in the Academy's Clash Base
-    Tracker; a level appears here only when a source that actually publishes it has been read.</p>
+    <h2>Heroes — all five</h2>
+    <div class="hero-grid">      <div class="hero"><div class="hn">Barbarian King</div><div class="hl">51</div><div class="note">TH14 cap 85 · game max 115</div><div class="eq">Earthquake Boots 13 · Vampstache 15</div></div>      <div class="hero"><div class="hn">Archer Queen</div><div class="hl">57</div><div class="note">TH14 cap 85 · game max 115</div><div class="eq">Healer Puppet 13 · Frozen Arrow 18</div></div>      <div class="hero"><div class="hn">Grand Warden</div><div class="hl">26</div><div class="note">TH14 cap 60 · game max 90</div><div class="eq">Fireball 18 · Life Gem 15</div></div>      <div class="hero"><div class="hn">Royal Champion</div><div class="hl">16</div><div class="note">TH14 cap 30 · game max 60</div><div class="eq">Royal Gem 10 · Seeking Shield 8</div></div>      <div class="hero"><div class="hn">Minion Prince</div><div class="hl">28</div><div class="note">TH14 cap 60 · game max 100</div><div class="eq">Dark Orb 12 · Dark Crown 14</div></div>    </div>
+    <p class="note">Levels are shown against the Town Hall 14 cap carried in the dataset. The Minion Prince is rendered here in full — the third-party profile page this page replaced never displayed him.</p>
   </section>
 
-  <section class="card full" id="s-ach" hidden>
-    <h2>Achievements — the full record</h2>
-    <p class="note">Every achievement in the dataset, with its text as recorded. Several count
-    <em>enemy</em> buildings destroyed in multiplayer battles (Mortar Mauler, Wall Buster,
-    X-Bow Exterminator, and the like) — career destruction counts from the achievements
-    record, <strong>not</strong> this player's building levels.</p>
-    <div id="ach"></div>
+  <section class="card wide">
+    <h2>Hero equipment — full inventory</h2>
+    <table><tr><th>Name</th><th class="num">Level</th><th class="num">Max</th></tr><tr><td>Barbarian Puppet</td><td class="num">4</td><td class="num">18</td></tr><tr><td>Rage Vial</td><td class="num">4</td><td class="num">18</td></tr><tr><td>Earthquake Boots</td><td class="num">13</td><td class="num">18</td></tr><tr><td>Vampstache</td><td class="num">15</td><td class="num">18</td></tr><tr><td>Archer Puppet</td><td class="num">4</td><td class="num">18</td></tr><tr><td>Invisibility Vial</td><td class="num">12</td><td class="num">18</td></tr><tr><td>Giant Arrow</td><td class="num">1</td><td class="num">18</td></tr><tr><td>Frozen Arrow</td><td class="num">18</td><td class="num">27</td></tr><tr><td>Healer Puppet</td><td class="num">13</td><td class="num">18</td></tr><tr><td>Rage Gem</td><td class="num">1</td><td class="num">18</td></tr><tr><td>Eternal Tome</td><td class="num">14</td><td class="num">18</td></tr><tr><td>Life Gem</td><td class="num">15</td><td class="num">18</td></tr><tr><td>Fireball</td><td class="num">18</td><td class="num">27</td></tr><tr><td>Dark Orb</td><td class="num">12</td><td class="num">18</td></tr><tr><td>Henchmen Puppet</td><td class="num">5</td><td class="num">18</td></tr><tr><td>Dark Crown</td><td class="num">14</td><td class="num">27</td></tr><tr><td>Action Figure</td><td class="num">1</td><td class="num">27</td></tr><tr><td>Metal Pants</td><td class="num">1</td><td class="num">18</td></tr><tr><td>Noble Iron</td><td class="num">1</td><td class="num">18</td></tr><tr><td>Seeking Shield</td><td class="num">8</td><td class="num">18</td></tr><tr><td>Royal Gem</td><td class="num">10</td><td class="num">18</td></tr><tr><td>Rocket Spear</td><td class="num">8</td><td class="num">27</td></tr><tr><td>Giant Gauntlet</td><td class="num">9</td><td class="num">27</td></tr></table>
   </section>
 
-  <section class="card full" id="s-house" hidden>
-    <h2>Player House</h2>
-    <table id="house"></table>
-    <p class="note">The dataset lists the house's elements by type and numeric id only; it carries no names for them.</p>
+  <section class="card wide">
+    <h2>Pets</h2>
+    <table><tr><th>Name</th><th class="num">Level</th><th class="num">TH14 cap</th></tr><tr><td>L.A.S.S.I</td><td class="num">10</td><td class="num">10</td></tr><tr><td>Electro Owl</td><td class="num">8</td><td class="num">10</td></tr></table>
+    <p class="note">Mighty Yak and Unicorn are absent from the dataset — not unlocked, or not returned by the API — so they are not shown as level 0. Absence is recorded as absence.</p>
+    <h3>Siege machines</h3>
+    <table><tr><th>Name</th><th class="num">Level</th><th class="num">Max</th></tr>
+    <tr><td>Wall Wrecker</td><td class="num">4</td><td class="num">6</td></tr></table>
+    <p class="note">Absent from the dataset: Battle Blimp, Stone Slammer, Siege Barracks, Log Launcher, Flame Flinger, Battle Drill, Troop Launcher.</p>
+  </section>
+
+  <section class="card wide">
+    <h2>Troops</h2>
+    <table><tr><th>Name</th><th class="num">Level</th><th class="num">Max</th></tr><tr><td>Barbarian</td><td class="num">9</td><td class="num">14</td></tr><tr><td>Archer</td><td class="num">9</td><td class="num">15</td></tr><tr><td>Giant</td><td class="num">8</td><td class="num">15</td></tr><tr><td>Goblin</td><td class="num">7</td><td class="num">11</td></tr><tr><td>Wall Breaker</td><td class="num">7</td><td class="num">15</td></tr><tr><td>Balloon</td><td class="num">6</td><td class="num">14</td></tr><tr><td>Wizard</td><td class="num">8</td><td class="num">15</td></tr><tr><td>Healer</td><td class="num">7</td><td class="num">12</td></tr><tr><td>Dragon</td><td class="num">9</td><td class="num">14</td></tr><tr><td>P.E.K.K.A</td><td class="num">8</td><td class="num">14</td></tr><tr><td>Baby Dragon</td><td class="num">4</td><td class="num">13</td></tr><tr><td>Miner</td><td class="num">3</td><td class="num">13</td></tr><tr><td>Electro Dragon</td><td class="num">4</td><td class="num">10</td></tr><tr><td>Minion</td><td class="num">5</td><td class="num">15</td></tr><tr><td>Hog Rider</td><td class="num">5</td><td class="num">16</td></tr><tr><td>Valkyrie</td><td class="num">4</td><td class="num">13</td></tr><tr><td>Golem</td><td class="num">7</td><td class="num">16</td></tr><tr><td>Witch</td><td class="num">5</td><td class="num">9</td></tr><tr><td>Lava Hound</td><td class="num">4</td><td class="num">9</td></tr><tr><td>Bowler</td><td class="num">3</td><td class="num">11</td></tr><tr><td>Barch Squad</td><td class="num">1</td><td class="num">3</td></tr></table>
+  </section>
+
+  <section class="card wide">
+    <h2>Super Troops</h2>
+    <table><tr><th>Name</th><th class="num">Level</th><th class="num">Max</th></tr><tr><td>Super Barbarian</td><td class="num">1</td><td class="num">10</td></tr><tr><td>Super Archer</td><td class="num">1</td><td class="num">11</td></tr><tr><td>Super Giant</td><td class="num">1</td><td class="num">11</td></tr><tr><td>Sneaky Goblin</td><td class="num">1</td><td class="num">7</td></tr><tr><td>Super Wall Breaker</td><td class="num">1</td><td class="num">11</td></tr><tr><td>Rocket Balloon</td><td class="num">1</td><td class="num">10</td></tr><tr><td>Super Wizard</td><td class="num">1</td><td class="num">11</td></tr><tr><td>Super Minion</td><td class="num">1</td><td class="num">12</td></tr><tr><td>Inferno Dragon</td><td class="num">1</td><td class="num">13</td></tr><tr><td>Super Valkyrie</td><td class="num">1</td><td class="num">13</td></tr><tr><td>Super Witch</td><td class="num">1</td><td class="num">9</td></tr><tr><td>Super Hog Rider</td><td class="num">1</td><td class="num">13</td></tr><tr><td>Super Dragon</td><td class="num">1</td><td class="num">12</td></tr><tr><td>Super Miner</td><td class="num">1</td><td class="num">13</td></tr><tr><td>Super Bowler</td><td class="num">1</td><td class="num">11</td></tr><tr><td>Ice Hound</td><td class="num">1</td><td class="num">9</td></tr><tr><td>Super Yeti</td><td class="num">1</td><td class="num">9</td></tr></table>
+    <p class="note">Super Troop levels are the dataset's carried values (the underlying troop's level line); every entry reads 1 in this capture.</p>
+  </section>
+
+  <section class="card wide">
+    <h2>Spells</h2>
+    <table><tr><th>Name</th><th class="num">Level</th><th class="num">Max</th></tr><tr><td>Lightning Spell</td><td class="num">9</td><td class="num">14</td></tr><tr><td>Healing Spell</td><td class="num">8</td><td class="num">13</td></tr><tr><td>Rage Spell</td><td class="num">6</td><td class="num">7</td></tr><tr><td>Jump Spell</td><td class="num">3</td><td class="num">5</td></tr><tr><td>Freeze Spell</td><td class="num">7</td><td class="num">8</td></tr><tr><td>Clone Spell</td><td class="num">3</td><td class="num">9</td></tr><tr><td>Invisibility Spell</td><td class="num">2</td><td class="num">4</td></tr><tr><td>Poison Spell</td><td class="num">7</td><td class="num">13</td></tr><tr><td>Earthquake Spell</td><td class="num">4</td><td class="num">8</td></tr><tr><td>Haste Spell</td><td class="num">5</td><td class="num">8</td></tr><tr><td>Skeleton Spell</td><td class="num">6</td><td class="num">8</td></tr><tr><td>Bat Spell</td><td class="num">2</td><td class="num">9</td></tr><tr><td>Recall Spell</td><td class="num">1</td><td class="num">7</td></tr></table>
+  </section>
+
+  <section class="card full">
+    <h2>Buildings, defenses, traps &amp; walls — the Academy tracker record</h2>
+    <p class="note">Supercell's API does not publish building levels; these are the levels captured in the Academy's Clash Base Tracker on December 6, 2026, kept there as the record of the base. Upgrades in progress at capture are noted as recorded, with their due times — a level is shown as it stood at capture, never advanced on a timer's say-so.</p>    <h3>Defenses</h3><table><tr><th>Name</th><th class="num">Copies</th><th>Levels</th><th class="num">Max</th></tr><tr><td>Cannon</td><td class="num">7</td><td>20 · 19 ×6</td><td class="num">20</td></tr><tr><td>Archer Tower</td><td class="num">8</td><td>19 ×3 · 18 ×5</td><td class="num">20</td></tr><tr><td>Mortar</td><td class="num">4</td><td>11 ×4</td><td class="num">14</td></tr><tr><td>Air Defense</td><td class="num">4</td><td>12 ×4 · maxed</td><td class="num">12</td></tr><tr><td>Wizard Tower</td><td class="num">5</td><td>14 ×2 · 13 · 11 ×2</td><td class="num">14</td></tr><tr><td>Air Sweeper</td><td class="num">2</td><td>7 ×2 · maxed</td><td class="num">7</td></tr><tr><td>Hidden Tesla</td><td class="num">5</td><td>12 ×2 · 11 ×3</td><td class="num">13</td></tr><tr><td colspan="4" class="note">Two at 11 were upgrading to 12 at capture — due Mon Dec 7, 00:38 EST and Tue Dec 8, 23:33 EST, as recorded.</td></tr><tr><td>Bomb Tower</td><td class="num">2</td><td>6 ×2</td><td class="num">9</td></tr><tr><td>X-Bow</td><td class="num">4</td><td>9 ×2 · 8 ×2</td><td class="num">9</td></tr><tr><td colspan="4" class="note">Two at 8 were upgrading to 9 at capture — due Tue Dec 8, 19:33 EST and Wed Dec 9, 17:33 EST, as recorded.</td></tr><tr><td>Inferno Tower</td><td class="num">3</td><td>8 ×3 · maxed</td><td class="num">8</td></tr><tr><td>Eagle Artillery</td><td class="num">1</td><td>5 · maxed</td><td class="num">5</td></tr><tr><td>Scattershot</td><td class="num">2</td><td>3 ×2 · maxed</td><td class="num">3</td></tr><tr><td>Builder&#x27;s Hut</td><td class="num">5</td><td>2 ×4 · 1</td><td class="num">4</td></tr><tr><td colspan="4" class="note">One at 2 was upgrading to 3 at capture — due Mon Dec 7, 22:33 EST, as recorded. (The dataset&#x27;s one building level, Clan Castle, is under Resources.)</td></tr></table>    <h3>Army</h3><table><tr><th>Name</th><th class="num">Copies</th><th>Levels</th><th class="num">Max</th></tr><tr><td>Army Camp</td><td class="num">4</td><td>11 ×4 · maxed</td><td class="num">11</td></tr><tr><td>Barracks</td><td class="num">1</td><td>13</td><td class="num">16</td></tr><tr><td>Dark Barracks</td><td class="num">1</td><td>7</td><td class="num">11</td></tr><tr><td>Laboratory</td><td class="num">1</td><td>12 · maxed</td><td class="num">12</td></tr><tr><td>Spell Factory</td><td class="num">1</td><td>7 · maxed</td><td class="num">7</td></tr><tr><td>Dark Spell Factory</td><td class="num">1</td><td>7 · maxed</td><td class="num">7</td></tr><tr><td>Hero Hall</td><td class="num">1</td><td>8 · maxed</td><td class="num">8</td></tr><tr><td>Blacksmith</td><td class="num">1</td><td>7 · maxed</td><td class="num">7</td></tr><tr><td>Squad Barracks</td><td class="num">1</td><td>7 · maxed</td><td class="num">7</td></tr><tr><td>Workshop</td><td class="num">1</td><td>1</td><td class="num">6</td></tr><tr><td>Pet House</td><td class="num">1</td><td>4 · maxed</td><td class="num">4</td></tr></table>    <h3>Resources</h3><table><tr><th>Name</th><th class="num">Copies</th><th>Levels</th><th class="num">Max</th></tr><tr><td>Gold Mine</td><td class="num">7</td><td>16 ×7 · maxed</td><td class="num">16</td></tr><tr><td>Elixir Collector</td><td class="num">7</td><td>16 ×7 · maxed</td><td class="num">16</td></tr><tr><td>Dark Elixir Drill</td><td class="num">3</td><td>10 ×3 · maxed</td><td class="num">10</td></tr><tr><td>Gold Storage</td><td class="num">4</td><td>15 ×4 · maxed</td><td class="num">15</td></tr><tr><td>Elixir Storage</td><td class="num">4</td><td>15 ×2 · 14 ×2</td><td class="num">15</td></tr><tr><td>Dark Elixir Storage</td><td class="num">1</td><td>9 · maxed</td><td class="num">9</td></tr><tr><td>Clan Castle</td><td class="num">1</td><td>10 · maxed</td><td class="num">10</td></tr><tr><td colspan="4" class="note">Tracker value. The dataset&#x27;s Empire Builder achievement records Clan Castle 8 — the conflict is carried in the provenance note below; both are shown as recorded.</td></tr></table>    <h3>Traps</h3><table><tr><th>Name</th><th class="num">Copies</th><th>Levels</th><th class="num">Max</th></tr><tr><td>Bomb</td><td class="num">8</td><td>10 ×8 · maxed</td><td class="num">10</td></tr><tr><td>Spring Trap</td><td class="num">9</td><td>8 ×9</td><td class="num">9</td></tr><tr><td>Air Bomb</td><td class="num">7</td><td>8 ×7</td><td class="num">9</td></tr><tr><td>Giant Bomb</td><td class="num">2</td><td>8 ×2 · maxed</td><td class="num">8</td></tr><tr><td colspan="4" class="note">Five further copies stand in the tracker with no level recorded; they are counted here as unrecorded, not as level 0.</td></tr><tr><td>Seeking Air Mine</td><td class="num">8</td><td>3 ×8</td><td class="num">4</td></tr><tr><td>Skeleton Trap</td><td class="num">4</td><td>4 ×4 · maxed</td><td class="num">4</td></tr><tr><td>Tornado Trap</td><td class="num">1</td><td>2</td><td class="num">3</td></tr></table>    <h3>Walls</h3>
+    <table><tr><th>Segments</th><th class="num">Level</th><th class="num">Max</th></tr>
+    <tr><td>325</td><td class="num">15</td><td class="num">15</td></tr></table>
+    <p class="note">All 325 wall segments at level 15 — maxed, as captured.</p>
+  </section>
+
+  <section class="card full">
+    <h2>Achievements — all 54</h2>
+    <table><tr><th>Achievement</th><th>Stars</th><th class="num">Value</th><th class="num">Target</th><th>Record</th></tr><tr><td>Bigger Coffers</td><td class="stars">★★★</td><td class="num">15</td><td class="num">10</td><td>Highest Gold Storage level: 15</td></tr><tr><td>Get those Goblins!</td><td class="stars">★★★</td><td class="num">201</td><td class="num">150</td><td>Stars in Campaign Map: 201</td></tr><tr><td>Bigger &amp; Better</td><td class="stars">★★★</td><td class="num">14</td><td class="num">8</td><td>Current Town Hall level: 14</td></tr><tr><td>Nice and Tidy</td><td class="stars">★★★</td><td class="num">4,389</td><td class="num">500</td><td>Total obstacles removed: 4389</td></tr><tr><td>Discover New Troops</td><td class="stars">★★★</td><td class="num">1</td><td class="num">1</td><td>Unlock Dragon in the Barracks</td></tr><tr><td>Gold Grab</td><td class="stars">★★★</td><td class="num">1,381,002,019</td><td class="num">100,000,000</td><td>Total Gold looted: 1381002019</td></tr><tr><td>Elixir Escapade</td><td class="stars">★★★</td><td class="num">1,413,894,973</td><td class="num">100,000,000</td><td>Total Elixir looted: 1413894973</td></tr><tr><td>Sweet Victory!</td><td class="stars">★★★</td><td class="num">3,240</td><td class="num">1,250</td><td>Trophy record: 3240</td></tr><tr><td>Empire Builder</td><td class="stars">★★★</td><td class="num">8</td><td class="num">4</td><td>Current Clan Castle level: 8</td></tr><tr><td>Wall Buster</td><td class="stars">★★★</td><td class="num">127,711</td><td class="num">2,000</td><td>Total Walls destroyed: 127711</td></tr><tr><td>Humiliator</td><td class="stars">★★★</td><td class="num">2,400</td><td class="num">2,000</td><td>Total Town Halls destroyed: 2400</td></tr><tr><td>Union Buster</td><td class="stars">★★★</td><td class="num">11,177</td><td class="num">2,500</td><td>Total Builder&#x27;s Huts destroyed: 11177</td></tr><tr><td>Conqueror</td><td class="stars">★★☆</td><td class="num">2,976</td><td class="num">5,000</td><td>Total multiplayer battles won: 2976</td></tr><tr><td>Unbreakable</td><td class="stars">★★★</td><td class="num">1,771</td><td class="num">500</td><td>Total defenses won: 1771</td></tr><tr><td>Friend in Need</td><td class="stars">★★★</td><td class="num">31,243</td><td class="num">25,000</td><td>Total capacity donated: 31243</td></tr><tr><td>Mortar Mauler</td><td class="stars">★★★</td><td class="num">9,130</td><td class="num">5,000</td><td>Total Mortars destroyed: 9130</td></tr><tr><td>Heroic Heist</td><td class="stars">★★★</td><td class="num">12,736,798</td><td class="num">1,000,000</td><td>Total Dark Elixir looted: 12736798</td></tr><tr><td>League All-Star</td><td class="stars">★★★</td><td class="num">16</td><td class="num">1</td><td>Become a Champion!</td></tr><tr><td>X-Bow Exterminator</td><td class="stars">★★★</td><td class="num">6,358</td><td class="num">2,500</td><td>Total X-Bows destroyed: 6358</td></tr><tr><td>Firefighter</td><td class="stars">★★☆</td><td class="num">4,034</td><td class="num">5,000</td><td>Total Inferno Towers destroyed: 4034</td></tr><tr><td>War Hero</td><td class="stars">★★☆</td><td class="num">232</td><td class="num">1,000</td><td>Total Stars scored for clan in Clan War battles: 232</td></tr><tr><td>Clan War Wealth</td><td class="stars">★★★</td><td class="num">129,073,241</td><td class="num">100,000,000</td><td>Total Gold collected in Clan War bonuses: 129073241</td></tr><tr><td>Anti-Artillery</td><td class="stars">★★☆</td><td class="num">1,384</td><td class="num">2,000</td><td>Total Eagle or Inferno Artilleries destroyed: 1384</td></tr><tr><td>Sharing is caring</td><td class="stars">☆☆☆</td><td class="num">81</td><td class="num">100</td><td>Total Spell capacity donated: 81</td></tr><tr><td>Keep Your Account Safe!</td><td class="stars">☆☆☆</td><td class="num">0</td><td class="num">1</td><td>Completed!</td></tr><tr><td>Games Champion</td><td class="stars">☆☆☆</td><td class="num">3,250</td><td class="num">10,000</td><td>Total Clan Games points: 3250</td></tr><tr><td>Dragon Slayer</td><td class="stars">☆☆☆</td><td class="num">0</td><td class="num">1</td><td>Slay the Giant Dragon on the Campaign Map</td></tr><tr><td>War League Legend</td><td class="stars">☆☆☆</td><td class="num">0</td><td class="num">20</td><td>Total Stars scored for clan in War League battles: 0</td></tr><tr><td>Keep Your Account Safe!</td><td class="stars">☆☆☆</td><td class="num">0</td><td class="num">1</td><td>Completed!</td></tr><tr><td>Well Seasoned</td><td class="stars">★★☆</td><td class="num">41,240</td><td class="num">50,000</td><td>Total Season Challenges points: 41240</td></tr><tr><td>Shattered and Scattered</td><td class="stars">★★☆</td><td class="num">1,647</td><td class="num">4,000</td><td>Total Scattershots destroyed: 1647</td></tr><tr><td>Not So Easy This Time</td><td class="stars">★★☆</td><td class="num">1,149</td><td class="num">2,000</td><td>Weaponized Town Halls destroyed: 1149</td></tr><tr><td>Bust This!</td><td class="stars">★★☆</td><td class="num">997</td><td class="num">2,500</td><td>Total weaponized Builder&#x27;s Huts destroyed: 997</td></tr><tr><td>Superb Work</td><td class="stars">☆☆☆</td><td class="num">6</td><td class="num">20</td><td>Total times Super Troops boosted: 6</td></tr><tr><td>Siege Sharer</td><td class="stars">☆☆☆</td><td class="num">0</td><td class="num">50</td><td>Total Siege Machines donated: 0</td></tr><tr><td>Counterspell</td><td class="stars">★☆☆</td><td class="num">83</td><td class="num">400</td><td>Total Spell Towers Destroyed: 83</td></tr><tr><td>Monolith Masher</td><td class="stars">★☆☆</td><td class="num">39</td><td class="num">200</td><td>Total Monoliths Destroyed: 39</td></tr><tr><td>Ungrateful Child</td><td class="stars">☆☆☆</td><td class="num">0</td><td class="num">1</td><td>Defeat M.O.M.M.A on the Campaign Map</td></tr><tr><td>Supercharger</td><td class="stars">☆☆☆</td><td class="num">0</td><td class="num">5</td><td>Total Supercharges: 0</td></tr><tr><td>Multi-Archer Tower Terminator</td><td class="stars">☆☆☆</td><td class="num">0</td><td class="num">50</td><td>Total Multi-Archer Towers Destroyed: 0</td></tr><tr><td>Ricochet Cannon Crusher</td><td class="stars">☆☆☆</td><td class="num">0</td><td class="num">50</td><td>Total Ricochet Cannons Destroyed: 0</td></tr><tr><td>Firespitter Finisher</td><td class="stars">☆☆☆</td><td class="num">0</td><td class="num">40</td><td>Total Firespitters Destroyed: 0</td></tr><tr><td>Multi-Gear Tower Trampler</td><td class="stars">☆☆☆</td><td class="num">0</td><td class="num">20</td><td>Total Multi-Gear Towers Destroyed: 0</td></tr><tr><td>Crafting Connoisseur</td><td class="stars">★☆☆</td><td class="num">6</td><td class="num">25</td><td>Total Crafted Defense upgrades: 6</td></tr><tr><td>Crafter&#x27;s Nightmare</td><td class="stars">★★☆</td><td class="num">752</td><td class="num">2,000</td><td>Total Crafted Defenses Destroyed: 752</td></tr><tr><td>League Follower</td><td class="stars">★★★</td><td class="num">14</td><td class="num">12</td><td>Reach League Wizard 12</td></tr><tr><td>Master Engineering</td><td class="stars">★★☆</td><td class="num">5</td><td class="num">8</td><td>Current Builder Hall level: 5</td></tr><tr><td>Next Generation Model</td><td class="stars">★★☆</td><td class="num">1</td><td class="num">1</td><td>Unlock Cannon Cart in the Builder Barracks</td></tr><tr><td>Un-Build It</td><td class="stars">★☆☆</td><td class="num">14</td><td class="num">100</td><td>Total Builder Halls destroyed: 14</td></tr><tr><td>Champion Builder</td><td class="stars">★☆☆</td><td class="num">512</td><td class="num">1,000</td><td>Builder Trophy record: 512</td></tr><tr><td>High Gear</td><td class="stars">★☆☆</td><td class="num">1</td><td class="num">2</td><td>Total buildings geared up: 1</td></tr><tr><td>Hidden Treasures</td><td class="stars">★★★</td><td class="num">1</td><td class="num">1</td><td>Rebuild Battle Machine</td></tr><tr><td>Aggressive Capitalism</td><td class="stars">★☆☆</td><td class="num">33,120</td><td class="num">250,000</td><td>Total Capital Gold looted: 33120</td></tr><tr><td>Most Valuable Clanmate</td><td class="stars">★☆☆</td><td class="num">71,700</td><td class="num">500,000</td><td>Total Capital Gold contributed: 71700</td></tr></table>
   </section>
 </main>
 <footer>
-  <p>Source: the player's public Clash of Clans API record, mirrored by Pixel Crux in its
-  public Firebase database — <a id="src-link" href="https://pixel-crux-2959f.firebaseio.com/ccData/players/QUG80GPU/data.json">the dataset itself (JSON)</a>.
-  Values on this page are rendered exactly as fetched, in your browser, at view time; nothing is stored or altered.
-  Human-readable origin: <a href="https://pixelcrux.com/Clash_of_Clans/Profile/App?tag=QUG80GPU">Pixel Crux profile for #QUG80GPU</a>.</p>
-  <p id="foot-prov"></p>
+  <p><strong>Provenance.</strong> Player dataset: the player's public Clash of Clans API record as mirrored by Pixel Crux in its public Firebase database (dataset timestamp Sun Dec 6, 2026, 13:30 EST), captured into the Academy's Clash Base Tracker on Dec 6, 2026, 14:13 EST. Building, defense, trap and wall levels: the Academy tracker's own captured record of the same date — Supercell's API does not publish them, and no other source is claimed for them. The live mirror was re-checked on Dec 8, 2026 and returned <em>null</em> for this player; this page therefore renders the captured record and says so, rather than presenting stale figures as live or inventing replacements.</p>
+  <p><strong>One conflict in the record, carried openly:</strong> the dataset's Empire Builder achievement records "Current Clan Castle level: 8", while the Academy tracker carries the Clan Castle at level 10. Both are shown as recorded; neither has been silently corrected to match the other.</p>
+  <p>Absence is recorded as absence throughout: an entry missing from the dataset (Mighty Yak, Unicorn, seven siege machines) is named as absent, never rendered as level 0. Tracker rows with no level recorded (five Giant Bombs) are counted as unrecorded, not as level 0.</p>
+  <p>Detroit Automation Academy · <a href="/domain/">All Academy surfaces</a></p>
 </footer>
-
-<script>
-"use strict";
-const DATA_URL = "https://pixel-crux-2959f.firebaseio.com/ccData/players/QUG80GPU/data.json";
-const PETS = ["L.A.S.S.I","Electro Owl","Mighty Yak","Unicorn","Frosty","Diggy","Phoenix","Spirit Fox","Angry Jelly","Sneezy"];
-const SIEGE = ["Wall Wrecker","Battle Blimp","Stone Slammer","Siege Barracks","Log Launcher","Flame Flinger","Battle Drill","Troop Launcher"];
-const $ = (id) => document.getElementById(id);
-function esc(s) { const d = document.createElement("div"); d.textContent = String(s == null ? "" : s); return d.innerHTML; }
-function fmt(n) { return typeof n === "number" ? n.toLocaleString("en-US") : esc(n); }
-function row(k, v) { return "<tr><td>" + esc(k) + "</td><td class='num'>" + v + "</td></tr>"; }
-function lvlRow(e) {
-  const pct = e.maxLevel ? Math.round(100 * e.level / e.maxLevel) : 0;
-  return "<tr><td>" + esc(e.name) + "<div class='bar'><i style='width:" + pct + "%'></i></div></td>" +
-         "<td class='num'>" + fmt(e.level) + " / " + fmt(e.maxLevel) + "</td></tr>";
-}
-function isSuper(name) { return name.indexOf("Super ") === 0 || name === "Sneaky Goblin" || name === "Rocket Balloon" || name === "Ice Hound"; }
-function stars(n) { let s = ""; for (let i = 0; i < 3; i++) s += i < n ? "★" : "☆"; return s; }
-
-async function load() {
-  $("load-error").hidden = true;
-  let d;
-  try {
-    const r = await fetch(DATA_URL, { cache: "no-store" });
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    d = await r.json();
-  } catch (e) {
-    $("load-error").hidden = false;
-    $("load-error-detail").textContent = "Source: " + DATA_URL + " — " + e.message;
-    return;
-  }
-  render(d);
-}
-
-function render(d) {
-  const when = new Date(d.lastGet);
-  const utc = when.toUTCString();
-  const det = when.toLocaleString("en-US", { timeZone: "America/Detroit", dateStyle: "medium", timeStyle: "short" });
-  $("prov").innerHTML = "Dataset fetched by Pixel Crux from the official Clash of Clans API at <strong>" +
-    esc(utc) + "</strong> (" + esc(det) + " Detroit). This page fetched it again just now, in your browser.";
-  $("foot-prov").textContent = "Provenance: dataset timestamp (lastGet) " + d.lastGet + " — " + utc + ".";
-  if (Date.now() - d.lastGet > 48 * 3600 * 1000) {
-    $("stale").hidden = false;
-    $("stale").textContent = "Dataset stale — last fetched " + utc + ". The values below are shown as recorded, and labelled stale.";
-  }
-
-  // Identity
-  $("p-name").textContent = d.name;
-  $("p-sub").textContent = d.tag + " · Town Hall " + d.townHallLevel + " (weapon level " + d.townHallWeaponLevel + ") · XP level " + d.expLevel;
-  if (d.clan && d.clan.badgeUrls && d.clan.badgeUrls.medium) {
-    const b = $("clan-badge"); b.src = d.clan.badgeUrls.medium; b.hidden = false;
-  }
-  let idt = "";
-  idt += row("Player", esc(d.name) + " · " + esc(d.tag));
-  idt += row("Town Hall", fmt(d.townHallLevel) + " (weapon level " + fmt(d.townHallWeaponLevel) + ")");
-  idt += row("Experience level", fmt(d.expLevel));
-  if (d.clan) idt += row("Clan", esc(d.clan.name) + " · " + esc(d.clan.tag) + " · clan level " + fmt(d.clan.clanLevel));
-  idt += row("Role", esc(d.role === "member" ? "Member" : d.role));
-  idt += row("War preference", d.warPreference === "in" ? "Opted in" : esc(d.warPreference));
-  $("identity").innerHTML = idt;
-  $("labels").innerHTML = (d.labels || []).map(l =>
-    "<figure><img src='" + esc(l.iconUrls.medium) + "' alt=''><figcaption>" + esc(l.name) + "</figcaption></figure>").join("");
-  $("s-identity").hidden = false;
-
-  // Overview stats
-  $("o-trophies").textContent = fmt(d.trophies);
-  $("o-best").textContent = fmt(d.bestTrophies);
-  $("o-warstars").textContent = fmt(d.warStars);
-  $("o-don").textContent = fmt(d.donations);
-  $("o-cap").textContent = fmt(d.clanCapitalContributions);
-
-  // League
-  let lg = "";
-  if (d.leagueTier) lg += row("League tier", esc(d.leagueTier.name));
-  lg += row("Current league group", esc(d.currentLeagueGroupTag) + " · season from " +
-    esc(new Date(d.currentLeagueSeasonId * 1000).toLocaleDateString("en-US", { timeZone: "UTC", dateStyle: "medium" })));
-  lg += row("Previous league group", esc(d.previousLeagueGroupTag) + " · season from " +
-    esc(new Date(d.previousLeagueSeasonId * 1000).toLocaleDateString("en-US", { timeZone: "UTC", dateStyle: "medium" })));
-  $("league").innerHTML = lg; $("s-league").hidden = false;
-
-  // Season record
-  $("season").innerHTML =
-    row("Attack wins (current season)", fmt(d.attackWins)) +
-    row("Defense wins (current season)", fmt(d.defenseWins)) +
-    row("Troops donated (season)", fmt(d.donations)) +
-    row("Troops received (season)", fmt(d.donationsReceived));
-  $("s-season").hidden = false;
-
-  // Heroes
-  const heroes = (d.heroes || []).filter(h => h.village === "home");
-  $("heroes").innerHTML = heroes.map(h => {
-    const eq = (h.equipment || []).map(e =>
-      "<div>" + esc(e.name) + " — " + fmt(e.level) + " / " + fmt(e.maxLevel) + "</div>").join("");
-    return "<div class='hero'><div class='hn'>" + esc(h.name) + "</div>" +
-      "<div class='hl'>" + fmt(h.level) + "</div>" +
-      "<div class='sub'>of " + fmt(h.maxLevel) + " (game cap)</div>" +
-      (eq ? "<div class='eq'>Equipped:<br>" + eq + "</div>" : "") + "</div>";
-  }).join("");
-  $("s-heroes").hidden = false;
-
-  // Equipment inventory
-  $("equip").innerHTML = (d.heroEquipment || []).filter(e => e.village === "home").map(lvlRow).join("");
-  $("s-equip").hidden = false;
-
-  // Troops split
-  const home = (d.troops || []).filter(t => t.village === "home");
-  const pets = home.filter(t => PETS.indexOf(t.name) >= 0);
-  const siege = home.filter(t => SIEGE.indexOf(t.name) >= 0);
-  const sup = home.filter(t => PETS.indexOf(t.name) < 0 && SIEGE.indexOf(t.name) < 0 && isSuper(t.name));
-  const plain = home.filter(t => PETS.indexOf(t.name) < 0 && SIEGE.indexOf(t.name) < 0 && !isSuper(t.name));
-  $("pets").innerHTML = pets.map(lvlRow).join(""); $("s-pets").hidden = false;
-  $("troops").innerHTML = plain.map(lvlRow).join(""); $("s-troops").hidden = false;
-  $("super").innerHTML = sup.map(lvlRow).join(""); $("s-super").hidden = false;
-  $("siege").innerHTML = siege.map(lvlRow).join(""); $("s-siege").hidden = false;
-
-  // Spells
-  $("spells").innerHTML = (d.spells || []).filter(s => s.village === "home").map(lvlRow).join("");
-  $("s-spells").hidden = false;
-
-  // Builder Base
-  const bbHero = (d.heroes || []).filter(h => h.village === "builderBase");
-  let bb = "";
-  bb += row("Builder Hall", fmt(d.builderHallLevel));
-  bb += row("Builder Base trophies", fmt(d.builderBaseTrophies) + " (best " + fmt(d.bestBuilderBaseTrophies) + ")");
-  if (d.builderBaseLeague) bb += row("Builder Base league", esc(d.builderBaseLeague.name));
-  bbHero.forEach(h => { bb += row(esc(h.name), fmt(h.level) + " / " + fmt(h.maxLevel)); });
-  $("bb").innerHTML = bb;
-  $("bb-troops").innerHTML = (d.troops || []).filter(t => t.village === "builderBase").map(lvlRow).join("");
-  $("s-bb").hidden = false;
-
-  // Clan Castle from the Empire Builder achievement
-  const eb = (d.achievements || []).find(a => a.name === "Empire Builder");
-  if (eb) {
-    const m = /Current Clan Castle level: (\d+)/.exec(eb.completionInfo || "");
-    if (m) $("cc-level").textContent = m[1];
-  }
-
-  // Achievements, grouped by village
-  const order = ["home", "builderBase", "clanCapital"];
-  const names = { home: "Home Village", builderBase: "Builder Base", clanCapital: "Clan Capital" };
-  let ah = "";
-  order.forEach(v => {
-    const list = (d.achievements || []).filter(a => a.village === v);
-    if (!list.length) return;
-    ah += "<h3>" + esc(names[v]) + " — " + list.length + "</h3><table>";
-    list.forEach(a => {
-      ah += "<tr><td><strong>" + esc(a.name) + "</strong><br><span class='note'>" + esc(a.info) +
-        (a.completionInfo ? "<br>" + esc(a.completionInfo) : "") + "</span></td>" +
-        "<td class='stars'>" + stars(a.stars) + "</td>" +
-        "<td class='num'>" + fmt(a.value) + " / " + fmt(a.target) + "</td></tr>";
-    });
-    ah += "</table>";
-  });
-  $("ach").innerHTML = ah; $("s-ach").hidden = false;
-
-  // Player House
-  if (d.playerHouse && d.playerHouse.elements) {
-    $("house").innerHTML = d.playerHouse.elements.map(e => row(esc(e.type), "id " + fmt(e.id))).join("");
-    $("s-house").hidden = false;
-  }
-}
-
-$("retry").addEventListener("click", load);
-load();
-</script>
 </body>
 </html>
