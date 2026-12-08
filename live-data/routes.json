@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-08T10:56:45.000Z",
+ "generated_at": "2026-12-08T10:59:36.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-08T10:53:25.364Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-08T10:56:25.078Z"
  },
  "count": 84,
  "by_agency": {
@@ -31,18 +31,8 @@
    "route_short_name": "23",
    "route_long_name": "Hamilton",
    "trips_today": 43,
-   "window_minutes": 51,
+   "window_minutes": 54,
    "window_source": "gtfs-schedule",
-   "attribution_basis": "complete"
-  },
-  {
-   "agency": "ddot",
-   "route_id": "39",
-   "route_short_name": "39",
-   "route_long_name": "Puritan",
-   "trips_today": 32,
-   "window_minutes": 300,
-   "window_source": "gtfs-schedule-inferred",
    "attribution_basis": "complete"
   },
   {
@@ -67,6 +57,16 @@
   },
   {
    "agency": "ddot",
+   "route_id": "47",
+   "route_short_name": "47",
+   "route_long_name": "Tireman",
+   "trips_today": 35,
+   "window_minutes": 46,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "ddot",
    "route_id": "68",
    "route_short_name": "68",
    "route_long_name": "Chalmers",
@@ -74,6 +74,16 @@
    "window_minutes": 300,
    "window_source": "gtfs-schedule-inferred",
    "attribution_basis": "complete"
+  },
+  {
+   "agency": "smart",
+   "route_id": "615",
+   "route_short_name": "615",
+   "route_long_name": "Jefferson",
+   "trips_today": 31,
+   "window_minutes": 31,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
   }
  ],
  "routes": [
@@ -255,7 +265,7 @@
    "route_long_name": "Puritan",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "ddot",
@@ -318,7 +328,7 @@
    "route_long_name": "Tireman",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -705,7 +715,7 @@
    "route_long_name": "Jefferson",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
