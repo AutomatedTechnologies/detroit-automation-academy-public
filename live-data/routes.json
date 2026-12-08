@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-08T20:37:48.000Z",
+ "generated_at": "2026-12-08T20:41:30.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-08T20:34:37.899Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-08T20:37:26.428Z"
  },
  "count": 84,
  "by_agency": {
@@ -16,22 +16,22 @@
  },
  "routes_dark": [
   {
+   "agency": "ddot",
+   "route_id": "42",
+   "route_short_name": "42",
+   "route_long_name": "Mid-City Loop",
+   "trips_today": 28,
+   "window_minutes": 562,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
    "agency": "smart",
    "route_id": "200",
    "route_short_name": "200",
    "route_long_name": "Michigan Local",
    "trips_today": 25,
-   "window_minutes": 639,
-   "window_source": "gtfs-schedule",
-   "attribution_basis": "vp-attributed"
-  },
-  {
-   "agency": "smart",
-   "route_id": "255",
-   "route_short_name": "255",
-   "route_long_name": "Ford Rd Express",
-   "trips_today": 4,
-   "window_minutes": 578,
+   "window_minutes": 642,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -41,7 +41,7 @@
    "route_short_name": "415",
    "route_long_name": "Greenfield",
    "trips_today": 29,
-   "window_minutes": 559,
+   "window_minutes": 562,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -51,7 +51,7 @@
    "route_short_name": "530",
    "route_long_name": "Schoenherr",
    "trips_today": 4,
-   "window_minutes": 589,
+   "window_minutes": 592,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -61,7 +61,7 @@
    "route_short_name": "635",
    "route_long_name": "East Jefferson",
    "trips_today": 4,
-   "window_minutes": 574,
+   "window_minutes": 577,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   }
@@ -281,7 +281,7 @@
    "route_long_name": "Mid-City Loop",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -461,7 +461,7 @@
    "route_long_name": "Ford Rd Express",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "smart",
