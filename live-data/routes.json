@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-09T19:58:41.000Z",
+ "generated_at": "2026-12-09T20:01:32.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T19:55:28.468Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T19:58:23.906Z"
  },
  "count": 84,
  "by_agency": {
@@ -17,11 +17,21 @@
  "routes_dark": [
   {
    "agency": "smart",
+   "route_id": "200",
+   "route_short_name": "200",
+   "route_long_name": "Michigan Local",
+   "trips_today": 25,
+   "window_minutes": 603,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
    "route_id": "210",
    "route_short_name": "210",
    "route_long_name": "Michigan Local",
    "trips_today": 29,
-   "window_minutes": 645,
+   "window_minutes": 648,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -31,7 +41,17 @@
    "route_short_name": "255",
    "route_long_name": "Ford Rd Express",
    "trips_today": 4,
-   "window_minutes": 539,
+   "window_minutes": 542,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "280",
+   "route_short_name": "280",
+   "route_long_name": "Western Wayne Crosstown",
+   "trips_today": 36,
+   "window_minutes": 612,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -41,7 +61,7 @@
    "route_short_name": "305",
    "route_long_name": "Grand River",
    "trips_today": 34,
-   "window_minutes": 516,
+   "window_minutes": 519,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -51,7 +71,7 @@
    "route_short_name": "420",
    "route_long_name": "Southfield",
    "trips_today": 28,
-   "window_minutes": 544,
+   "window_minutes": 547,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -61,7 +81,7 @@
    "route_short_name": "530",
    "route_long_name": "Schoenherr",
    "trips_today": 4,
-   "window_minutes": 550,
+   "window_minutes": 553,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -71,7 +91,7 @@
    "route_short_name": "620",
    "route_long_name": "Charlevoix",
    "trips_today": 4,
-   "window_minutes": 519,
+   "window_minutes": 522,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -81,7 +101,7 @@
    "route_short_name": "635",
    "route_long_name": "East Jefferson",
    "trips_today": 4,
-   "window_minutes": 535,
+   "window_minutes": 538,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -91,17 +111,7 @@
    "route_short_name": "805",
    "route_long_name": "Grand River P&R",
    "trips_today": 6,
-   "window_minutes": 575,
-   "window_source": "gtfs-schedule",
-   "attribution_basis": "vp-attributed"
-  },
-  {
-   "agency": "smart",
-   "route_id": "830",
-   "route_short_name": "830",
-   "route_long_name": "Downriver P&R",
-   "trips_today": 6,
-   "window_minutes": 541,
+   "window_minutes": 578,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   }
@@ -474,7 +484,7 @@
    "route_long_name": "Michigan Local",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
@@ -528,7 +538,7 @@
    "route_long_name": "Western Wayne Crosstown",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
@@ -834,7 +844,7 @@
    "route_long_name": "Downriver P&R",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "smart",
