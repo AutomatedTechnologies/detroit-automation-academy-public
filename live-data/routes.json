@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-09T02:28:30.000Z",
+ "generated_at": "2026-12-09T02:31:22.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T02:25:28.821Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T02:28:13.286Z"
  },
  "count": 84,
  "by_agency": {
@@ -87,16 +87,6 @@
   },
   {
    "agency": "ddot",
-   "route_id": "52",
-   "route_short_name": "52",
-   "route_long_name": "Chene",
-   "trips_today": 39,
-   "window_minutes": 970,
-   "window_source": "gtfs-schedule",
-   "attribution_basis": "complete"
-  },
-  {
-   "agency": "ddot",
    "route_id": "68",
    "route_short_name": "68",
    "route_long_name": "Chalmers",
@@ -111,7 +101,17 @@
    "route_short_name": "140",
    "route_long_name": "Southshore",
    "trips_today": 32,
-   "window_minutes": 928,
+   "window_minutes": 931,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "210",
+   "route_short_name": "210",
+   "route_long_name": "Michigan Local",
+   "trips_today": 29,
+   "window_minutes": 1038,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -131,7 +131,7 @@
    "route_short_name": "415",
    "route_long_name": "Greenfield",
    "trips_today": 29,
-   "window_minutes": 910,
+   "window_minutes": 913,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -476,7 +476,7 @@
    "route_long_name": "Chene",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "ddot",
@@ -593,7 +593,7 @@
    "route_long_name": "Michigan Local",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
