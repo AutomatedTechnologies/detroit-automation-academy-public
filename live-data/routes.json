@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-09T22:48:45.000Z",
+ "generated_at": "2026-12-09T22:51:38.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T22:45:26.702Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T22:48:23.534Z"
  },
  "count": 84,
  "by_agency": {
@@ -16,12 +16,22 @@
  },
  "routes_dark": [
   {
+   "agency": "ddot",
+   "route_id": "19",
+   "route_short_name": "19",
+   "route_long_name": "Fort",
+   "trips_today": 68,
+   "window_minutes": 813,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
    "agency": "smart",
    "route_id": "415",
    "route_short_name": "415",
    "route_long_name": "Greenfield",
    "trips_today": 29,
-   "window_minutes": 690,
+   "window_minutes": 693,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -41,7 +51,7 @@
    "route_short_name": "805",
    "route_long_name": "Grand River P&R",
    "trips_today": 6,
-   "window_minutes": 745,
+   "window_minutes": 748,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -145,7 +155,7 @@
    "route_long_name": "Fort",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
