@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-09T05:46:44.000Z",
+ "generated_at": "2026-12-09T05:49:37.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T05:43:29.471Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T05:46:24.403Z"
  },
  "count": 84,
  "by_agency": {
@@ -41,6 +41,16 @@
    "route_short_name": "11",
    "route_long_name": "Clairmount",
    "trips_today": 32,
+   "window_minutes": 300,
+   "window_source": "gtfs-schedule-inferred",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "ddot",
+   "route_id": "13",
+   "route_short_name": "13",
+   "route_long_name": "Conner",
+   "trips_today": 34,
    "window_minutes": 300,
    "window_source": "gtfs-schedule-inferred",
    "attribution_basis": "complete"
@@ -121,6 +131,16 @@
    "route_short_name": "43",
    "route_long_name": "Schoolcraft",
    "trips_today": 39,
+   "window_minutes": 300,
+   "window_source": "gtfs-schedule-inferred",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "ddot",
+   "route_id": "46",
+   "route_short_name": "46",
+   "route_long_name": "Southfield",
+   "trips_today": 22,
    "window_minutes": 300,
    "window_source": "gtfs-schedule-inferred",
    "attribution_basis": "complete"
@@ -220,7 +240,7 @@
    "route_long_name": "Conner",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -409,7 +429,7 @@
    "route_long_name": "Southfield",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
