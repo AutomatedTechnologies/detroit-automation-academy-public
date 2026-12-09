@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-09T06:34:35.000Z",
+ "generated_at": "2026-12-09T06:37:21.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T06:31:31.261Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T06:34:15.086Z"
  },
  "count": 84,
  "by_agency": {
@@ -91,6 +91,16 @@
    "route_short_name": "18",
    "route_long_name": "Fenkell",
    "trips_today": 50,
+   "window_minutes": 300,
+   "window_source": "gtfs-schedule-inferred",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "ddot",
+   "route_id": "19",
+   "route_short_name": "19",
+   "route_long_name": "Fort",
+   "trips_today": 68,
    "window_minutes": 300,
    "window_source": "gtfs-schedule-inferred",
    "attribution_basis": "complete"
@@ -365,7 +375,7 @@
    "route_long_name": "Fort",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
