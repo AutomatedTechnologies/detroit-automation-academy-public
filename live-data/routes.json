@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-09T04:02:54.000Z",
+ "generated_at": "2026-12-09T04:05:42.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T03:59:39.027Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T04:02:35.377Z"
  },
  "count": 84,
  "by_agency": {
@@ -52,6 +52,16 @@
    "route_long_name": "Fenkell",
    "trips_today": 50,
    "window_minutes": 1074,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "ddot",
+   "route_id": "23",
+   "route_short_name": "23",
+   "route_long_name": "Hamilton",
+   "trips_today": 43,
+   "window_minutes": 1080,
    "window_source": "gtfs-schedule",
    "attribution_basis": "complete"
   },
@@ -191,7 +201,7 @@
    "route_short_name": "250",
    "route_long_name": "Ford Rd",
    "trips_today": 67,
-   "window_minutes": 1027,
+   "window_minutes": 1030,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -302,6 +312,16 @@
    "route_long_name": "East Jefferson",
    "trips_today": 4,
    "window_minutes": 727,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "760",
+   "route_short_name": "760",
+   "route_long_name": "13 Mile / 14 Mile Crosstown",
+   "trips_today": 34,
+   "window_minutes": 1095,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -453,7 +473,7 @@
    "route_long_name": "Hamilton",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -1038,7 +1058,7 @@
    "route_long_name": "13 Mile / 14 Mile Crosstown",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
