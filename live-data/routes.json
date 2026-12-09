@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-09T08:52:19.000Z",
+ "generated_at": "2026-12-09T08:55:07.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T08:49:18.890Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T08:52:01.665Z"
  },
  "count": 84,
  "by_agency": {
@@ -51,6 +51,16 @@
    "route_short_name": "5",
    "route_long_name": "Van Dyke-Lafayette",
    "trips_today": 90,
+   "window_minutes": 300,
+   "window_source": "gtfs-schedule-inferred",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "ddot",
+   "route_id": "6",
+   "route_short_name": "6",
+   "route_long_name": "Gratiot",
+   "trips_today": 138,
    "window_minutes": 300,
    "window_source": "gtfs-schedule-inferred",
    "attribution_basis": "complete"
@@ -594,7 +604,7 @@
    "route_long_name": "Gratiot",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
