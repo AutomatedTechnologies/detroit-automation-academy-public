@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-09T13:55:12.000Z",
+ "generated_at": "2026-12-09T13:58:06.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T11:03:54.984Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T13:54:47.307Z"
  },
  "count": 84,
  "by_agency": {
@@ -16,42 +16,72 @@
  },
  "routes_dark": [
   {
-   "agency": "ddot",
-   "route_id": "12",
-   "route_short_name": "12",
-   "route_long_name": "Conant",
-   "trips_today": 35,
-   "window_minutes": 300,
-   "window_source": "gtfs-schedule-inferred",
-   "attribution_basis": "complete"
-  },
-  {
-   "agency": "ddot",
-   "route_id": "42",
-   "route_short_name": "42",
-   "route_long_name": "Mid-City Loop",
-   "trips_today": 28,
-   "window_minutes": 300,
-   "window_source": "gtfs-schedule-inferred",
-   "attribution_basis": "complete"
-  },
-  {
-   "agency": "ddot",
-   "route_id": "68",
-   "route_short_name": "68",
-   "route_long_name": "Chalmers",
-   "trips_today": 34,
-   "window_minutes": 300,
-   "window_source": "gtfs-schedule-inferred",
-   "attribution_basis": "complete"
+   "agency": "smart",
+   "route_id": "255",
+   "route_short_name": "255",
+   "route_long_name": "Ford Rd Express",
+   "trips_today": 4,
+   "window_minutes": 178,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
   },
   {
    "agency": "smart",
-   "route_id": "615",
-   "route_short_name": "615",
-   "route_long_name": "Jefferson",
-   "trips_today": 31,
-   "window_minutes": 38,
+   "route_id": "420",
+   "route_short_name": "420",
+   "route_long_name": "Southfield",
+   "trips_today": 28,
+   "window_minutes": 183,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "530",
+   "route_short_name": "530",
+   "route_long_name": "Schoenherr",
+   "trips_today": 4,
+   "window_minutes": 189,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "620",
+   "route_short_name": "620",
+   "route_long_name": "Charlevoix",
+   "trips_today": 4,
+   "window_minutes": 158,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "635",
+   "route_short_name": "635",
+   "route_long_name": "East Jefferson",
+   "trips_today": 4,
+   "window_minutes": 174,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "805",
+   "route_short_name": "805",
+   "route_long_name": "Grand River P&R",
+   "trips_today": 6,
+   "window_minutes": 214,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "830",
+   "route_short_name": "830",
+   "route_long_name": "Downriver P&R",
+   "trips_today": 6,
+   "window_minutes": 180,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   }
@@ -91,7 +121,7 @@
    "route_long_name": "Conant",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "ddot",
@@ -271,7 +301,7 @@
    "route_long_name": "Mid-City Loop",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "ddot",
@@ -361,7 +391,7 @@
    "route_long_name": "Chalmers",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "ddot",
@@ -451,7 +481,7 @@
    "route_long_name": "Ford Rd Express",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
@@ -532,7 +562,7 @@
    "route_long_name": "Southfield",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
@@ -640,7 +670,7 @@
    "route_long_name": "Schoenherr",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
@@ -685,7 +715,7 @@
    "route_long_name": "Jefferson",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "smart",
@@ -694,7 +724,7 @@
    "route_long_name": "Charlevoix",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
@@ -703,7 +733,7 @@
    "route_long_name": "East Jefferson",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
@@ -775,7 +805,7 @@
    "route_long_name": "Grand River P&R",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
@@ -784,7 +814,7 @@
    "route_long_name": "Downriver P&R",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
