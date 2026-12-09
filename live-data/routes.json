@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-09T22:37:12.000Z",
+ "generated_at": "2026-12-09T22:39:59.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T22:34:09.182Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T22:36:53.997Z"
  },
  "count": 84,
  "by_agency": {
@@ -16,12 +16,32 @@
  },
  "routes_dark": [
   {
+   "agency": "ddot",
+   "route_id": "42",
+   "route_short_name": "42",
+   "route_long_name": "Mid-City Loop",
+   "trips_today": 28,
+   "window_minutes": 681,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
    "agency": "smart",
    "route_id": "415",
    "route_short_name": "415",
    "route_long_name": "Greenfield",
    "trips_today": 29,
-   "window_minutes": 679,
+   "window_minutes": 681,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "620",
+   "route_short_name": "620",
+   "route_long_name": "Charlevoix",
+   "trips_today": 4,
+   "window_minutes": 669,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -31,7 +51,17 @@
    "route_short_name": "805",
    "route_long_name": "Grand River P&R",
    "trips_today": 6,
-   "window_minutes": 734,
+   "window_minutes": 736,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "851",
+   "route_short_name": "851",
+   "route_long_name": "W Bloomfield-Farmington Hls P&R",
+   "trips_today": 6,
+   "window_minutes": 725,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   }
@@ -251,7 +281,7 @@
    "route_long_name": "Mid-City Loop",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -674,7 +704,7 @@
    "route_long_name": "Charlevoix",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
@@ -773,7 +803,7 @@
    "route_long_name": "W Bloomfield-Farmington Hls P&R",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "qline",
