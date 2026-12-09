@@ -1,6 +1,6 @@
 {
   "kind": "feed-raw-bundle/v1",
-  "collected_at": "2026-12-09T21:22:05.469Z",
+  "collected_at": "2026-12-09T21:25:03.132Z",
   "ddot": {
     "configured": true,
     "vehicle_batches": [
@@ -17,10 +17,8 @@
           "9",
           "10"
         ],
-        "ok": true,
-        "file": "ddot-vehicles-0.json",
-        "bytes": 33555,
-        "sha256": "d76e7b2d78cc0c910085bf222416b09a2c3083457f68fa0ac382c8503ec5e593"
+        "ok": false,
+        "error": "The operation was aborted due to timeout"
       },
       {
         "routes": [
@@ -35,10 +33,8 @@
           "23",
           "27"
         ],
-        "ok": true,
-        "file": "ddot-vehicles-1.json",
-        "bytes": 16163,
-        "sha256": "9e35f34a099f5ca84e145b4a341f4f422b3c6fb739fb419234d9b48cd87a436b"
+        "ok": false,
+        "error": "The operation was aborted due to timeout"
       },
       {
         "routes": [
@@ -53,10 +49,8 @@
           "42",
           "43"
         ],
-        "ok": true,
-        "file": "ddot-vehicles-2.json",
-        "bytes": 12279,
-        "sha256": "ce226abb1dd3e737394d208ce2a92af07603e7178e07a3127d0f229b994da263"
+        "ok": false,
+        "error": "The operation was aborted due to timeout"
       },
       {
         "routes": [
@@ -68,10 +62,8 @@
           "67",
           "68"
         ],
-        "ok": true,
-        "file": "ddot-vehicles-3.json",
-        "bytes": 7468,
-        "sha256": "55c4ab39643bedadd81928095dce58dc8d921a1dfe048f1fffe222ab6390cd1e"
+        "ok": false,
+        "error": "The operation was aborted due to timeout"
       }
     ],
     "bulletins": {
@@ -80,22 +72,24 @@
     }
   },
   "qline": {
-    "ok": false,
-    "error": "fetch failed"
+    "ok": true,
+    "file": "qline-vp.pb",
+    "bytes": 345,
+    "sha256": "2938901d4eac2e10ecda0e8d01a8963c38c270da0285274309b1640ed1ef8e57"
   },
   "smart": {
     "active": true,
     "vp": {
       "ok": true,
       "file": "smart-vp.pb",
-      "bytes": 13786,
-      "sha256": "7ba8df1a21f66431e56681f1e561e3fe291455ada2210a8c0e2f28af55c35a2f"
+      "bytes": 13869,
+      "sha256": "533a5461dc03bdef03af883fd5132ca361dc269957937582d06d96df17443fb8"
     },
     "tu": {
       "ok": true,
       "file": "smart-tu.pb",
-      "bytes": 268289,
-      "sha256": "232b46ea65e966a0c06d8d85566d488dd65418e50b9892f09cf36075fc2b8af2"
+      "bytes": 269135,
+      "sha256": "f3bf9a5f67510fb016b53b1c7b8194ac2b40b1beb4def7eb7a405f1596d93090"
     }
   }
 }
