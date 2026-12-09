@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-09T00:46:43.000Z",
+ "generated_at": "2026-12-09T00:49:34.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T00:43:42.016Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T00:46:24.790Z"
  },
  "count": 84,
  "by_agency": {
@@ -17,11 +17,21 @@
  "routes_dark": [
   {
    "agency": "smart",
+   "route_id": "140",
+   "route_short_name": "140",
+   "route_long_name": "Southshore",
+   "trips_today": 32,
+   "window_minutes": 829,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
    "route_id": "200",
    "route_short_name": "200",
    "route_long_name": "Michigan Local",
    "trips_today": 25,
-   "window_minutes": 888,
+   "window_minutes": 891,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -41,7 +51,7 @@
    "route_short_name": "420",
    "route_long_name": "Southfield",
    "trips_today": 28,
-   "window_minutes": 832,
+   "window_minutes": 835,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -61,7 +71,7 @@
    "route_short_name": "550",
    "route_long_name": "Garfield",
    "trips_today": 31,
-   "window_minutes": 826,
+   "window_minutes": 829,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -466,7 +476,7 @@
    "route_long_name": "Southshore",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
