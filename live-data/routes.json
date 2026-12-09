@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-09T06:06:16.000Z",
+ "generated_at": "2026-12-09T06:09:25.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T06:03:17.173Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-09T06:05:56.612Z"
  },
  "count": 84,
  "by_agency": {
@@ -231,6 +231,16 @@
    "route_short_name": "67",
    "route_long_name": "Cadillac-Harper",
    "trips_today": 42,
+   "window_minutes": 300,
+   "window_source": "gtfs-schedule-inferred",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "ddot",
+   "route_id": "68",
+   "route_short_name": "68",
+   "route_long_name": "Chalmers",
+   "trips_today": 34,
    "window_minutes": 300,
    "window_source": "gtfs-schedule-inferred",
    "attribution_basis": "complete"
@@ -541,7 +551,7 @@
    "route_long_name": "Chalmers",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
