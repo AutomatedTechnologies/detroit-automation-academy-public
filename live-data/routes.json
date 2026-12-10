@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-10T05:40:20.000Z",
+ "generated_at": "2026-12-10T05:43:04.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-10T05:37:13.827Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-10T05:40:02.824Z"
  },
  "count": 84,
  "by_agency": {
@@ -15,6 +15,16 @@
   "peoplemover": 1
  },
  "routes_dark": [
+  {
+   "agency": "ddot",
+   "route_id": "9",
+   "route_short_name": "9",
+   "route_long_name": "Jefferson",
+   "trips_today": 182,
+   "window_minutes": 300,
+   "window_source": "gtfs-schedule-inferred",
+   "attribution_basis": "complete"
+  },
   {
    "agency": "ddot",
    "route_id": "11",
@@ -488,7 +498,7 @@
    "route_long_name": "Jefferson",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
