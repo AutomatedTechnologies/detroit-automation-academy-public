@@ -11,7 +11,7 @@
   #bar .brand { position:absolute; left:16px; top:8px; font-size:17px; font-weight:600; }
   #bar .brand span { color:#9a9a9a; font-weight:400; }
   #bar .live { position:absolute; left:16px; top:30px; font-size:12px; color:#bdbdbd; }
-  #bar .live b { color:#fff; }
+  #bar .live b { color:#F5F5F7; }
   #bar .dot { display:inline-block; width:7px; height:7px; border-radius:4px; background:#e8e8e8; margin-right:6px; }
   #map { position:absolute; top:52px; left:0; right:0; bottom:96px; display:block; cursor:grab; }
   #rail { position:absolute; left:14px; top:66px; z-index:6; width:208px; }
@@ -46,15 +46,26 @@
   #lineupTitle { font-size:11px; letter-spacing:1px; color:#9a9a9a; padding:7px 16px 0 16px; }
   #lineup { position:relative; margin:10px 22px 0 22px; height:26px; border-top:2px solid #3d3d3d; }
   #lineup .stop { position:absolute; top:-5px; width:8px; height:8px; border-radius:4px; background:#5a5a5a; margin-left:-4px; }
-  #lineup .bus { position:absolute; top:-8px; width:14px; height:14px; border-radius:7px; background:#fff; margin-left:-7px;
+  #lineup .bus { position:absolute; top:-8px; width:14px; height:14px; border-radius:7px; background:#F5F5F7; margin-left:-7px;
     border:2px solid #0b0b0b; }
   #notice { position:absolute; top:66px; left:50%; margin-left:-210px; width:420px; z-index:7;
     background:rgba(16,16,16,0.95); border:1px solid #444; border-radius:10px; padding:14px 18px; font-size:14px; display:none; }
   #foot { position:absolute; left:0; right:0; bottom:0; height:26px; background:#111; border-top:1px solid #2a2a2a;
     color:#8f8f8f; font-size:11px; line-height:26px; padding:0 14px; white-space:nowrap; overflow:hidden; }
 </style>
-</head>
-<body>
+<style id="daa-standards-20261211">
+/* DAA standards 2026-12-11: dark app surface retained by judgment; no pure white, no template cues */
+:root{--daa-ground:#F5F5F7;--daa-accent:#7fb2e5}
+@supports (color:color(display-p3 1 1 1)){:root{--daa-accent:color(display-p3 0.45 0.68 0.92)}}
+body{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif}
+h1,h2,h3,h4,h5,h6,nav,button,input,select,textarea,.sr-pill,.daa-folio{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*:not(svg):not(canvas){border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
+.daa-folio{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:3px solid currentColor;border-bottom:1px solid currentColor;padding:.45rem 0;margin:0 0 1rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;position:relative;z-index:50}
+.daa-folio a{color:inherit;text-decoration:none}
+.daa-foot{border-top:1px solid currentColor;margin-top:2rem;padding:.6rem 0 1.2rem;font-size:.8rem;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;position:relative;z-index:50}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><div class="daa-folio"><span><a href="/">Detroit Automation Academy</a> — Register</span><span>/live-transit-2d.html</span><span>fol. 022 of 082</span></div>
 <!-- SR-CHROME:HEADER schema-v11 -->
 <div id="daa-nav" class="sr-chrome">
 <style>
@@ -63,7 +74,7 @@
 .sr-chrome .sr-brand{display:flex;align-items:center;gap:.55rem;color:inherit;text-decoration:none;font-weight:700;font-size:1.02rem;letter-spacing:.01em}
 .sr-chrome .sr-brand svg{width:30px;height:30px;flex:none;display:block}
 .sr-chrome .sr-nav{display:flex;gap:.45rem;flex-wrap:wrap;margin-left:auto}
-.sr-chrome .sr-pill{display:inline-block;padding:.42rem .95rem;border:1.5px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;font-size:.92rem;font-weight:600;line-height:1.2;background:transparent}
+.sr-chrome .sr-pill{display:inline-block;padding:.42rem .95rem;border:1.5px solid currentColor;border-radius:0;color:inherit;text-decoration:none;font-size:.92rem;font-weight:600;line-height:1.2;background:transparent}
 .sr-chrome .sr-pill:hover{background:rgba(127,127,127,.18)}
 .sr-chrome-foot{color:inherit;background:transparent;font-family:inherit;border-top:3px solid currentColor;margin-top:22px;padding:22px 0 4px}
 .sr-chrome-foot .sr-lanegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem;padding:0}
@@ -77,7 +88,7 @@
 .sr-chrome-foot p.sr-fine:first-of-type{border-top:1px solid currentColor;margin-top:14px;padding-top:.7rem}
 @media (max-width:640px){.sr-chrome-foot .sr-lanegrid{grid-template-columns:repeat(2,1fr)}}
 </style>
-<header class="sr-header"><a class="sr-brand" href="/" aria-label="Detroit Automation Academy — home"><svg viewBox="0 0 100 100" role="img" aria-label="Academy mark"><rect width="100" height="100" rx="21" fill="#141414"/><path d="M35 25v50M35 25h15a25 25 0 0 1 0 50H35" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="square"/><circle cx="35" cy="25" r="4.5" fill="#fff"/><circle cx="35" cy="50" r="4.5" fill="#fff"/><circle cx="35" cy="75" r="4.5" fill="#fff"/></svg><span>Detroit Automation Academy</span></a><nav class="sr-nav" aria-label="Primary"><a class="sr-pill" href="/live-transit.html">Live Map</a><a class="sr-pill" href="/board/">Departure Board</a><a class="sr-pill" href="/cities/">Cities</a><a class="sr-pill" href="/programs.html">Programs</a><a class="sr-pill" href="/signal/">The Signal</a><a class="sr-pill" href="/the-index/">The Index</a><a class="sr-pill" href="/arcadia">Arcadia</a><a class="sr-pill" href="/inquire.html">Contact</a><a class="sr-pill" href="/find.html">Find</a></nav></header>
+<header class="sr-header"><a class="sr-brand" href="/" aria-label="Detroit Automation Academy — home"><svg viewBox="0 0 100 100" role="img" aria-label="Academy mark"><rect width="100" height="100" rx="21" fill="#141414"/><path d="M35 25v50M35 25h15a25 25 0 0 1 0 50H35" fill="none" stroke="#F5F5F7" stroke-width="8" stroke-linecap="square"/><circle cx="35" cy="25" r="4.5" fill="#F5F5F7"/><circle cx="35" cy="50" r="4.5" fill="#F5F5F7"/><circle cx="35" cy="75" r="4.5" fill="#F5F5F7"/></svg><span>Detroit Automation Academy</span></a><nav class="sr-nav" aria-label="Primary"><a class="sr-pill" href="/live-transit.html">Live Map</a><a class="sr-pill" href="/board/">Departure Board</a><a class="sr-pill" href="/cities/">Cities</a><a class="sr-pill" href="/programs.html">Programs</a><a class="sr-pill" href="/signal/">The Signal</a><a class="sr-pill" href="/the-index/">The Index</a><a class="sr-pill" href="/arcadia">Arcadia</a><a class="sr-pill" href="/inquire.html">Contact</a><a class="sr-pill" href="/find.html">Find</a></nav></header>
 </div>
 <!-- /SR-CHROME:HEADER -->
 <div id="bar">
@@ -448,11 +459,11 @@
     if (bearing == null) return;
     var r = (bearing - 90) * Math.PI / 180;
     cctx.beginPath();
-    cctx.strokeStyle = '#fff'; cctx.lineWidth = 2.5;
+    cctx.strokeStyle = '#F5F5F7'; cctx.lineWidth = 2.5;
     cctx.moveTo(32, 32);
     cctx.lineTo(32 + 21 * Math.cos(r), 32 + 21 * Math.sin(r));
     cctx.stroke();
-    cctx.beginPath(); cctx.fillStyle = '#fff';
+    cctx.beginPath(); cctx.fillStyle = '#F5F5F7';
     cctx.arc(32 + 21 * Math.cos(r), 32 + 21 * Math.sin(r), 3, 0, 6.2832); cctx.fill();
   }
 
@@ -587,7 +598,7 @@
       var L = placed[bk];
       ctx.beginPath(); ctx.fillStyle = 'rgba(12,12,12,0.88)';
       ctx.fillRect(L.x, L.y, L.w, L.h);
-      ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(245,245,247,0.35)'; ctx.lineWidth = 1;
       ctx.strokeRect(L.x, L.y, L.w, L.h);
       ctx.fillStyle = '#f2f2f2';
       ctx.fillText(L.text, L.x + 8, L.y + 12);
@@ -609,17 +620,17 @@
       drawPath(routes[i], routes[i].agency === 'ddot' ? 'rgba(205,205,205,0.30)' : 'rgba(165,165,165,0.16)', 1.1);
     }
     var rec = routeById[selected];
-    if (rec) drawPath(rec, 'rgba(255,255,255,0.92)', 2.6);
+    if (rec) drawPath(rec, 'rgba(245,245,247,0.92)', 2.6);
     drawLabels();
     for (var k in vehicles) {
       var v = vehicles[k], p2 = interp(v, now), s = toScreen(p2[0], p2[1]);
       if (s[0] < -20 || s[1] < -20 || s[0] > canvas.width + 20 || s[1] > canvas.height + 20) continue;
       var isF = (k === followKey);
       ctx.beginPath();
-      ctx.fillStyle = isF ? '#fff' : ((selected && selected !== v.agency + '|' + v.routeId) ? 'rgba(200,200,200,0.35)' : 'rgba(240,240,240,0.9)');
+      ctx.fillStyle = isF ? '#F5F5F7' : ((selected && selected !== v.agency + '|' + v.routeId) ? 'rgba(200,200,200,0.35)' : 'rgba(240,240,240,0.9)');
       ctx.arc(s[0], s[1], isF ? 6 : 3.2, 0, 6.2832); ctx.fill();
       if (isF) {
-        ctx.beginPath(); ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.strokeStyle = 'rgba(245,245,247,0.75)'; ctx.lineWidth = 1.5;
         ctx.arc(s[0], s[1], 11, 0, 6.2832); ctx.stroke();
         var r = (v.bearing - 90) * Math.PI / 180;
         ctx.beginPath(); ctx.moveTo(s[0], s[1]);
@@ -716,5 +727,5 @@
 </div>
 <!-- /SR-CHROME:FOOTER -->
 </footer>
-</body>
+<div class="daa-foot">Detroit Automation Academy — /live-transit-2d.html — fol. 022 of 082 — <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a></div></body>
 </html>
