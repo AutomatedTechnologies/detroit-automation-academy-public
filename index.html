@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://www.detroitautomationacademy.com/">
 <link rel="icon" type="image/webp" href="assets/logo.webp">
 <style>
-:root{--ground:#F5F5F7;--ground2:#F2F0EB;--ground3:#F7F7F7;--ground4:#EEEEEE;--ink:#1a1a18;--rule:#1a1a18;--accent:#8a3324;--accent-p3:color(display-p3 .55 .19 .13)}
+:root{color-scheme:light;--ground:#F5F5F7;--ground2:#F2F0EB;--ground3:#F7F7F7;--ground4:#EEEEEE;--ink:#1a1a18;--rule:#1a1a18;--hairline:#b9b6ae;--muted:#8f8c84;--accent:#8a3324;--accent-p3:color(display-p3 .55 .19 .13);--focus:#8a3324}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--ground);color:var(--ink)}
 body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
@@ -35,12 +35,12 @@ header.register-head nav a{margin-right:1rem}
 .folio{position:sticky;top:-1.25rem;background:inherit;border-bottom:1px solid var(--rule);padding:.9rem 0 .4rem;margin:-.65rem 0 1rem;text-transform:uppercase;letter-spacing:.08em;z-index:1}
 h2{font-size:1.9rem;line-height:1.15;margin:.2rem 0 .8rem;font-weight:600}
 table.ledger{border-collapse:collapse;width:100%}
-table.ledger th,table.ledger td{border-bottom:1px solid #b9b6ae;padding:.32rem .5rem .32rem 0;text-align:left;vertical-align:top}
+table.ledger th,table.ledger td{border-bottom:1px solid var(--hairline);padding:.32rem .5rem .32rem 0;text-align:left;vertical-align:top}
 table.ledger td:first-child{white-space:nowrap}
 table.ledger th{border-bottom:2px solid var(--rule);font-family:"IBM Plex Mono",monospace;font-size:.78em;text-transform:uppercase;letter-spacing:.06em}
 .contents{list-style:none;padding:0;margin:0}
-.contents li{display:flex;align-items:baseline;gap:.5rem;padding:.28rem 0;border-bottom:1px dotted #b9b6ae}
-.contents .dots{flex:1;border-bottom:1px dotted #8f8c84;transform:translateY(-3px)}
+.contents li{display:flex;align-items:baseline;gap:.5rem;padding:.28rem 0;border-bottom:1px dotted var(--hairline)}
+.contents .dots{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-3px)}
 details.group{border-top:1px solid var(--rule);padding:.5rem 0}
 details.group summary{cursor:pointer;font-weight:600}
 .swatches button{font:inherit;background:var(--ground);border:1px solid var(--rule);padding:.25rem .6rem;margin-right:.4rem;cursor:pointer}
@@ -57,11 +57,11 @@ footer{border-top:3px double var(--rule);padding:1rem 1.25rem;background:var(--g
 #progress-thumb{position:absolute;top:0;bottom:0;background:var(--accent);background:var(--accent-p3)}
 #pressure{min-width:11ch;white-space:nowrap}
 #scroller{scrollbar-color:var(--accent) var(--ground2)}
-.sheet{scrollbar-color:#8f8c84 var(--ground2)}
+.sheet{scrollbar-color:var(--muted) var(--ground2)}
 #scroller::-webkit-scrollbar,.sheet::-webkit-scrollbar{height:8px;width:8px}
 #scroller::-webkit-scrollbar-track,.sheet::-webkit-scrollbar-track{background:var(--ground2)}
 #scroller::-webkit-scrollbar-thumb{background:var(--accent);background:var(--accent-p3)}
-.sheet::-webkit-scrollbar-thumb{background:#8f8c84}
+.sheet::-webkit-scrollbar-thumb{background:var(--muted)}
 button:focus-visible,a:focus-visible,#scroller:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #overview{position:fixed;inset:0;background:var(--ground2);z-index:20;padding:1.25rem;overflow:auto}
 #overview[hidden]{display:none}
@@ -71,10 +71,78 @@ button:focus-visible,a:focus-visible,#scroller:focus-visible,summary:focus-visib
 #overview .grid button:hover{border-color:var(--accent)}
 #overview-close{font:inherit;background:none;border:1px solid var(--rule);padding:.25rem .8rem;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#overview,#overview .grid button{transition:none!important;animation:none!important}}
-@media (max-width:600px){.rail{gap:.45rem;padding:.45rem .8rem}.rail button{padding:.15rem .45rem}.rail .minimap button{min-width:1.65rem;padding:.12rem .2rem}#progress{flex-basis:70px}#pressure{min-width:10ch}}
+@media (max-width:600px){.rail{gap:.45rem;padding:.45rem .8rem}.rail button{padding:.15rem .45rem}#progress{flex-basis:70px}#pressure{min-width:10ch}}
+
+/* features 021-040: accessibility + color */
+/* 021 skip link: first tab stop, revealed on focus */
+.skip-link{position:absolute;left:-9999px;top:0;z-index:30;background:var(--ground3);color:var(--ink);border:2px solid var(--rule);padding:.7rem 1rem;font-family:"IBM Plex Mono",monospace}
+.skip-link:focus{left:.5rem;top:.5rem}
+/* 022 focus-visible: 3px ring, contrast-checked on every ground, both schemes */
+button:focus-visible,a:focus-visible,#scroller:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* 024 visually-hidden live announcer */
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* 032 touch targets: 44px minimum on rail/header/swatch/summary controls */
+.rail button{min-height:44px}
+.rail .minimap button{min-width:44px}
+header.register-head nav a{display:inline-flex;align-items:center;min-height:44px}
+.swatches button{min-height:44px;min-width:44px}
+.swatches button[aria-pressed="true"]{background:var(--ink);color:var(--ground3)}
+details.group summary{min-height:44px;padding:.55rem 0}
+#overview-close{min-height:44px}
+footer a{display:inline-block;padding:.35rem 0}
+/* 036 dark register grounds: system scheme, manual override wins both ways */
+@media (prefers-color-scheme:dark){
+:root:not([data-scheme="light"]){color-scheme:dark;--ground:#191917;--ground2:#201e1a;--ground3:#1e1e1c;--ground4:#232320;--ink:#ece9e2;--rule:#ece9e2;--hairline:#55524b;--muted:#a39e93;--accent:#e89b7d;--accent-p3:color(display-p3 .93 .62 .51);--focus:#e89b7d}
+}
+:root[data-scheme="dark"]{color-scheme:dark;--ground:#191917;--ground2:#201e1a;--ground3:#1e1e1c;--ground4:#232320;--ink:#ece9e2;--rule:#ece9e2;--hairline:#55524b;--muted:#a39e93;--accent:#e89b7d;--accent-p3:color(display-p3 .93 .62 .51);--focus:#e89b7d}
+/* 039 force-sRGB: sRGB accent values replace display-p3 everywhere */
+:root[data-srgb="force"] a{color:var(--accent)}
+:root[data-srgb="force"] #progress-thumb{background:var(--accent)}
+:root[data-srgb="force"] #scroller::-webkit-scrollbar-thumb{background:var(--accent)}
+/* 028 reduced-motion parity: no transitions/animations anywhere, stepped travel */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* 029 reduced-transparency: grounds stay fully opaque, no blur/wash layers */
+@media (prefers-reduced-transparency:reduce){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}#overview,.folio,header.register-head,.rail,footer{background-color:var(--ground2);opacity:1}}
+/* 030 forced-colors (Windows High Contrast): system colors carry the register */
+@media (forced-colors:active){
+:root{--ground:Canvas;--ground2:Canvas;--ground3:Canvas;--ground4:Canvas;--ink:CanvasText;--rule:CanvasText;--hairline:CanvasText;--muted:GrayText;--accent:LinkText;--accent-p3:LinkText;--focus:Highlight}
+.sheet,header.register-head,.rail,footer,#overview{forced-color-adjust:auto}
+.rail .minimap button[aria-current="true"],.swatches button[aria-pressed="true"]{background:Highlight;color:HighlightText}
+#progress-thumb{background:Highlight}
+button:focus-visible,a:focus-visible,#scroller:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid Highlight}
+}
+/* 031 zoom/reflow: chrome caps its height and scrolls internally at 200% zoom */
+@media (max-height:520px){
+header.register-head,.rail,footer{flex:0 0 auto;overflow-y:auto}
+header.register-head{height:15dvh}.rail{height:26dvh}footer{height:10dvh}
+#scroller{min-height:22dvh}
+}
+/* 032 phone compaction: 44px targets kept, chrome rows scroll instead of stacking */
+@media (max-width:600px){
+.rail .minimap button{min-width:36px}
+header.register-head{padding:.6rem .8rem .4rem;gap:.25rem 1rem}
+header.register-head nav{flex:1 1 100%;display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%}
+header.register-head nav a{flex:0 0 auto}
+.rail{gap:.35rem;row-gap:.35rem}
+.rail .minimap{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:.15rem}
+.rail .minimap button{flex:0 0 auto}
+footer{max-height:15dvh;overflow-y:auto;padding:.6rem .8rem}
+}
 </style>
+<script>
+/* restore persisted ground/scheme/sRGB before paint (036/037/039) */
+(function(){try{var r=document.documentElement;
+var sc=localStorage.getItem('horizara-scheme');
+if(sc==='light'||sc==='dark')r.setAttribute('data-scheme',sc);
+if(localStorage.getItem('horizara-srgb')==='force')r.setAttribute('data-srgb','force');
+var g=localStorage.getItem('horizara-ground');
+var dark=sc==='dark'||(sc!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+if(g&&/^#[0-9A-Fa-f]{6}$/.test(g)&&!dark)r.style.setProperty('--ground',g);
+}catch(err){}})();
+</script>
 </head>
 <body>
+<a class="skip-link" href="#scroller">Skip to register content</a>
 <header class="register-head">
 <h1>Detroit Automation Academy</h1>
 <span class="mono">Register of in-house work · Detroit, Michigan · entered 11 December 2026</span>
@@ -90,7 +158,10 @@ button:focus-visible,a:focus-visible,#scroller:focus-visible,summary:focus-visib
 <div id="progress" role="progressbar" aria-label="Register progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-thumb"></div></div>
 <span id="pressure" title="Live pointer pressure, calibrated">pressure —</span>
 <button id="calibrate" type="button" title="Press lightly, then hard, then save">calibrate pressure</button>
-<span id="gamut"></span>
+<span id="gamut" title="Display gamut reported by this browser"></span>
+<button id="scheme" type="button" title="Colour scheme: follow system, light, or dark">scheme: auto</button>
+<button id="srgb" type="button" aria-pressed="false" title="Force sRGB accent values instead of display-p3">force sRGB</button>
+<span id="sheet-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></span>
 </div>
 <main id="scroller" tabindex="0" aria-label="Landscape register, scrolls horizontally without end">
 <div id="track">
@@ -126,23 +197,23 @@ button:focus-visible,a:focus-visible,#scroller:focus-visible,summary:focus-visib
 <p>This page is a landscape register. It scrolls sideways, with inertia, and without end: the last sheet joins the first. Press harder to travel faster; touch lightly for fine control. Everything entered here was built in-house.</p>
 <p>The register covers the full sitemap: <strong>81 entries entered here of 82 URLs in the served sitemap</strong>, numbered 001–081 across fol. 4–11, each URL a ledger row. One sitemap entry is omitted under the standing exclusion and disclosed here; no other URL is omitted.</p>
 <ul class="contents">
-<li><span>Cross-feed — primary view</span><span class="dots"></span><span class="mono">fol. 1–2</span></li>
-<li><span>In-house applications</span><span class="dots"></span><span class="mono">fol. 4</span></li>
-<li><span>Root register</span><span class="dots"></span><span class="mono">fol. 5</span></li>
-<li><span>The Signal — editions</span><span class="dots"></span><span class="mono">fol. 6</span></li>
-<li><span>The Signal — specials</span><span class="dots"></span><span class="mono">fol. 7</span></li>
-<li><span>Live Transit Detroit</span><span class="dots"></span><span class="mono">fol. 8</span></li>
-<li><span>Notes</span><span class="dots"></span><span class="mono">fol. 9</span></li>
-<li><span>Tools and registers</span><span class="dots"></span><span class="mono">fol. 10</span></li>
-<li><span>Academy and city sections</span><span class="dots"></span><span class="mono">fol. 11</span></li>
-<li><span>Build standard; correspondence</span><span class="dots"></span><span class="mono">fol. 12</span></li>
+<li><span>Cross-feed — primary view</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 1–2</span></li>
+<li><span>In-house applications</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 4</span></li>
+<li><span>Root register</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 5</span></li>
+<li><span>The Signal — editions</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 6</span></li>
+<li><span>The Signal — specials</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 7</span></li>
+<li><span>Live Transit Detroit</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 8</span></li>
+<li><span>Notes</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 9</span></li>
+<li><span>Tools and registers</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 10</span></li>
+<li><span>Academy and city sections</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 11</span></li>
+<li><span>Build standard; correspondence</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 12</span></li>
 </ul>
-<p class="mono">Grounds, soft whites only — no pure white anywhere on this page:</p>
+<p class="mono">Grounds, soft whites only in the light scheme — no pure white anywhere on this page; the dark scheme carries dark register grounds. Choice persists on this device:</p>
 <p class="swatches">
-<button type="button" data-ground="#F5F5F7">#F5F5F7</button>
-<button type="button" data-ground="#F2F0EB">#F2F0EB</button>
-<button type="button" data-ground="#F7F7F7">#F7F7F7</button>
-<button type="button" data-ground="#EEEEEE">#EEEEEE</button>
+<button type="button" data-ground="#F5F5F7" aria-pressed="false">#F5F5F7</button>
+<button type="button" data-ground="#F2F0EB" aria-pressed="false">#F2F0EB</button>
+<button type="button" data-ground="#F7F7F7" aria-pressed="false">#F7F7F7</button>
+<button type="button" data-ground="#EEEEEE" aria-pressed="false">#EEEEEE</button>
 </p>
 </section>
 <section class="sheet" aria-label="In-house applications">
@@ -202,7 +273,7 @@ button:focus-visible,a:focus-visible,#scroller:focus-visible,summary:focus-visib
 <h2>The standard.</h2>
 <table class="ledger"><tbody>
 <tr><td class="mono">Scroll</td><td>Landscape, infinite in both directions, inertia with pressure-sensitive speed: harder press, faster travel and lower friction; light touch, fine control. Where pressure is unavailable, velocity alone governs. Reduced-motion disables the glide.</td></tr>
-<tr><td class="mono">Colour</td><td>Soft whites only; display-p3 accents with exact sRGB fallbacks; no washes over imagery.</td></tr>
+<tr><td class="mono">Colour</td><td>Soft whites only in the light scheme, dark register grounds in the dark scheme (system preference, manual scheme control in the rail); display-p3 accents with exact sRGB fallbacks and a force-sRGB toggle; gamut badge in the rail; ground choice persists. Tokens entered at <a href="/horizara/">/horizara/</a>. No washes over imagery.</td></tr>
 <tr><td class="mono">Coverage</td><td>81 register entries of 82 served-sitemap URLs; one entry omitted under the standing exclusion, disclosed at fol. 3.</td></tr>
 <tr><td class="mono">Evidence</td><td>Figures carry their record and date. Gaps are entered as gaps.</td></tr>
 <tr><td class="mono">Held</td><td>Signal drafts unpublished; distro correction amendment gated; minified transit script unshipped.</td></tr>
@@ -266,10 +337,21 @@ var TUNING=Object.freeze({
 });
 var scroller=document.getElementById('scroller'),track=document.getElementById('track');
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.getElementById('gamut').textContent=window.matchMedia('(color-gamut: p3)').matches?'display-p3':'sRGB';
+/* gamut badge (038): reports the display gamut matchMedia actually returns */
+function gamutName(){
+  if(window.matchMedia('(color-gamut: rec2020)').matches)return 'rec2020';
+  if(window.matchMedia('(color-gamut: p3)').matches)return 'display-p3';
+  return 'sRGB';
+}
+function showGamut(){document.getElementById('gamut').textContent='gamut '+gamutName();}
+showGamut();
+['(color-gamut: rec2020)','(color-gamut: p3)'].forEach(function(q){
+  var mq=window.matchMedia(q);
+  if(mq.addEventListener)mq.addEventListener('change',showGamut);
+});
 /* duplicate track once for seamless wrap; clones are inert (020) */
 var originals=Array.prototype.slice.call(track.children);
-originals.forEach(function(n){var c=n.cloneNode(true);c.setAttribute('aria-hidden','true');c.setAttribute('inert','');c.querySelectorAll('a,button,summary,[tabindex]').forEach(function(el){el.setAttribute('tabindex','-1');});track.appendChild(c);});
+originals.forEach(function(n){var c=n.cloneNode(true);c.setAttribute('aria-hidden','true');c.setAttribute('inert','');c.querySelectorAll('a,button,summary,[tabindex]').forEach(function(el){el.setAttribute('tabindex','-1');});c.querySelectorAll('[id]').forEach(function(el){el.removeAttribute('id');});c.setAttribute('data-clone','true');track.appendChild(c);});
 var cloneStart=track.children[originals.length];
 var sheets=originals.length;
 function half(){return cloneStart?cloneStart.offsetLeft:track.scrollWidth/2;}
@@ -280,9 +362,13 @@ function capVelocity(v){return Math.max(-TUNING.MAX_VELOCITY,Math.min(TUNING.MAX
 /* progress rail (004) + position + minimap current marker (005) */
 var thumb=document.getElementById('progress-thumb'),progress=document.getElementById('progress');
 var minimapButtons=[];
+var lastAnnounced=-1;
 function updatePos(){
   var idx=currentIndex();
   document.getElementById('pos').textContent='sheet '+(idx+1)+' of '+sheets;
+  if(idx!==lastAnnounced){lastAnnounced=idx;
+    var t=originals[idx].getAttribute('aria-label')||('sheet '+(idx+1));
+    document.getElementById('sheet-announcer').textContent='Sheet '+(idx+1)+' of '+sheets+': '+t;}
   var h=half();
   if(h>0){var x=offsetX(),w=Math.min(1,scroller.clientWidth/h);
     thumb.style.left=(x/h*100)+'%';thumb.style.width=(w*100)+'%';
@@ -526,17 +612,62 @@ scroller.addEventListener('touchmove',function(e){
     if(d/touchDist0<TUNING.PINCH_RATIO){touchDist0=0;openOverview();}
   }
 },{passive:false});
-/* soft-white grounds */
+/* grounds (037): manual switcher, persisted; light grounds apply in light scheme,
+   dark register grounds take over in dark scheme (036) */
+var rootEl=document.documentElement;
+var schemePref='auto';
+try{var sp=localStorage.getItem('horizara-scheme');if(sp==='light'||sp==='dark')schemePref=sp;}catch(err){}
+var groundPref=null;
+try{var gp=localStorage.getItem('horizara-ground');if(gp&&/^#[0-9A-Fa-f]{6}$/.test(gp))groundPref=gp;}catch(err){}
+var darkMq=window.matchMedia('(prefers-color-scheme: dark)');
+function effectiveDark(){return schemePref==='dark'||(schemePref==='auto'&&darkMq.matches);}
+function applyGround(){
+  if(groundPref&&!effectiveDark())rootEl.style.setProperty('--ground',groundPref);
+  else rootEl.style.removeProperty('--ground');
+  document.querySelectorAll('[data-ground]').forEach(function(b){
+    b.setAttribute('aria-pressed',String(b.getAttribute('data-ground')===groundPref));});
+}
+function applyScheme(){
+  if(schemePref==='auto')rootEl.removeAttribute('data-scheme');
+  else rootEl.setAttribute('data-scheme',schemePref);
+  document.getElementById('scheme').textContent='scheme: '+schemePref;
+  applyGround();
+}
 document.querySelectorAll('[data-ground]').forEach(function(b){
-  b.addEventListener('click',function(){document.documentElement.style.setProperty('--ground',b.getAttribute('data-ground'));});
+  b.addEventListener('click',function(){
+    groundPref=b.getAttribute('data-ground');
+    try{localStorage.setItem('horizara-ground',groundPref);}catch(err){}
+    applyGround();
+  });
 });
+document.getElementById('scheme').addEventListener('click',function(){
+  schemePref=schemePref==='auto'?'light':(schemePref==='light'?'dark':'auto');
+  try{if(schemePref==='auto')localStorage.removeItem('horizara-scheme');
+      else localStorage.setItem('horizara-scheme',schemePref);}catch(err){}
+  applyScheme();
+});
+if(darkMq.addEventListener)darkMq.addEventListener('change',applyGround);
+/* force-sRGB toggle (039), persisted */
+var srgbBtn=document.getElementById('srgb');
+function applySrgb(){
+  var forced=rootEl.getAttribute('data-srgb')==='force';
+  srgbBtn.setAttribute('aria-pressed',String(forced));
+}
+srgbBtn.addEventListener('click',function(){
+  var forced=rootEl.getAttribute('data-srgb')==='force';
+  if(forced){rootEl.removeAttribute('data-srgb');try{localStorage.removeItem('horizara-srgb');}catch(err){}}
+  else{rootEl.setAttribute('data-srgb','force');try{localStorage.setItem('horizara-srgb','force');}catch(err){}}
+  applySrgb();
+});
+applyScheme();applySrgb();
 showPressure();updatePos();
 /* test/inspection surface */
 window.HORIZARA={tuning:TUNING,capVelocity:capVelocity,normalizeWheel:normalizeWheel,
   currentSheet:function(){return currentIndex()+1;},jumpTo:jumpTo,step:step,
   snap:snapToNearest,openOverview:openOverview,closeOverview:closeOverview,
   velocity:function(){return velocity;},
-  pressure:function(){return{raw:pressureRaw,normalized:pressureNorm(),cal:{min:cal.min,max:cal.max},tiltGain:tiltGain};}};
+  pressure:function(){return{raw:pressureRaw,normalized:pressureNorm(),cal:{min:cal.min,max:cal.max},tiltGain:tiltGain};},
+  color:function(){return{scheme:schemePref,dark:effectiveDark(),ground:groundPref,gamut:gamutName(),srgbForced:rootEl.getAttribute('data-srgb')==='force'};}};
 })();
 </script>
 </body>

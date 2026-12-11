@@ -12,7 +12,10 @@
 <meta property="og:url" content="https://www.detroitautomationacademy.com/horizara/">
 <link rel="icon" type="image/webp" href="/assets/logo.webp">
 <style>
-:root{--ground:#F5F5F7;--ground2:#F2F0EB;--ground3:#F7F7F7;--ground4:#EEEEEE;--ink:#1a1a18;--rule:#1a1a18;--accent:#8a3324;--accent-p3:color(display-p3 .55 .19 .13)}
+:root{color-scheme:light;--ground:#F5F5F7;--ground2:#F2F0EB;--ground3:#F7F7F7;--ground4:#EEEEEE;--ink:#1a1a18;--rule:#1a1a18;--hairline:#b9b6ae;--muted:#8f8c84;--accent:#8a3324;--accent-p3:color(display-p3 .55 .19 .13);--focus:#8a3324}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--ground:#191917;--ground2:#201e1a;--ground3:#1e1e1c;--ground4:#232320;--ink:#ece9e2;--rule:#ece9e2;--hairline:#55524b;--muted:#a39e93;--accent:#e89b7d;--accent-p3:color(display-p3 .93 .62 .51);--focus:#e89b7d}}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media (forced-colors:active){:root{--ground:Canvas;--ground2:Canvas;--ground3:Canvas;--ground4:Canvas;--ink:CanvasText;--rule:CanvasText;--hairline:CanvasText;--muted:GrayText;--accent:LinkText;--accent-p3:LinkText;--focus:Highlight}}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--ground);color:var(--ink)}
 body{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif;font-size:17px;line-height:1.55}
@@ -28,7 +31,7 @@ main{max-width:880px;margin:0 auto;padding:0 1.25rem 3rem}
 h2{font-size:2.1rem;line-height:1.15;margin:.2rem 0 .8rem;font-weight:600}
 h3{font-size:1.25rem;margin:1.4rem 0 .4rem;font-weight:600}
 table.ledger{border-collapse:collapse;width:100%}
-table.ledger th,table.ledger td{border-bottom:1px solid #b9b6ae;padding:.4rem .5rem .4rem 0;text-align:left;vertical-align:top}
+table.ledger th,table.ledger td{border-bottom:1px solid var(--hairline);padding:.4rem .5rem .4rem 0;text-align:left;vertical-align:top}
 table.ledger td:first-child{white-space:nowrap}
 table.ledger th{border-bottom:2px solid var(--rule);font-family:"IBM Plex Mono",monospace;font-size:.78em;text-transform:uppercase;letter-spacing:.06em}
 ol.principles{padding-left:1.4rem}
@@ -53,7 +56,7 @@ footer{border-top:3px double var(--rule);padding:1rem 1.25rem;background:var(--g
 <ol class="principles">
 <li><strong>Landscape orientation.</strong> The primary axis is horizontal. Chronology, narrative, and geography all read left-to-right, oldest to newest, like a horizon line.</li>
 <li><strong>Infinite scroll, finite meaning.</strong> The strip extends as far as the content requires; there is no pagination and no footer cliff. Position is always visible (progress rail / year markers) so “infinite” never means “lost.”</li>
-<li><strong>Colour fidelity.</strong> Backgrounds are soft whites (#F5F5F7 class), never pure white — pure white glares and swallows white cards. Wide-gamut colour via <span class="mono">color(display-p3 …)</span> with sRGB fallbacks. No opacity washes or overlays over imagery; what was photographed is what is shown.</li>
+<li><strong>Colour fidelity.</strong> Backgrounds are soft whites (#F5F5F7 class) in the light scheme, never pure white — pure white glares and swallows white cards; the dark scheme carries dark register grounds (#191917 class) under the same rules. Tokens are entered at fol. 4 below. Wide-gamut colour via <span class="mono">color(display-p3 …)</span> with sRGB fallbacks. No opacity washes or overlays over imagery; what was photographed is what is shown.</li>
 <li><strong>Motion with consent.</strong> Scroll-driven motion respects <span class="mono">prefers-reduced-motion</span>: the timeline becomes a stepped, snap-scrolling strip with identical content. Keyboard arrows, drag, wheel, and touch all traverse the same axis.</li>
 <li><strong>Every stop is a fact.</strong> Each station on the timeline carries one specific, checkable fact — a date, a number, a name. Decoration without evidence does not get a station.</li>
 </ol>
@@ -64,8 +67,8 @@ footer{border-top:3px double var(--rule);padding:1rem 1.25rem;background:var(--g
 <p>The <a href="/">Detroit Automation Academy homepage</a> register. Built 11 December 2026: numbered ruled sheets travelled sideways, internal scroll per sheet, pressure-sensitive inertia where the hardware reports pressure, reduced-motion disables the glide.</p>
 <table class="ledger">
 <tr><th>Entry</th><th>Record</th></tr>
-<tr><td class="mono">Ground</td><td>#F5F5F7, with #F2F0EB, #F7F7F7, and #EEEEEE sheets — soft whites only</td></tr>
-<tr><td class="mono">Accent</td><td>#8a3324 in sRGB; <span class="mono">color(display-p3 .55 .19 .13)</span> where supported</td></tr>
+<tr><td class="mono">Ground</td><td>#F5F5F7, with #F2F0EB, #F7F7F7, and #EEEEEE sheets — soft whites only; dark scheme #191917, #201e1a, #1e1e1c, #232320</td></tr>
+<tr><td class="mono">Accent</td><td>#8a3324 in sRGB (<span class="mono">color(display-p3 .55 .19 .13)</span> where supported); dark scheme #e89b7d (<span class="mono">color(display-p3 .93 .62 .51)</span>); force-sRGB toggle on the homepage</td></tr>
 <tr><td class="mono">Type</td><td>IBM Plex Serif for text; IBM Plex Mono for folios and ledger figures</td></tr>
 <tr><td class="mono">Motion</td><td>Drag, wheel, touch, and arrow keys on one axis; inertia; reduced-motion respected</td></tr>
 <tr><td class="mono">Position</td><td>Sheet counter and rail always visible; the register wraps without a footer cliff</td></tr>
@@ -82,6 +85,26 @@ footer{border-top:3px double var(--rule);padding:1rem 1.25rem;background:var(--g
 <tr><td class="mono">Entered</td><td>11 December 2026, Detroit, Michigan</td></tr>
 </table>
 <p>Correspondence: <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a></p>
+</section>
+<section class="sheet" aria-label="Colour tokens">
+<div class="folio mono">fol. 4 · colour tokens</div>
+<h3>Colour tokens</h3>
+<p>The register's colour tokens, as entered on the homepage. Light grounds are soft whites only — no pure white anywhere. The dark scheme carries dark register grounds under <span class="mono">prefers-color-scheme: dark</span>, with a manual scheme control (auto / light / dark) in the homepage rail; the manual ground choice and the force-sRGB toggle persist on the device. The rail gamut badge reports the display gamut the browser returns (sRGB, display-p3, or rec2020). Under forced-colors, system colours (Canvas, CanvasText, LinkText, Highlight) carry the register instead.</p>
+<table class="ledger">
+<tr><th>Token</th><th>Light</th><th>Dark</th><th>Use</th></tr>
+<tr><td class="mono">--ground</td><td class="mono">#F5F5F7</td><td class="mono">#191917</td><td>Primary sheet ground; manual switcher target on the homepage</td></tr>
+<tr><td class="mono">--ground2</td><td class="mono">#F2F0EB</td><td class="mono">#201e1a</td><td>Header, footer, overview ground</td></tr>
+<tr><td class="mono">--ground3</td><td class="mono">#F7F7F7</td><td class="mono">#1e1e1c</td><td>Alternate sheet ground (every 4n+2); rail ground</td></tr>
+<tr><td class="mono">--ground4</td><td class="mono">#EEEEEE</td><td class="mono">#232320</td><td>Alternate sheet ground (every 4n)</td></tr>
+<tr><td class="mono">--ink</td><td class="mono">#1a1a18</td><td class="mono">#ece9e2</td><td>Text. Contrast on every ground: 15.0–16.3 light, 13.0–14.5 dark</td></tr>
+<tr><td class="mono">--rule</td><td class="mono">#1a1a18</td><td class="mono">#ece9e2</td><td>Register rules and borders</td></tr>
+<tr><td class="mono">--hairline</td><td class="mono">#b9b6ae</td><td class="mono">#55524b</td><td>Ledger row hairlines (decorative, non-text)</td></tr>
+<tr><td class="mono">--muted</td><td class="mono">#8f8c84</td><td class="mono">#a39e93</td><td>Leader dots and sheet scrollbar thumb (decorative, non-text)</td></tr>
+<tr><td class="mono">--accent</td><td class="mono">#8a3324</td><td class="mono">#e89b7d</td><td>Links and progress, sRGB value. Contrast: 7.0–7.6 light, 7.1–7.9 dark (WCAG AA)</td></tr>
+<tr><td class="mono">--accent-p3</td><td class="mono">color(display-p3 .55 .19 .13)</td><td class="mono">color(display-p3 .93 .62 .51)</td><td>Wide-gamut accent where supported; force-sRGB toggle swaps back to --accent</td></tr>
+<tr><td class="mono">--focus</td><td class="mono">#8a3324</td><td class="mono">#e89b7d</td><td>Focus-visible ring, 3px, both schemes</td></tr>
+</table>
+<p class="mono">Contrast measured 11 December 2026 against all four grounds in each scheme; ink and accent pass WCAG AA for normal text on every ground. Hairline and muted are decorative rules, not text.</p>
 </section>
 </main>
 <footer class="mono">
