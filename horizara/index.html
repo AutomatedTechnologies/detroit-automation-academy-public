@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HORIZARA — the landscape timeline pattern · Detroit Automation Academy</title>
+<meta name="description" content="HORIZARA (proposed name, trademark application pending): the landscape infinite-scroll timeline pattern of the Detroit Automation Academy homepage — principles, colour fidelity, motion with consent.">
+<meta property="og:title" content="HORIZARA — the landscape timeline pattern">
+<meta property="og:description" content="A page with no bottom: one landscape timeline travelled sideways. Proposed name; trademark application pending.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Detroit Automation Academy">
+<meta property="og:url" content="https://www.detroitautomationacademy.com/horizara/">
+<link rel="icon" type="image/webp" href="/assets/logo.webp">
+<style>
+:root{--ground:#F5F5F7;--ground2:#F2F0EB;--ground3:#F7F7F7;--ground4:#EEEEEE;--ink:#1a1a18;--rule:#1a1a18;--accent:#8a3324;--accent-p3:color(display-p3 .55 .19 .13)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ground);color:var(--ink)}
+body{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif;font-size:17px;line-height:1.55}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82em}
+a{color:var(--accent);color:var(--accent-p3);text-underline-offset:2px}
+header.register-head{border-bottom:3px double var(--rule);padding:1rem 1.25rem .75rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;background:var(--ground2)}
+header.register-head h1{font-size:1.35rem;margin:0;font-weight:600;letter-spacing:.01em}
+header.register-head nav a{margin-right:1rem}
+main{max-width:880px;margin:0 auto;padding:0 1.25rem 3rem}
+.sheet{border-bottom:1px solid var(--rule);padding:1.25rem 0 2rem;background:var(--ground)}
+.sheet.alt{background:var(--ground3)}
+.folio{border-bottom:1px solid var(--rule);padding:.4rem 0;margin:0 0 1rem;text-transform:uppercase;letter-spacing:.08em}
+h2{font-size:2.1rem;line-height:1.15;margin:.2rem 0 .8rem;font-weight:600}
+h3{font-size:1.25rem;margin:1.4rem 0 .4rem;font-weight:600}
+table.ledger{border-collapse:collapse;width:100%}
+table.ledger th,table.ledger td{border-bottom:1px solid #b9b6ae;padding:.4rem .5rem .4rem 0;text-align:left;vertical-align:top}
+table.ledger td:first-child{white-space:nowrap}
+table.ledger th{border-bottom:2px solid var(--rule);font-family:"IBM Plex Mono",monospace;font-size:.78em;text-transform:uppercase;letter-spacing:.06em}
+ol.principles{padding-left:1.4rem}
+ol.principles li{margin:.7rem 0}
+footer{border-top:3px double var(--rule);padding:1rem 1.25rem;background:var(--ground2)}
+@media (max-width:560px){h2{font-size:1.7rem}body{font-size:16px}table.ledger td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<header class="register-head">
+<h1>Detroit Automation Academy</h1>
+<span class="mono">Specification sheet · entered 11 December 2026</span>
+<nav class="mono"><a href="/">Register</a><a href="/signal/">The Signal</a><a href="/inquire.html">Contact</a></nav>
+</header>
+<main>
+<section class="sheet" aria-label="HORIZARA specification">
+<div class="folio mono">fol. 1 · specification</div>
+<h2>HORIZARA — the landscape timeline pattern.</h2>
+<p class="mono">Proposed name. Trademark application pending; not registered.</p>
+<p>A HORIZARA page has no bottom. Content is a landscape: a single horizontal timeline the reader travels sideways, the way you cross terrain — not a document you descend.</p>
+<h3>Principles</h3>
+<ol class="principles">
+<li><strong>Landscape orientation.</strong> The primary axis is horizontal. Chronology, narrative, and geography all read left-to-right, oldest to newest, like a horizon line.</li>
+<li><strong>Infinite scroll, finite meaning.</strong> The strip extends as far as the content requires; there is no pagination and no footer cliff. Position is always visible (progress rail / year markers) so “infinite” never means “lost.”</li>
+<li><strong>Colour fidelity.</strong> Backgrounds are soft whites (#F5F5F7 class), never pure white — pure white glares and swallows white cards. Wide-gamut colour via <span class="mono">color(display-p3 …)</span> with sRGB fallbacks. No opacity washes or overlays over imagery; what was photographed is what is shown.</li>
+<li><strong>Motion with consent.</strong> Scroll-driven motion respects <span class="mono">prefers-reduced-motion</span>: the timeline becomes a stepped, snap-scrolling strip with identical content. Keyboard arrows, drag, wheel, and touch all traverse the same axis.</li>
+<li><strong>Every stop is a fact.</strong> Each station on the timeline carries one specific, checkable fact — a date, a number, a name. Decoration without evidence does not get a station.</li>
+</ol>
+</section>
+<section class="sheet alt" aria-label="Reference implementation">
+<div class="folio mono">fol. 2 · reference implementation</div>
+<h3>Reference implementation</h3>
+<p>The <a href="/">Detroit Automation Academy homepage</a> register. Built 11 December 2026: numbered ruled sheets travelled sideways, internal scroll per sheet, pressure-sensitive inertia where the hardware reports pressure, reduced-motion disables the glide.</p>
+<table class="ledger">
+<tr><th>Entry</th><th>Record</th></tr>
+<tr><td class="mono">Ground</td><td>#F5F5F7, with #F2F0EB, #F7F7F7, and #EEEEEE sheets — soft whites only</td></tr>
+<tr><td class="mono">Accent</td><td>#8a3324 in sRGB; <span class="mono">color(display-p3 .55 .19 .13)</span> where supported</td></tr>
+<tr><td class="mono">Type</td><td>IBM Plex Serif for text; IBM Plex Mono for folios and ledger figures</td></tr>
+<tr><td class="mono">Motion</td><td>Drag, wheel, touch, and arrow keys on one axis; inertia; reduced-motion respected</td></tr>
+<tr><td class="mono">Position</td><td>Sheet counter and rail always visible; the register wraps without a footer cliff</td></tr>
+</table>
+</section>
+<section class="sheet" aria-label="Use and name">
+<div class="folio mono">fol. 3 · use; name</div>
+<h3>Use it</h3>
+<p>Steal the pattern. Attribution appreciated: “HORIZARA pattern — Detroit Automation Academy.”</p>
+<table class="ledger">
+<tr><th>Entry</th><th>Record</th></tr>
+<tr><td class="mono">Pattern</td><td>Free to implement, with attribution appreciated</td></tr>
+<tr><td class="mono">Name</td><td>HORIZARA — proposed name of Justin Spencer Smith DBA Detroit Automation Academy; trademark application pending, not registered</td></tr>
+<tr><td class="mono">Entered</td><td>11 December 2026, Detroit, Michigan</td></tr>
+</table>
+<p>Correspondence: <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a></p>
+</section>
+</main>
+<footer class="mono">
+Detroit Automation Academy · Detroit, Michigan · <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a> · HORIZARA — proposed name, trademark application pending.
+</footer>
+</body>
+</html>
