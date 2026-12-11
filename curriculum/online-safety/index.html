@@ -66,8 +66,23 @@
             font-weight: 600;
         }
     </style>
-</head>
-<body>
+<style id="daa-standards-20261211">
+/* DAA standards 2026-12-11: register language, soft whites, display-p3 */
+:root{--daa-ground:#F5F5F7;--daa-ink:#141414;--daa-accent:#0b5394;--daa-rule:#141414}
+@supports (color:color(display-p3 1 1 1)){:root{--daa-accent:color(display-p3 0.02 0.32 0.62)}}
+html,body{background:#F5F5F7!important}
+body{color:#141414;font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif}
+h1,h2,h3,h4,h5,h6,nav,button,input,select,textarea,.sr-pill,.daa-folio{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+h1,h2{letter-spacing:.01em}
+a{color:var(--daa-accent)}
+*:not(svg):not(canvas){border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
+.sr-pill{border-radius:0!important}
+.daa-folio{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:3px solid #141414;border-bottom:1px solid #141414;padding:.45rem 0;margin:0 0 1rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.daa-folio a{color:#141414;text-decoration:none}
+.daa-foot{border-top:1px solid #141414;margin-top:2rem;padding:.6rem 0 1.2rem;font-size:.8rem;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><div class="daa-folio"><span><a href="/">Detroit Automation Academy</a> — Register</span><span>/curriculum/online-safety/</span><span>fol. 011 of 082</span></div>
 <!-- SR-CHROME:HEADER schema-v11 -->
 <div id="daa-nav" class="sr-chrome">
 <style>
@@ -76,7 +91,7 @@
 .sr-chrome .sr-brand{display:flex;align-items:center;gap:.55rem;color:inherit;text-decoration:none;font-weight:700;font-size:1.02rem;letter-spacing:.01em}
 .sr-chrome .sr-brand svg{width:30px;height:30px;flex:none;display:block}
 .sr-chrome .sr-nav{display:flex;gap:.45rem;flex-wrap:wrap;margin-left:auto}
-.sr-chrome .sr-pill{display:inline-block;padding:.42rem .95rem;border:1.5px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;font-size:.92rem;font-weight:600;line-height:1.2;background:transparent}
+.sr-chrome .sr-pill{display:inline-block;padding:.42rem .95rem;border:1.5px solid currentColor;border-radius:0;color:inherit;text-decoration:none;font-size:.92rem;font-weight:600;line-height:1.2;background:transparent}
 .sr-chrome .sr-pill:hover{background:rgba(127,127,127,.18)}
 .sr-chrome-foot{color:inherit;background:transparent;font-family:inherit;border-top:3px solid currentColor;margin-top:22px;padding:22px 0 4px}
 .sr-chrome-foot .sr-lanegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem;padding:0}
@@ -90,7 +105,7 @@
 .sr-chrome-foot p.sr-fine:first-of-type{border-top:1px solid currentColor;margin-top:14px;padding-top:.7rem}
 @media (max-width:640px){.sr-chrome-foot .sr-lanegrid{grid-template-columns:repeat(2,1fr)}}
 </style>
-<header class="sr-header"><a class="sr-brand" href="/" aria-label="Detroit Automation Academy — home"><svg viewBox="0 0 100 100" role="img" aria-label="Academy mark"><rect width="100" height="100" rx="21" fill="#141414"/><path d="M35 25v50M35 25h15a25 25 0 0 1 0 50H35" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="square"/><circle cx="35" cy="25" r="4.5" fill="#fff"/><circle cx="35" cy="50" r="4.5" fill="#fff"/><circle cx="35" cy="75" r="4.5" fill="#fff"/></svg><span>Detroit Automation Academy</span></a><nav class="sr-nav" aria-label="Primary"><a class="sr-pill" href="/live-transit.html">Live Map</a><a class="sr-pill" href="/board/">Departure Board</a><a class="sr-pill" href="/cities/">Cities</a><a class="sr-pill" href="/programs.html">Programs</a><a class="sr-pill" href="/signal/">The Signal</a><a class="sr-pill" href="/the-index/">The Index</a><a class="sr-pill" href="/arcadia">Arcadia</a><a class="sr-pill" href="/inquire.html">Contact</a><a class="sr-pill" href="/find.html">Find</a></nav></header>
+<header class="sr-header"><a class="sr-brand" href="/" aria-label="Detroit Automation Academy — home"><svg viewBox="0 0 100 100" role="img" aria-label="Academy mark"><rect width="100" height="100" rx="21" fill="#141414"/><path d="M35 25v50M35 25h15a25 25 0 0 1 0 50H35" fill="none" stroke="#F5F5F7" stroke-width="8" stroke-linecap="square"/><circle cx="35" cy="25" r="4.5" fill="#F5F5F7"/><circle cx="35" cy="50" r="4.5" fill="#F5F5F7"/><circle cx="35" cy="75" r="4.5" fill="#F5F5F7"/></svg><span>Detroit Automation Academy</span></a><nav class="sr-nav" aria-label="Primary"><a class="sr-pill" href="/live-transit.html">Live Map</a><a class="sr-pill" href="/board/">Departure Board</a><a class="sr-pill" href="/cities/">Cities</a><a class="sr-pill" href="/programs.html">Programs</a><a class="sr-pill" href="/signal/">The Signal</a><a class="sr-pill" href="/the-index/">The Index</a><a class="sr-pill" href="/arcadia">Arcadia</a><a class="sr-pill" href="/inquire.html">Contact</a><a class="sr-pill" href="/find.html">Find</a></nav></header>
 </div>
 <!-- /SR-CHROME:HEADER -->
 <script src="/nav.js?v=20261118-0810"></script>
@@ -127,5 +142,5 @@
 </footer>
     </div>
 <script src="/assets/measure.js?v=20261023-o2" defer></script>
-</body>
+<div class="daa-foot">Detroit Automation Academy — /curriculum/online-safety/ — fol. 011 of 082 — <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a></div></body>
 </html>
