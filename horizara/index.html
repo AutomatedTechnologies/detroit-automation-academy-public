@@ -65,32 +65,32 @@ footer{border-top:3px double var(--rule);padding:1rem 1.25rem;background:var(--g
 <div class="folio mono">fol. 2 · reference implementation</div>
 <h3>Reference implementation</h3>
 <p>The <a href="/">Detroit Automation Academy homepage</a> register. Built 11 December 2026: numbered ruled sheets travelled sideways, internal scroll per sheet, pressure-sensitive inertia where the hardware reports pressure, reduced-motion disables the glide.</p>
-<table class="ledger">
+<table class="ledger"><tbody>
 <tr><th>Entry</th><th>Record</th></tr>
 <tr><td class="mono">Ground</td><td>#F5F5F7, with #F2F0EB, #F7F7F7, and #EEEEEE sheets — soft whites only; dark scheme #191917, #201e1a, #1e1e1c, #232320</td></tr>
 <tr><td class="mono">Accent</td><td>#8a3324 in sRGB (<span class="mono">color(display-p3 .55 .19 .13)</span> where supported); dark scheme #e89b7d (<span class="mono">color(display-p3 .93 .62 .51)</span>); force-sRGB toggle on the homepage</td></tr>
 <tr><td class="mono">Type</td><td>IBM Plex Serif for text; IBM Plex Mono for folios and ledger figures</td></tr>
 <tr><td class="mono">Motion</td><td>Drag, wheel, touch, and arrow keys on one axis; inertia; reduced-motion respected</td></tr>
 <tr><td class="mono">Position</td><td>Sheet counter and rail always visible; the register wraps without a footer cliff</td></tr>
-</table>
+</tbody></table>
 </section>
 <section class="sheet" aria-label="Use and name">
 <div class="folio mono">fol. 3 · use; name</div>
 <h3>Use it</h3>
 <p>Steal the pattern. Attribution appreciated: “HORIZARA pattern — Detroit Automation Academy.”</p>
-<table class="ledger">
+<table class="ledger"><tbody>
 <tr><th>Entry</th><th>Record</th></tr>
 <tr><td class="mono">Pattern</td><td>Free to implement, with attribution appreciated</td></tr>
 <tr><td class="mono">Name</td><td>HORIZARA — proposed name of Justin Spencer Smith DBA Detroit Automation Academy; trademark application pending, not registered</td></tr>
 <tr><td class="mono">Entered</td><td>11 December 2026, Detroit, Michigan</td></tr>
-</table>
+</tbody></table>
 <p>Correspondence: <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a></p>
 </section>
 <section class="sheet" aria-label="Colour tokens">
 <div class="folio mono">fol. 4 · colour tokens</div>
 <h3>Colour tokens</h3>
 <p>The register's colour tokens, as entered on the homepage. Light grounds are soft whites only — no pure white anywhere. The dark scheme carries dark register grounds under <span class="mono">prefers-color-scheme: dark</span>, with a manual scheme control (auto / light / dark) in the homepage rail; the manual ground choice and the force-sRGB toggle persist on the device. The rail gamut badge reports the display gamut the browser returns (sRGB, display-p3, or rec2020). Under forced-colors, system colours (Canvas, CanvasText, LinkText, Highlight) carry the register instead.</p>
-<table class="ledger">
+<table class="ledger"><tbody>
 <tr><th>Token</th><th>Light</th><th>Dark</th><th>Use</th></tr>
 <tr><td class="mono">--ground</td><td class="mono">#F5F5F7</td><td class="mono">#191917</td><td>Primary sheet ground; manual switcher target on the homepage</td></tr>
 <tr><td class="mono">--ground2</td><td class="mono">#F2F0EB</td><td class="mono">#201e1a</td><td>Header, footer, overview ground</td></tr>
@@ -103,8 +103,19 @@ footer{border-top:3px double var(--rule);padding:1rem 1.25rem;background:var(--g
 <tr><td class="mono">--accent</td><td class="mono">#8a3324</td><td class="mono">#e89b7d</td><td>Links and progress, sRGB value. Contrast: 7.0–7.6 light, 7.1–7.9 dark (WCAG AA)</td></tr>
 <tr><td class="mono">--accent-p3</td><td class="mono">color(display-p3 .55 .19 .13)</td><td class="mono">color(display-p3 .93 .62 .51)</td><td>Wide-gamut accent where supported; force-sRGB toggle swaps back to --accent</td></tr>
 <tr><td class="mono">--focus</td><td class="mono">#8a3324</td><td class="mono">#e89b7d</td><td>Focus-visible ring, 3px, both schemes</td></tr>
-</table>
+</tbody></table>
 <p class="mono">Contrast measured 11 December 2026 against all four grounds in each scheme; ink and accent pass WCAG AA for normal text on every ground. Hairline and muted are decorative rules, not text.</p>
+</section>
+<section class="sheet" aria-label="Reference kit and conformance">
+<div class="folio mono">fol. 5 · reference kit; conformance</div>
+<h3>Reference kit</h3>
+<p>The pattern as downloadable code: <a href="/horizara/horizara-kit.zip">horizara-kit.zip</a> — stylesheet, scroll-physics script, a worked example page, and a README carrying the tuning constants and the colour rules. Free to implement, attribution appreciated: “HORIZARA pattern — Detroit Automation Academy.”</p>
+<table class="ledger"><tbody>
+<tr><th>Entry</th><th>Record</th></tr>
+<tr><td class="mono">Contents</td><td>horizara.css · horizara.js · example.html · README.md · LICENSE.txt</td></tr>
+<tr><td class="mono">Name status</td><td>HORIZARA is a proposed name; trademark application pending, not registered. A downloadable kit is the IC 009 (downloadable software) trigger named in the filing pack; the filing itself is the Director's act and has not been made.</td></tr>
+<tr><td class="mono">Conformance</td><td>Adopters can self-test against the <a href="/horizara/conformance.html">conformance checklist</a>: landscape axis, position sense, soft-white grounds, display-p3 with sRGB fallback, reduced-motion parity, keyboard travel, no parallax.</td></tr>
+</tbody></table>
 </section>
 </main>
 <footer class="mono">

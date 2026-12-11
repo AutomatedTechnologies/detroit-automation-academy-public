@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HORIZARA conformance checklist · Detroit Automation Academy</title>
+<meta name="description" content="Self-test checklist for the HORIZARA landscape timeline pattern (proposed name, trademark application pending): axis, position, colour fidelity, motion with consent, keyboard parity.">
+<link rel="icon" type="image/webp" href="/assets/logo.webp">
+<style>
+:root{color-scheme:light;--ground:#F5F5F7;--ground2:#F2F0EB;--ground3:#F7F7F7;--ink:#1a1a18;--rule:#1a1a18;--hairline:#b9b6ae;--accent:#8a3324;--accent-p3:color(display-p3 .55 .19 .13);--focus:#8a3324}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--ground:#191917;--ground2:#201e1a;--ground3:#1e1e1c;--ink:#ece9e2;--rule:#ece9e2;--hairline:#55524b;--accent:#e89b7d;--accent-p3:color(display-p3 .93 .62 .51);--focus:#e89b7d}}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ground);color:var(--ink)}
+body{font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.55}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:.82em}
+a{color:var(--accent);color:var(--accent-p3);text-underline-offset:2px}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header.register-head{border-bottom:3px double var(--rule);padding:1rem 1.25rem .75rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;background:var(--ground2)}
+header.register-head h1{font-size:1.35rem;margin:0;font-weight:600}
+header.register-head nav a{margin-right:1rem}
+main{max-width:880px;margin:0 auto;padding:0 1.25rem 3rem}
+.folio{border-bottom:1px solid var(--rule);padding:.4rem 0;margin:1.25rem 0 1rem;text-transform:uppercase;letter-spacing:.08em}
+h2{font-size:2.1rem;line-height:1.15;margin:.2rem 0 .8rem;font-weight:600}
+table.ledger{border-collapse:collapse;width:100%}
+table.ledger th,table.ledger td{border-bottom:1px solid var(--hairline);padding:.4rem .5rem .4rem 0;text-align:left;vertical-align:top}
+table.ledger th{border-bottom:2px solid var(--rule);font-family:ui-monospace,monospace;font-size:.78em;text-transform:uppercase;letter-spacing:.06em}
+footer{border-top:3px double var(--rule);padding:1rem 1.25rem;background:var(--ground2)}
+</style>
+</head>
+<body>
+<header class="register-head">
+<h1>Detroit Automation Academy</h1>
+<span class="mono">Conformance sheet · entered 11 December 2026</span>
+<nav class="mono"><a href="/">Register</a><a href="/horizara/">HORIZARA</a><a href="/inquire.html">Contact</a></nav>
+</header>
+<main>
+<div class="folio mono">fol. 1 · conformance checklist</div>
+<h2>HORIZARA conformance.</h2>
+<p class="mono">Proposed name. Trademark application pending; not registered.</p>
+<p>An implementation conforms when every row below passes on the served page, measured — not asserted. The reference implementation is the <a href="/">Academy homepage</a>; the downloadable kit is at <a href="/horizara/horizara-kit.zip">/horizara/horizara-kit.zip</a>.</p>
+<table class="ledger">
+<thead><tr><th>No.</th><th>Check</th><th>Pass condition</th></tr></thead>
+<tbody>
+<tr><td class="mono">C-01</td><td>Landscape axis</td><td>Primary travel is horizontal; content reads left-to-right as one timeline, no vertical document descent as the main axis.</td></tr>
+<tr><td class="mono">C-02</td><td>Position sense</td><td>Current position is always visible (counter, progress rail, or index); the reader is never lost in the strip.</td></tr>
+<tr><td class="mono">C-03</td><td>Soft-white grounds</td><td>Light grounds are soft whites (#F5F5F7 class), never pure white; dark scheme carries dark register grounds.</td></tr>
+<tr><td class="mono">C-04</td><td>Colour fidelity</td><td>Wide-gamut accents via color(display-p3 …) with exact sRGB fallbacks; no opacity washes over imagery.</td></tr>
+<tr><td class="mono">C-05</td><td>Motion with consent</td><td>prefers-reduced-motion disables glide/inertia; stepped travel reaches identical content.</td></tr>
+<tr><td class="mono">C-06</td><td>Keyboard parity</td><td>Arrows step, Home/End reach the ends, direct sheet jumps exist; focus is visible on every ground.</td></tr>
+<tr><td class="mono">C-07</td><td>No parallax</td><td>No scroll-linked transforms or background drift; travel is user-driven only.</td></tr>
+<tr><td class="mono">C-08</td><td>Every stop a fact</td><td>Each station carries a specific, checkable fact with its date or number; gaps are entered as gaps.</td></tr>
+<tr><td class="mono">C-09</td><td>Deep links</td><td>Each sheet/station is linkable and shareable by URL fragment.</td></tr>
+<tr><td class="mono">C-10</td><td>Print sequence</td><td>Print renders all sheets sequentially, grounds exact, chrome omitted.</td></tr>
+</tbody>
+</table>
+<p class="mono">Attribution appreciated: “HORIZARA pattern — Detroit Automation Academy.” Correspondence: <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a></p>
+</main>
+<footer class="mono">
+Detroit Automation Academy · Detroit, Michigan · <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a> · HORIZARA — proposed name, trademark application pending.
+</footer>
+</body>
+</html>
