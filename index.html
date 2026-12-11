@@ -48,13 +48,37 @@ footer{border-top:3px double var(--rule);padding:1rem 1.25rem;background:var(--g
 .rail{display:flex;gap:1rem;align-items:center;padding:.5rem 1.25rem;border-bottom:1px solid var(--rule);background:var(--ground3)}
 .rail button{font:inherit;background:none;border:1px solid var(--rule);padding:.2rem .7rem;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* features 001-020: progress rail, minimap, pressure readout, overview, scrollbars */
+.rail{flex-wrap:wrap;row-gap:.4rem}
+.rail .minimap{display:flex;gap:.25rem;flex-wrap:wrap}
+.rail .minimap button{padding:.15rem .42rem;min-width:1.9rem}
+.rail .minimap button[aria-current="true"]{background:var(--ink);color:var(--ground3)}
+#progress{flex:1 1 110px;height:8px;border:1px solid var(--rule);background:var(--ground);position:relative;min-width:80px}
+#progress-thumb{position:absolute;top:0;bottom:0;background:var(--accent);background:var(--accent-p3)}
+#pressure{min-width:11ch;white-space:nowrap}
+#scroller{scrollbar-color:var(--accent) var(--ground2)}
+.sheet{scrollbar-color:#8f8c84 var(--ground2)}
+#scroller::-webkit-scrollbar,.sheet::-webkit-scrollbar{height:8px;width:8px}
+#scroller::-webkit-scrollbar-track,.sheet::-webkit-scrollbar-track{background:var(--ground2)}
+#scroller::-webkit-scrollbar-thumb{background:var(--accent);background:var(--accent-p3)}
+.sheet::-webkit-scrollbar-thumb{background:#8f8c84}
+button:focus-visible,a:focus-visible,#scroller:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#overview{position:fixed;inset:0;background:var(--ground2);z-index:20;padding:1.25rem;overflow:auto}
+#overview[hidden]{display:none}
+#overview h2{font-size:1.4rem}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem;margin-top:1rem}
+#overview .grid button{font:inherit;text-align:left;background:var(--ground);border:1px solid var(--rule);padding:.9rem;cursor:pointer;min-height:5.5rem}
+#overview .grid button:hover{border-color:var(--accent)}
+#overview-close{font:inherit;background:none;border:1px solid var(--rule);padding:.25rem .8rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#overview,#overview .grid button{transition:none!important;animation:none!important}}
+@media (max-width:600px){.rail{gap:.45rem;padding:.45rem .8rem}.rail button{padding:.15rem .45rem}.rail .minimap button{min-width:1.65rem;padding:.12rem .2rem}#progress{flex-basis:70px}#pressure{min-width:10ch}}
 </style>
 </head>
 <body>
 <header class="register-head">
 <h1>Detroit Automation Academy</h1>
 <span class="mono">Register of in-house work · Detroit, Michigan · entered 11 December 2026</span>
-<nav class="mono" aria-label="In-house applications">
+<nav class="mono" aria-label="Primary sections">
 <a href="/live-transit.html">Live Transit</a><a href="/weather/">Weather</a><a href="/clash/">Clash</a><a href="/signal/">The Signal</a><a href="/software/">Distro</a><a href="/inquire.html">Contact</a>
 </nav>
 </header>
@@ -62,6 +86,10 @@ footer{border-top:3px double var(--rule);padding:1rem 1.25rem;background:var(--g
 <button id="prev" type="button">← previous sheet</button>
 <button id="next" type="button">next sheet →</button>
 <span id="pos" aria-live="polite"></span>
+<nav id="minimap" class="minimap" aria-label="Sheet index"></nav>
+<div id="progress" role="progressbar" aria-label="Register progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-thumb"></div></div>
+<span id="pressure" title="Live pointer pressure, calibrated">pressure —</span>
+<button id="calibrate" type="button" title="Press lightly, then hard, then save">calibrate pressure</button>
 <span id="gamut"></span>
 </div>
 <main id="scroller" tabindex="0" aria-label="Landscape register, scrolls horizontally without end">
@@ -188,76 +216,327 @@ footer{border-top:3px double var(--rule);padding:1rem 1.25rem;background:var(--g
 </div>
 </main>
 <footer class="mono">
-Detroit Automation Academy · Detroit, Michigan · <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a> · Snapshot data dated 11 December 2026. <a href="/horizara/">HORIZARA</a> — proposed name for this landscape pattern; trademark application pending, not registered.
+Detroit Automation Academy · Detroit, Michigan · <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a> · Snapshot data dated 11 December 2026. <a href="/horizara/">HORIZARA</a> — proposed name for this landscape pattern; trademark application pending, not registered. Scroll: drag, wheel, two-finger swipe, keys 1–0, Home/End; pinch for sheet overview.
 </footer>
+<div id="overview" role="dialog" aria-modal="true" aria-label="Sheet overview" hidden inert>
+<h2>Sheet overview</h2>
+<button id="overview-close" type="button">close overview</button>
+<div class="grid" id="overview-grid"></div>
+</div>
 <script>
 (function(){
 "use strict";
+/* ============================================================
+   HORIZARA scroll physics + pressure/input — features 001-020
+   Tuning constants (010): every magic number lives here.
+   Units: velocity is px per millisecond; distances are px.
+   ------------------------------------------------------------
+   FRICTION_MIN/MAX   glide decay per frame at light/full press
+                      (harder press = lower friction = longer glide)
+   PRESSURE_GAIN_MIN/MAX  drag travel multiplier at feather/full press
+   RELEASE_BOOST_MIN/MAX  release-velocity multiplier by final pressure
+   MAX_VELOCITY       velocity cap (002): 2.4 px/ms = 2400 px/s,
+                      roughly 3 sheets/s at register sheet widths
+   SNAP_VELOCITY      release below this settles aligned (001)
+   SNAP_SETTLE_MS     wheel idle time before snap check (001)
+   RUBBER_PX          drag-start resistance zone (003): gain factor
+                      eases RUBBER_MIN -> 1 across the first RUBBER_PX
+   RUBBER_MIN         gain factor at the first pixel of a drag
+   CLICK_SUPPRESS_PX  drag distance that suppresses the click (009)
+   WHEEL_LINE_PX      px per line for deltaMode=1 (007)
+   WHEEL_MAX_DELTA    per-event normalized wheel cap (007)
+   WHEEL_CURVE        extra travel per unit on hard flicks
+   SWIPE_STEP_PX      two-finger horizontal swipe threshold (018)
+   SWIPE_COOLDOWN_MS  minimum interval between swipe steps (018)
+   TILT_GAIN_MAX      extra drag gain at full Pencil tilt (013)
+   GAMEPAD_DEADZONE   stick deflection ignored below this (014)
+   GAMEPAD_STEP_MS    d-pad repeat interval (014)
+   PINCH_RATIO        pinch-in ratio that opens the overview (017)
+   ============================================================ */
+var TUNING=Object.freeze({
+  FRICTION_MIN:0.90,FRICTION_MAX:0.98,
+  PRESSURE_GAIN_MIN:0.6,PRESSURE_GAIN_MAX:2.2,
+  RELEASE_BOOST_MIN:0.7,RELEASE_BOOST_MAX:2.0,
+  MAX_VELOCITY:2.4,SNAP_VELOCITY:0.35,SNAP_SETTLE_MS:180,
+  RUBBER_PX:48,RUBBER_MIN:0.35,CLICK_SUPPRESS_PX:6,
+  WHEEL_LINE_PX:16,WHEEL_MAX_DELTA:320,WHEEL_CURVE:1.5,
+  SWIPE_STEP_PX:60,SWIPE_COOLDOWN_MS:400,
+  TILT_GAIN_MAX:0.3,GAMEPAD_DEADZONE:0.35,GAMEPAD_STEP_MS:260,
+  PINCH_RATIO:0.75
+});
 var scroller=document.getElementById('scroller'),track=document.getElementById('track');
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.getElementById('gamut').textContent=window.matchMedia('(color-gamut: p3)').matches?'display-p3':'sRGB';
-/* duplicate track once for seamless wrap */
+/* duplicate track once for seamless wrap; clones are inert (020) */
 var originals=Array.prototype.slice.call(track.children);
-originals.forEach(function(n){var c=n.cloneNode(true);c.setAttribute('aria-hidden','true');track.appendChild(c);});
+originals.forEach(function(n){var c=n.cloneNode(true);c.setAttribute('aria-hidden','true');c.setAttribute('inert','');c.querySelectorAll('a,button,summary,[tabindex]').forEach(function(el){el.setAttribute('tabindex','-1');});track.appendChild(c);});
 var cloneStart=track.children[originals.length];
+var sheets=originals.length;
 function half(){return cloneStart?cloneStart.offsetLeft:track.scrollWidth/2;}
 function wrap(){var h=half();if(h<=0)return;if(scroller.scrollLeft>=h)scroller.scrollLeft-=h;else if(scroller.scrollLeft<0)scroller.scrollLeft+=h;}
+function offsetX(){var h=half();return h?((scroller.scrollLeft%h)+h)%h:0;}
+function currentIndex(){var x=offsetX(),idx=0;for(var i=0;i<sheets;i++){if(originals[i].offsetLeft<=x+1)idx=i;}return idx;}
+function capVelocity(v){return Math.max(-TUNING.MAX_VELOCITY,Math.min(TUNING.MAX_VELOCITY,v));} /* 002 */
+/* progress rail (004) + position + minimap current marker (005) */
+var thumb=document.getElementById('progress-thumb'),progress=document.getElementById('progress');
+var minimapButtons=[];
+function updatePos(){
+  var idx=currentIndex();
+  document.getElementById('pos').textContent='sheet '+(idx+1)+' of '+sheets;
+  var h=half();
+  if(h>0){var x=offsetX(),w=Math.min(1,scroller.clientWidth/h);
+    thumb.style.left=(x/h*100)+'%';thumb.style.width=(w*100)+'%';
+    progress.setAttribute('aria-valuenow',String(Math.round(x/h*100)));}
+  minimapButtons.forEach(function(b,i){if(i===idx)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+}
 scroller.addEventListener('scroll',function(){if(!dragging&&!gliding)wrap();updatePos();},{passive:true});
-var sheets=originals.length;
-function updatePos(){var h=half(),x=h?((scroller.scrollLeft%h)+h)%h:0,idx=1;for(var i=0;i<sheets;i++){if(originals[i].offsetLeft<=x+1)idx=i+1;}document.getElementById('pos').textContent='sheet '+idx+' of '+sheets;}
-function step(dir){var h=half(),x=h?((scroller.scrollLeft%h)+h)%h:0,cur=0;for(var i=0;i<sheets;i++){if(originals[i].offsetLeft<=x+1)cur=i;}var nxt=((cur+dir)%sheets+sheets)%sheets;var target=originals[nxt].offsetLeft;if(dir>0&&nxt===0)target=h;if(dir<0&&cur===0){scroller.scrollLeft=originals[sheets-1].offsetLeft;updatePos();return;}scroller.scrollTo({left:target,behavior:reduced?'auto':'smooth'});}
+function scrollToX(target){
+  if(reduced){scroller.scrollLeft=target;wrap();updatePos();return;}
+  var start=scroller.scrollLeft,dist=target-start;
+  if(Math.abs(dist)<2){scroller.scrollLeft=target;wrap();updatePos();return;}
+  var dur=Math.max(250,Math.min(650,250+Math.abs(dist)*0.12)),t0=performance.now();
+  gliding=true;cancelAnimationFrame(raf);
+  function frame(now){
+    var t=Math.min(1,(now-t0)/dur),ease=1-Math.pow(1-t,3);
+    scroller.scrollLeft=start+dist*ease;updatePos();
+    if(t<1){raf=requestAnimationFrame(frame);}
+    else{gliding=false;wrap();updatePos();}
+  }
+  raf=requestAnimationFrame(frame);
+}
+function jumpTo(i){ /* 005/015/016 */
+  i=((i%sheets)+sheets)%sheets;stopGlide();scrollToX(originals[i].offsetLeft);
+}
+function step(dir){
+  var cur=currentIndex(),nxt=((cur+dir)%sheets+sheets)%sheets,h=half();
+  stopGlide();
+  if(dir>0&&nxt===0){scrollToX(h);return;}
+  if(dir<0&&cur===0){scroller.scrollLeft=originals[sheets-1].offsetLeft;updatePos();return;}
+  scrollToX(originals[nxt].offsetLeft);
+}
+/* snap-to-sheet (001): settle aligned to the nearest sheet edge */
+function snapToNearest(){
+  var x=offsetX(),h=half(),best=0,bestDist=Infinity;
+  for(var i=0;i<sheets;i++){var d=Math.abs(originals[i].offsetLeft-x);if(d<bestDist){bestDist=d;best=i;}}
+  if(h-x<bestDist){scrollToX(h);return 0;} /* nearest is sheet 1 across the wrap */
+  scrollToX(originals[best].offsetLeft);return best;
+}
 document.getElementById('prev').addEventListener('click',function(){step(-1);});
 document.getElementById('next').addEventListener('click',function(){step(1);});
+/* minimap / index jump (005); visible number leads the accessible name (019) */
+var minimap=document.getElementById('minimap');
+originals.forEach(function(sheet,i){
+  var b=document.createElement('button');b.type='button';b.textContent=String(i+1);
+  b.setAttribute('aria-label',(i+1)+' · '+(sheet.getAttribute('aria-label')||('sheet '+(i+1))));
+  b.addEventListener('click',function(){jumpTo(i);});
+  minimap.appendChild(b);minimapButtons.push(b);
+});
+/* keyboard (015/016): Home/End/PageUp/PageDown and number keys */
+document.addEventListener('keydown',function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  var t=e.target;
+  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+  if(e.key==='Home'){e.preventDefault();jumpTo(0);}
+  else if(e.key==='End'){e.preventDefault();jumpTo(sheets-1);}
+  else if(e.key==='PageDown'){e.preventDefault();step(1);}
+  else if(e.key==='PageUp'){e.preventDefault();step(-1);}
+  else if(/^[0-9]$/.test(e.key)){var n=e.key==='0'?10:parseInt(e.key,10);if(n<=sheets)jumpTo(n-1);}
+  else if(e.key==='-'&&sheets>=11)jumpTo(10);
+  else if(e.key==='='&&sheets>=12)jumpTo(11);
+  else if(e.key==='Escape'&&!overview.hidden)closeOverview();
+});
 scroller.addEventListener('keydown',function(e){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+/* pressure: readout (011), calibration (012), tilt (013) */
+var pressureRaw=0.5,pressureSeen=false,tiltGain=1;
+var cal={min:0,max:1};
+try{var saved=JSON.parse(localStorage.getItem('horizara-pressure-cal')||'null');
+  if(saved&&typeof saved.min==='number'&&typeof saved.max==='number'&&saved.max-saved.min>=0.05)cal=saved;}catch(err){}
+function pressureNorm(){
+  if(!pressureSeen)return 0.5;
+  return Math.max(0,Math.min(1,(pressureRaw-cal.min)/(cal.max-cal.min)));
+}
+var pressureEl=document.getElementById('pressure');
+function showPressure(){
+  pressureEl.textContent=pressureSeen?('pressure '+pressureNorm().toFixed(2)):'pressure —';
+}
+var calibrating=false,calSamples=null,calBtn=document.getElementById('calibrate');
+calBtn.addEventListener('click',function(){
+  if(!calibrating){calibrating=true;calSamples={min:1,max:0};calBtn.textContent='save calibration';pressureEl.textContent='press lightly, then hard';}
+  else{calibrating=false;calBtn.textContent='calibrate pressure';
+    if(calSamples&&calSamples.max-calSamples.min>=0.05){cal=calSamples;
+      try{localStorage.setItem('horizara-pressure-cal',JSON.stringify(cal));}catch(err){}}
+    showPressure();}
+});
+function samplePressure(e){
+  if(e.pressure>0){pressureRaw=e.pressure;pressureSeen=true;
+    if(calibrating&&calSamples){calSamples.min=Math.min(calSamples.min,e.pressure);calSamples.max=Math.max(calSamples.max,e.pressure);
+      pressureEl.textContent='cal '+calSamples.min.toFixed(2)+'–'+calSamples.max.toFixed(2);return;}
+    showPressure();}
+  /* tilt/azimuth (013): Pencil tilt magnitude modulates gain; absent = 1 */
+  var tx=e.tiltX||0,ty=e.tiltY||0;
+  if(tx||ty){var mag=Math.min(1,Math.sqrt(tx*tx+ty*ty)/60);tiltGain=1+TUNING.TILT_GAIN_MAX*mag;}
+  else if(typeof e.altitudeAngle==='number'&&e.pointerType==='pen'){
+    tiltGain=1+TUNING.TILT_GAIN_MAX*Math.min(1,Math.max(0,1-e.altitudeAngle/(Math.PI/2)));}
+  else tiltGain=1;
+}
 /* pressure-sensitive inertia */
-var dragging=false,gliding=false,lastX=0,lastT=0,velocity=0,pressure=0.5,pressureSeen=false,raf=null;
-function friction(){/* harder press: lower friction (0.98), light touch: higher friction (0.90) */
-  var p=pressureSeen?pressure:0.5;return 0.90+0.08*p;}
+var dragging=false,gliding=false,lastX=0,lastT=0,velocity=0,raf=null;
+var dragDist=0,lastDragEnd=0,activePointers={};
+function friction(){var p=pressureNorm();
+  return TUNING.FRICTION_MIN+(TUNING.FRICTION_MAX-TUNING.FRICTION_MIN)*p;}
+function stopGlide(){gliding=false;velocity=0;cancelAnimationFrame(raf);}
 function glide(){
-  if(reduced)return;gliding=true;
+  if(reduced){snapToNearest();return;}
+  velocity=capVelocity(velocity);
+  if(Math.abs(velocity)<TUNING.SNAP_VELOCITY){snapToNearest();return;} /* 001 */
+  gliding=true;
   function frame(){
     velocity*=friction();
-    if(Math.abs(velocity)<0.02){gliding=false;wrap();return;}
-    scroller.scrollLeft+=velocity*16.7;wrap();
+    if(Math.abs(velocity)<0.02){gliding=false;wrap();snapToNearest();return;}
+    scroller.scrollLeft+=velocity*16.7;wrap();updatePos();
     raf=requestAnimationFrame(frame);
   }
   cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
 }
+/* pause glide on hover/focus (006) */
+scroller.addEventListener('mouseenter',function(){if(gliding&&!dragging)stopGlide();});
+scroller.addEventListener('mousemove',function(e){if(gliding&&!dragging&&e.buttons===0)stopGlide();});
+document.addEventListener('focusin',function(){if(gliding)stopGlide();});
 scroller.addEventListener('pointerdown',function(e){
+  activePointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(Object.keys(activePointers).length===2){pinchStart();return;} /* 017 */
   dragging=true;gliding=false;cancelAnimationFrame(raf);
-  lastX=e.clientX;lastT=performance.now();velocity=0;
-  if(e.pressure>0){pressure=e.pressure;pressureSeen=true;}
-  scroller.classList.add('dragging');scroller.setPointerCapture(e.pointerId);
+  lastX=e.clientX;lastT=performance.now();velocity=0;dragDist=0;
+  samplePressure(e);
+  scroller.classList.add('dragging');
+  try{scroller.setPointerCapture(e.pointerId);}catch(err){}
 });
 scroller.addEventListener('pointermove',function(e){
+  if(activePointers[e.pointerId])activePointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(pinching){pinchMove();return;}
   if(!dragging)return;
-  if(e.pressure>0){pressure=e.pressure;pressureSeen=true;}
+  samplePressure(e);
   var now=performance.now(),dt=Math.max(now-lastT,1),dx=e.clientX-lastX;
-  /* pressure modulates travel: 0.6x at feather touch to 2.2x at full press */
-  var gain=pressureSeen?(0.6+1.6*pressure):1;
-  scroller.scrollLeft-=dx*gain;wrap();
-  velocity=(-dx*gain)/dt;lastX=e.clientX;lastT=now;
+  dragDist+=Math.abs(dx);
+  /* rubber-band resistance at drag start (003) */
+  var rubber=TUNING.RUBBER_MIN+(1-TUNING.RUBBER_MIN)*Math.min(1,dragDist/TUNING.RUBBER_PX);
+  var p=pressureNorm();
+  var gain=(pressureSeen?(TUNING.PRESSURE_GAIN_MIN+(TUNING.PRESSURE_GAIN_MAX-TUNING.PRESSURE_GAIN_MIN)*p):1)*rubber*tiltGain;
+  scroller.scrollLeft-=dx*gain;wrap();updatePos();
+  velocity=capVelocity((-dx*gain)/dt);lastX=e.clientX;lastT=now;
 });
-function endDrag(){if(!dragging)return;dragging=false;scroller.classList.remove('dragging');
-  /* release velocity scaled by final pressure */
-  if(pressureSeen)velocity*=(0.7+1.3*pressure);
-  glide();}
+function endDrag(e){
+  if(e&&activePointers[e.pointerId])delete activePointers[e.pointerId];
+  if(pinching&&Object.keys(activePointers).length<2)pinching=false;
+  if(!dragging)return;dragging=false;scroller.classList.remove('dragging');
+  lastDragEnd=performance.now();
+  if(pressureSeen)velocity*=(TUNING.RELEASE_BOOST_MIN+(TUNING.RELEASE_BOOST_MAX-TUNING.RELEASE_BOOST_MIN)*pressureNorm());
+  velocity=capVelocity(velocity);
+  glide();
+}
 scroller.addEventListener('pointerup',endDrag);
 scroller.addEventListener('pointercancel',endDrag);
-/* wheel: velocity curve variable with delta magnitude; shift not required */
+/* drag threshold vs click discrimination (009) */
+scroller.addEventListener('click',function(e){
+  if(dragDist>TUNING.CLICK_SUPPRESS_PX&&performance.now()-lastDragEnd<400){
+    e.preventDefault();e.stopPropagation();dragDist=0;}
+},true);
+/* wheel: delta normalization (007) + two-finger swipe step (018) */
+function normalizeWheel(delta,mode,pageSize){
+  var d=delta*(mode===1?TUNING.WHEEL_LINE_PX:mode===2?(pageSize||scroller.clientWidth):1);
+  return Math.max(-TUNING.WHEEL_MAX_DELTA,Math.min(TUNING.WHEEL_MAX_DELTA,d));
+}
+var swipeAccum=0,lastSwipe=0,wheelTimer=null;
 scroller.addEventListener('wheel',function(e){
-  if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+  if(e.ctrlKey){e.preventDefault();openOverview();return;} /* trackpad pinch (017) */
+  var dx=normalizeWheel(e.deltaX,e.deltaMode),dy=normalizeWheel(e.deltaY,e.deltaMode);
+  if(Math.abs(dx)>Math.abs(dy)){ /* 018: two-finger horizontal swipe steps one sheet */
+    e.preventDefault();swipeAccum+=dx;
+    var now=performance.now();
+    if(Math.abs(swipeAccum)>=TUNING.SWIPE_STEP_PX&&now-lastSwipe>=TUNING.SWIPE_COOLDOWN_MS){
+      step(swipeAccum>0?1:-1);swipeAccum=0;lastSwipe=now;}
+    clearTimeout(wheelTimer);wheelTimer=setTimeout(function(){swipeAccum=0;},250);
+    return;
+  }
+  if(dy===0)return;
   e.preventDefault();
-  var d=e.deltaY*(e.deltaMode===1?16:1);
-  var curve=1+Math.min(Math.abs(d)/240,1.5); /* harder flick travels further per unit */
-  if(reduced){scroller.scrollLeft+=d;wrap();return;}
-  velocity+=d*curve/16.7*0.35;pressureSeen=false;glide();
+  var curve=1+Math.min(Math.abs(dy)/240,TUNING.WHEEL_CURVE);
+  if(reduced){scroller.scrollLeft+=dy;wrap();updatePos();
+    clearTimeout(wheelTimer);wheelTimer=setTimeout(snapToNearest,TUNING.SNAP_SETTLE_MS);return;}
+  velocity=capVelocity(velocity+dy*curve/16.7*0.35);pressureSeen=false;showPressure();
+  gliding=false;glide();
+  clearTimeout(wheelTimer);
+  wheelTimer=setTimeout(function(){if(!gliding)snapToNearest();},TUNING.SNAP_SETTLE_MS+400);
+},{passive:false});
+/* gamepad navigation (014): d-pad steps, left stick scrolls */
+var gamepadRaf=null,lastPadStep=0,padButtons={};
+function pollGamepad(){
+  var pads=navigator.getGamepads?navigator.getGamepads():[],pad=null;
+  for(var i=0;i<pads.length;i++){if(pads[i]&&pads[i].connected){pad=pads[i];break;}}
+  if(!pad){gamepadRaf=null;return;}
+  var now=performance.now();
+  var left=pad.buttons[14]&&pad.buttons[14].pressed,right=pad.buttons[15]&&pad.buttons[15].pressed;
+  if((left||right)&&now-lastPadStep>=TUNING.GAMEPAD_STEP_MS){step(right?1:-1);lastPadStep=now;}
+  var axis=pad.axes[0]||0;
+  if(Math.abs(axis)>TUNING.GAMEPAD_DEADZONE&&!dragging){
+    stopGlide();scroller.scrollLeft+=axis*14;wrap();updatePos();}
+  gamepadRaf=requestAnimationFrame(pollGamepad);
+}
+window.addEventListener('gamepadconnected',function(){if(!gamepadRaf)pollGamepad();});
+/* pinch to sheet-overview (017) */
+var overview=document.getElementById('overview'),overviewGrid=document.getElementById('overview-grid');
+var pinching=false,pinchDist0=0,lastFocus=null;
+originals.forEach(function(sheet,i){
+  var folio=sheet.querySelector('.folio');
+  var b=document.createElement('button');b.type='button';
+  b.textContent=(folio?folio.textContent:'fol. '+(i+1))+' — '+(sheet.getAttribute('aria-label')||('sheet '+(i+1)));
+  b.addEventListener('click',function(){closeOverview();scroller.focus({preventScroll:true});jumpTo(i);});
+  overviewGrid.appendChild(b);
+});
+function openOverview(){
+  if(!overview.hidden)return;stopGlide();lastFocus=document.activeElement;
+  overview.hidden=false;overview.removeAttribute('inert');
+  document.getElementById('overview-close').focus();
+}
+function closeOverview(){
+  overview.hidden=true;overview.setAttribute('inert','');
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+document.getElementById('overview-close').addEventListener('click',closeOverview);
+function pointerDist(){
+  var pts=Object.keys(activePointers).map(function(k){return activePointers[k];});
+  if(pts.length<2)return 0;
+  return Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+}
+function pinchStart(){pinching=true;dragging=false;scroller.classList.remove('dragging');stopGlide();pinchDist0=pointerDist();}
+function pinchMove(){
+  var d=pointerDist();
+  if(pinchDist0>0&&d>0&&d/pinchDist0<TUNING.PINCH_RATIO){pinching=false;openOverview();}
+}
+/* touch pinch: two touches, single-touch drag untouched */
+var touchDist0=0;
+scroller.addEventListener('touchstart',function(e){
+  if(e.touches.length===2){touchDist0=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    dragging=false;stopGlide();}
+},{passive:true});
+scroller.addEventListener('touchmove',function(e){
+  if(e.touches.length===2&&touchDist0>0){
+    e.preventDefault();
+    var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    if(d/touchDist0<TUNING.PINCH_RATIO){touchDist0=0;openOverview();}
+  }
 },{passive:false});
 /* soft-white grounds */
 document.querySelectorAll('[data-ground]').forEach(function(b){
   b.addEventListener('click',function(){document.documentElement.style.setProperty('--ground',b.getAttribute('data-ground'));});
 });
-updatePos();
+showPressure();updatePos();
+/* test/inspection surface */
+window.HORIZARA={tuning:TUNING,capVelocity:capVelocity,normalizeWheel:normalizeWheel,
+  currentSheet:function(){return currentIndex()+1;},jumpTo:jumpTo,step:step,
+  snap:snapToNearest,openOverview:openOverview,closeOverview:closeOverview,
+  velocity:function(){return velocity;},
+  pressure:function(){return{raw:pressureRaw,normalized:pressureNorm(),cal:{min:cal.min,max:cal.max},tiltGain:tiltGain};}};
 })();
 </script>
 </body>
