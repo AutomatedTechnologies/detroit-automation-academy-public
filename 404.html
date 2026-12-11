@@ -9,8 +9,6 @@
 <link rel="icon" type="image/webp" href="/assets/logo.webp">
 <link rel="stylesheet" href="/styles.css?v=20261123-1427">
 <style>
-.error-hero{text-align:center;padding:6rem 1.5rem 4rem;}
-.error-code{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(4rem,14vw,7rem);color:var(--ink-500);letter-spacing:.02em;line-height:1;}
 .error-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:2rem;}
 </style>
 <style id="daa-standards-20261211">
@@ -59,20 +57,20 @@ a{color:var(--daa-accent)}
 <script src="/nav.js?v=20261118-0810"></script>
 
 <main id="top">
-  <section class="error-hero">
-    <div class="wrap">
-      <p class="kicker">404</p>
-      <h1 class="error-code">Not found</h1>
-      <div class="prose" style="max-width:34rem;margin:1.5rem auto 0;">
-        <p>The page you're looking for isn't here — it may have moved, or the link may be wrong. The academy's still standing.</p>
-      </div>
-      <div class="error-actions">
-        <a href="/" class="btn btn-primary">Back to home</a>
-        <a href="/live-transit.html" class="btn btn-ghost">Live Transit</a>
-        <a href="/signal/" class="btn btn-ghost">The Signal</a>
-      </div>
-    </div>
-  </section>
+  <!-- 068 custom 404 in register language: a missing entry, entered as such -->
+  <p class="daa-folio"><span>Register of in-house work</span><span>entry not found</span><span>error 404</span></p>
+  <h1 style="font-family:'IBM Plex Serif',Georgia,serif;font-size:2rem;margin:.2rem 0 .8rem;">Entry not found</h1>
+  <p style="max-width:36rem;">No entry stands at this address. It may have moved, or the
+  reference may be wrong. The register itself is intact; the routes below are entered
+  and current.</p>
+  <table style="border-collapse:collapse;width:100%;max-width:44rem;margin:1rem 0;">
+    <tr><th style="text-align:left;border-bottom:2px solid #141414;padding:.32rem .5rem .32rem 0;font-family:'IBM Plex Mono',monospace;font-size:.78em;text-transform:uppercase;letter-spacing:.06em;">Route</th><th style="text-align:left;border-bottom:2px solid #141414;padding:.32rem .5rem .32rem 0;font-family:'IBM Plex Mono',monospace;font-size:.78em;text-transform:uppercase;letter-spacing:.06em;">Entry</th></tr>
+    <tr><td style="border-bottom:1px solid #b9b6ae;padding:.32rem .5rem .32rem 0;"><a href="/">/</a></td><td style="border-bottom:1px solid #b9b6ae;padding:.32rem .5rem .32rem 0;">Register of in-house work (home)</td></tr>
+    <tr><td style="border-bottom:1px solid #b9b6ae;padding:.32rem .5rem .32rem 0;"><a href="/live-transit.html">/live-transit.html</a></td><td style="border-bottom:1px solid #b9b6ae;padding:.32rem .5rem .32rem 0;">Live Transit Detroit</td></tr>
+    <tr><td style="border-bottom:1px solid #b9b6ae;padding:.32rem .5rem .32rem 0;"><a href="/signal/">/signal/</a></td><td style="border-bottom:1px solid #b9b6ae;padding:.32rem .5rem .32rem 0;">The Signal</td></tr>
+    <tr><td style="border-bottom:1px solid #b9b6ae;padding:.32rem .5rem .32rem 0;"><a href="/weather/">/weather/</a></td><td style="border-bottom:1px solid #b9b6ae;padding:.32rem .5rem .32rem 0;">Weather briefs</td></tr>
+    <tr><td style="border-bottom:1px solid #b9b6ae;padding:.32rem .5rem .32rem 0;"><a href="/horizara/">/horizara/</a></td><td style="border-bottom:1px solid #b9b6ae;padding:.32rem .5rem .32rem 0;">HORIZARA specification</td></tr>
+  </table>
 </main>
 
 <footer class="footer">

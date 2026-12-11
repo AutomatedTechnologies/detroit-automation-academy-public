@@ -3,15 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 071 CSP via meta (GitHub Pages cannot set headers): inline script/style
+     are the register's own; no external subresources are loaded at all.
+     img-src https: covers adapter media thumbnails (052) only.
+     frame-ancestors/report-uri are ignored in meta CSP by spec. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<!-- 072 privacy defaults -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()">
+<!-- 061 canonical -->
+<link rel="canonical" href="https://www.detroitautomationacademy.com/">
 <title>Detroit Automation Academy — Register of In-House Work</title>
 <meta name="description" content="Detroit Automation Academy: in-house applications — live transit, weather, clash, The Signal, distro — entered in a numbered register.">
 <meta property="og:title" content="Detroit Automation Academy — Register of In-House Work">
 <meta property="og:description" content="In-house applications entered in a numbered register: live transit, weather, clash, The Signal, distro.">
-<meta property="og:image" content="https://www.detroitautomationacademy.com/assets/og-home.jpg">
+<meta property="og:image" content="https://www.detroitautomationacademy.com/assets/og-register.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Detroit Automation Academy register of in-house work, landscape sheets">
+<!-- 062 Twitter/X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Detroit Automation Academy — Register of In-House Work">
+<meta name="twitter:description" content="In-house applications entered in a numbered register: live transit, weather, clash, The Signal, distro.">
+<meta name="twitter:image" content="https://www.detroitautomationacademy.com/assets/og-register.png">
+<meta name="twitter:image:alt" content="Detroit Automation Academy register of in-house work, landscape sheets">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Detroit Automation Academy">
 <meta property="og:url" content="https://www.detroitautomationacademy.com/">
-<link rel="icon" type="image/webp" href="assets/logo.webp">
+<!-- 065 favicon set: svg + png + touch icon (assets/ is a classified deploy dir) -->
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/touch-icon.png">
+<!-- 066 web app manifest (root .json is deploy-allowlist-only; assets/ is classified) -->
+<link rel="manifest" href="/assets/manifest.webmanifest">
+<!-- 075 preload critical font; all CSS is already inline in this document -->
+<link rel="preload" href="/assets/fonts/ibm-plex-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 064 structured data -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://www.detroitautomationacademy.com/#org","name":"Detroit Automation Academy","url":"https://www.detroitautomationacademy.com/","logo":"https://www.detroitautomationacademy.com/assets/icon-512.png","email":"justin@detroitautomationacademy.com","address":{"@type":"PostalAddress","addressLocality":"Detroit","addressRegion":"MI","addressCountry":"US"}},
+{"@type":"WebSite","@id":"https://www.detroitautomationacademy.com/#site","url":"https://www.detroitautomationacademy.com/","name":"Detroit Automation Academy — Register of In-House Work","publisher":{"@id":"https://www.detroitautomationacademy.com/#org"},"inLanguage":"en"}]}
+</script>
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F0EB">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#201e1a">
 <link rel="alternate" type="application/rss+xml" title="Detroit Automation Academy cross-feed (RSS)" href="/feed.xml">
@@ -174,6 +207,17 @@ tr.feed-highlight td{background:var(--ground4);outline:2px solid var(--accent)}
 .feed-thumb{width:72px;height:72px;object-fit:cover;display:block;margin:.3rem 0;border:1px solid var(--hairline)}
 .media-badge{font-family:"IBM Plex Mono",monospace;font-size:.78em;border:1px solid var(--hairline);padding:.05rem .35rem}
 .item-link{text-decoration:none}
+/* 074 self-hosted IBM Plex (subset woff2, SIL OFL 1.1, licence at
+   /assets/fonts/OFL.txt); display swap; no external font dependency,
+   which also closes 073 (no external subresources remain to pin) */
+@font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-serif-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-serif-400-italic.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/ibm-plex-serif-600.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/ibm-plex-serif-700.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-600.woff2) format("woff2")}
+/* 077 dimension attributes carry the box; aspect-ratio holds it pre-load */
+.feed-thumb{aspect-ratio:1}
 </style>
 <script>
 /* restore persisted ground/scheme/sRGB before paint (036/037/039) */
@@ -417,13 +461,27 @@ function capVelocity(v){return Math.max(-TUNING.MAX_VELOCITY,Math.min(TUNING.MAX
 /* progress rail (004) + position + minimap current marker (005) */
 var thumb=document.getElementById('progress-thumb'),progress=document.getElementById('progress');
 var minimapButtons=[];
+var itemHashActive=location.hash.indexOf('#item-')===0; /* 080 guard */
+var hashWritten=null; /* only hashes we wrote (or adopted on travel) are rewritten,
+   so an incoming #fol-N is never clobbered before hashchange reads it */
+originals.forEach(function(sheet,i){if(!sheet.id)sheet.id='fol-'+(i+1);}); /* 080 anchors (clones already id-stripped) */
+['wheel','pointerdown','keydown'].forEach(function(ev){
+  document.addEventListener(ev,function(){itemHashActive=false;
+    if(/^#fol-\d+$/.test(location.hash))hashWritten=location.hash;},{passive:true});});
 var lastAnnounced=-1;
 function updatePos(){
   var idx=currentIndex();
   document.getElementById('pos').textContent='sheet '+(idx+1)+' of '+sheets;
   if(idx!==lastAnnounced){lastAnnounced=idx;
     var t=originals[idx].getAttribute('aria-label')||('sheet '+(idx+1));
-    document.getElementById('sheet-announcer').textContent='Sheet '+(idx+1)+' of '+sheets+': '+t;}
+    document.getElementById('sheet-announcer').textContent='Sheet '+(idx+1)+' of '+sheets+': '+t;
+    /* 079 last sheet persisted; 080 hash follows the sheet (never
+       clobbering an #item- deep link until the reader travels) */
+    try{localStorage.setItem('horizara-sheet',String(idx+1));}catch(err){}
+    if(!itemHashActive&&(location.hash===''||location.hash===hashWritten)
+       &&location.hash!=='#fol-'+(idx+1)){
+      hashWritten='#fol-'+(idx+1);
+      try{history.replaceState(null,'',hashWritten);}catch(err){}}}
   var h=half();
   if(h>0){var x=offsetX(),w=Math.min(1,scroller.clientWidth/h);
     thumb.style.left=(x/h*100)+'%';thumb.style.width=(w*100)+'%';
@@ -716,6 +774,16 @@ srgbBtn.addEventListener('click',function(){
   applySrgb();
 });
 applyScheme();applySrgb();
+/* 079/080 opening sheet: #fol-N wins, then #item- (051, handled below),
+   then the persisted last sheet; instant, no glide on load */
+(function(){
+  var m=/^#fol-(\d+)$/.exec(location.hash),target=null;
+  if(m)target=parseInt(m[1],10)-1;
+  else if(!itemHashActive){
+    try{var savedSheet=parseInt(localStorage.getItem('horizara-sheet')||'',10);
+      if(savedSheet>=1&&savedSheet<=sheets)target=savedSheet-1;}catch(err){}}
+  if(target!==null&&target>0&&target<sheets)scroller.scrollLeft=originals[target].offsetLeft;
+})();
 showPressure();updatePos();
 
 /* features 046-054: snapshot age/staleness, search/filter/sort, deep-links,
@@ -814,14 +882,20 @@ function openFeedItem(id){
 }
 if(location.hash.indexOf('#item-')===0)openFeedItem(location.hash.slice(1));
 window.addEventListener('hashchange',function(){
-  if(location.hash.indexOf('#item-')===0)openFeedItem(location.hash.slice(1));
+  if(location.hash.indexOf('#item-')===0){itemHashActive=true;openFeedItem(location.hash.slice(1));return;}
+  var m=/^#fol-(\d+)$/.exec(location.hash); /* 080 */
+  if(m){itemHashActive=false;hashWritten=location.hash;var n=parseInt(m[1],10);
+    if(n>=1&&n<=sheets&&n-1!==currentIndex())jumpTo(n-1);}
 });
 renderFeedBanner();applyFeed();
+/* 067 offline shell: root /sw.js (root *.js deploys by glob), network-first */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+  navigator.serviceWorker.register('/sw.js').catch(function(){});}
 /* test/inspection surface */
 window.HORIZARA={tuning:TUNING,capVelocity:capVelocity,normalizeWheel:normalizeWheel,
   currentSheet:function(){return currentIndex()+1;},jumpTo:jumpTo,step:step,
   snap:snapToNearest,openOverview:openOverview,closeOverview:closeOverview,
-  velocity:function(){return velocity;},
+  velocity:function(){return velocity;},state:function(){return{sheet:currentIndex()+1,hash:location.hash,savedSheet:localStorage.getItem('horizara-sheet')};},
   pressure:function(){return{raw:pressureRaw,normalized:pressureNorm(),cal:{min:cal.min,max:cal.max},tiltGain:tiltGain};},
   color:function(){return{scheme:schemePref,dark:effectiveDark(),ground:groundPref,gamut:gamutName(),srgbForced:rootEl.getAttribute('data-srgb')==='force'};},feed:{ageDays:snapshotAgeDays,apply:applyFeed,sort:sortFeed,reset:resetFeed,openItem:openFeedItem,rows:function(){return feedRows.length;},shown:function(){return feedRows.filter(function(r){return !r.classList.contains('feed-hidden');}).length;}}};
 })();
