@@ -3,240 +3,231 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Detroit Automation Academy — Where Detroit Builds What's Next</title>
-<meta name="description" content="Robotics, drones, and automation training for Detroit's young builders — from first circuit to first career.">
-<meta property="og:title" content="Detroit Automation Academy — Where Detroit Builds What's Next">
-<meta property="og:description" content="Robotics, drones, and automation training for Detroit's young builders — from first circuit to first career.">
+<title>Detroit Automation Academy — Register of In-House Work</title>
+<meta name="description" content="Detroit Automation Academy: in-house applications — live transit, weather, clash, The Signal, distro — entered in a numbered register.">
+<meta property="og:title" content="Detroit Automation Academy — Register of In-House Work">
+<meta property="og:description" content="In-house applications entered in a numbered register: live transit, weather, clash, The Signal, distro.">
 <meta property="og:image" content="https://www.detroitautomationacademy.com/assets/og-home.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Detroit Automation Academy — Where Detroit builds what's next. Robotics, drones, and automation training for Detroit's young builders.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Detroit Automation Academy">
 <meta property="og:url" content="https://www.detroitautomationacademy.com/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Detroit Automation Academy — Where Detroit Builds What's Next">
-<meta name="twitter:description" content="Robotics, drones, and automation training for Detroit's young builders — from first circuit to first career.">
-<meta name="twitter:image" content="https://www.detroitautomationacademy.com/assets/og-home.jpg">
 <link rel="icon" type="image/webp" href="assets/logo.webp">
-<link rel="stylesheet" href="styles.css">
+<style>
+:root{--ground:#F5F5F7;--ground2:#F2F0EB;--ground3:#F7F7F7;--ground4:#EEEEEE;--ink:#1a1a18;--rule:#1a1a18;--accent:#8a3324;--accent-p3:color(display-p3 .55 .19 .13)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ground);color:var(--ink)}
+body{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif;font-size:17px;line-height:1.5}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82em}
+a{color:var(--accent);color:var(--accent-p3);text-underline-offset:2px}
+header.register-head{border-bottom:3px double var(--rule);padding:1rem 1.25rem .75rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;background:var(--ground2)}
+header.register-head h1{font-size:1.35rem;margin:0;font-weight:600;letter-spacing:.01em}
+header.register-head nav a{margin-right:1rem}
+#scroller{overflow-x:auto;overflow-y:hidden;cursor:grab;scrollbar-width:thin;touch-action:pan-y}
+#scroller.dragging{cursor:grabbing}
+#track{display:flex;align-items:stretch;width:max-content}
+.sheet{width:min(88vw,720px);flex:0 0 auto;border-right:1px solid var(--rule);padding:1.25rem 1.5rem 2rem;min-height:72vh;background:var(--ground)}
+.sheet:nth-child(4n+2){background:var(--ground3)}
+.sheet:nth-child(4n+3){background:var(--ground2)}
+.sheet:nth-child(4n){background:var(--ground4)}
+.sheet.wide{width:min(94vw,980px)}
+.folio{border-bottom:1px solid var(--rule);padding-bottom:.4rem;margin-bottom:1rem;text-transform:uppercase;letter-spacing:.08em}
+h2{font-size:1.9rem;line-height:1.15;margin:.2rem 0 .8rem;font-weight:600}
+table.ledger{border-collapse:collapse;width:100%}
+table.ledger th,table.ledger td{border-bottom:1px solid #b9b6ae;padding:.32rem .5rem .32rem 0;text-align:left;vertical-align:top}
+table.ledger th{border-bottom:2px solid var(--rule);font-family:"IBM Plex Mono",monospace;font-size:.78em;text-transform:uppercase;letter-spacing:.06em}
+.contents{list-style:none;padding:0;margin:0}
+.contents li{display:flex;align-items:baseline;gap:.5rem;padding:.28rem 0;border-bottom:1px dotted #b9b6ae}
+.contents .dots{flex:1;border-bottom:1px dotted #8f8c84;transform:translateY(-3px)}
+details.group{border-top:1px solid var(--rule);padding:.5rem 0}
+details.group summary{cursor:pointer;font-weight:600}
+.swatches button{font:inherit;background:var(--ground);border:1px solid var(--rule);padding:.25rem .6rem;margin-right:.4rem;cursor:pointer}
+footer{border-top:3px double var(--rule);padding:1rem 1.25rem;background:var(--ground2)}
+.rail{display:flex;gap:1rem;align-items:center;padding:.5rem 1.25rem;border-bottom:1px solid var(--rule);background:var(--ground3)}
+.rail button{font:inherit;background:none;border:1px solid var(--rule);padding:.2rem .7rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-
-<!-- SR-CHROME:HEADER schema-v11 -->
-<div id="daa-nav" class="sr-chrome">
-<style>
-.sr-chrome{color:inherit;background:transparent;font-family:inherit}
-.sr-chrome .sr-header{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 0;border-bottom:2px solid currentColor}
-.sr-chrome .sr-brand{display:flex;align-items:center;gap:.55rem;color:inherit;text-decoration:none;font-weight:700;font-size:1.02rem;letter-spacing:.01em}
-.sr-chrome .sr-brand svg{width:30px;height:30px;flex:none;display:block}
-.sr-chrome .sr-nav{display:flex;gap:.45rem;flex-wrap:wrap;margin-left:auto}
-.sr-chrome .sr-pill{display:inline-block;padding:.42rem .95rem;border:1.5px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;font-size:.92rem;font-weight:600;line-height:1.2;background:transparent}
-.sr-chrome .sr-pill:hover{background:rgba(127,127,127,.18)}
-.sr-chrome-foot{color:inherit;background:transparent;font-family:inherit;border-top:3px solid currentColor;margin-top:22px;padding:22px 0 4px}
-.sr-chrome-foot .sr-lanegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem;padding:0}
-.sr-chrome-foot .sr-lane h3{margin:0 0 .5rem;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:.35rem}
-.sr-chrome-foot .sr-lane ul{list-style:none;margin:0;padding:0}
-.sr-chrome-foot .sr-lane li{margin:.3rem 0;font-size:.88rem;line-height:1.4}
-.sr-chrome-foot .sr-lane a{color:inherit;text-decoration:none}
-.sr-chrome-foot .sr-lane a:hover{text-decoration:underline}
-.sr-chrome-foot .sr-fine{font-size:.82rem;line-height:1.55;margin:.45rem 0;opacity:.72}
-.sr-chrome-foot .sr-fine a{color:inherit}
-.sr-chrome-foot p.sr-fine:first-of-type{border-top:1px solid currentColor;margin-top:14px;padding-top:.7rem}
-@media (max-width:640px){.sr-chrome-foot .sr-lanegrid{grid-template-columns:repeat(2,1fr)}}
-</style>
-<header class="sr-header"><a class="sr-brand" href="/" aria-label="Detroit Automation Academy — home"><svg viewBox="0 0 100 100" role="img" aria-label="Academy mark"><rect width="100" height="100" rx="21" fill="#141414"/><path d="M35 25v50M35 25h15a25 25 0 0 1 0 50H35" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="square"/><circle cx="35" cy="25" r="4.5" fill="#fff"/><circle cx="35" cy="50" r="4.5" fill="#fff"/><circle cx="35" cy="75" r="4.5" fill="#fff"/></svg><span>Detroit Automation Academy</span></a><nav class="sr-nav" aria-label="Primary"><a class="sr-pill" href="/live-transit.html">Live Map</a><a class="sr-pill" href="/board/">Departure Board</a><a class="sr-pill" href="/cities/">Cities</a><a class="sr-pill" href="/programs.html">Programs</a><a class="sr-pill" href="/signal/">The Signal</a><a class="sr-pill" href="/the-index/">The Index</a><a class="sr-pill" href="/arcadia">Arcadia</a><a class="sr-pill" href="/inquire.html">Contact</a><a class="sr-pill" href="/find.html">Find</a></nav></header>
+<header class="register-head">
+<h1>Detroit Automation Academy</h1>
+<span class="mono">Register of in-house work · Detroit, Michigan · entered 11 December 2026</span>
+<nav class="mono" aria-label="In-house applications">
+<a href="/live-transit.html">Live Transit</a><a href="/weather/">Weather</a><a href="/clash/">Clash</a><a href="/signal/">The Signal</a><a href="/software/">Distro</a><a href="/inquire.html">Contact</a>
+</nav>
+</header>
+<div class="rail mono">
+<button id="prev" type="button">← previous sheet</button>
+<button id="next" type="button">next sheet →</button>
+<span id="pos" aria-live="polite"></span>
+<span id="gamut"></span>
 </div>
-<!-- /SR-CHROME:HEADER -->
+<main id="scroller" tabindex="0" aria-label="Landscape register, scrolls horizontally without end">
+<div id="track">
 
-<main id="top">
+<section class="sheet" aria-label="Contents">
+<div class="folio mono">fol. 1 · contents</div>
+<h2>Where Detroit builds what's next — entered in the register.</h2>
+<p>This page is a landscape register. It scrolls sideways, with inertia, and without end: the last sheet joins the first. Press harder to travel faster; touch lightly for fine control. Everything entered here was built in-house.</p>
+<ul class="contents">
+<li><span>Live Transit Detroit</span><span class="dots"></span><span class="mono">fol. 2</span></li>
+<li><span>Weather</span><span class="dots"></span><span class="mono">fol. 3</span></li>
+<li><span>Clash</span><span class="dots"></span><span class="mono">fol. 4</span></li>
+<li><span>The Signal</span><span class="dots"></span><span class="mono">fol. 5</span></li>
+<li><span>Distro</span><span class="dots"></span><span class="mono">fol. 6</span></li>
+<li><span>Register of pages (sitemap, complete)</span><span class="dots"></span><span class="mono">fol. 7</span></li>
+<li><span>Social record, uniformly adapted</span><span class="dots"></span><span class="mono">fol. 8–9</span></li>
+<li><span>Build standard; correspondence</span><span class="dots"></span><span class="mono">fol. 10</span></li>
+</ul>
+<p class="mono">Grounds, soft whites only — no pure white anywhere on this page:</p>
+<p class="swatches">
+<button type="button" data-ground="#F5F5F7">#F5F5F7</button>
+<button type="button" data-ground="#F2F0EB">#F2F0EB</button>
+<button type="button" data-ground="#F7F7F7">#F7F7F7</button>
+<button type="button" data-ground="#EEEEEE">#EEEEEE</button>
+</p>
+</section>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-mark-wrap">
-        <svg class="circuit" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-          <g class="traces" stroke-width="2">
-            <path class="trace" d="M300,300 L300,160 L360,100"/>
-            <path class="trace" d="M300,300 L300,120"/>
-            <path class="trace" d="M300,300 L420,300 L480,240"/>
-            <path class="trace" d="M300,300 L460,300"/>
-            <path class="trace" d="M300,300 L420,380 L480,440"/>
-            <path class="trace" d="M300,300 L300,440"/>
-            <path class="trace" d="M300,300 L180,380 L120,440"/>
-            <path class="trace" d="M300,300 L140,300"/>
-            <path class="trace" d="M300,300 L180,220 L120,160"/>
-            <path class="trace" d="M300,300 L240,140 L200,80"/>
-          </g>
-          <g class="nodes">
-            <circle class="node" cx="360" cy="100" r="5"/>
-            <circle class="node" cx="300" cy="120" r="5"/>
-            <circle class="node" cx="480" cy="240" r="5"/>
-            <circle class="node" cx="460" cy="300" r="5"/>
-            <circle class="node" cx="480" cy="440" r="5"/>
-            <circle class="node" cx="300" cy="440" r="5"/>
-            <circle class="node" cx="120" cy="440" r="5"/>
-            <circle class="node" cx="140" cy="300" r="5"/>
-            <circle class="node" cx="120" cy="160" r="5"/>
-            <circle class="node" cx="200" cy="80" r="5"/>
-          </g>
-        </svg>
-        <img src="assets/logo.webp" alt="Forge D — Detroit Automation Academy mark" class="hero-mark">
-      </div>
-      <p class="eyebrow">Detroit, Michigan</p>
-      <h1>Where Detroit<br>builds <span class="accent">what's next.</span></h1>
-      <p class="lede">Robotics, drones, and automation training for Detroit's young builders — from first circuit to first career.</p>
-      <div class="hero-actions">
-        <a href="/board/" class="btn btn-primary">Departure Board</a>
-        <a href="/live-transit.html" class="btn btn-ghost">Live Map</a>
-      </div>
-    </div>
-    <div class="hero-stats">
-      <div class="stat"><span class="stat-num">4</span><span class="stat-label">Training tracks</span></div>
-      <div class="stat"><span class="stat-num">0</span><span class="stat-label">Grants that funded this</span></div>
-      <div class="stat"><span class="stat-num">1</span><span class="stat-label">City that builds</span></div>
-    </div>
-  </section>
+<section class="sheet app" aria-label="Live Transit Detroit">
+<div class="folio mono">fol. 2 · in-house application 1 of 5</div>
+<h2>Live Transit Detroit</h2><p>Live vehicle positions, adherence, and alerts for Detroit transit, published as open data and checked by a freshness guard every thirty minutes. Feed stalled and was restored 11 Dec 2026; served data verified fresh the same morning.</p>
+<p class="mono"><a href="/live-transit.html">/live-transit.html</a></p></section><section class="sheet app" aria-label="Weather">
+<div class="folio mono">fol. 3 · in-house application 2 of 5</div>
+<h2>Weather</h2><p>Detroit forecast briefs from government data only, scored against observed conditions. Brief 016 issued 11 Dec 2026; series record 48 hits, 74 misses over 122 scored rows. Altitude palette; no invented values — failed reads are recorded as gaps.</p>
+<p class="mono"><a href="/weather/">/weather/</a></p></section><section class="sheet app" aria-label="Clash">
+<div class="folio mono">fol. 4 · in-house application 3 of 5</div>
+<h2>Clash</h2><p>Complete captured dataset for one Clash of Clans base: heroes, troops, spells, equipment, achievements, building record. Live mirror returned null from 8 Dec 2026; page serves the captured 6 Dec record, conflicts carried openly.</p>
+<p class="mono"><a href="/clash/">/clash/</a></p></section><section class="sheet app" aria-label="The Signal">
+<div class="folio mono">fol. 5 · in-house application 4 of 5</div>
+<h2>The Signal</h2><p>The Academy periodical. Editions 01–12 served; latest, Edition 12, “Bitcoin Is Not in a Correction,” 8 Dec 2026. Five further drafts are held unpublished pending the Director's ruling.</p>
+<p class="mono"><a href="/signal/">/signal/</a></p></section><section class="sheet app" aria-label="Distro">
+<div class="folio mono">fol. 6 · in-house application 5 of 5</div>
+<h2>Distro</h2><p>Custom Academy High Sierra spec build, revived 10 Dec 2026. Awaiting payload, base image, and target-machine inputs. The public correction of 4 Dec still reads retired; its amendment is gated and unpublished.</p>
+<p class="mono"><a href="/software/">/software/</a></p></section>
 
-  <!-- MISSION -->
-  <section class="section" id="mission">
-    <div class="wrap">
-      <p class="kicker">The mission</p>
-      <h2>The city that put the world on wheels<br>trains the kids who'll run the <span class="accent">automated</span> world.</h2>
-      <div class="prose">
-        <p>Detroit Automation Academy exists for one reason: the young people of this city should be the ones building the automated future, not watching it arrive from somewhere else. We teach robotics, drones, and automation the way Detroit taught the world manufacturing — hands on, no shortcuts, pride in the work.</p>
-        <p>This academy has never received institutional funding. No grant, no sponsor, no check that was promised. It was built anyway — nights, weekends, borrowed space — and it's being finished on principle. Detroit's kids shouldn't have to wait on paperwork.</p>
-      </div>
-      <div class="principles">
-        <div class="principle"><h3>Build, don't watch</h3><p>Every student leaves with something they made move, fly, or think.</p></div>
-        <div class="principle"><h3>No pity, no jargon</h3><p>We talk to young builders like builders. High bar, plain language.</p></div>
-        <div class="principle"><h3>Detroit first</h3><p>The talent is here. The training should be too.</p></div>
-      </div>
-    </div>
-  </section>
+<section class="sheet wide" aria-label="Register of pages">
+<div class="folio mono">fol. 7 · register of pages</div>
+<h2>Every page, numbered.</h2>
+<p>Complete register from the served sitemap, fetched 11 December 2026: 77 URLs. Entries marked † are served but absent from the sitemap; the omission is recorded, not concealed. One sitemap entry is omitted under the standing exclusion and disclosed here.</p>
+<table class="ledger"><thead><tr><th>No.</th><th>Path</th></tr></thead><tbody>
+<tr><td class="mono">001</td><td><a href="/">/</a></td></tr><tr><td class="mono">002</td><td><a href="/404.html">/404.html</a></td></tr><tr><td class="mono">003</td><td><a href="/Periodical/">/Periodical/</a></td></tr><tr><td class="mono">004</td><td><a href="/api.html">/api.html</a></td></tr><tr><td class="mono">005</td><td><a href="/arcadia.html">/arcadia.html</a></td></tr><tr><td class="mono">006</td><td><a href="/atc/">/atc/</a></td></tr><tr><td class="mono">007</td><td><a href="/board/">/board/</a></td></tr><tr><td class="mono">008</td><td><a href="/cities/">/cities/</a></td></tr><tr><td class="mono">009</td><td><a href="/clash/">/clash/</a></td></tr><tr><td class="mono">010</td><td><a href="/curriculum/online-safety/">/curriculum/online-safety/</a></td></tr><tr><td class="mono">011</td><td><a href="/curriculum/online-safety/youth.html">/curriculum/online-safety/youth.html</a></td></tr><tr><td class="mono">012</td><td><a href="/dashboard.html">/dashboard.html</a></td></tr><tr><td class="mono">013</td><td><a href="/domain/">/domain/</a></td></tr><tr><td class="mono">014</td><td><a href="/feed/">/feed/</a></td></tr><tr><td class="mono">015</td><td><a href="/find.html">/find.html</a></td></tr><tr><td class="mono">016</td><td><a href="/gatehouse/">/gatehouse/</a></td></tr><tr><td class="mono">017</td><td><a href="/inquire.html">/inquire.html</a></td></tr><tr><td class="mono">018</td><td><a href="/ios-keyboard/">/ios-keyboard/</a></td></tr><tr><td class="mono">019</td><td><a href="/ios-keyboard/install.html">/ios-keyboard/install.html</a></td></tr><tr><td class="mono">020</td><td><a href="/live-transit-2d.html">/live-transit-2d.html</a></td></tr><tr><td class="mono">021</td><td><a href="/live-transit-detroit/">/live-transit-detroit/</a></td></tr><tr><td class="mono">022</td><td><a href="/live-transit-detroit/2b-ii-postmortem/">/live-transit-detroit/2b-ii-postmortem/</a></td></tr><tr><td class="mono">023</td><td><a href="/live-transit-detroit/belle-isle/">/live-transit-detroit/belle-isle/</a></td></tr><tr><td class="mono">024</td><td><a href="/live-transit-detroit/beyond-8-mile/">/live-transit-detroit/beyond-8-mile/</a></td></tr><tr><td class="mono">025</td><td><a href="/live-transit-detroit/people-mover-under-construction/">/live-transit-detroit/people-mover-under-construction/</a></td></tr><tr><td class="mono">026</td><td><a href="/live-transit-detroit/qline-announcement/">/live-transit-detroit/qline-announcement/</a></td></tr><tr><td class="mono">027</td><td><a href="/live-transit-detroit/qline-sign-error/">/live-transit-detroit/qline-sign-error/</a></td></tr><tr><td class="mono">028</td><td><a href="/live-transit-detroit/ship-day-20261006/">/live-transit-detroit/ship-day-20261006/</a></td></tr><tr><td class="mono">029</td><td><a href="/live-transit-detroit/the-invisible-middle-leg/">/live-transit-detroit/the-invisible-middle-leg/</a></td></tr><tr><td class="mono">030</td><td><a href="/live-transit.html">/live-transit.html</a></td></tr><tr><td class="mono">031</td><td><a href="/live-transit/">/live-transit/</a></td></tr><tr><td class="mono">032</td><td><a href="/live-transit/terms/">/live-transit/terms/</a></td></tr><tr><td class="mono">033</td><td><a href="/notes/">/notes/</a></td></tr><tr><td class="mono">034</td><td><a href="/notes/app-group-stability/">/notes/app-group-stability/</a></td></tr><tr><td class="mono">035</td><td><a href="/notes/at-diary-sprint-2/">/notes/at-diary-sprint-2/</a></td></tr><tr><td class="mono">036</td><td><a href="/notes/at-diary-sprint-3/">/notes/at-diary-sprint-3/</a></td></tr><tr><td class="mono">037</td><td><a href="/notes/cicd-pipeline-postmortem/">/notes/cicd-pipeline-postmortem/</a></td></tr><tr><td class="mono">038</td><td><a href="/notes/daa-crm-cloud-run-deployment/">/notes/daa-crm-cloud-run-deployment/</a></td></tr><tr><td class="mono">039</td><td><a href="/notes/pause-and-pivot-protocol/">/notes/pause-and-pivot-protocol/</a></td></tr><tr><td class="mono">040</td><td><a href="/partners.html">/partners.html</a></td></tr><tr><td class="mono">041</td><td><a href="/press/">/press/</a></td></tr><tr><td class="mono">042</td><td><a href="/press/media-kit.html">/press/media-kit.html</a></td></tr><tr><td class="mono">043</td><td><a href="/privacy.html">/privacy.html</a></td></tr><tr><td class="mono">044</td><td><a href="/programs.html">/programs.html</a></td></tr><tr><td class="mono">045</td><td><a href="/registry/">/registry/</a></td></tr><tr><td class="mono">046</td><td><a href="/route-finder/">/route-finder/</a></td></tr><tr><td class="mono">047</td><td><a href="/services.html">/services.html</a></td></tr><tr><td class="mono">048</td><td><a href="/signal-animation.html">/signal-animation.html</a></td></tr><tr><td class="mono">049</td><td><a href="/signal/">/signal/</a></td></tr><tr><td class="mono">050</td><td><a href="/signal/day-one-promise/">/signal/day-one-promise/</a></td></tr><tr><td class="mono">051</td><td><a href="/signal/detroit-2126-01/">/signal/detroit-2126-01/</a></td></tr><tr><td class="mono">052</td><td><a href="/signal/detroit-2126-02/">/signal/detroit-2126-02/</a></td></tr><tr><td class="mono">053</td><td><a href="/signal/edition-01/">/signal/edition-01/</a></td></tr><tr><td class="mono">054</td><td><a href="/signal/edition-02/">/signal/edition-02/</a></td></tr><tr><td class="mono">055</td><td><a href="/signal/edition-03/">/signal/edition-03/</a></td></tr><tr><td class="mono">056</td><td><a href="/signal/edition-04/">/signal/edition-04/</a></td></tr><tr><td class="mono">057</td><td><a href="/signal/edition-05/">/signal/edition-05/</a></td></tr><tr><td class="mono">058</td><td><a href="/signal/edition-06/">/signal/edition-06/</a></td></tr><tr><td class="mono">059</td><td><a href="/signal/edition-07/">/signal/edition-07/</a></td></tr><tr><td class="mono">060</td><td><a href="/signal/edition-08/">/signal/edition-08/</a></td></tr><tr><td class="mono">061</td><td><a href="/signal/edition-09/">/signal/edition-09/</a></td></tr><tr><td class="mono">062</td><td><a href="/signal/edition-10/">/signal/edition-10/</a></td></tr><tr><td class="mono">063</td><td><a href="/signal/special-accessibility/">/signal/special-accessibility/</a></td></tr><tr><td class="mono">064</td><td><a href="/signal/special-food-coop/">/signal/special-food-coop/</a></td></tr><tr><td class="mono">065</td><td><a href="/signal/special-live-transit/">/signal/special-live-transit/</a></td></tr><tr><td class="mono">066</td><td><a href="/signal/special-shut-down-by-the-meter/">/signal/special-shut-down-by-the-meter/</a></td></tr><tr><td class="mono">067</td><td><a href="/signal/special-the-trip-your-app-doesnt-show-you/">/signal/special-the-trip-your-app-doesnt-show-you/</a></td></tr><tr><td class="mono">068</td><td><a href="/signal/special-triumphant-return/">/signal/special-triumphant-return/</a></td></tr><tr><td class="mono">069</td><td><a href="/signal/special-uplift-defined/">/signal/special-uplift-defined/</a></td></tr><tr><td class="mono">070</td><td><a href="/signal/support-group/edition-01/">/signal/support-group/edition-01/</a></td></tr><tr><td class="mono">071</td><td><a href="/software/">/software/</a></td></tr><tr><td class="mono">072</td><td><a href="/software/kismac/">/software/kismac/</a></td></tr><tr><td class="mono">073</td><td><a href="/terms.html">/terms.html</a></td></tr><tr><td class="mono">074</td><td><a href="/the-index/">/the-index/</a></td></tr><tr><td class="mono">075</td><td><a href="/watch/">/watch/</a></td></tr><tr><td class="mono">076</td><td><a href="/weather/">/weather/</a></td></tr><tr><td class="mono">077</td><td><a href="/signal/edition-11/">/signal/edition-11/</a> †</td></tr><tr><td class="mono">078</td><td><a href="/signal/edition-12/">/signal/edition-12/</a> †</td></tr>
+</tbody></table>
+</section>
 
-  <!-- PROGRAMS -->
-  <section class="section section-alt" id="programs">
-    <div class="wrap">
-      <p class="kicker">Programs</p>
-      <h2>Four tracks. <span class="accent">Zero</span> fluff.</h2>
-      <div class="cards">
-        <article class="card">
-          <div class="card-num">01</div>
-          <h3>Robotics Cohorts</h3>
-          <p>Seasonal build cohorts — design, wire, and program robots that compete and perform. Challenge-based learning from day one.</p>
-        </article>
-        <article class="card">
-          <div class="card-num">02</div>
-          <h3>Drones</h3>
-          <p>Flight fundamentals, safety, and real missions. Students learn the airspace rules and the engineering behind the rotors.</p>
-        </article>
-        <article class="card">
-          <div class="card-num">03</div>
-          <h3>Automation &amp; IoT</h3>
-          <p>Sensors, controllers, and the logic that connects them. The same systems thinking that runs modern factories.</p>
-        </article>
-        <article class="card">
-          <div class="card-num">04</div>
-          <h3>Apple Code + Create</h3>
-          <p>App design and Swift development for young creators — run with the Michigan Engineering Zone. From idea to working prototype.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<section class="sheet wide" aria-label="Social record">
+<div class="folio mono">fol. 8 · social record, uniformly adapted</div>
+<h2>One schema, every feed.</h2>
+<p>Static snapshot, harvested 11 December 2026: 309 items across Instagram, Threads, and Facebook, normalized to one schema — source, author, timestamp, text, media, permalink, metrics — categorized by deterministic rules, each label carrying its rule. Default view: own-authored only, most recent first. 4 incoming items by other authors are counted here and not republished.</p>
+<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody>
+<tr><td class="mono">2026-12-11</td><td class="mono">@justins._smith</td><td>🗣🗣 <a href="https://www.threads.com/@nba/post/Dg0hllrGCcg">record</a></td><td class="mono">threads · 0 likes</td></tr><tr><td class="mono">2026-12-11</td><td class="mono">@justins._smith</td><td>Threads truly is the best place to talk sports!! <a href="https://www.threads.com/@lexmadee/post/Dg0S3KFmJfC">record</a></td><td class="mono">threads · 22 likes</td></tr><tr><td class="mono">2026-12-11</td><td class="mono">@justins._smith</td><td>MIAMI. <a href="https://www.threads.com/@infamouskayce/post/Dg0L48UmOf3">record</a></td><td class="mono">threads · 9 likes</td></tr><tr><td class="mono">2026-12-11</td><td class="mono">@justins._smith</td><td>Represent! 🇯🇲 My wife is Dominican 🇩🇲 🇨🇦 🫡 <a href="https://www.threads.com/@rsgnl/post/DgzuL3FEXwn">record</a></td><td class="mono">threads · 3 likes</td></tr><tr><td class="mono">2026-12-11</td><td class="mono">@justins._smith</td><td>Never knew a Jamaican woman was the president of Home Depot. 👏🏾👏🏾 🇯🇲 <a href="https://www.threads.com/@nadelizabeth/post/DgzszMglqiR">record</a></td><td class="mono">threads · 7 likes</td></tr><tr><td class="mono">2026-12-11</td><td class="mono">@justin55mith</td><td>What makes you a Detroiter? Being born there? Current residency? Growing up there? <a href="https://www.threads.com/@bsociale1/post/DgzZCebG1Kl">record</a></td><td class="mono">threads · 17 likes</td></tr><tr><td class="mono">2026-12-10</td><td class="mono">@justins._smith</td><td>The NSA wants every national security system on post-quantum crypto immediately, and there&#x27;s no deadline in the advisory anywhere. Odd way t… <a href="https://www.threads.com/@madppiper/post/Dgy9XL8CHtr">record</a></td><td class="mono">threads · 0 likes</td></tr><tr><td class="mono">2026-12-10</td><td class="mono">@justin55mith</td><td>When you stop paying a $10,000 credit card, the bank goes to the IRS, claims your $10,000 as a tax write-off to lower their own corporate ta… <a href="https://www.threads.com/@elizabeth_poppen/post/Dgy0_tPEQox">record</a></td><td class="mono">threads · 1975 likes</td></tr><tr><td class="mono">2026-12-10</td><td class="mono">@justin55mith</td><td>Register your business as a state vendor in North Carolina! THEY have a significant amount of contracts that are just sitting there waiting … <a href="https://www.threads.com/@mona_j1588/post/DgyKgWBhv9n">record</a></td><td class="mono">threads · 512 likes</td></tr><tr><td class="mono">2026-12-08</td><td class="mono">@justinspencersmith</td><td>(no caption) <a href="https://www.instagram.com/p/DgtCDhLhJhQ/">record</a></td><td class="mono">instagram · 1 likes</td></tr>
+</tbody></table>
+</section>
 
-  <!-- THE SIGNAL / NEWSLETTER -->
-  <section class="section" id="signal">
-    <div class="wrap">
-      <p class="kicker">The Signal</p>
-      <h2>Notes on automation, robotics, <span class="accent">and the Detroiters building the future.</span></h2>
-      <div class="prose">
-        <p><strong>The Signal</strong> is the academy's monthly newsletter — game-season analysis, cohort work, and industry notes for builders, parents, and partners. Free to read, built to forward.</p>
-        <p>It's also how the academy gets funded. Here's the trajectory:</p>
-      </div>
-      <ol class="trajectory">
-        <li class="phase">
-          <span class="phase-tag">Phase 01 — Now</span>
-          <h3>Audience</h3>
-          <p>A free monthly newsletter building a loyal readership. Reputation first, revenue later.</p>
-        </li>
-        <li class="phase">
-          <span class="phase-tag">Phase 02 — Next</span>
-          <h3>Sponsorship</h3>
-          <p>Sponsors underwrite the editions. Their brand becomes part of Detroit's builder story.</p>
-        </li>
-        <li class="phase">
-          <span class="phase-tag">Phase 03 — The flywheel</span>
-          <h3>Advisory</h3>
-          <p>Advisory revenue flows straight back into the academy. Every edition funds a student trained.</p>
-        </li>
-      </ol>
-      <div class="signal-cta">
-        <a href="https://www.linkedin.com/newsletters/7508391258638311424/" class="btn btn-primary" target="_blank" rel="noopener">Subscribe on LinkedIn</a>
-        <a href="signal/" class="btn btn-ghost">Browse the archive</a>
-        <p class="fine">New editions monthly. Latest: <a href="signal/edition-10/">The Region Voted for the Bus</a>.</p>
-      </div>
-    </div>
-  </section>
+<section class="sheet wide" aria-label="Social groups">
+<div class="folio mono">fol. 9 · social record, grouped</div>
+<h2>Grouped: group → tag → account → item.</h2>
+<p>Cross-posts of identical content collapse into one entry with per-platform children; none were found in this harvest, and that is stated rather than smoothed over.</p>
+<details class="group"><summary>Detroit <span class="mono">— 26 tagged in harvest; tags #detroit #downtowndetroit #hudsonsdetroit #rencen</span></summary>
+<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-12-04</td><td class="mono">@justins._smith</td><td>New headquarters. Same city. #Detroit #HudsonsDetroit #RenCen #DowntownDetroit #NightPhotography #GM <a href="https://www.instagram.com/p/DgjS5VqCVyy/">record</a></td><td class="mono">instagram · 2 likes</td></tr><tr><td class="mono">2026-12-01</td><td class="mono">@automatedtech_detroit</td><td>The Combination, Installment 1: $187 Billion, Twice. One fact: on identical revenue, the gap between GM and Ford is $11.8 billion of earning… <a href="https://www.instagram.com/p/DgbtUheCSiG/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-12-01</td><td class="mono">@justinspencersmith</td><td>Ford revenue, last twelve months: $187 billion. GM revenue: $187 billion. GM kept $4 billion. Ford lost $7.8 billion. Two of everything is n… <a href="https://www.instagram.com/p/DgbtR8Wibar/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-28</td><td class="mono">@justins._smith</td><td>422 of 500. Stand goal already beat — 13 of 12 hours. Home screen, November: Fitness, Transit home, Find My, Muse, and Spotify running “Want… <a href="https://www.instagram.com/p/DgTskGsD89t/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-28</td><td class="mono">@justin55mith</td><td>The algorithm read the room. Alternative R&amp;B and neo-soul up front — BLK ODYSSY, agajon, SiR, SIPHO. #AboutMe #NeoSoul #AltRnB #Detroit <a href="https://www.instagram.com/p/DgSncOkRpIA/">record</a></td><td class="mono">instagram · 9 likes</td></tr><tr><td class="mono">2026-11-23</td><td class="mono">@justins._smith</td><td>I just really like this song. #Detroit #JPMC #GS <a href="https://www.instagram.com/p/DgGUkOGghQS/">record</a></td><td class="mono">instagram · 1 likes</td></tr></tbody></table></details><details class="group"><summary>Academy & Transit <span class="mono">— 21 tagged in harvest; tags #detroitautomationacademy #ddot #livetransitdetroit #publictransit #qline #civictech</span></summary>
+<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-11-14</td><td class="mono">@automatedtech_detroit</td><td>OBSOLETE IS A SALES WORD. Your 2015 MacBook still browses, writes, records, and runs a business. The only thing that expired is the manufact… <a href="https://www.instagram.com/p/DfuhEc0jzCy/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-11-14</td><td class="mono">@automatedtech_detroit</td><td>SATURDAY IN DETROIT runs on this map. Games, markets, church, second shift — the city&#x27;s weekend moves on DDOT, SMART, the QLINE and the Peop… <a href="https://www.instagram.com/p/DfuhBWHj332/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-13</td><td class="mono">@automatedtech_detroit</td><td>Every bus. Live. On one map. Right now. Live Transit Detroit puts DDOT, SMART, the QLINE and the People Mover on a single live map — because… <a href="https://www.instagram.com/p/Dfr1YwDE2H7/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-10-14</td><td class="mono">@automatedtech_detroit</td><td>QLINE streetcars are now live on Live Transit Detroit — on their real track alignments. Our real-time 3D map now carries the QLINE built fro… <a href="https://www.instagram.com/p/DefPga4D3B-/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-10-11</td><td class="mono">@automatedtech_detroit</td><td>Every DDOT bus in Detroit. Live. In 3D. 🚌 This is Live Transit Detroit — every bus drawn on the actual streets, positioned from real vehicle… <a href="https://www.instagram.com/reel/DeXTlUaj1vH/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-10-03</td><td class="mono">@automatedtech_detroit</td><td>Somebody should’ve built this years ago. So we did. 🚌 Every DDOT bus in Detroit — 37 routes, 5,120 stops — drawn on the actual streets in 3D… <a href="https://www.instagram.com/reel/DeCUe8pONr6/">record</a></td><td class="mono">instagram · 0 likes</td></tr></tbody></table></details><details class="group"><summary>Clash <span class="mono">— 13 tagged in harvest; tags #clashofclans #coc #warbase #th14 #hammerjam #baselayout</span></summary>
+<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-12-04</td><td class="mono">@justin55mith</td><td>20,500,000 gold. 19,500,000 elixir. 250,000 dark elixir. Every storage on the base is full. tdeal08 · Athena Legends · TH14 #ClashOfClans #T… <a href="https://www.instagram.com/p/DgiSnDzD5ml/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-11-27</td><td class="mono">@justinspencersmith</td><td>Hammer Jam receipt. 🔨 Builders: 0 of 6 available. Dark elixir: 250,000. Full. Nowhere left to put it. The base: a diamond. tdeal08 · Athena … <a href="https://www.instagram.com/p/DgRM1MrD7jd/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-27</td><td class="mono">@justin55mith</td><td>Triangular. Golden walls. Everything where it belongs. #ClashOfClans #CoC #BaseLayout #WarBase <a href="https://www.instagram.com/p/DgRJxXyRDiZ/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-09-06</td><td class="mono">@justin55mith</td><td>#clashofclans #clashroyale #fyp #gamer <a href="https://www.instagram.com/p/Dc-TJ7zxhxT/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-07-19</td><td class="mono">@justin55mith</td><td>tdeal08, level 121. 1,461,868 elixir in storage and the village still standing. #ClashOfClans #CoC #tdeal08 <a href="https://www.instagram.com/p/Da_14zasQrQ/">record</a></td><td class="mono">instagram · 0 likes</td></tr></tbody></table></details><details class="group"><summary>Identity <span class="mono">— 13 tagged in harvest; tags #jss #birthday #duo #36 #aboutme</span></summary>
+<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-11-28</td><td class="mono">@justin55mith</td><td>The algorithm read the room. Alternative R&amp;B and neo-soul up front — BLK ODYSSY, agajon, SiR, SIPHO. #AboutMe #NeoSoul #AltRnB #Detroit <a href="https://www.instagram.com/p/DgSncOkRpIA/">record</a></td><td class="mono">instagram · 9 likes</td></tr><tr><td class="mono">2026-11-21</td><td class="mono">@justins._smith</td><td>phenomenal. Happy Birthday to Me. #36 #Birthday #Detroit <a href="https://www.instagram.com/p/DgA01pVGY8N/">record</a></td><td class="mono">instagram · 8 likes</td></tr><tr><td class="mono">2026-11-17</td><td class="mono">@justin55mith</td><td>Never Interrupt — 2026-11-17 Never interrupt your opponent when he&#x27;s making a mistake. 21 moves. Zero mistakes, zero blunders. ACPL 14.7. Li… <a href="https://www.instagram.com/reel/Df2fQYMBTHU/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-11-17</td><td class="mono">@justins._smith</td><td>35 was not what I expected. I tried new things, made new friends broke up with old ones. God bless Detroit, and no place else. #Detroit #Bir… <a href="https://www.instagram.com/p/Df2cgz8ILQX/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-11-14</td><td class="mono">@automatedtech_detroit</td><td>OBSOLETE IS A SALES WORD. Your 2015 MacBook still browses, writes, records, and runs a business. The only thing that expired is the manufact… <a href="https://www.instagram.com/p/DfuhEc0jzCy/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-11-14</td><td class="mono">@automatedtech_detroit</td><td>SATURDAY IN DETROIT runs on this map. Games, markets, church, second shift — the city&#x27;s weekend moves on DDOT, SMART, the QLINE and the Peop… <a href="https://www.instagram.com/p/DfuhBWHj332/">record</a></td><td class="mono">instagram · 0 likes</td></tr></tbody></table></details><details class="group"><summary>Cars <span class="mono">— 11 tagged in harvest; tags #bmw #mb #ford #mercedesbenz #sclass #535i</span></summary>
+<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-12-01</td><td class="mono">@automatedtech_detroit</td><td>The Combination, Installment 1: $187 Billion, Twice. One fact: on identical revenue, the gap between GM and Ford is $11.8 billion of earning… <a href="https://www.instagram.com/p/DgbtUheCSiG/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-12-01</td><td class="mono">@justinspencersmith</td><td>Ford revenue, last twelve months: $187 billion. GM revenue: $187 billion. GM kept $4 billion. Ford lost $7.8 billion. Two of everything is n… <a href="https://www.instagram.com/p/DgbtR8Wibar/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-30</td><td class="mono">@justin55mith</td><td>american dream #MercedesBenz #SClass #AmericanDream <a href="https://www.instagram.com/p/DgZEnzcx9sK/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-30</td><td class="mono">@justin55mith</td><td>Bridgewater, New Jersey. The overlook was the point; the car is just how I got there. #BMW #Bridgewater #NewJersey <a href="https://www.instagram.com/p/DgZEfYyx6gU/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-30</td><td class="mono">@justin55mith</td><td>Silver 535i xDrive, Minnesota plates, Jones Beach. No Dope On Sundays — CyHi #BMW #535i #JonesBeach #BlackAndWhite <a href="https://www.instagram.com/p/DgZEIasRyoz/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-08-11</td><td class="mono">@justins._smith</td><td>American Dream #mb <a href="https://www.instagram.com/p/Db7JlvYtM9W/">record</a></td><td class="mono">instagram · 0 likes</td></tr></tbody></table></details><details class="group"><summary>Photography <span class="mono">— 8 tagged in harvest; tags #blackandwhite #nightphotography #citywalk</span></summary>
+<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-12-04</td><td class="mono">@justins._smith</td><td>New headquarters. Same city. #Detroit #HudsonsDetroit #RenCen #DowntownDetroit #NightPhotography #GM <a href="https://www.instagram.com/p/DgjS5VqCVyy/">record</a></td><td class="mono">instagram · 2 likes</td></tr><tr><td class="mono">2026-11-30</td><td class="mono">@justin55mith</td><td>Silver 535i xDrive, Minnesota plates, Jones Beach. No Dope On Sundays — CyHi #BMW #535i #JonesBeach #BlackAndWhite <a href="https://www.instagram.com/p/DgZEIasRyoz/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-11-22</td><td class="mono">@justins._smith</td><td>Morning Walk. #Detroit #MorningWalk #CityWalk <a href="https://www.instagram.com/p/DgD_HQfmf5d/">record</a></td><td class="mono">instagram · 3 likes</td></tr><tr><td class="mono">2026-07-13</td><td class="mono">@justins._smith</td><td>Brooklyn, New York. The sign says WELCOME. #Brooklyn #NewYork #WELCOME #BlackAndWhite <a href="https://www.instagram.com/p/Daww1yXOOzD/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-07-03</td><td class="mono">@justin55mith</td><td>It’s almost that time! #UniversityOfMinnesota #TwinCities #BlackAndWhite <a href="https://www.instagram.com/p/DaWdbUFRfVa/">record</a></td><td class="mono">instagram · 3 likes</td></tr><tr><td class="mono">2026-05-27</td><td class="mono">@justin55mith</td><td>Book Tower, an alley patio, and a sculpture doing laps. Downtown Detroit on foot. #Detroit #BookTower #DowntownDetroit #CityWalk <a href="https://www.instagram.com/p/DY33q9dDmwS/">record</a></td><td class="mono">instagram · 1 likes</td></tr></tbody></table></details><details class="group"><summary>Places away <span class="mono">— 7 tagged in harvest; tags #newark #newjersey #bridgewater #jonesbeach #pinehall</span></summary>
+<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-11-30</td><td class="mono">@justin55mith</td><td>Bridgewater, New Jersey. The overlook was the point; the car is just how I got there. #BMW #Bridgewater #NewJersey <a href="https://www.instagram.com/p/DgZEfYyx6gU/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-30</td><td class="mono">@justin55mith</td><td>Silver 535i xDrive, Minnesota plates, Jones Beach. No Dope On Sundays — CyHi #BMW #535i #JonesBeach #BlackAndWhite <a href="https://www.instagram.com/p/DgZEIasRyoz/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-09-13</td><td class="mono">@justins._smith</td><td>Newark, New Jersey. Sixty seconds. The rooftop at the end. #Newark #NewJersey #Rooftop #ApartmentTour <a href="https://www.instagram.com/reel/DdQQYtONH9n/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-04-25</td><td class="mono">@justin55mith</td><td>Full moon over Newark. City lit, streets quiet. #Newark #NightPhotography #FullMoon #Skyline <a href="https://www.instagram.com/p/DXkvb7FDEh8/">record</a></td><td class="mono">instagram · 3 likes</td></tr></tbody></table></details><details class="group"><summary>Signal & GM <span class="mono">— 4 tagged in harvest; tags #gm #thecombination</span></summary>
+<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-12-04</td><td class="mono">@justins._smith</td><td>New headquarters. Same city. #Detroit #HudsonsDetroit #RenCen #DowntownDetroit #NightPhotography #GM <a href="https://www.instagram.com/p/DgjS5VqCVyy/">record</a></td><td class="mono">instagram · 2 likes</td></tr><tr><td class="mono">2026-12-01</td><td class="mono">@automatedtech_detroit</td><td>The Combination, Installment 1: $187 Billion, Twice. One fact: on identical revenue, the gap between GM and Ford is $11.8 billion of earning… <a href="https://www.instagram.com/p/DgbtUheCSiG/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-12-01</td><td class="mono">@justinspencersmith</td><td>Ford revenue, last twelve months: $187 billion. GM revenue: $187 billion. GM kept $4 billion. Ford lost $7.8 billion. Two of everything is n… <a href="https://www.instagram.com/p/DgbtR8Wibar/">record</a></td><td class="mono">instagram · 0 likes</td></tr></tbody></table></details><details class="group"><summary>Music <span class="mono">— 3 tagged in harvest; tags #neosoul #altrnb #spotify</span></summary>
+<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-11-28</td><td class="mono">@justins._smith</td><td>422 of 500. Stand goal already beat — 13 of 12 hours. Home screen, November: Fitness, Transit home, Find My, Muse, and Spotify running “Want… <a href="https://www.instagram.com/p/DgTskGsD89t/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-28</td><td class="mono">@justin55mith</td><td>The algorithm read the room. Alternative R&amp;B and neo-soul up front — BLK ODYSSY, agajon, SiR, SIPHO. #AboutMe #NeoSoul #AltRnB #Detroit <a href="https://www.instagram.com/p/DgSncOkRpIA/">record</a></td><td class="mono">instagram · 9 likes</td></tr></tbody></table></details>
+<details class="group"><summary>Incoming <span class="mono">— 4 items by other authors; counted, not republished</span></summary>
+<p>Ranking by engagement would put strangers first; the default view therefore does not.</p></details>
+</section>
 
-  <!-- PARTNERS -->
-  <section class="section section-alt" id="partners">
-    <div class="wrap">
-      <p class="kicker">In good company</p>
-      <h2>Built alongside <span class="accent">Detroit's builders.</span></h2>
-      <ul class="partner-list">
-        <li>Michigan Central</li>
-        <li>University of Michigan Center for Innovation</li>
-        <li>Qualcomm Thinkabit Lab</li>
-        <li>College for Creative Studies</li>
-        <li>Michigan Engineering Zone</li>
-      </ul>
-    </div>
-  </section>
+<section class="sheet" aria-label="Build standard and correspondence">
+<div class="folio mono">fol. 10 · build standard; correspondence</div>
+<h2>The standard.</h2>
+<table class="ledger"><tbody>
+<tr><td class="mono">Scroll</td><td>Landscape, infinite in both directions, inertia with pressure-sensitive speed: harder press, faster travel and lower friction; light touch, fine control. Where pressure is unavailable, velocity alone governs. Reduced-motion disables the glide.</td></tr>
+<tr><td class="mono">Colour</td><td>Soft whites only; display-p3 accents with exact sRGB fallbacks; no washes over imagery.</td></tr>
+<tr><td class="mono">Evidence</td><td>Figures carry their record and date. Gaps are entered as gaps.</td></tr>
+<tr><td class="mono">Held</td><td>Signal drafts unpublished; distro correction amendment gated; minified transit script unshipped.</td></tr>
+<tr><td class="mono">Mark</td><td>HORIZARA — proposed name for this scrolling pattern; approval and filing pending, not registered.</td></tr>
+<tr><td class="mono">Registry</td><td>Ledger head 0100; snapshot v11-0100; sitemap 77 URLs.</td></tr>
+</tbody></table>
+<p>Correspondence: <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a></p>
+<p class="mono">End of register. The register does not end; continue scrolling.</p>
+</section>
 
-  <!-- SUPPORT -->
-  <section class="section" id="support">
-    <div class="wrap support-wrap">
-      <p class="kicker">Support</p>
-      <h2>Fund the <span class="accent">finish.</span></h2>
-      <div class="prose">
-        <p>The academy made it this far on nights, weekends, and conviction. Direct support goes to equipment, space, and instructors — the unglamorous line items that turn a program into an institution.</p>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <h3>Sponsor a cohort</h3>
-          <p>Underwrite a full season of robotics or drones for a group of Detroit students. Your name on the build, not just the banner.</p>
-        </article>
-        <article class="card">
-          <h3>Donate equipment</h3>
-          <p>Robots, drones, sensors, laptops — working gear goes straight into students' hands.</p>
-        </article>
-        <article class="card">
-          <h3>Mentor &amp; advise</h3>
-          <p>Engineers, founders, and operators: an hour of your time can reroute a career.</p>
-        </article>
-      </div>
-      <!-- TODO: replace with the academy's contact email before publishing -->
-      <div class="support-cta">
-        <a href="mailto:dbkr@umich.edu?subject=Supporting%20Detroit%20Automation%20Academy" class="btn btn-primary">Start the conversation</a>
-      </div>
-    </div>
-  </section>
-
+</div>
 </main>
-
-<footer class="footer">
-<!-- SR-CHROME:FOOTER schema-v11 -->
-<div class="sr-chrome-foot">
-<nav class="sr-lanegrid" aria-label="Site"><div class="sr-lane"><h3>Ride</h3><ul><li><a href="/live-transit.html">Live Map</a></li><li><a href="/board/">Departure Board</a></li><li><a href="/cities/">Cities</a></li><li><a href="/live-transit-detroit/">Live Transit Detroit stories</a></li><li><a href="/live-transit/terms/">Live Transit Terms</a></li></ul></div><div class="sr-lane"><h3>Read</h3><ul><li><a href="/signal/">The Signal</a></li><li><a href="/notes/">Notes</a></li><li><a href="/press/">The Press</a></li><li><a href="/feed/">Latest</a></li><li><a href="/watch/">Watch</a></li><li><a href="/the-index/">The Index</a></li></ul></div><div class="sr-lane"><h3>Software</h3><ul><li><a href="/software/">Software</a></li><li><a href="/arcadia">Arcadia</a></li><li><a href="/api.html">API</a></li><li><a href="/registry/">Registry</a></li></ul></div><div class="sr-lane"><h3>Learn & work</h3><ul><li><a href="/programs.html">Programs</a></li><li><a href="/curriculum/online-safety/">Online Safety</a></li><li><a href="/apple-learning-coach/">Coach Profile</a></li><li><a href="/partners.html">Partners</a></li><li><a href="/services.html">Services</a></li><li><a href="/press/media-kit.html">Media Kit</a></li></ul></div><div class="sr-lane"><h3>Trust</h3><ul><li><a href="/inquire.html">Contact</a></li><li><a href="/find.html">Find</a></li><li><a href="/dashboard.html">Status</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms of Service</a></li></ul></div></nav>
-<p class="sr-fine"><a href="/find.html">Find</a> (search) · <a href="/inquire.html">Contact</a></p>
-<p class="sr-fine">© 2026 AutomatedTechnologies d/b/a Detroit Automation Academy</p>
-<p class="sr-fine">© 2026 Detroit Automation Academy / Automated Technologies. All rights reserved. Detroit Automation Academy, Automated Technologies, Distro, Workbench, Live Transit Detroit, The Signal, and the Academy monochrome logo are marks of the Academy, used under the founder's permission. Academy-original works are licensed under the Academy License (revocable); upstream open-source components remain under their own licenses.</p>
-</div>
-<!-- /SR-CHROME:FOOTER -->
+<footer class="mono">
+Detroit Automation Academy · Detroit, Michigan · <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a> · Snapshot data dated 11 December 2026.
 </footer>
-
-<script src="script.js"></script>
-<script src="/gatehouse.js" defer></script>
+<script>
+(function(){
+"use strict";
+var scroller=document.getElementById('scroller'),track=document.getElementById('track');
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('gamut').textContent=window.matchMedia('(color-gamut: p3)').matches?'display-p3':'sRGB';
+/* duplicate track once for seamless wrap */
+var originals=Array.prototype.slice.call(track.children);
+originals.forEach(function(n){var c=n.cloneNode(true);c.setAttribute('aria-hidden','true');track.appendChild(c);});
+function half(){return track.scrollWidth/2;}
+function wrap(){var h=half();if(h<=0)return;if(scroller.scrollLeft>=h)scroller.scrollLeft-=h;else if(scroller.scrollLeft<0)scroller.scrollLeft+=h;}
+scroller.addEventListener('scroll',function(){if(!dragging&&!gliding)wrap();updatePos();},{passive:true});
+var sheets=originals.length;
+function updatePos(){var h=half();var idx=h?Math.floor(((scroller.scrollLeft%h)+h)%h/(h/sheets))+1:1;document.getElementById('pos').textContent='sheet '+Math.min(idx,sheets)+' of '+sheets;}
+function step(dir){var h=half();scroller.scrollBy({left:dir*(h/sheets),behavior:reduced?'auto':'smooth'});}
+document.getElementById('prev').addEventListener('click',function(){step(-1);});
+document.getElementById('next').addEventListener('click',function(){step(1);});
+scroller.addEventListener('keydown',function(e){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+/* pressure-sensitive inertia */
+var dragging=false,gliding=false,lastX=0,lastT=0,velocity=0,pressure=0.5,pressureSeen=false,raf=null;
+function friction(){/* harder press: lower friction (0.98), light touch: higher friction (0.90) */
+  var p=pressureSeen?pressure:0.5;return 0.90+0.08*p;}
+function glide(){
+  if(reduced)return;gliding=true;
+  function frame(){
+    velocity*=friction();
+    if(Math.abs(velocity)<0.02){gliding=false;wrap();return;}
+    scroller.scrollLeft+=velocity*16.7;wrap();
+    raf=requestAnimationFrame(frame);
+  }
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
+}
+scroller.addEventListener('pointerdown',function(e){
+  dragging=true;gliding=false;cancelAnimationFrame(raf);
+  lastX=e.clientX;lastT=performance.now();velocity=0;
+  if(e.pressure>0){pressure=e.pressure;pressureSeen=true;}
+  scroller.classList.add('dragging');scroller.setPointerCapture(e.pointerId);
+});
+scroller.addEventListener('pointermove',function(e){
+  if(!dragging)return;
+  if(e.pressure>0){pressure=e.pressure;pressureSeen=true;}
+  var now=performance.now(),dt=Math.max(now-lastT,1),dx=e.clientX-lastX;
+  /* pressure modulates travel: 0.6x at feather touch to 2.2x at full press */
+  var gain=pressureSeen?(0.6+1.6*pressure):1;
+  scroller.scrollLeft-=dx*gain;wrap();
+  velocity=(-dx*gain)/dt;lastX=e.clientX;lastT=now;
+});
+function endDrag(){if(!dragging)return;dragging=false;scroller.classList.remove('dragging');
+  /* release velocity scaled by final pressure */
+  if(pressureSeen)velocity*=(0.7+1.3*pressure);
+  glide();}
+scroller.addEventListener('pointerup',endDrag);
+scroller.addEventListener('pointercancel',endDrag);
+/* wheel: velocity curve variable with delta magnitude; shift not required */
+scroller.addEventListener('wheel',function(e){
+  if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+  e.preventDefault();
+  var d=e.deltaY*(e.deltaMode===1?16:1);
+  var curve=1+Math.min(Math.abs(d)/240,1.5); /* harder flick travels further per unit */
+  if(reduced){scroller.scrollLeft+=d;wrap();return;}
+  velocity+=d*curve/16.7*0.35;pressureSeen=false;glide();
+},{passive:false});
+/* soft-white grounds */
+document.querySelectorAll('[data-ground]').forEach(function(b){
+  b.addEventListener('click',function(){document.documentElement.style.setProperty('--ground',b.getAttribute('data-ground'));});
+});
+updatePos();
+})();
+</script>
 </body>
 </html>
