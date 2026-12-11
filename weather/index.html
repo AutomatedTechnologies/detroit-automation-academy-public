@@ -20,7 +20,7 @@
     --dee-alt-100k-1:#21569E; --dee-alt-100k-2:#174A8D; --dee-alt-100k-3:#123E82; --dee-alt-100k-4:#0D306F;
     --dee-alt-400k-1:#3C458E; --dee-alt-400k-2:#113870; --dee-alt-400k-3:#122B66; --dee-alt-400k-4:#0E2356; }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: Georgia, 'Times New Roman', serif; color:var(--ink); background:#fff; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; color:var(--ink); background:#F5F5F7; }
   header { background:linear-gradient(180deg, #14202b 55%, var(--dee-alt-100k-4)); color:#f2efe9; padding:14px 18px 20px; position:relative; }
   header::after { content:""; position:absolute; left:0; right:0; bottom:0; height:6px;
     background:linear-gradient(90deg, var(--dee-alt-0-1), var(--dee-alt-0-3), var(--dee-alt-2k-1), var(--dee-alt-11k-1), var(--dee-alt-50k-3), var(--dee-alt-100k-1), var(--dee-alt-400k-1), var(--dee-alt-400k-3), var(--dee-alt-400k-4)); }
@@ -36,23 +36,38 @@
   #playbtn { min-width:84px; }
   #readout { font-size:14.5px; border-top:1px solid var(--line); padding-top:7px; margin-top:7px; }
   #readout strong { color:var(--accent); }
-  #readout strong.level-chip { color:var(--dee-ink); padding:1px 8px; border:1px solid var(--line); border-radius:999px; }
+  #readout strong.level-chip { color:var(--dee-ink); padding:1px 8px; border:1px solid var(--line); border-radius:0; }
   #level { border:2px solid var(--line); border-radius:4px; color:var(--dee-ink); }
   #status { font-size:13px; color:#7a3b00; min-height:1em; }
   #map { height:68vh; height:68dvh; min-height:380px; border:1px solid var(--line); }
-  .detroit-control button { font:inherit; font-size:13px; background:#fff; border:1px solid var(--line); border-radius:4px; padding:4px 9px; cursor:pointer; box-shadow:0 1px 5px rgba(0,0,0,.35); color:var(--ink); }
+  .detroit-control button { font:inherit; font-size:13px; background:#F5F5F7; border:1px solid var(--line); border-radius:4px; padding:4px 9px; cursor:pointer; box-shadow:0 1px 5px rgba(0,0,0,.35); color:var(--ink); }
   .detroit-control button:hover { background:var(--panel); }
   .cols { display:flex; flex-wrap:wrap; gap:18px; margin-top:12px; }
-  .card { flex:1 1 300px; border:1px solid var(--line); background:#fff; padding:10px 14px; }
+  .card { flex:1 1 300px; border:1px solid var(--line); background:#F5F5F7; padding:10px 14px; }
   .card h2 { font-size:16px; margin:2px 0 8px; font-weight:normal; border-bottom:1px solid var(--line); padding-bottom:4px; }
   .card p, .card li { font-size:14px; line-height:1.45; }
   .card ul { margin:6px 0; padding-left:18px; }
-  .legendimg { max-width:100%; background:#fff; }
+  .legendimg { max-width:100%; background:#F5F5F7; }
   footer { border-top:1px solid var(--line); margin-top:14px; padding:10px 18px 18px; font-size:13px; color:#444; max-width:1200px; margin-left:auto; margin-right:auto; }
   .leaflet-popup-content { font-family: Georgia, serif; font-size:13.5px; }
 </style>
-</head>
-<body>
+<style id="daa-standards-20261211">
+/* DAA standards 2026-12-11: register language, soft whites, display-p3 */
+:root{--daa-ground:#F5F5F7;--daa-ink:#141414;--daa-accent:#0b5394;--daa-rule:#141414}
+@supports (color:color(display-p3 1 1 1)){:root{--daa-accent:color(display-p3 0.02 0.32 0.62)}}
+html,body{background:#F5F5F7!important}
+body{color:#141414;font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif}
+h1,h2,h3,h4,h5,h6,nav,button,input,select,textarea,.sr-pill,.daa-folio{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+h1,h2{letter-spacing:.01em}
+a{color:var(--daa-accent)}
+*:not(svg):not(canvas){border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
+.sr-pill{border-radius:0!important}
+.daa-folio{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:3px solid #141414;border-bottom:1px solid #141414;padding:.45rem 0;margin:0 0 1rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.daa-folio a{color:#141414;text-decoration:none}
+.daa-foot{border-top:1px solid #141414;margin-top:2rem;padding:.6rem 0 1.2rem;font-size:.8rem;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><div class="daa-folio"><span><a href="/">Detroit Automation Academy</a> — Register</span><span>/weather/</span><span>fol. 082 of 082</span></div>
 <header>
   <h1>Weather — a four-dimensional map</h1>
   <p>Detroit and the Great Lakes, drawn only from government data. The four dimensions:
@@ -488,5 +503,5 @@
 })();
 </script>
 <script src="/gatehouse.js" defer></script>
-</body>
+<div class="daa-foot">Detroit Automation Academy — /weather/ — fol. 082 of 082 — <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a></div></body>
 </html>

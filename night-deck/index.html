@@ -445,8 +445,19 @@
         .mobile-info p { margin: 0 0 8px; }
       }
     </style>
-  </head>
-  <body>
+  <style id="daa-standards-20261211">
+/* DAA standards 2026-12-11: dark app surface retained by judgment; no pure white, no template cues */
+:root{--daa-ground:#F5F5F7;--daa-accent:#7fb2e5}
+@supports (color:color(display-p3 1 1 1)){:root{--daa-accent:color(display-p3 0.45 0.68 0.92)}}
+body{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif}
+h1,h2,h3,h4,h5,h6,nav,button,input,select,textarea,.sr-pill,.daa-folio{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*:not(svg):not(canvas){border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
+.daa-folio{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:3px solid currentColor;border-bottom:1px solid currentColor;padding:.45rem 0;margin:0 0 1rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;position:relative;z-index:50}
+.daa-folio a{color:inherit;text-decoration:none}
+.daa-foot{border-top:1px solid currentColor;margin-top:2rem;padding:.6rem 0 1.2rem;font-size:.8rem;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;position:relative;z-index:50}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+  <body><div class="daa-folio"><span><a href="/">Detroit Automation Academy</a> — Register</span><span>/night-deck/</span><span>fol. 035 of 082</span></div>
     <main>
       <!-- HUD -->
       <div class="hud" aria-live="off">
@@ -995,7 +1006,7 @@
         }
 
         // deck surface: subtle concrete streaks on the navy base
-        ctx.fillStyle = "rgba(255,255,255,0.028)";
+        ctx.fillStyle = "rgba(245,245,247,0.028)";
         var streakOff = -(state.scroll % 130);
         for (var tx = streakOff; tx < W; tx += 130) {
           ctx.fillRect(tx, deckTop() + 8, 74, deckBottom() - deckTop() - 16);
@@ -1239,7 +1250,7 @@
         ctx.beginPath();
         ctx.arc(cx, yy, 13.5, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = "#F5F5F7";
         ctx.font = "700 19px Archivo, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -1554,5 +1565,5 @@
       updateHUD();
       requestAnimationFrame(frame);
     </script>
-  </body>
+  <div class="daa-foot">Detroit Automation Academy — /night-deck/ — fol. 035 of 082 — <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a></div></body>
 </html>

@@ -28,26 +28,41 @@
     background:linear-gradient(90deg,var(--sky) 0%,var(--sky-soft) 30%,var(--warm) 62%,var(--sunrise) 100%)}
   nav{display:flex;flex-direction:column;gap:.7rem}
   a.link{display:flex;align-items:center;gap:.85rem;text-decoration:none;color:var(--ink);
-    background:#ffffff;border:1.5px solid var(--ink);border-radius:14px;
+    background:#F5F5F7;border:1.5px solid var(--ink);border-radius:14px;
     padding:.95rem 1.05rem;box-shadow:0 1px 0 var(--ink)}
   a.link:active{transform:translateY(1px);box-shadow:none}
   a.link .t{font-weight:700;font-size:1.02rem;display:block}
   a.link .d{font-size:.86rem;color:#46525f;display:block;margin-top:.12rem;line-height:1.4}
   a.link .arrow{margin-left:auto;font-weight:800;color:var(--karman);font-size:1.15rem;flex:none}
-  a.link.primary{background:var(--karman);border-color:var(--karman);color:#ffffff;box-shadow:0 1px 0 var(--ink)}
+  a.link.primary{background:var(--karman);border-color:var(--karman);color:#F5F5F7;box-shadow:0 1px 0 var(--ink)}
   a.link.primary .d{color:#d7e5f7}
-  a.link.primary .arrow{color:#ffffff}
+  a.link.primary .arrow{color:#F5F5F7}
   a.link.dee .arrow{color:var(--sunrise)}
   .kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
     color:var(--accent);margin:1.5rem 0 .55rem}
   footer{margin-top:2rem;text-align:center;color:#5a6672;font-size:.82rem;line-height:1.6}
   footer a{color:var(--accent)}
 </style>
-</head>
-<body>
+<style id="daa-standards-20261211">
+/* DAA standards 2026-12-11: register language, soft whites, display-p3 */
+:root{--daa-ground:#F5F5F7;--daa-ink:#141414;--daa-accent:#0b5394;--daa-rule:#141414}
+@supports (color:color(display-p3 1 1 1)){:root{--daa-accent:color(display-p3 0.02 0.32 0.62)}}
+html,body{background:#F5F5F7!important}
+body{color:#141414;font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif}
+h1,h2,h3,h4,h5,h6,nav,button,input,select,textarea,.sr-pill,.daa-folio{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+h1,h2{letter-spacing:.01em}
+a{color:var(--daa-accent)}
+*:not(svg):not(canvas){border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
+.sr-pill{border-radius:0!important}
+.daa-folio{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:3px solid #141414;border-bottom:1px solid #141414;padding:.45rem 0;margin:0 0 1rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.daa-folio a{color:#141414;text-decoration:none}
+.daa-foot{border-top:1px solid #141414;margin-top:2rem;padding:.6rem 0 1.2rem;font-size:.8rem;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><div class="daa-folio"><span><a href="/">Detroit Automation Academy</a> — Register</span><span>/domain/</span><span>fol. 014 of 082</span></div>
 <div class="wrap">
   <header>
-    <svg class="mark" viewBox="0 0 100 100" role="img" aria-label="Detroit Automation Academy mark"><rect width="100" height="100" rx="21" fill="#141414"/><path d="M35 25v50M35 25h15a25 25 0 0 1 0 50H35" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="square"/><circle cx="35" cy="25" r="4.5" fill="#fff"/><circle cx="35" cy="75" r="4.5" fill="#fff"/></svg>
+    <svg class="mark" viewBox="0 0 100 100" role="img" aria-label="Detroit Automation Academy mark"><rect width="100" height="100" rx="21" fill="#141414"/><path d="M35 25v50M35 25h15a25 25 0 0 1 0 50H35" fill="none" stroke="#F5F5F7" stroke-width="8" stroke-linecap="square"/><circle cx="35" cy="25" r="4.5" fill="#F5F5F7"/><circle cx="35" cy="75" r="4.5" fill="#F5F5F7"/></svg>
     <h1>Detroit Automation Academy</h1>
     <p class="sub">Automation, transit data, and technical education — built in Detroit, published in the open. Every public surface, one tap each.</p>
     <div class="altitude" aria-hidden="true"></div>
@@ -100,5 +115,5 @@
     <a href="/">detroitautomationacademy.com</a></p>
   </footer>
 </div>
-</body>
+<div class="daa-foot">Detroit Automation Academy — /domain/ — fol. 014 of 082 — <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a></div></body>
 </html>
