@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-11T10:29:59.000Z",
+ "generated_at": "2026-12-11T10:32:49.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-10T20:26:28.222Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-11T10:29:37.483Z"
  },
  "count": 84,
  "by_agency": {
@@ -16,64 +16,84 @@
  },
  "routes_dark": [
   {
-   "agency": "smart",
-   "route_id": "200",
-   "route_short_name": "200",
-   "route_long_name": "Michigan Local",
-   "trips_today": 25,
-   "window_minutes": 631,
-   "window_source": "gtfs-schedule",
-   "attribution_basis": "vp-attributed"
+   "agency": "ddot",
+   "route_id": "12",
+   "route_short_name": "12",
+   "route_long_name": "Conant",
+   "trips_today": 35,
+   "window_minutes": 300,
+   "window_source": "gtfs-schedule-inferred",
+   "attribution_basis": "complete"
   },
   {
-   "agency": "smart",
-   "route_id": "255",
-   "route_short_name": "255",
-   "route_long_name": "Ford Rd Express",
-   "trips_today": 4,
-   "window_minutes": 570,
-   "window_source": "gtfs-schedule",
-   "attribution_basis": "vp-attributed"
+   "agency": "ddot",
+   "route_id": "13",
+   "route_short_name": "13",
+   "route_long_name": "Conner",
+   "trips_today": 34,
+   "window_minutes": 300,
+   "window_source": "gtfs-schedule-inferred",
+   "attribution_basis": "complete"
   },
   {
-   "agency": "smart",
-   "route_id": "280",
-   "route_short_name": "280",
-   "route_long_name": "Western Wayne Crosstown",
-   "trips_today": 36,
-   "window_minutes": 640,
-   "window_source": "gtfs-schedule",
-   "attribution_basis": "vp-attributed"
+   "agency": "ddot",
+   "route_id": "29",
+   "route_short_name": "29",
+   "route_long_name": "Linwood",
+   "trips_today": 38,
+   "window_minutes": 300,
+   "window_source": "gtfs-schedule-inferred",
+   "attribution_basis": "complete"
   },
   {
-   "agency": "smart",
-   "route_id": "415",
-   "route_short_name": "415",
-   "route_long_name": "Greenfield",
-   "trips_today": 29,
-   "window_minutes": 551,
-   "window_source": "gtfs-schedule",
-   "attribution_basis": "vp-attributed"
+   "agency": "ddot",
+   "route_id": "39",
+   "route_short_name": "39",
+   "route_long_name": "Puritan",
+   "trips_today": 32,
+   "window_minutes": 300,
+   "window_source": "gtfs-schedule-inferred",
+   "attribution_basis": "complete"
   },
   {
-   "agency": "smart",
-   "route_id": "530",
-   "route_short_name": "530",
-   "route_long_name": "Schoenherr",
-   "trips_today": 4,
-   "window_minutes": 581,
-   "window_source": "gtfs-schedule",
-   "attribution_basis": "vp-attributed"
+   "agency": "ddot",
+   "route_id": "40",
+   "route_short_name": "40",
+   "route_long_name": "Russell",
+   "trips_today": 28,
+   "window_minutes": 300,
+   "window_source": "gtfs-schedule-inferred",
+   "attribution_basis": "complete"
   },
   {
-   "agency": "smart",
-   "route_id": "635",
-   "route_short_name": "635",
-   "route_long_name": "East Jefferson",
-   "trips_today": 4,
-   "window_minutes": 566,
-   "window_source": "gtfs-schedule",
-   "attribution_basis": "vp-attributed"
+   "agency": "ddot",
+   "route_id": "42",
+   "route_short_name": "42",
+   "route_long_name": "Mid-City Loop",
+   "trips_today": 28,
+   "window_minutes": 300,
+   "window_source": "gtfs-schedule-inferred",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "ddot",
+   "route_id": "46",
+   "route_short_name": "46",
+   "route_long_name": "Southfield",
+   "trips_today": 22,
+   "window_minutes": 300,
+   "window_source": "gtfs-schedule-inferred",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "ddot",
+   "route_id": "68",
+   "route_short_name": "68",
+   "route_long_name": "Chalmers",
+   "trips_today": 34,
+   "window_minutes": 300,
+   "window_source": "gtfs-schedule-inferred",
+   "attribution_basis": "complete"
   }
  ],
  "routes": [
@@ -111,7 +131,7 @@
    "route_long_name": "Conant",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -120,7 +140,7 @@
    "route_long_name": "Conner",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -201,7 +221,7 @@
    "route_long_name": "Linwood",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -255,7 +275,7 @@
    "route_long_name": "Puritan",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -273,7 +293,7 @@
    "route_long_name": "Russell",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -291,7 +311,7 @@
    "route_long_name": "Mid-City Loop",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -309,7 +329,7 @@
    "route_long_name": "Southfield",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -381,7 +401,7 @@
    "route_long_name": "Chalmers",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -444,7 +464,7 @@
    "route_long_name": "Michigan Local",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "smart",
@@ -471,7 +491,7 @@
    "route_long_name": "Ford Rd Express",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "smart",
@@ -498,7 +518,7 @@
    "route_long_name": "Western Wayne Crosstown",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "smart",
@@ -543,7 +563,7 @@
    "route_long_name": "Greenfield",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "smart",
@@ -660,7 +680,7 @@
    "route_long_name": "Schoenherr",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "smart",
@@ -723,7 +743,7 @@
    "route_long_name": "East Jefferson",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "smart",
