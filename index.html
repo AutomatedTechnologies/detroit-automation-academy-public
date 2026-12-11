@@ -16,24 +16,27 @@
 :root{--ground:#F5F5F7;--ground2:#F2F0EB;--ground3:#F7F7F7;--ground4:#EEEEEE;--ink:#1a1a18;--rule:#1a1a18;--accent:#8a3324;--accent-p3:color(display-p3 .55 .19 .13)}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--ground);color:var(--ink)}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+header.register-head,.rail,footer{flex:0 0 auto}
 body{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif;font-size:17px;line-height:1.5}
 .mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82em}
 a{color:var(--accent);color:var(--accent-p3);text-underline-offset:2px}
 header.register-head{border-bottom:3px double var(--rule);padding:1rem 1.25rem .75rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;background:var(--ground2)}
 header.register-head h1{font-size:1.35rem;margin:0;font-weight:600;letter-spacing:.01em}
 header.register-head nav a{margin-right:1rem}
-#scroller{overflow-x:auto;overflow-y:hidden;cursor:grab;scrollbar-width:thin;touch-action:pan-y}
+#scroller{flex:1 1 auto;min-height:0;overflow-x:auto;overflow-y:hidden;cursor:grab;scrollbar-width:thin;touch-action:pan-y;overflow-anchor:none;overscroll-behavior:contain}
 #scroller.dragging{cursor:grabbing}
-#track{display:flex;align-items:stretch;width:max-content}
-.sheet{width:min(88vw,720px);flex:0 0 auto;border-right:1px solid var(--rule);padding:1.25rem 1.5rem 2rem;min-height:72vh;background:var(--ground)}
+#track{display:flex;align-items:stretch;width:max-content;height:100%}
+.sheet{width:min(88vw,720px);flex:0 0 auto;border-right:1px solid var(--rule);padding:1.25rem 1.5rem 2rem;height:100%;overflow-y:auto;overscroll-behavior:contain;contain:layout paint;background:var(--ground);scrollbar-width:thin}
 .sheet:nth-child(4n+2){background:var(--ground3)}
 .sheet:nth-child(4n+3){background:var(--ground2)}
 .sheet:nth-child(4n){background:var(--ground4)}
 .sheet.wide{width:min(94vw,980px)}
-.folio{border-bottom:1px solid var(--rule);padding-bottom:.4rem;margin-bottom:1rem;text-transform:uppercase;letter-spacing:.08em}
+.folio{position:sticky;top:-1.25rem;background:inherit;border-bottom:1px solid var(--rule);padding:.9rem 0 .4rem;margin:-.65rem 0 1rem;text-transform:uppercase;letter-spacing:.08em;z-index:1}
 h2{font-size:1.9rem;line-height:1.15;margin:.2rem 0 .8rem;font-weight:600}
 table.ledger{border-collapse:collapse;width:100%}
 table.ledger th,table.ledger td{border-bottom:1px solid #b9b6ae;padding:.32rem .5rem .32rem 0;text-align:left;vertical-align:top}
+table.ledger td:first-child{white-space:nowrap}
 table.ledger th{border-bottom:2px solid var(--rule);font-family:"IBM Plex Mono",monospace;font-size:.78em;text-transform:uppercase;letter-spacing:.06em}
 .contents{list-style:none;padding:0;margin:0}
 .contents li{display:flex;align-items:baseline;gap:.5rem;padding:.28rem 0;border-bottom:1px dotted #b9b6ae}
@@ -90,18 +93,43 @@ footer{border-top:3px double var(--rule);padding:1rem 1.25rem;background:var(--g
 <section class="sheet app" aria-label="Live Transit Detroit">
 <div class="folio mono">fol. 2 · in-house application 1 of 5</div>
 <h2>Live Transit Detroit</h2><p>Live vehicle positions, adherence, and alerts for Detroit transit, published as open data and checked by a freshness guard every thirty minutes. Feed stalled and was restored 11 Dec 2026; served data verified fresh the same morning.</p>
+<table class="ledger"><tr><th>Entry</th><th>Record</th></tr>
+<tr><td>Surface</td><td>Live positions, adherence, alerts — open data, no account</td></tr>
+<tr><td>Guard</td><td>Freshness checked every thirty minutes; stall reported, not concealed</td></tr>
+<tr><td>11 Dec 2026</td><td>Feed stalled, restored, served data verified fresh the same morning</td></tr>
+<tr><td>Known defect</td><td>Route tagging and stop-name join gaps carried openly in the record</td></tr></table>
 <p class="mono"><a href="/live-transit.html">/live-transit.html</a></p></section><section class="sheet app" aria-label="Weather">
 <div class="folio mono">fol. 3 · in-house application 2 of 5</div>
 <h2>Weather</h2><p>Detroit forecast briefs from government data only, scored against observed conditions. Brief 016 issued 11 Dec 2026; series record 48 hits, 74 misses over 122 scored rows. Altitude palette; no invented values — failed reads are recorded as gaps.</p>
+<table class="ledger"><tr><th>Entry</th><th>Record</th></tr>
+<tr><td>Source</td><td>Government forecast data only; no invented values</td></tr>
+<tr><td>Brief 016</td><td>Issued 11 Dec 2026</td></tr>
+<tr><td>Score</td><td>48 hits, 74 misses over 122 scored rows — misses kept on the record</td></tr>
+<tr><td>Rule</td><td>Failed reads are entered as gaps, never filled</td></tr></table>
 <p class="mono"><a href="/weather/">/weather/</a></p></section><section class="sheet app" aria-label="Clash">
 <div class="folio mono">fol. 4 · in-house application 3 of 5</div>
 <h2>Clash</h2><p>Complete captured dataset for one Clash of Clans base: heroes, troops, spells, equipment, achievements, building record. Live mirror returned null from 8 Dec 2026; page serves the captured 6 Dec record, conflicts carried openly.</p>
+<table class="ledger"><tr><th>Entry</th><th>Record</th></tr>
+<tr><td>Dataset</td><td>Heroes, troops, spells, equipment, achievements, building record — complete capture</td></tr>
+<tr><td>6 Dec 2026</td><td>Dataset captured and stored</td></tr>
+<tr><td>8 Dec 2026</td><td>Live mirror returned null; page rebuilt on the captured record</td></tr>
+<tr><td>Conflict</td><td>Clan Castle level disagrees between sources; carried openly, not resolved by assertion</td></tr></table>
 <p class="mono"><a href="/clash/">/clash/</a></p></section><section class="sheet app" aria-label="The Signal">
 <div class="folio mono">fol. 5 · in-house application 4 of 5</div>
 <h2>The Signal</h2><p>The Academy periodical. Editions 01–12 served; latest, Edition 12, “Bitcoin Is Not in a Correction,” 8 Dec 2026. Five further drafts are held unpublished pending the Director's ruling.</p>
+<table class="ledger"><tr><th>Entry</th><th>Record</th></tr>
+<tr><td>Editions</td><td>01–12 served</td></tr>
+<tr><td>Edition 12</td><td>“Bitcoin Is Not in a Correction,” 8 Dec 2026</td></tr>
+<tr><td>Held</td><td>Five drafts unpublished, pending the Director's ruling — flagged, not slipped out</td></tr>
+<tr><td>Omission</td><td>Editions 11–12 absent from the sitemap; marked † in fol. 7</td></tr></table>
 <p class="mono"><a href="/signal/">/signal/</a></p></section><section class="sheet app" aria-label="Distro">
 <div class="folio mono">fol. 6 · in-house application 5 of 5</div>
 <h2>Distro</h2><p>Custom Academy High Sierra spec build, revived 10 Dec 2026. Awaiting payload, base image, and target-machine inputs. The public correction of 4 Dec still reads retired; its amendment is gated and unpublished.</p>
+<table class="ledger"><tr><th>Entry</th><th>Record</th></tr>
+<tr><td>Build</td><td>Custom Academy High Sierra specification build</td></tr>
+<tr><td>10 Dec 2026</td><td>Programme revived</td></tr>
+<tr><td>Awaiting</td><td>Payload, base image, target-machine inputs</td></tr>
+<tr><td>Gated</td><td>Public correction of 4 Dec still reads retired; amendment unpublished pending ruling</td></tr></table>
 <p class="mono"><a href="/software/">/software/</a></p></section>
 
 <section class="sheet wide" aria-label="Register of pages">
@@ -169,12 +197,13 @@ document.getElementById('gamut').textContent=window.matchMedia('(color-gamut: p3
 /* duplicate track once for seamless wrap */
 var originals=Array.prototype.slice.call(track.children);
 originals.forEach(function(n){var c=n.cloneNode(true);c.setAttribute('aria-hidden','true');track.appendChild(c);});
-function half(){return track.scrollWidth/2;}
+var cloneStart=track.children[originals.length];
+function half(){return cloneStart?cloneStart.offsetLeft:track.scrollWidth/2;}
 function wrap(){var h=half();if(h<=0)return;if(scroller.scrollLeft>=h)scroller.scrollLeft-=h;else if(scroller.scrollLeft<0)scroller.scrollLeft+=h;}
 scroller.addEventListener('scroll',function(){if(!dragging&&!gliding)wrap();updatePos();},{passive:true});
 var sheets=originals.length;
-function updatePos(){var h=half();var idx=h?Math.floor(((scroller.scrollLeft%h)+h)%h/(h/sheets))+1:1;document.getElementById('pos').textContent='sheet '+Math.min(idx,sheets)+' of '+sheets;}
-function step(dir){var h=half();scroller.scrollBy({left:dir*(h/sheets),behavior:reduced?'auto':'smooth'});}
+function updatePos(){var h=half(),x=h?((scroller.scrollLeft%h)+h)%h:0,idx=1;for(var i=0;i<sheets;i++){if(originals[i].offsetLeft<=x+1)idx=i+1;}document.getElementById('pos').textContent='sheet '+idx+' of '+sheets;}
+function step(dir){var h=half(),x=h?((scroller.scrollLeft%h)+h)%h:0,cur=0;for(var i=0;i<sheets;i++){if(originals[i].offsetLeft<=x+1)cur=i;}var nxt=((cur+dir)%sheets+sheets)%sheets;var target=originals[nxt].offsetLeft;if(dir>0&&nxt===0)target=h;if(dir<0&&cur===0){scroller.scrollLeft=originals[sheets-1].offsetLeft;updatePos();return;}scroller.scrollTo({left:target,behavior:reduced?'auto':'smooth'});}
 document.getElementById('prev').addEventListener('click',function(){step(-1);});
 document.getElementById('next').addEventListener('click',function(){step(1);});
 scroller.addEventListener('keydown',function(e){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
