@@ -391,7 +391,25 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
     fail('3D is not available in this browser.');
     return;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  var deePixelRatioCap = Math.min(window.devicePixelRatio || 1, 2);
+  var deePixelRatio = deePixelRatioCap;
+  renderer.setPixelRatio(deePixelRatio);
+  var deeFrameEma = 16, deeDprCooldown = 0;
+  function deeAdaptPixelRatio(frameMs, now) {
+    deeFrameEma = deeFrameEma * 0.92 + frameMs * 0.08;
+    if (now < deeDprCooldown) return;
+    if (deeFrameEma > 24 && deePixelRatio > 0.6) {
+      deePixelRatio = Math.max(0.6, deePixelRatio * 0.75);
+      renderer.setPixelRatio(deePixelRatio);
+      renderer.setSize(container.clientWidth || 800, container.clientHeight || 540, false);
+      deeDprCooldown = now + 1500; deeFrameEma = 16;
+    } else if (deeFrameEma < 11 && deePixelRatio < deePixelRatioCap) {
+      deePixelRatio = Math.min(deePixelRatioCap, deePixelRatio / 0.75);
+      renderer.setPixelRatio(deePixelRatio);
+      renderer.setSize(container.clientWidth || 800, container.clientHeight || 540, false);
+      deeDprCooldown = now + 3000; deeFrameEma = 16;
+    }
+  }
   container.appendChild(renderer.domElement);
 
   // Crash recovery (2026-10-16, post-incident F1): iOS WebKit kills the
@@ -2036,9 +2054,19 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
   // first, so the set only changes when it has to.
   var prevStreetNames = []; // names shown last update, in placement order
   var streetAnchorIdx = {}; // name -> index into streetNameData.labels
+  var deeStreetGrid = null, deeStreetGridFor = null;
+  var deeLastLabelCam = '';
+  function deeCamKey() {
+    var t = controls.target, c = camera.position;
+    return Math.round(t.x / 25) + ',' + Math.round(t.z / 25) + ',' +
+      Math.round(c.x / 25) + ',' + Math.round(c.y / 25) + ',' + Math.round(c.z / 25);
+  }
   function updateStreetLabels() {
     var now = performance.now();
     if (now - lastStreetLabelUpdate < 350) return;
+    var camKey = deeCamKey();
+    if (camKey === deeLastLabelCam && streetNameData) return; // static camera: labels stand
+    deeLastLabelCam = camKey;
     lastStreetLabelUpdate = now;
     function clearLabels() {
       for (var i = 0; i < streetLabelPool.length; i++) streetLabelPool[i].visible = false;
@@ -2051,8 +2079,30 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
     if (!labels || (!showMajor && !showLocal)) { clearLabels(); return; }
     var tx = controls.target.x, tz = controls.target.z;
     var R = camDist * 0.55, R2 = R * R, keepR2 = R2 * 1.69; // 1.3x hysteresis
+    // Spatial grid (2km cells) built once per label set: the pass then
+    // scans only cells under the view radius, not all 12,332 anchors.
+    if (deeStreetGridFor !== labels) {
+      deeStreetGridFor = labels; deeStreetGrid = {};
+      for (var gi = 0; gi < labels.length; gi++) {
+        var gk = Math.floor(labels[gi][1] / 2000) + ':' + Math.floor(labels[gi][2] / 2000);
+        (deeStreetGrid[gk] || (deeStreetGrid[gk] = [])).push(gi);
+      }
+    }
     var best = {};
-    for (var j = 0; j < labels.length; j++) {
+    var cellR = Math.ceil((R * 1.3) / 2000);
+    var ccx = Math.floor(tx / 2000), ccz = Math.floor(tz / 2000);
+    var cand = [];
+    for (var gx = ccx - cellR; gx <= ccx + cellR; gx++) {
+      for (var gz = ccz - cellR; gz <= ccz + cellR; gz++) {
+        var cell = deeStreetGrid[gx + ':' + gz];
+        if (cell) for (var ci = 0; ci < cell.length; ci++) cand.push(cell[ci]);
+      }
+    }
+    // Anchors already on screen stay candidates even outside the radius
+    // (hysteresis), matching the former full-scan behaviour.
+    for (var ak in streetAnchorIdx) cand.push(streetAnchorIdx[ak]);
+    for (var cj = 0; cj < cand.length; cj++) {
+      var j = cand[cj];
       var l = labels[j];
       if (l[3] === 2 ? !showLocal : !showMajor) continue;
       // Stable anchor: keep showing the same point for this street while
@@ -13640,6 +13690,197 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
       .catch(function () { /* history is a bonus; live poll proceeds regardless */ });
   }
 
+  // --- Dee geometry packs (Cycle 010, 2026-12-11) ---------------------------
+  // Route/street/water/landmark geometry ships as two binary packs instead
+  // of ~4.3MB of JSON: coordinates quantized to 0.5m (below one pixel at
+  // the 1,200m minimum camera distance), delta + zigzag-varint encoded,
+  // streets chained into polylines, strings front-coded. Pack A (routes,
+  // stops, freeway/arterial streets) loads at boot; pack B (local streets,
+  // street names, Belle Isle, water, landmarks) loads on idle/interaction.
+  // The .json extension is deliberate: the host gzips by extension, and the
+  // payload is fetched as an ArrayBuffer (magic DGA1/DGB1). The original
+  // JSON files remain in the repo for other surfaces and as the fallback
+  // if a pack fetch/decode ever fails.
+  var DEE_Q = 2; // quantization steps per meter (0.5m)
+  function deeReader(buf) {
+    var u = new Uint8Array(buf), p = 0;
+    var dec = new TextDecoder();
+    return {
+      magic: function () { var m = dec.decode(u.subarray(0, 4)); p = 4; return m; },
+      varint: function () {
+        var n = 0, s = 0, c;
+        do { c = u[p++]; n += (c & 0x7f) * Math.pow(2, s); s += 7; } while (c & 0x80);
+        return n;
+      },
+      zz: function () { var n = this.varint(); return (n % 2) ? -(n + 1) / 2 : n / 2; },
+      str: function () { var n = this.varint(); var s = dec.decode(u.subarray(p, p + n)); p += n; return s; },
+      json: function () { return JSON.parse(this.str()); },
+      pts: function () { // 2nd-order delta polyline -> [[x,z],...]
+        var n = this.varint(), out = new Array(n);
+        var px = 0, pz = 0, dx = 0, dz = 0;
+        for (var i = 0; i < n; i++) {
+          dx += this.zz(); dz += this.zz(); px += dx; pz += dz;
+          out[i] = [px / DEE_Q, pz / DEE_Q];
+        }
+        return out;
+      },
+      chainsFlat: function () { // chained polylines -> flat segment quads
+        var nc = this.varint(), out = [];
+        for (var c = 0; c < nc; c++) {
+          var pts = this.pts();
+          for (var i = 0; i + 1 < pts.length; i++) {
+            out.push(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]);
+          }
+        }
+        return out;
+      },
+      names: function () { // front-coded sorted dictionary
+        var n = this.varint(), out = new Array(n), prev = '';
+        for (var i = 0; i < n; i++) {
+          var k = this.varint(); prev = prev.slice(0, k) + this.str(); out[i] = prev;
+        }
+        return out;
+      }
+    };
+  }
+  function deeRoutes(r) {
+    var meta = r.json();
+    var ids = meta.routes.map(function (x) { return x.id; });
+    meta.routes.forEach(function (route) {
+      var np = r.varint(); route.paths = new Array(np);
+      for (var i = 0; i < np; i++) route.paths[i] = r.pts();
+    });
+    var dict = r.names();
+    var ns = r.varint(), stops = new Array(ns), px = 0, pz = 0;
+    for (var i = 0; i < ns; i++) {
+      var id = r.str(), nm = dict[r.varint()];
+      px += r.zz(); pz += r.zz();
+      var nr = r.varint(), refs = new Array(nr);
+      for (var j = 0; j < nr; j++) {
+        var v = r.varint(); refs[j] = v ? ids[v - 1] : r.str();
+      }
+      stops[i] = { id: id, n: nm, x: px / DEE_Q, z: pz / DEE_Q, r: refs };
+    }
+    meta.stops = stops;
+    return meta;
+  }
+  function deeDecodeA(buf) {
+    var r = deeReader(buf);
+    if (r.magic() !== 'DGA1') throw new Error('bad pack A');
+    var ddot = deeRoutes(r), smart = deeRoutes(r), qline = deeRoutes(r);
+    var fleet = r.json(), pm = r.json();
+    var meta = r.json();
+    var streets = { meta: meta, freeway: r.chainsFlat(), arterial: r.chainsFlat(), local: [] };
+    return { ddot: ddot, smart: smart, qline: qline, fleet: fleet, pm: pm, streets: streets };
+  }
+  function deeDecodeB(buf) {
+    var r = deeReader(buf);
+    if (r.magic() !== 'DGB1') throw new Error('bad pack B');
+    var local = r.chainsFlat();
+    var dict = r.names();
+    var nl = r.varint(), labels = new Array(nl), px = 0, pz = 0;
+    for (var i = 0; i < nl; i++) {
+      var nm = dict[r.varint()]; px += r.zz(); pz += r.zz();
+      labels[i] = [nm, px, pz, r.varint()];
+    }
+    var belle = r.json(); belle.polygon = r.pts();
+    var topo = r.json(); topo.contours = {};
+    var nc = r.varint();
+    for (var c = 0; c < nc; c++) {
+      var elev = r.str(), flat = r.chainsFlat(), segs = [];
+      for (var s = 0; s + 3 < flat.length; s += 4) segs.push([[flat[s], flat[s + 1]], [flat[s + 2], flat[s + 3]]]);
+      topo.contours[elev] = segs;
+    }
+    var water = r.json();
+    ['polygons', 'islePolygons'].forEach(function (key) {
+      var np = r.varint(), polys = new Array(np);
+      for (var i = 0; i < np; i++) {
+        var nr = r.varint(), rings = new Array(nr);
+        for (var j = 0; j < nr; j++) rings[j] = r.pts();
+        polys[i] = { rings: rings };
+      }
+      water[key] = polys;
+    });
+    var nfr = r.varint(), frings = new Array(nfr);
+    for (var f = 0; f < nfr; f++) frings[f] = r.pts();
+    water.farShore = { rings: frings };
+    var lm = r.json();
+    var nv = r.varint(), pos = new Array(nv * 3), qx = 0, qy = 0, qz = 0;
+    for (var v = 0; v < nv; v++) {
+      qx += r.zz(); qy += r.zz(); qz += r.zz();
+      pos[v * 3] = qx / DEE_Q; pos[v * 3 + 1] = qy / DEE_Q; pos[v * 3 + 2] = qz / DEE_Q;
+    }
+    lm.positions = pos;
+    var ni = r.varint(), idx = new Array(ni), prev = 0;
+    for (var k = 0; k < ni; k++) { prev += r.zz(); idx[k] = prev; }
+    lm.index = idx;
+    return { local: local, labels: { labels: labels }, belle: belle, topo: topo, water: water, landmarks: lm };
+  }
+  function deeFetchPack(url, decode) {
+    return fetch(url).then(function (resp) {
+      if (!resp.ok) throw new Error('http ' + resp.status);
+      return resp.arrayBuffer();
+    }).then(decode);
+  }
+
+  var deeAddLocalStreets = null; // assigned in buildStreets (boot closure)
+  var deeDeferredStarted = false;
+  function deeApplyDeferred(B) {
+    if (B.local && B.local.length && deeAddLocalStreets) deeAddLocalStreets(B.local);
+    if (B.labels) streetNameData = B.labels;
+    if (B.belle) { buildBelleIsle(B.belle); if (B.topo) buildBelleIsleTopo(B.topo, B.belle); }
+    if (B.water) buildWater(B.water);
+    if (B.landmarks && !window.__landmarksA) {
+      window.__landmarksA = true;
+      var L = B.landmarks;
+      var g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(L.positions, 3));
+      g.setIndex(L.index);
+      g.computeVertexNormals();
+      var mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0x484848 }));
+      mesh.frustumCulled = false;
+      scene.add(mesh);
+    }
+  }
+  function deeLoadDeferred() {
+    if (deeDeferredStarted) return;
+    deeDeferredStarted = true;
+    deeFetchPack('assets/dee-geometry-b.json?v=' + STAMP, deeDecodeB)
+      .then(deeApplyDeferred)
+      .catch(function () {
+        // Legacy fallback: the original JSON layers, optional as before.
+        fetch('assets/detroit-streets.json?v=' + STAMP)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (st) { if (st && deeAddLocalStreets) deeAddLocalStreets(st.local); })
+          .catch(function () {});
+        fetch('assets/detroit-street-names.json?v=' + STAMP)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (n) { if (n) streetNameData = n; })
+          .catch(function () {});
+        fetch('assets/belle-isle.json?v=' + STAMP)
+          .then(function (r) { return r.json(); })
+          .then(function (B) {
+            buildBelleIsle(B);
+            fetch('assets/belle-isle-topo.json?v=' + STAMP)
+              .then(function (r) { return r.json(); })
+              .then(function (T) { buildBelleIsleTopo(T, B); })
+              .catch(function () {});
+          }).catch(function () {});
+        fetch('assets/detroit-water.json?v=' + STAMP)
+          .then(function (r) { return r.json(); })
+          .then(function (W) { buildWater(W); })
+          .catch(function () {});
+      });
+  }
+  function deeScheduleDeferred() {
+    // Progressive load: pack B on idle, or immediately on first interaction.
+    var kick = function () { deeLoadDeferred(); };
+    window.addEventListener('pointerdown', kick, { once: true, passive: true });
+    window.addEventListener('wheel', kick, { once: true, passive: true });
+    if (window.requestIdleCallback) requestIdleCallback(kick, { timeout: 3000 });
+    else setTimeout(kick, 1200);
+  }
+
   // --- boot --------------------------------------------------------------------
   function resize() {
     var w = container.clientWidth || 800;
@@ -13650,28 +13891,29 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
   }
   window.addEventListener('resize', resize);
 
-  Promise.all([
-    fetch('ddot-routes-3d.json?v=' + STAMP)
-      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }),
-    fetch('ddot-fleet.json?v=' + STAMP)
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; }),
-    fetch('assets/detroit-streets.json?v=' + STAMP)
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; }),
-    fetch('assets/detroit-street-names.json?v=' + STAMP)
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; }),
-    fetch('peoplemover-3d.json?v=' + STAMP)
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; }), // static layer is optional: map works without it
-    fetch('smart-routes-3d.json?v=' + STAMP)
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; }), // SMART layer is optional: map works without it, see the merge below
-    fetch('qline-3d.json?v=' + STAMP)
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; }) // QLINE layer is optional
-  ])
+  deeFetchPack('assets/dee-geometry-a.json?v=' + STAMP, deeDecodeA)
+    .then(function (A) {
+      return [A.ddot, A.fleet, A.streets, null, A.pm, A.smart, A.qline];
+    })
+    .catch(function () {
+      // Legacy fallback: original JSON files (kept in repo for this path).
+      return Promise.all([
+        fetch('ddot-routes-3d.json?v=' + STAMP)
+          .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }),
+        fetch('ddot-fleet.json?v=' + STAMP)
+          .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetch('assets/detroit-streets.json?v=' + STAMP)
+          .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetch('assets/detroit-street-names.json?v=' + STAMP)
+          .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetch('peoplemover-3d.json?v=' + STAMP)
+          .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetch('smart-routes-3d.json?v=' + STAMP)
+          .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetch('qline-3d.json?v=' + STAMP)
+          .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      ]);
+    })
     .then(function (all) {
       var data = all[0];
       fleetData = all[1];
@@ -13818,9 +14060,16 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
         var ar = splitTier(streetData.arterial);
         addTier(ar.core, 0x2b2b2b, 0.9, 15, scene);
         addTier(ar.ext, 0x2b2b2b, 0.9, 15, streetExt);
-        var lo = splitTier(streetData.local);
+        var lo = splitTier(streetData.local || []);
         streetLocal = addTier(lo.core, 0x181818, 0.8, 14, scene);
         streetExtLocal = addTier(lo.ext, 0x181818, 0.8, 14, streetExt);
+        // Pack B delivers the local tier after first paint (Cycle 010).
+        deeAddLocalStreets = function (arr) {
+          if (streetLocal || !arr || !arr.length) return;
+          var parts = splitTier(arr);
+          streetLocal = addTier(parts.core, 0x181818, 0.8, 14, scene);
+          streetExtLocal = addTier(parts.ext, 0x181818, 0.8, 14, streetExt);
+        };
       })();
 
       var casingMat = routeShader(new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.95, side: THREE.DoubleSide }), false);
@@ -13976,48 +14225,9 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
       // DDOT route filters. Absent (fetch failed) the map simply has no PM layer.
       if (pmData && pmData.loop && pmData.stations) buildPeopleMover(pmData);
 
-      // Belle Isle static layer: built once from the OSM island outline.
-      // Absent (fetch failed) the map simply has no island landmass.
-      fetch('assets/belle-isle.json?v=' + STAMP)
-        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-        .then(function (B) {
-          buildBelleIsle(B);
-          // HD topography rides the same optional-layer discipline.
-          fetch('assets/belle-isle-topo.json?v=' + STAMP)
-            .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-            .then(function (T) { buildBelleIsleTopo(T, B); })
-            .catch(function () { /* flat island stands without it */ });
-        })
-        .catch(function () { /* island is a bonus; map works without it */ });
-
-      // Water + far-shore static layer (project 16): built once from
-      // TIGER+OSM geometry. Absent (fetch failed) the map simply has
-      // no water layer.
-      fetch('assets/detroit-water.json?v=' + STAMP)
-        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-        .then(function (W) { buildWater(W); })
-        .catch(function () { /* water is a bonus; map works without it */ });
-
-      /* LANDMARK-MASSING-BEGIN v20261006-1700 — staging-only Phase A.
-         True-form OSM landmark massing (single merged mesh, 1 draw call).
-         Geometry: /tmp/build_landmarks.py. Revert: delete this block and
-         landmarks.json. */
-      (function () {
-        if (window.__landmarksA) return; window.__landmarksA = true;
-        fetch('landmarks.json?v=' + STAMP)
-          .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-          .then(function (L) {
-            var g = new THREE.BufferGeometry();
-            g.setAttribute('position', new THREE.Float32BufferAttribute(L.positions, 3));
-            g.setIndex(L.index);
-            g.computeVertexNormals();
-            var mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0x484848 }));
-            mesh.frustumCulled = false;
-            scene.add(mesh);
-          })
-          .catch(function (e) { console.warn('[landmarks] ' + e.message); });
-      })();
-      /* LANDMARK-MASSING-END */
+      // Belle Isle / water / landmarks / local streets / street names:
+      // pack B, progressive on idle or first interaction (Cycle 010).
+      deeScheduleDeferred();
 
       // Alphabetize route lists by route name.
       routeOrder.sort(function (a, b) {
@@ -14080,8 +14290,12 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
       var ehStuckSince = 0; // step 4a: when the stuck-interaction condition began
       var frameErrStreak = 0;
       var frameErrLogged = false;
+      var deeLastFrameT = performance.now();
       renderer.setAnimationLoop(function () {
         try {
+        var deeNowT = performance.now();
+        deeAdaptPixelRatio(deeNowT - deeLastFrameT, deeNowT);
+        deeLastFrameT = deeNowT;
         controls.update();
         // Camera floor: the zoom-to-cursor dolly walks the lens down the
         // pointer ray, and a large wheel/pinch delta can tunnel it straight

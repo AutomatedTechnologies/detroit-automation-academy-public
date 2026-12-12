@@ -43,7 +43,7 @@
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
 </script>
-<link rel="icon" type="image/webp" href="assets/logo.webp">
+<link rel="icon" type="image/webp" href="assets/logo-64.webp">
 <link rel="stylesheet" href="ride-along.css?v=20261019-1228">
 <link rel="stylesheet" href="styles.css?v=20261123-1427">
 <link rel="stylesheet" href="/assets/udla-tokens.css">
@@ -59,7 +59,8 @@ h1,h2,h3,h4,h5,h6,nav,button,input,select,textarea,.sr-pill,.daa-folio{font-fami
 .daa-folio a{color:inherit;text-decoration:none}
 .daa-foot{border-top:1px solid currentColor;margin-top:2rem;padding:.6rem 0 1.2rem;font-size:.8rem;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;position:relative;z-index:50}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style><link rel="modulepreload" href="live-transit.min.js?v=20261211-enh1">
+</style><link rel="modulepreload" href="live-transit.min.js?v=20261211-enh2">
+<link rel="preload" as="fetch" href="assets/dee-geometry-a.json?v=20261025-2057" crossorigin>
 <link rel="modulepreload" href="assets/three.module.min.js?v=20261019-1228">
 <link rel="modulepreload" href="assets/three-addons/controls/OrbitControls.js">
 <style>/* Cycle 009 visual: phone header never truncates under chrome; register rhythm */
@@ -155,7 +156,7 @@ h1,h2,h3,h4,h5,h6,nav,button,input,select,textarea,.sr-pill,.daa-folio{font-fami
     <div id="live-map" tabindex="0" role="img" aria-label="3D map of DDOT, SMART, and QLINE routes with live bus positions"></div>
     <div class="map-ui">
       <div class="map-bar" id="map-bar">
-        <a class="bar-brand" href="/" aria-label="Detroit Automation Academy home"><img class="bar-mark" src="assets/logo.webp" alt="" width="30" height="30"></a>
+        <a class="bar-brand" href="/" aria-label="Detroit Automation Academy home"><img class="bar-mark" src="assets/logo-64.webp" alt="" width="30" height="30"></a>
         <div class="bar-main">
           <h1 class="bar-title">Live transit <span class="accent">· Detroit</span></h1>
           <div class="map-live" id="map-live">
@@ -618,7 +619,7 @@ h1,h2,h3,h4,h5,h6,nav,button,input,select,textarea,.sr-pill,.daa-folio{font-fami
   }, 10000);
 })();
 </script>
-<script type="module" src="live-transit.min.js?v=20261211-enh1"></script>
+<script type="module" src="live-transit.min.js?v=20261211-enh2"></script>
 <script src="assets/measure.js?v=20261023-o2" defer></script>
 <script src="/gatehouse.js" defer></script>
 <div class="daa-foot">Detroit Automation Academy — /live-transit.html — fol. 032 of 082 — <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a></div></body>
