@@ -86,13 +86,7 @@ footer{border-top:3px double var(--rule);padding:1rem 1.25rem;background:var(--g
 .rail button{font:inherit;background:none;border:1px solid var(--rule);padding:.2rem .7rem;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* features 001-020: progress rail, minimap, pressure readout, overview, scrollbars */
-.rail{flex-wrap:wrap;row-gap:.4rem}
-.rail .minimap{display:flex;gap:.25rem;flex-wrap:wrap}
-.rail .minimap button{padding:.15rem .42rem;min-width:1.9rem}
-.rail .minimap button[aria-current="true"]{background:var(--ink);color:var(--ground3)}
-#progress{flex:1 1 110px;height:8px;border:1px solid var(--rule);background:var(--ground);position:relative;min-width:80px}
 #progress-thumb{position:absolute;top:0;bottom:0;background:var(--accent);background:var(--accent-p3)}
-#pressure{min-width:11ch;white-space:nowrap}
 #scroller{scrollbar-color:var(--accent) var(--ground2)}
 .sheet{scrollbar-color:var(--muted) var(--ground2)}
 #scroller::-webkit-scrollbar,.sheet::-webkit-scrollbar{height:8px;width:8px}
@@ -108,7 +102,6 @@ button:focus-visible,a:focus-visible,#scroller:focus-visible,summary:focus-visib
 #overview .grid button:hover{border-color:var(--accent)}
 #overview-close{font:inherit;background:none;border:1px solid var(--rule);padding:.25rem .8rem;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#overview,#overview .grid button{transition:none!important;animation:none!important}}
-@media (max-width:600px){.rail{gap:.45rem;padding:.45rem .8rem}.rail button{padding:.15rem .45rem}#progress{flex-basis:70px}#pressure{min-width:10ch}}
 
 /* features 021-040: accessibility + color */
 /* 021 skip link: first tab stop, revealed on focus */
@@ -120,7 +113,6 @@ button:focus-visible,a:focus-visible,#scroller:focus-visible,summary:focus-visib
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* 032 touch targets: 44px minimum on rail/header/swatch/summary controls */
 .rail button{min-height:44px}
-.rail .minimap button{min-width:44px}
 header.register-head nav a{display:inline-flex;align-items:center;min-height:44px}
 .swatches button{min-height:44px;min-width:44px}
 .swatches button[aria-pressed="true"]{background:var(--ink);color:var(--ground3)}
@@ -156,13 +148,9 @@ header.register-head{height:15dvh}.rail{height:26dvh}footer{height:10dvh}
 }
 /* 032 phone compaction: 44px targets kept, chrome rows scroll instead of stacking */
 @media (max-width:600px){
-.rail .minimap button{min-width:36px}
 header.register-head{padding:.6rem .8rem .4rem;gap:.25rem 1rem}
 header.register-head nav{flex:1 1 100%;display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%}
 header.register-head nav a{flex:0 0 auto}
-.rail{gap:.35rem;row-gap:.35rem}
-.rail .minimap{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:.15rem}
-.rail .minimap button{flex:0 0 auto}
 footer{max-height:15dvh;overflow-y:auto;padding:.6rem .8rem}
 }
 
@@ -247,6 +235,32 @@ header.register-head,footer{position:static}
 .folio{position:static}
 a{text-decoration:none}
 }
+
+/* cycle 008: one ruled rail; folio ledger index; apparatus entry */
+header.register-head{padding:.5rem 1.25rem .3rem}
+header.register-head h1{font-size:1.15rem}
+footer{padding:.5rem 1.25rem}
+.rail{flex-wrap:nowrap;gap:1.1rem;padding:0 1.25rem;position:relative;background:var(--ground2)}
+.rail button{border:0;background:none;padding:.2rem 0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.rail .minimap{display:flex;flex:1 1 auto;flex-wrap:nowrap;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;padding:0}
+.rail .minimap button{flex:0 0 auto;min-width:2.75rem;padding:.2rem .3rem;text-decoration:none;border-bottom:1px dotted var(--muted)}
+.rail .minimap button[aria-current="true"]{background:none;color:var(--ink);font-weight:700;border-bottom:3px solid var(--accent-p3)}
+#pos,#pressure{white-space:nowrap;color:var(--muted)}
+#pressure{min-width:0}
+#progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;border:0;background:none;min-width:0;flex:none}
+#apparatus{position:relative;margin-left:auto;flex:0 0 auto}
+#apparatus summary{cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none;text-decoration:underline;text-underline-offset:3px}
+#apparatus summary::-webkit-details-marker{display:none}
+#apparatus summary::after{content:" +"}
+#apparatus[open] summary::after{content:" -"}
+.apparatus-panel{position:absolute;right:0;top:100%;z-index:25;width:min(340px,92vw);background:var(--ground2);border:1px solid var(--rule);border-top:3px double var(--rule);padding:.3rem .9rem}
+.apparatus-panel .row{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px dotted var(--hairline)}
+.apparatus-panel .row:last-child{border:0}
+.apparatus-panel .row>span:first-child{color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+#onboard-hint{padding:.1rem 1.25rem}
+@media(max-height:520px){.rail{height:auto}}
+@media(forced-colors:active){.rail .minimap button[aria-current="true"]{background:Highlight;color:HighlightText}}
+@media(max-width:700px){#pos,#pressure{display:none}.rail{gap:.7rem;padding:0 .8rem}}
 </style>
 <script>
 /* restore persisted ground/scheme/sRGB before paint (036/037/039) */
@@ -270,18 +284,23 @@ if(g&&/^#[0-9A-Fa-f]{6}$/.test(g)&&!dark)r.style.setProperty('--ground',g);
 </nav>
 </header>
 <div class="rail mono" role="region" aria-label="Register controls">
-<button id="prev" type="button">← previous sheet</button>
-<button id="next" type="button">next sheet →</button>
+<button id="prev" type="button" aria-label="Previous sheet">← previous</button>
+<button id="next" type="button" aria-label="Next sheet">next →</button>
 <span id="pos" aria-live="polite"></span>
-<nav id="minimap" class="minimap" aria-label="Sheet index"></nav>
-<div id="progress" role="progressbar" aria-label="Register progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-thumb"></div></div>
+<nav id="minimap" class="minimap" aria-label="Sheet index, folio numbers"></nav>
 <span id="pressure" title="Live pointer pressure, calibrated">pressure —</span>
-<button id="calibrate" type="button" title="Press lightly, then hard, then save">calibrate pressure</button>
-<span id="gamut" title="Display gamut reported by this browser"></span>
-<button id="scheme" type="button" title="Colour scheme: follow system, light, or dark">scheme: auto</button>
-<button id="srgb" type="button" aria-pressed="false" title="Force sRGB accent values instead of display-p3">force sRGB</button>
-<button id="share-sheet" type="button" title="Share or copy a link to the current sheet">share sheet</button>
-<button id="help-open" type="button" aria-label="Keyboard shortcuts help" title="Keyboard shortcuts (?)">?</button>
+<details id="apparatus">
+<summary aria-label="Apparatus: secondary controls">apparatus</summary>
+<div class="apparatus-panel">
+<div class="row"><span>Pressure</span><button id="calibrate" type="button" title="Press lightly, then hard, then save">calibrate pressure</button></div>
+<div class="row"><span>Display</span><span id="gamut" title="Display gamut reported by this browser"></span></div>
+<div class="row"><span>Scheme</span><button id="scheme" type="button" title="Colour scheme: follow system, light, or dark">scheme: auto</button></div>
+<div class="row"><span>Colour</span><button id="srgb" type="button" aria-pressed="false" title="Force sRGB accent values instead of display-p3">force sRGB</button></div>
+<div class="row"><span>Share</span><button id="share-sheet" type="button" title="Share or copy a link to the current sheet">share sheet</button></div>
+<div class="row"><span>Help</span><button id="help-open" type="button" aria-label="Keyboard shortcuts help" title="Keyboard shortcuts (?)">keyboard shortcuts</button></div>
+</div>
+</details>
+<div id="progress" role="progressbar" aria-label="Register progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-thumb"></div></div>
 <span id="sheet-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></span>
 </div>
 <div id="onboard-hint" class="mono" role="region" aria-label="Onboarding hint" hidden><span>This register travels sideways — drag, scroll, or use arrow keys. Press ? for shortcuts.</span><button id="hint-dismiss" type="button">dismiss hint</button></div>
@@ -437,7 +456,7 @@ if(g&&/^#[0-9A-Fa-f]{6}$/.test(g)&&!dark)r.style.setProperty('--ground',g);
 <h2>The standard.</h2>
 <table class="ledger"><tbody>
 <tr><td class="mono">Scroll</td><td>Landscape, infinite in both directions, inertia with pressure-sensitive speed: harder press, faster travel and lower friction; light touch, fine control. Where pressure is unavailable, velocity alone governs. Reduced-motion disables the glide.</td></tr>
-<tr><td class="mono">Colour</td><td>Soft whites only in the light scheme, dark register grounds in the dark scheme (system preference, manual scheme control in the rail); display-p3 accents with exact sRGB fallbacks and a force-sRGB toggle; gamut badge in the rail; ground choice persists. Tokens entered at <a href="/horizara/">/horizara/</a>. Print colour exact (print-color-adjust); HDR accent capped at SDR display-p3 values, no peak boost; per-ground accent variants measured 7.46–7.89:1 on every ground; colour-vision simulation checked — accent never the sole distinction (links underlined, current sheet inverted). Browser chrome themed per scheme. No washes over imagery.</td></tr>
+<tr><td class="mono">Colour</td><td>Soft whites only in the light scheme, dark register grounds in the dark scheme (system preference, manual scheme control in the apparatus); display-p3 accents with exact sRGB fallbacks and a force-sRGB toggle; gamut entry in the apparatus; ground choice persists. Tokens entered at <a href="/horizara/">/horizara/</a>. Print colour exact (print-color-adjust); HDR accent capped at SDR display-p3 values, no peak boost; per-ground accent variants measured 7.46–7.89:1 on every ground; colour-vision simulation checked — accent never the sole distinction (links underlined, current sheet inverted). Browser chrome themed per scheme. No washes over imagery.</td></tr>
 <tr><td class="mono">Coverage</td><td>81 register entries of 82 served-sitemap URLs; one entry omitted under the standing exclusion, disclosed at fol. 3.</td></tr>
 <tr><td class="mono">Evidence</td><td>Figures carry their record and date. Gaps are entered as gaps.</td></tr>
 <tr><td class="mono">Held</td><td>Signal drafts unpublished; distro correction amendment gated; minified transit script unshipped.</td></tr>
@@ -474,7 +493,7 @@ Detroit Automation Academy · Detroit, Michigan · <a href="mailto:justin@detroi
 <tr><td class="mono">pinch / ctrl-wheel</td><td>sheet overview; tap a card to return</td></tr>
 <tr><td class="mono">gamepad</td><td>d-pad steps sheets; left stick scrolls</td></tr>
 </table>
-<p class="mono">Every sheet has a shareable link: #fol-1 … #fol-12 (share sheet button in the rail).</p>
+<p class="mono">Every sheet has a shareable link: #fol-1 … #fol-12 (share sheet, in the apparatus).</p>
 </div>
 <script>
 (function(){
@@ -570,6 +589,7 @@ function updatePos(){
     thumb.style.left=(x/h*100)+'%';thumb.style.width=(w*100)+'%';
     progress.setAttribute('aria-valuenow',String(Math.round(x/h*100)));}
   minimapButtons.forEach(function(b,i){if(i===idx)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+  var mb=minimapButtons[idx];if(mb&&mb.parentNode&&mb.parentNode.scrollWidth>mb.parentNode.clientWidth)mb.parentNode.scrollLeft=Math.max(0,mb.offsetLeft-mb.parentNode.offsetLeft-mb.parentNode.clientWidth/2);
 }
 scroller.addEventListener('scroll',function(){if(!dragging&&!gliding)wrap();updatePos();},{passive:true});
 function scrollToX(target){
