@@ -11214,6 +11214,7 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
         if (typeof window.__setRideVehicles === 'function') window.__setRideVehicles(d.vehicles);
         liveCounts = countByRoute(d.vehicles); // raw counts first: filters must not starve the state engine
         var n = updateBuses(d.vehicles);
+        deeMark('feedPaint');
         try { applyBoardIntent(); } catch (e) {}
         if (updateRunningState()) {
           applyFilters();   // re-applies visibility + dimming, re-renders buses
@@ -13669,6 +13670,7 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
     historyRendered = true;
     lastVehicles = historyVehicles;
     var n = updateBuses(historyVehicles);
+    deeMark('feedPaint');
     historyOk = true;
     lastTotal = n;
     setHeader(n, 'last logged ' + fmtTime(historyAt ? new Date(historyAt) : null) + ' — connecting live…', false);
@@ -13688,6 +13690,172 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
         maybeRenderHistory();
       })
       .catch(function () { /* history is a bonus; live poll proceeds regardless */ });
+  }
+
+
+  // --- Cycle 012: time-sliced boot -------------------------------------------
+  // Boot used to be one synchronous task after pack A arrived: decode +
+  // streets + ~80 route ribbons (chaikin x2) + merged-guideway merges +
+  // winding-split normals + stops, and only then did the render loop and
+  // the vehicle poll start (measured headless: one 3,587 ms JS task before
+  // the first frame; on a weak device the map sat frozen for seconds).
+  // Every heavy phase below now runs in slices with an 8 ms budget,
+  // yielding via MessageChannel macrotasks so
+  // the browser paints, pans, and polls between slices. The render loop
+  // and feed start as soon as the route registry exists -- before streets
+  // and ribbons -- and non-essential layers (pack B: local streets, street
+  // names, Belle Isle/topo, water, landmarks) stay on idle, also sliced.
+  // window.__deeBoot carries the phase marks and worst slice for audit.
+  var deeBoot = { t0: performance.now(), slices: 0, maxSliceMs: 0, progress: 0, phases: {}, slowSlices: [] };
+  window.__deeBoot = deeBoot;
+  var deeSliceT0 = performance.now();
+  function deeMark(name) {
+    if (deeBoot.phases[name] == null) deeBoot.phases[name] = Math.round(performance.now() - deeBoot.t0);
+  }
+  function deeProgress(pct, label) {
+    deeBoot.progress = pct;
+    var el = document.getElementById('boot-progress');
+    if (!el) return;
+    if (pct >= 100) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = (label || 'building map') + ' ' + pct + '%';
+  }
+  // MessageChannel macrotask: a fair place in the task queue, so input,
+  // timers, and frames interleave with build slices. (scheduler.yield
+  // continuations measured starving timers for the whole boot headless;
+  // setTimeout(0) would add the 4 ms nesting clamp per slice.)
+  var deeYieldChan = (typeof MessageChannel === 'function') ? new MessageChannel() : null;
+  var deeYieldQueue = [];
+  if (deeYieldChan) {
+    deeYieldChan.port1.onmessage = function () {
+      var q = deeYieldQueue; deeYieldQueue = [];
+      q.forEach(function (res) { res(); });
+    };
+  }
+  function deeYieldNow() {
+    if (!deeYieldChan) return new Promise(function (res) { setTimeout(res, 0); });
+    return new Promise(function (res) {
+      deeYieldQueue.push(res);
+      deeYieldChan.port2.postMessage(0);
+    });
+  }
+  // Yield when the current slice has spent its budget (or when forced at a
+  // phase boundary, which also records the atomic phase just finished).
+  async function deeMaybeYield(force) {
+    var d = performance.now() - deeSliceT0;
+    if (!force && d < 8) return;
+    if (d > deeBoot.maxSliceMs) deeBoot.maxSliceMs = Math.round(d);
+    if (d >= 50 && deeBoot.slowSlices.length < 24) deeBoot.slowSlices.push({ ms: Math.round(d), atProgress: deeBoot.progress, phase: deeBoot.phaseLabel || '' });
+    deeBoot.slices++;
+    await deeYieldNow();
+    deeSliceT0 = performance.now();
+  }
+  function deeSliceReset() { deeSliceT0 = performance.now(); }
+  function deePhase(label) { deeBoot.phaseLabel = label; }
+  // mergeGeoms, sliced: identical output, index-offset loop chunked.
+  async function mergeGeomsChunked(geoms) {
+    if (geoms.length === 1) return geoms[0];
+    var total = 0, idxTotal = 0, withNormals = geoms.length > 0;
+    var withARoute = geoms.length > 0, withColor = geoms.length > 0;
+    geoms.forEach(function (g) {
+      total += g.attributes.position.count;
+      idxTotal += g.index.count;
+      if (!g.attributes.normal) withNormals = false;
+      if (!g.attributes.aRoute) withARoute = false;
+      if (!g.attributes.color) withColor = false;
+    });
+    var pos = new Float32Array(total * 3);
+    var nor = withNormals ? new Float32Array(total * 3) : null;
+    var art = withARoute ? new Float32Array(total) : null;
+    var col = withColor ? new Float32Array(total * 3) : null;
+    var idx = new Uint32Array(idxTotal);
+    var vo = 0, io = 0;
+    for (var gi2 = 0; gi2 < geoms.length; gi2++) {
+      var g = geoms[gi2];
+      pos.set(g.attributes.position.array, vo * 3);
+      if (nor) nor.set(g.attributes.normal.array, vo * 3);
+      if (art) art.set(g.attributes.aRoute.array, vo);
+      if (col) col.set(g.attributes.color.array, vo * 3);
+      var gi = g.index.array;
+      for (var i = 0; i < gi.length; i++) {
+        idx[io + i] = gi[i] + vo;
+        if ((i & 65535) === 65535) await deeMaybeYield();
+      }
+      vo += g.attributes.position.count;
+      io += gi.length;
+      g.dispose();
+      await deeMaybeYield();
+    }
+    var out = new THREE.BufferGeometry();
+    out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    if (nor) out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    if (art) out.setAttribute('aRoute', new THREE.BufferAttribute(art, 1));
+    if (col) out.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    out.setIndex(new THREE.BufferAttribute(idx, 1));
+    return out;
+  }
+  // windingSplitNormals, sliced: identical split and face order; the
+  // vertex-normal accumulation replicates THREE computeVertexNormals for
+  // indexed geometry (same face order, same cross product) in slices.
+  async function windingSplitNormalsChunked(g) {
+    var pos = g.attributes.position.array;
+    var idx = g.index.array;
+    var names = [];
+    ['aRoute', 'color'].forEach(function (nm) { if (g.attributes[nm]) names.push(nm); });
+    var srcAttrs = names.map(function (nm) { return g.attributes[nm]; });
+    var outAttrs = names.map(function () { return []; });
+    var map = {};
+    var newPos = [];
+    var newIdx = new Uint32Array(idx.length);
+    var next = 0;
+    function emit(v, sign) {
+      var key = v * 2 + (sign > 0 ? 1 : 0);
+      var ni = map[key];
+      if (ni === undefined) {
+        ni = next++; map[key] = ni;
+        newPos.push(pos[v * 3], pos[v * 3 + 1], pos[v * 3 + 2]);
+        for (var a = 0; a < names.length; a++) {
+          var sa = srcAttrs[a], isz = sa.itemSize;
+          for (var c = 0; c < isz; c++) outAttrs[a].push(sa.array[v * isz + c]);
+        }
+      }
+      return ni;
+    }
+    for (var f = 0, fc = 0; f < idx.length; f += 3, fc++) {
+      var a3 = idx[f], b3 = idx[f + 1], c3 = idx[f + 2];
+      var cy = (pos[b3 * 3 + 2] - pos[a3 * 3 + 2]) * (pos[c3 * 3] - pos[a3 * 3]) -
+               (pos[b3 * 3] - pos[a3 * 3]) * (pos[c3 * 3 + 2] - pos[a3 * 3 + 2]);
+      var sign = cy >= 0 ? 1 : -1;
+      newIdx[f] = emit(a3, sign);
+      newIdx[f + 1] = emit(b3, sign);
+      newIdx[f + 2] = emit(c3, sign);
+      if ((fc & 16383) === 16383) await deeMaybeYield();
+    }
+    var out = new THREE.BufferGeometry();
+    var posArr = new Float32Array(newPos);
+    out.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+    for (var a2 = 0; a2 < names.length; a2++) {
+      out.setAttribute(names[a2], new THREE.BufferAttribute(new Float32Array(outAttrs[a2]), srcAttrs[a2].itemSize));
+    }
+    out.setIndex(new THREE.BufferAttribute(newIdx, 1));
+    var nor = new Float32Array(posArr.length);
+    for (var f2 = 0, fc2 = 0; f2 < newIdx.length; f2 += 3, fc2++) {
+      var vA = newIdx[f2] * 3, vB = newIdx[f2 + 1] * 3, vC = newIdx[f2 + 2] * 3;
+      var cbx = posArr[vC] - posArr[vB], cby = posArr[vC + 1] - posArr[vB + 1], cbz = posArr[vC + 2] - posArr[vB + 2];
+      var abx = posArr[vA] - posArr[vB], aby = posArr[vA + 1] - posArr[vB + 1], abz = posArr[vA + 2] - posArr[vB + 2];
+      var nx = cby * abz - cbz * aby, ny = cbz * abx - cbx * abz, nz = cbx * aby - cby * abx;
+      nor[vA] += nx; nor[vA + 1] += ny; nor[vA + 2] += nz;
+      nor[vB] += nx; nor[vB + 1] += ny; nor[vB + 2] += nz;
+      nor[vC] += nx; nor[vC + 1] += ny; nor[vC + 2] += nz;
+      if ((fc2 & 16383) === 16383) await deeMaybeYield();
+    }
+    for (var vi = 0; vi < nor.length; vi += 3) {
+      var il = 1 / (Math.hypot(nor[vi], nor[vi + 1], nor[vi + 2]) || 1);
+      nor[vi] *= il; nor[vi + 1] *= il; nor[vi + 2] *= il;
+      if ((vi & 65535) === 65535) await deeMaybeYield();
+    }
+    out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    return out;
   }
 
   // --- Dee geometry packs (Cycle 010, 2026-12-11) ---------------------------
@@ -13715,105 +13883,129 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
       zz: function () { var n = this.varint(); return (n % 2) ? -(n + 1) / 2 : n / 2; },
       str: function () { var n = this.varint(); var s = dec.decode(u.subarray(p, p + n)); p += n; return s; },
       json: function () { return JSON.parse(this.str()); },
-      pts: function () { // 2nd-order delta polyline -> [[x,z],...]
+      pts: async function () { // 2nd-order delta polyline -> [[x,z],...]
         var n = this.varint(), out = new Array(n);
         var px = 0, pz = 0, dx = 0, dz = 0;
         for (var i = 0; i < n; i++) {
           dx += this.zz(); dz += this.zz(); px += dx; pz += dz;
           out[i] = [px / DEE_Q, pz / DEE_Q];
+          if ((i & 4095) === 4095) await deeMaybeYield();
         }
         return out;
       },
-      chainsFlat: function () { // chained polylines -> flat segment quads
+      chainsFlat: async function () { // chained polylines -> flat segment quads
         var nc = this.varint(), out = [];
         for (var c = 0; c < nc; c++) {
-          var pts = this.pts();
+          var pts = await this.pts();
           for (var i = 0; i + 1 < pts.length; i++) {
             out.push(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]);
           }
+          if ((c & 255) === 255) await deeMaybeYield();
         }
         return out;
       },
-      names: function () { // front-coded sorted dictionary
+      names: async function () { // front-coded sorted dictionary
         var n = this.varint(), out = new Array(n), prev = '';
         for (var i = 0; i < n; i++) {
           var k = this.varint(); prev = prev.slice(0, k) + this.str(); out[i] = prev;
+          if ((i & 2047) === 2047) await deeMaybeYield();
         }
         return out;
       }
     };
   }
-  function deeRoutes(r) {
+  async function deeRoutes(r) {
     var meta = r.json();
     var ids = meta.routes.map(function (x) { return x.id; });
-    meta.routes.forEach(function (route) {
+    for (var ri = 0; ri < meta.routes.length; ri++) {
+      var route = meta.routes[ri];
       var np = r.varint(); route.paths = new Array(np);
-      for (var i = 0; i < np; i++) route.paths[i] = r.pts();
-    });
-    var dict = r.names();
+      for (var i = 0; i < np; i++) route.paths[i] = await r.pts();
+      await deeMaybeYield();
+    }
+    var dict = await r.names();
     var ns = r.varint(), stops = new Array(ns), px = 0, pz = 0;
-    for (var i = 0; i < ns; i++) {
+    for (var i2 = 0; i2 < ns; i2++) {
       var id = r.str(), nm = dict[r.varint()];
       px += r.zz(); pz += r.zz();
       var nr = r.varint(), refs = new Array(nr);
       for (var j = 0; j < nr; j++) {
         var v = r.varint(); refs[j] = v ? ids[v - 1] : r.str();
       }
-      stops[i] = { id: id, n: nm, x: px / DEE_Q, z: pz / DEE_Q, r: refs };
+      stops[i2] = { id: id, n: nm, x: px / DEE_Q, z: pz / DEE_Q, r: refs };
+      if ((i2 & 1023) === 1023) await deeMaybeYield();
     }
     meta.stops = stops;
     return meta;
   }
-  function deeDecodeA(buf) {
+  async function deeDecodeA(buf) {
+    deeSliceReset();
     var r = deeReader(buf);
     if (r.magic() !== 'DGA1') throw new Error('bad pack A');
-    var ddot = deeRoutes(r), smart = deeRoutes(r), qline = deeRoutes(r);
+    deeProgress(5);
+    var ddot = await deeRoutes(r); deeProgress(14);
+    var smart = await deeRoutes(r); deeProgress(24);
+    var qline = await deeRoutes(r);
     var fleet = r.json(), pm = r.json();
     var meta = r.json();
-    var streets = { meta: meta, freeway: r.chainsFlat(), arterial: r.chainsFlat(), local: [] };
+    var streets = { meta: meta, freeway: await r.chainsFlat(), arterial: await r.chainsFlat(), local: [] };
+    deeProgress(30);
+    deeMark('packADecoded');
     return { ddot: ddot, smart: smart, qline: qline, fleet: fleet, pm: pm, streets: streets };
   }
-  function deeDecodeB(buf) {
+  async function deeDecodeB(buf) {
+    deeSliceReset();
     var r = deeReader(buf);
     if (r.magic() !== 'DGB1') throw new Error('bad pack B');
-    var local = r.chainsFlat();
-    var dict = r.names();
+    var local = await r.chainsFlat();
+    var dict = await r.names();
     var nl = r.varint(), labels = new Array(nl), px = 0, pz = 0;
     for (var i = 0; i < nl; i++) {
       var nm = dict[r.varint()]; px += r.zz(); pz += r.zz();
       labels[i] = [nm, px, pz, r.varint()];
+      if ((i & 2047) === 2047) await deeMaybeYield();
     }
-    var belle = r.json(); belle.polygon = r.pts();
+    var belle = r.json(); belle.polygon = await r.pts();
     var topo = r.json(); topo.contours = {};
     var nc = r.varint();
     for (var c = 0; c < nc; c++) {
-      var elev = r.str(), flat = r.chainsFlat(), segs = [];
-      for (var s = 0; s + 3 < flat.length; s += 4) segs.push([[flat[s], flat[s + 1]], [flat[s + 2], flat[s + 3]]]);
+      var elev = r.str(), flat = await r.chainsFlat(), segs = [];
+      for (var s2 = 0; s2 + 3 < flat.length; s2 += 4) {
+        segs.push([[flat[s2], flat[s2 + 1]], [flat[s2 + 2], flat[s2 + 3]]]);
+        if ((s2 & 8191) === 8191) await deeMaybeYield();
+      }
       topo.contours[elev] = segs;
     }
     var water = r.json();
-    ['polygons', 'islePolygons'].forEach(function (key) {
+    for (var wi = 0; wi < 2; wi++) {
+      var key = wi ? 'islePolygons' : 'polygons';
       var np = r.varint(), polys = new Array(np);
-      for (var i = 0; i < np; i++) {
+      for (var i3 = 0; i3 < np; i3++) {
         var nr = r.varint(), rings = new Array(nr);
-        for (var j = 0; j < nr; j++) rings[j] = r.pts();
-        polys[i] = { rings: rings };
+        for (var j = 0; j < nr; j++) rings[j] = await r.pts();
+        polys[i3] = { rings: rings };
+        await deeMaybeYield();
       }
       water[key] = polys;
-    });
+    }
     var nfr = r.varint(), frings = new Array(nfr);
-    for (var f = 0; f < nfr; f++) frings[f] = r.pts();
+    for (var f = 0; f < nfr; f++) frings[f] = await r.pts();
     water.farShore = { rings: frings };
     var lm = r.json();
     var nv = r.varint(), pos = new Array(nv * 3), qx = 0, qy = 0, qz = 0;
     for (var v = 0; v < nv; v++) {
       qx += r.zz(); qy += r.zz(); qz += r.zz();
       pos[v * 3] = qx / DEE_Q; pos[v * 3 + 1] = qy / DEE_Q; pos[v * 3 + 2] = qz / DEE_Q;
+      if ((v & 4095) === 4095) await deeMaybeYield();
     }
     lm.positions = pos;
     var ni = r.varint(), idx = new Array(ni), prev = 0;
-    for (var k = 0; k < ni; k++) { prev += r.zz(); idx[k] = prev; }
+    for (var k = 0; k < ni; k++) {
+      prev += r.zz(); idx[k] = prev;
+      if ((k & 8191) === 8191) await deeMaybeYield();
+    }
     lm.index = idx;
+    deeMark('packBDecoded');
     return { local: local, labels: { labels: labels }, belle: belle, topo: topo, water: water, landmarks: lm };
   }
   function deeFetchPack(url, decode) {
@@ -13825,11 +14017,15 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
 
   var deeAddLocalStreets = null; // assigned in buildStreets (boot closure)
   var deeDeferredStarted = false;
-  function deeApplyDeferred(B) {
+  async function deeApplyDeferred(B) {
+    // Non-essential layers land one slice at a time (Cycle 012): local
+    // streets, street-name labels, Belle Isle + topo, water, landmarks.
+    deeSliceReset();
     if (B.local && B.local.length && deeAddLocalStreets) deeAddLocalStreets(B.local);
+    await deeMaybeYield(true);
     if (B.labels) streetNameData = B.labels;
-    if (B.belle) { buildBelleIsle(B.belle); if (B.topo) buildBelleIsleTopo(B.topo, B.belle); }
-    if (B.water) buildWater(B.water);
+    if (B.belle) { buildBelleIsle(B.belle); await deeMaybeYield(true); if (B.topo) buildBelleIsleTopo(B.topo, B.belle); await deeMaybeYield(true); }
+    if (B.water) { buildWater(B.water); await deeMaybeYield(true); }
     if (B.landmarks && !window.__landmarksA) {
       window.__landmarksA = true;
       var L = B.landmarks;
@@ -13840,7 +14036,9 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
       var mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0x484848 }));
       mesh.frustumCulled = false;
       scene.add(mesh);
+      await deeMaybeYield(true);
     }
+    deeMark('packBApplied');
   }
   function deeLoadDeferred() {
     if (deeDeferredStarted) return;
@@ -13891,6 +14089,7 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
   }
   window.addEventListener('resize', resize);
 
+  deeProgress(2);
   deeFetchPack('assets/dee-geometry-a.json?v=' + STAMP, deeDecodeA)
     .then(function (A) {
       return [A.ddot, A.fleet, A.streets, null, A.pm, A.smart, A.qline];
@@ -13914,7 +14113,7 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
           .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
       ]);
     })
-    .then(function (all) {
+    .then(async function (all) {
       var data = all[0];
       fleetData = all[1];
       streetData = all[2];
@@ -13952,129 +14151,8 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
         mLon: 111320 * Math.cos(data.projection.lat0 * DEG)
       };
 
-      // Vector street map, drawn ourselves: dark ground + tiered Census
-      // TIGER/Line highway geometry. Crisp at every zoom; no raster tiles.
-      // The mosaic spans MOSAIC_BOUNDS; segments inside STREET_BOUNDS render
-      // always, segments outside live in streetExt, displayed only while
-      // the SMART group is displayed (see syncStreetExt).
-      var streetLocal = null;
-      (function buildStreets() {
-        // Ground covers the full mosaic bbox permanently. #0C0C0C against the
-        // #010103 scene background is near-identical, so the larger ground is
-        // visually a no-op while the extension is hidden.
-        var gnw = project(MOSAIC_BOUNDS.latN, MOSAIC_BOUNDS.lonW);
-        var gse = project(MOSAIC_BOUNDS.latS, MOSAIC_BOUNDS.lonE);
-        var gw = gse[0] - gnw[0], gh = gse[1] - gnw[1];
-        var ground = new THREE.Mesh(
-          new THREE.PlaneGeometry(gw, gh),
-          new THREE.MeshBasicMaterial({ color: 0x0c0c0c })
-        );
-        ground.rotation.x = -Math.PI / 2;
-        ground.position.set(gnw[0] + gw / 2, 0, gnw[1] + gh / 2);
-        scene.add(ground);
-        buildWxDrape(); // Dee Phase 0: wxGroup drape (hidden until #wx-btn)
-        // Core bounds in meters for the partition test (midpoint-in-core).
-        var cnw = project(STREET_BOUNDS.latN, STREET_BOUNDS.lonW);
-        var cse = project(STREET_BOUNDS.latS, STREET_BOUNDS.lonE);
-        var cx0 = cnw[0], cx1 = cse[0], cz0 = cnw[1], cz1 = cse[1];
-        // Safe-zone border: dashed amber perimeter at the coverage bounds so the
-        // edge of the mapped area stays visible while panning/scrolling. Floats
-        // at y=20 — above the street tiers (14-16), below the route decks (~66).
-        // Brand: Amber #B4B4B4, the academy's signal accent.
-        (function addBoundsBorder() {
-          var x0 = cx0, x1 = cx1, z0 = cz0, z1 = cz1, yB = 20;
-          var g = new THREE.BufferGeometry().setFromPoints([
-            new THREE.Vector3(x0, yB, z0),
-            new THREE.Vector3(x1, yB, z0),
-            new THREE.Vector3(x1, yB, z1),
-            new THREE.Vector3(x0, yB, z1)
-          ]);
-          var border = new THREE.LineLoop(g, new THREE.LineDashedMaterial({
-            color: 0xB4B4B4, dashSize: 220, gapSize: 140,
-            transparent: true, opacity: 0.55, depthWrite: false
-          }));
-          border.computeLineDistances();
-          border.renderOrder = 5;
-          border.name = 'safe-zone-border';
-          scene.add(border);
-        })();
-        // Extension group: permanently hidden since the SMART removal.
-        streetExt = new THREE.Group();
-        streetExt.visible = false;
-        scene.add(streetExt);
-        // Expanded-bounds border: same amber language at the mosaic bounds,
-        // faded with the extension group so both states read correctly.
-        (function addExtBorder() {
-          var x0 = gnw[0], x1 = gse[0], z0 = gnw[1], z1 = gse[1], yB = 20;
-          var g = new THREE.BufferGeometry().setFromPoints([
-            new THREE.Vector3(x0, yB, z0),
-            new THREE.Vector3(x1, yB, z0),
-            new THREE.Vector3(x1, yB, z1),
-            new THREE.Vector3(x0, yB, z1)
-          ]);
-          var mat = new THREE.LineDashedMaterial({
-            color: 0xB4B4B4, dashSize: 220, gapSize: 140,
-            transparent: true, opacity: 0, depthWrite: false
-          });
-          var border = new THREE.LineLoop(g, mat);
-          border.computeLineDistances();
-          border.renderOrder = 5;
-          border.name = 'safe-zone-border-ext';
-          streetExt.add(border);
-          streetExtMats.push({ mat: mat, baseOpacity: 0.55 });
-        })();
-        if (!streetData) return; // ground still renders; streets absent
-        function splitTier(arr) {
-          var core = [], ext = [];
-          for (var i = 0; i < arr.length; i += 4) {
-            var mx = (arr[i] + arr[i + 2]) / 2, mz = (arr[i + 1] + arr[i + 3]) / 2;
-            ((mx >= cx0 && mx <= cx1 && mz >= cz0 && mz <= cz1) ? core : ext)
-              .push(arr[i], arr[i + 1], arr[i + 2], arr[i + 3]);
-          }
-          return { core: core, ext: ext };
-        }
-        function addTier(arr, color, opacity, y, parent) {
-          if (!arr || !arr.length) return null;
-          var n = arr.length / 4;
-          var pos = new Float32Array(n * 6);
-          for (var i = 0; i < n; i++) {
-            pos[i * 6]     = arr[i * 4];
-            pos[i * 6 + 1] = y;
-            pos[i * 6 + 2] = arr[i * 4 + 1];
-            pos[i * 6 + 3] = arr[i * 4 + 2];
-            pos[i * 6 + 4] = y;
-            pos[i * 6 + 5] = arr[i * 4 + 3];
-          }
-          var g = new THREE.BufferGeometry();
-          g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-          var mat = new THREE.LineBasicMaterial({ color: color, transparent: true, opacity: opacity });
-          var lines = new THREE.LineSegments(g, mat);
-          lines.frustumCulled = false;
-          parent.add(lines);
-          if (parent === streetExt) streetExtMats.push({ mat: mat, baseOpacity: opacity });
-          return lines;
-        }
-        var fw = splitTier(streetData.freeway);
-        addTier(fw.core, 0x404040, 0.95, 16, scene);
-        addTier(fw.ext, 0x404040, 0.95, 16, streetExt);
-        var ar = splitTier(streetData.arterial);
-        addTier(ar.core, 0x2b2b2b, 0.9, 15, scene);
-        addTier(ar.ext, 0x2b2b2b, 0.9, 15, streetExt);
-        var lo = splitTier(streetData.local || []);
-        streetLocal = addTier(lo.core, 0x181818, 0.8, 14, scene);
-        streetExtLocal = addTier(lo.ext, 0x181818, 0.8, 14, streetExt);
-        // Pack B delivers the local tier after first paint (Cycle 010).
-        deeAddLocalStreets = function (arr) {
-          if (streetLocal || !arr || !arr.length) return;
-          var parts = splitTier(arr);
-          streetLocal = addTier(parts.core, 0x181818, 0.8, 14, scene);
-          streetExtLocal = addTier(parts.ext, 0x181818, 0.8, 14, streetExt);
-        };
-      })();
-
-      var casingMat = routeShader(new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.95, side: THREE.DoubleSide }), false);
-
-      // Per-group containers (stops clouds toggle with the group filter).
+      // Cycle 012 early start: registry first (cheap), then the render
+      // loop + vehicle feed paint while streets/ribbons build in slices.
       groupOrder = data.groups.map(function (g) { return g.id; });
       data.groups.forEach(function (g) {
         groupRoutes[g.id] = g.routes.slice();
@@ -14082,171 +14160,19 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
         scene.add(gr);
         groupObjs[g.id] = gr;
       });
-
-      // Phase 1 merged guideway materials: one per class across all
-      // routes. Deck/skirt carry per-route alpha (dim x fade) and are
-      // transparent so per-route alpha can compose; depthWrite stays on,
-      // so crossings still resolve by the per-route deck heights.
-      var deckMatAll = routeShader(new THREE.MeshLambertMaterial({
-        color: 0xffffff, vertexColors: true, side: THREE.DoubleSide, transparent: true }), true);
-      var skirtMatAll = routeShader(new THREE.MeshLambertMaterial({
-        color: 0xffffff, vertexColors: true, side: THREE.DoubleSide, transparent: true }), true);
-      var glowMatAll = routeShader(new THREE.MeshBasicMaterial({
-        color: 0xffffff, vertexColors: true, transparent: true, opacity: 0.20,
-        depthWrite: false, side: THREE.DoubleSide }), false);
-      // Ribbon splintering repair, class 2(c): the glow used to blend
-      // additively, so corridor stacks summed past full white (six
-      // covering routes at Woodward & Warren summed to 1.20 -- the
-      // blown white/pink streaks). Normal blending caps any stack at
-      // the material opacity no matter how many routes cover a point:
-      // a lone route's halo is unchanged (Normal vs Additive differ
-      // only where fragments overlap), and stacked corridors now
-      // saturate at one halo's strength instead of blowing out.
-      streetGlowMats.push(glowMatAll);
-      var mergedGlow = [], mergedCase = [], mergedDeck = [], mergedSkirt = [];
-      data.routes.forEach(function (route, ri) {
-        var color = new THREE.Color(route.color);
-        routeColors[route.id] = color;
+      data.routes.forEach(function (route) {
+        routeColors[route.id] = new THREE.Color(route.color);
         routeNames[route.id] = route.name;
         routeById[route.id] = route;
         routeOrder.push(route.id);
+        routeIndexById[route.id] = Object.keys(routeIndexById).length;
         var grp = new THREE.Group();
-        // Stagger ribbon heights per route: coplanar overlapping guideways
-        // at crossings z-fight and flicker; a few meters of separation is
-        // invisible but kills the shimmer.
-        // Deliberate layer cake (meters): every route owns a unique level —
-        // 37 routes, no shared slots, so crossing/overlapping decks can never
-        // z-fight. Crossings read as clean overpasses, higher route over lower.
-        var yDeck = 66 + ri * 1.2;
-        var yGlow = 2 + ri * 0.25;
-        var yCase = 24 + ri * 0.15;
-        // Elevated guideway: the ribbon deck floats at y=66 with solid
-        // skirts to the ground, so routes read as 3D structures. Lambert
-        // materials let the directional light shade deck vs. sides.
-        // Phase 1: this route's geometry joins the merged per-class
-        // meshes after the loop, tagged with its route index and baked
-        // vertex color (deck/glow: the route color; skirt: color x 0.38,
-        // the pre-merge skirt material's shade). The group itself keeps
-        // only the label + tether; dimming is applyDim -> routeAlphaU.
-        var routeIdx = routeIndexById[route.id] = Object.keys(routeIndexById).length;
-        var skirtColor = color.clone().multiplyScalar(0.38);
-        var longest = null;
-        var glowGeos = [], caseGeos = [], deckGeos = [], skirtGeos = [];
-        route.paths.forEach(function (path, pi) {
-          if (path.length < 2) return;
-          // Ribbon splintering repair, class 2(a): sibling paths of a
-          // route shared the route's one deck level exactly, so
-          // direction pairs and branch variants drew coplanar over
-          // ~80% of path-km -- a depth-equal patchwork that no
-          // between-route height step could fix. Each path now takes
-          // a sub-meter slot inside its route's 1.2 m band (a
-          // golden-ratio spread of the path index: distinct slots at
-          // any path count, max 1.19 m), so no two guideway surfaces
-          // in the corpus share a height, while route order at
-          // crossings -- and the overpass read -- is unchanged. The
-          // glow takes the slot too (its stack is capped separately,
-          // at the material below) but not the fold lift: a 230 m
-          // additive haze has no fan to separate.
-          var slot = (pi * 0.6180339887 % 1) * 1.19;
-          glowGeos.push(ribbonGeometry(path, 230, yGlow, { repair: true, lift: false, slot: slot }));
-          caseGeos.push(ribbonGeometry(path, 95, yCase, { repair: true, slot: slot }));
-          deckGeos.push(ribbonGeometry(path, 72, yDeck, { repair: true, slot: slot }));
-          skirtGeos.push(skirtGeometry(path, 72, yDeck, { repair: true, slot: slot }));
-          if (!longest || path.length > longest.length) longest = path;
-        });
-        if (glowGeos.length) mergedGlow.push(tagRouteGeom(mergeGeoms(glowGeos), routeIdx, color));
-        if (caseGeos.length) mergedCase.push(tagRouteGeom(mergeGeoms(caseGeos), routeIdx, null));
-        if (deckGeos.length) mergedDeck.push(tagRouteGeom(mergeGeoms(deckGeos), routeIdx, color));
-        if (skirtGeos.length) mergedSkirt.push(tagRouteGeom(mergeGeoms(skirtGeos), routeIdx, skirtColor));
-        if (longest) {
-          var mid = longest[Math.floor(longest.length / 2)];
-          // Route display name: "name - number" unless they're identical (QLINE).
-          var displayName = routeLabel(route.id);
-          var label = makeLabel(displayName, route.color);
-          label.position.set(mid[0], 1050, mid[1]);
-          grp.add(label);
-          var tetherGeo = new THREE.BufferGeometry().setFromPoints([
-            new THREE.Vector3(mid[0], yDeck, mid[1]),
-            new THREE.Vector3(mid[0], 980, mid[1])
-          ]);
-          var tether = new THREE.Line(tetherGeo, new THREE.LineBasicMaterial({ color: color, transparent: true, opacity: 0.45 }));
-          grp.add(tether);
-          labelSprites.push({ sprite: label, routeId: route.id, tether: tether });
-        }
         scene.add(grp);
         routeGroups[route.id] = grp;
       });
-      // Phase 1: the four merged guideway meshes (was: four meshes per
-      // route, ~332 draw calls; now four total). Deck normals are
-      // computed on the merged geometry — routes share no vertices, so
-      // the result equals the pre-merge per-route computation.
-      if (mergedGlow.length) {
-        var glowMesh = new THREE.Mesh(mergeGeoms(mergedGlow), glowMatAll);
-        glowMesh.frustumCulled = false;
-        scene.add(glowMesh);
-      }
-      if (mergedCase.length) {
-        var caseMesh = new THREE.Mesh(mergeGeoms(mergedCase), casingMat);
-        caseMesh.frustumCulled = false;
-        scene.add(caseMesh);
-      }
-      if (mergedDeck.length) {
-        var deckGeoAll = windingSplitNormals(mergeGeoms(mergedDeck));
-        // (Ribbon splintering repair, class 1 -- normal discipline.
-        // Plain computeVertexNormals on the merged deck averages face
-        // normals across every fold, splitting vertices into +Y/-Y
-        // populations; triangles whose winding and dominant normal
-        // population disagree shade at ~0.06 luminance against ~1.42
-        // lit -- the near-black starburst shards. windingSplitNormals
-        // duplicates vertices at winding boundaries so each leg keeps
-        // its own population. Uniform up normals were built, measured
-        // and rejected during this repair: under the deck's DoubleSide
-        // material they flip to down on the downward-winding runs and
-        // blacken the whole deck, straight paths included.)
-        var deckMesh = new THREE.Mesh(deckGeoAll, deckMatAll);
-        deckMesh.frustumCulled = false;
-        scene.add(deckMesh);
-      }
-      if (mergedSkirt.length) {
-        var skirtMesh = new THREE.Mesh(mergeGeoms(mergedSkirt), skirtMatAll);
-        skirtMesh.frustumCulled = false;
-        scene.add(skirtMesh);
-      }
-
-      // Stops are rebuilt from stopData by rebuildStops() (per-route colors,
-      // paper-white hubs) whenever filters change; see the stops section.
       stopData = data.stops || [];
-      try { applyPlanDeepLink(); } catch (e) { errLog('planner', 'deep-link prefill failed: ' + ((e && e.message) || e)); }
-      if (typeof window.__setRideData === 'function') {
-        window.__setRideData(data.routes || [], stopData);
-      }
-
-      // People Mover static layer: built once, toggled independently of the
-      // DDOT route filters. Absent (fetch failed) the map simply has no PM layer.
-      if (pmData && pmData.loop && pmData.stations) buildPeopleMover(pmData);
-
-      // Belle Isle / water / landmarks / local streets / street names:
-      // pack B, progressive on idle or first interaction (Cycle 010).
-      deeScheduleDeferred();
-
-      // Alphabetize route lists by route name.
-      routeOrder.sort(function (a, b) {
-        return (routeNames[a] || '').localeCompare(routeNames[b] || '');
-      });
-      buildFilterPanel(data.groups);
-      applyFilters();
-      syncFilterUI();
-      rebuildStops();
-      // First-view launcher sheet (Concept 3): shown once the map's
-      // data has landed, in its persisted open/collapsed state. There
-      // is no boot location prompt in any form (deleted above).
-      fvInitFirstView();
-      $('filter-btn').addEventListener('click', function () { togglePanel(); setBrowse(false); });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') togglePanel(false);
-      });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setBrowse(false); });
-
+      deeProgress(32);
+      deeMark('registryReady');
       resize();
       setHeader(null, 'connecting…', false);
       fetchHistory();
@@ -14460,6 +14386,7 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
         smoothBadges();
         applyLogoFade();
         renderer.render(scene, camera);
+        deeMark('firstFrame');
         lastFrameAt = performance.now();
         flFrameAt = lastFrameAt; // step 1/4: snapshot mirror + supervisors
         ehFrameTick(lastFrameAt);
@@ -14544,6 +14471,328 @@ import { OrbitControls } from './assets/three-addons/controls/OrbitControls.js';
       document.addEventListener('visibilitychange', function () {
         if (!document.hidden) lastFrameAt = performance.now();
       });
+      deeMark('loopAndFeedStarted');
+      await deeMaybeYield(true);
+
+      // Vector street map, drawn ourselves: dark ground + tiered Census
+      // TIGER/Line highway geometry. Crisp at every zoom; no raster tiles.
+      // The mosaic spans MOSAIC_BOUNDS; segments inside STREET_BOUNDS render
+      // always, segments outside live in streetExt, displayed only while
+      // the SMART group is displayed (see syncStreetExt).
+      var streetLocal = null;
+      await (async function buildStreets() {
+        // Ground covers the full mosaic bbox permanently. #0C0C0C against the
+        // #010103 scene background is near-identical, so the larger ground is
+        // visually a no-op while the extension is hidden.
+        var gnw = project(MOSAIC_BOUNDS.latN, MOSAIC_BOUNDS.lonW);
+        var gse = project(MOSAIC_BOUNDS.latS, MOSAIC_BOUNDS.lonE);
+        var gw = gse[0] - gnw[0], gh = gse[1] - gnw[1];
+        var ground = new THREE.Mesh(
+          new THREE.PlaneGeometry(gw, gh),
+          new THREE.MeshBasicMaterial({ color: 0x0c0c0c })
+        );
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.set(gnw[0] + gw / 2, 0, gnw[1] + gh / 2);
+        scene.add(ground);
+        buildWxDrape(); // Dee Phase 0: wxGroup drape (hidden until #wx-btn)
+        // Core bounds in meters for the partition test (midpoint-in-core).
+        var cnw = project(STREET_BOUNDS.latN, STREET_BOUNDS.lonW);
+        var cse = project(STREET_BOUNDS.latS, STREET_BOUNDS.lonE);
+        var cx0 = cnw[0], cx1 = cse[0], cz0 = cnw[1], cz1 = cse[1];
+        // Safe-zone border: dashed amber perimeter at the coverage bounds so the
+        // edge of the mapped area stays visible while panning/scrolling. Floats
+        // at y=20 — above the street tiers (14-16), below the route decks (~66).
+        // Brand: Amber #B4B4B4, the academy's signal accent.
+        (function addBoundsBorder() {
+          var x0 = cx0, x1 = cx1, z0 = cz0, z1 = cz1, yB = 20;
+          var g = new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(x0, yB, z0),
+            new THREE.Vector3(x1, yB, z0),
+            new THREE.Vector3(x1, yB, z1),
+            new THREE.Vector3(x0, yB, z1)
+          ]);
+          var border = new THREE.LineLoop(g, new THREE.LineDashedMaterial({
+            color: 0xB4B4B4, dashSize: 220, gapSize: 140,
+            transparent: true, opacity: 0.55, depthWrite: false
+          }));
+          border.computeLineDistances();
+          border.renderOrder = 5;
+          border.name = 'safe-zone-border';
+          scene.add(border);
+        })();
+        // Extension group: permanently hidden since the SMART removal.
+        streetExt = new THREE.Group();
+        streetExt.visible = false;
+        scene.add(streetExt);
+        // Expanded-bounds border: same amber language at the mosaic bounds,
+        // faded with the extension group so both states read correctly.
+        (function addExtBorder() {
+          var x0 = gnw[0], x1 = gse[0], z0 = gnw[1], z1 = gse[1], yB = 20;
+          var g = new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(x0, yB, z0),
+            new THREE.Vector3(x1, yB, z0),
+            new THREE.Vector3(x1, yB, z1),
+            new THREE.Vector3(x0, yB, z1)
+          ]);
+          var mat = new THREE.LineDashedMaterial({
+            color: 0xB4B4B4, dashSize: 220, gapSize: 140,
+            transparent: true, opacity: 0, depthWrite: false
+          });
+          var border = new THREE.LineLoop(g, mat);
+          border.computeLineDistances();
+          border.renderOrder = 5;
+          border.name = 'safe-zone-border-ext';
+          streetExt.add(border);
+          streetExtMats.push({ mat: mat, baseOpacity: 0.55 });
+        })();
+        if (!streetData) return; // ground still renders; streets absent
+        function splitTier(arr) {
+          var core = [], ext = [];
+          for (var i = 0; i < arr.length; i += 4) {
+            var mx = (arr[i] + arr[i + 2]) / 2, mz = (arr[i + 1] + arr[i + 3]) / 2;
+            ((mx >= cx0 && mx <= cx1 && mz >= cz0 && mz <= cz1) ? core : ext)
+              .push(arr[i], arr[i + 1], arr[i + 2], arr[i + 3]);
+          }
+          return { core: core, ext: ext };
+        }
+        function addTier(arr, color, opacity, y, parent) {
+          if (!arr || !arr.length) return null;
+          var n = arr.length / 4;
+          var pos = new Float32Array(n * 6);
+          for (var i = 0; i < n; i++) {
+            pos[i * 6]     = arr[i * 4];
+            pos[i * 6 + 1] = y;
+            pos[i * 6 + 2] = arr[i * 4 + 1];
+            pos[i * 6 + 3] = arr[i * 4 + 2];
+            pos[i * 6 + 4] = y;
+            pos[i * 6 + 5] = arr[i * 4 + 3];
+          }
+          var g = new THREE.BufferGeometry();
+          g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          var mat = new THREE.LineBasicMaterial({ color: color, transparent: true, opacity: opacity });
+          var lines = new THREE.LineSegments(g, mat);
+          lines.frustumCulled = false;
+          parent.add(lines);
+          if (parent === streetExt) streetExtMats.push({ mat: mat, baseOpacity: opacity });
+          return lines;
+        }
+        var fw = splitTier(streetData.freeway);
+        addTier(fw.core, 0x404040, 0.95, 16, scene);
+        addTier(fw.ext, 0x404040, 0.95, 16, streetExt);
+        var ar = splitTier(streetData.arterial);
+        addTier(ar.core, 0x2b2b2b, 0.9, 15, scene);
+        addTier(ar.ext, 0x2b2b2b, 0.9, 15, streetExt);
+        var lo = splitTier(streetData.local || []);
+        streetLocal = addTier(lo.core, 0x181818, 0.8, 14, scene);
+        streetExtLocal = addTier(lo.ext, 0x181818, 0.8, 14, streetExt);
+        // Pack B delivers the local tier after first paint (Cycle 010).
+        deeAddLocalStreets = function (arr) {
+          if (streetLocal || !arr || !arr.length) return;
+          var parts = splitTier(arr);
+          streetLocal = addTier(parts.core, 0x181818, 0.8, 14, scene);
+          streetExtLocal = addTier(parts.ext, 0x181818, 0.8, 14, streetExt);
+        };
+      })();
+      deeProgress(36);
+      deeMark('streetsBuilt');
+      await deeMaybeYield(true);
+
+      var casingMat = routeShader(new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.95, side: THREE.DoubleSide }), false);
+
+      // Per-group containers were built in the early registry pass above.
+
+      // Phase 1 merged guideway materials: one per class across all
+      // routes. Deck/skirt carry per-route alpha (dim x fade) and are
+      // transparent so per-route alpha can compose; depthWrite stays on,
+      // so crossings still resolve by the per-route deck heights.
+      var deckMatAll = routeShader(new THREE.MeshLambertMaterial({
+        color: 0xffffff, vertexColors: true, side: THREE.DoubleSide, transparent: true }), true);
+      var skirtMatAll = routeShader(new THREE.MeshLambertMaterial({
+        color: 0xffffff, vertexColors: true, side: THREE.DoubleSide, transparent: true }), true);
+      var glowMatAll = routeShader(new THREE.MeshBasicMaterial({
+        color: 0xffffff, vertexColors: true, transparent: true, opacity: 0.20,
+        depthWrite: false, side: THREE.DoubleSide }), false);
+      // Ribbon splintering repair, class 2(c): the glow used to blend
+      // additively, so corridor stacks summed past full white (six
+      // covering routes at Woodward & Warren summed to 1.20 -- the
+      // blown white/pink streaks). Normal blending caps any stack at
+      // the material opacity no matter how many routes cover a point:
+      // a lone route's halo is unchanged (Normal vs Additive differ
+      // only where fragments overlap), and stacked corridors now
+      // saturate at one halo's strength instead of blowing out.
+      streetGlowMats.push(glowMatAll);
+      var mergedGlow = [], mergedCase = [], mergedDeck = [], mergedSkirt = [];
+      for (var ri = 0; ri < data.routes.length; ri++) {
+        var route = data.routes[ri];
+        var color = routeColors[route.id];
+        var grp = routeGroups[route.id];
+        // Stagger ribbon heights per route: coplanar overlapping guideways
+        // at crossings z-fight and flicker; a few meters of separation is
+        // invisible but kills the shimmer.
+        // Deliberate layer cake (meters): every route owns a unique level —
+        // 37 routes, no shared slots, so crossing/overlapping decks can never
+        // z-fight. Crossings read as clean overpasses, higher route over lower.
+        var yDeck = 66 + ri * 1.2;
+        var yGlow = 2 + ri * 0.25;
+        var yCase = 24 + ri * 0.15;
+        // Elevated guideway: the ribbon deck floats at y=66 with solid
+        // skirts to the ground, so routes read as 3D structures. Lambert
+        // materials let the directional light shade deck vs. sides.
+        // Phase 1: this route's geometry joins the merged per-class
+        // meshes after the loop, tagged with its route index and baked
+        // vertex color (deck/glow: the route color; skirt: color x 0.38,
+        // the pre-merge skirt material's shade). The group itself keeps
+        // only the label + tether; dimming is applyDim -> routeAlphaU.
+        var routeIdx = routeIndexById[route.id];
+        var skirtColor = color.clone().multiplyScalar(0.38);
+        var longest = null;
+        var glowGeos = [], caseGeos = [], deckGeos = [], skirtGeos = [];
+        for (var pi = 0; pi < route.paths.length; pi++) {
+          var path = route.paths[pi];
+          if (path.length < 2) continue;
+          // Ribbon splintering repair, class 2(a): sibling paths of a
+          // route shared the route's one deck level exactly, so
+          // direction pairs and branch variants drew coplanar over
+          // ~80% of path-km -- a depth-equal patchwork that no
+          // between-route height step could fix. Each path now takes
+          // a sub-meter slot inside its route's 1.2 m band (a
+          // golden-ratio spread of the path index: distinct slots at
+          // any path count, max 1.19 m), so no two guideway surfaces
+          // in the corpus share a height, while route order at
+          // crossings -- and the overpass read -- is unchanged. The
+          // glow takes the slot too (its stack is capped separately,
+          // at the material below) but not the fold lift: a 230 m
+          // additive haze has no fan to separate.
+          var slot = (pi * 0.6180339887 % 1) * 1.19;
+          glowGeos.push(ribbonGeometry(path, 230, yGlow, { repair: true, lift: false, slot: slot }));
+          await deeMaybeYield();
+          caseGeos.push(ribbonGeometry(path, 95, yCase, { repair: true, slot: slot }));
+          await deeMaybeYield();
+          deckGeos.push(ribbonGeometry(path, 72, yDeck, { repair: true, slot: slot }));
+          await deeMaybeYield();
+          skirtGeos.push(skirtGeometry(path, 72, yDeck, { repair: true, slot: slot }));
+          if (!longest || path.length > longest.length) longest = path;
+          await deeMaybeYield();
+        }
+        if (glowGeos.length) mergedGlow.push(tagRouteGeom(mergeGeoms(glowGeos), routeIdx, color));
+        if (caseGeos.length) mergedCase.push(tagRouteGeom(mergeGeoms(caseGeos), routeIdx, null));
+        if (deckGeos.length) mergedDeck.push(tagRouteGeom(mergeGeoms(deckGeos), routeIdx, color));
+        if (skirtGeos.length) mergedSkirt.push(tagRouteGeom(mergeGeoms(skirtGeos), routeIdx, skirtColor));
+        if (longest) {
+          var mid = longest[Math.floor(longest.length / 2)];
+          // Route display name: "name - number" unless they're identical (QLINE).
+          var displayName = routeLabel(route.id);
+          var label = makeLabel(displayName, route.color);
+          label.position.set(mid[0], 1050, mid[1]);
+          grp.add(label);
+          var tetherGeo = new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(mid[0], yDeck, mid[1]),
+            new THREE.Vector3(mid[0], 980, mid[1])
+          ]);
+          var tether = new THREE.Line(tetherGeo, new THREE.LineBasicMaterial({ color: color, transparent: true, opacity: 0.45 }));
+          grp.add(tether);
+          labelSprites.push({ sprite: label, routeId: route.id, tether: tether });
+        }
+        deeProgress(36 + Math.round(44 * (ri + 1) / data.routes.length));
+        await deeMaybeYield();
+      }
+      deeMark('ribbonsBuilt');
+      // Phase 1: the four merged guideway meshes (was: four meshes per
+      // route, ~332 draw calls; now four total). Deck normals are
+      // computed on the merged geometry — routes share no vertices, so
+      // the result equals the pre-merge per-route computation.
+      var guidewayMeshes = [];
+      if (mergedGlow.length) {
+        var glowMesh = new THREE.Mesh(await mergeGeomsChunked(mergedGlow), glowMatAll);
+        glowMesh.frustumCulled = false;
+        guidewayMeshes.push(glowMesh);
+        deeProgress(82);
+        await deeMaybeYield(true);
+      }
+      if (mergedCase.length) {
+        var caseMesh = new THREE.Mesh(await mergeGeomsChunked(mergedCase), casingMat);
+        caseMesh.frustumCulled = false;
+        guidewayMeshes.push(caseMesh);
+        deeProgress(84);
+        await deeMaybeYield(true);
+      }
+      if (mergedDeck.length) {
+        var deckGeoAll = await windingSplitNormalsChunked(await mergeGeomsChunked(mergedDeck));
+        // (Ribbon splintering repair, class 1 -- normal discipline.
+        // Plain computeVertexNormals on the merged deck averages face
+        // normals across every fold, splitting vertices into +Y/-Y
+        // populations; triangles whose winding and dominant normal
+        // population disagree shade at ~0.06 luminance against ~1.42
+        // lit -- the near-black starburst shards. windingSplitNormals
+        // duplicates vertices at winding boundaries so each leg keeps
+        // its own population. Uniform up normals were built, measured
+        // and rejected during this repair: under the deck's DoubleSide
+        // material they flip to down on the downward-winding runs and
+        // blacken the whole deck, straight paths included.)
+        var deckMesh = new THREE.Mesh(deckGeoAll, deckMatAll);
+        deckMesh.frustumCulled = false;
+        guidewayMeshes.push(deckMesh);
+        deeProgress(87);
+        await deeMaybeYield(true);
+      }
+      if (mergedSkirt.length) {
+        var skirtMesh = new THREE.Mesh(await mergeGeomsChunked(mergedSkirt), skirtMatAll);
+        skirtMesh.frustumCulled = false;
+        guidewayMeshes.push(skirtMesh);
+        await deeMaybeYield(true);
+      }
+
+      deeProgress(88);
+      deeMark('guidewaysAdded');
+      // Stops are rebuilt from stopData by rebuildStops() (per-route colors,
+      // paper-white hubs) whenever filters change; see the stops section.
+      stopData = data.stops || [];
+      deePhase('deepLinkRide');
+      try { applyPlanDeepLink(); } catch (e) { errLog('planner', 'deep-link prefill failed: ' + ((e && e.message) || e)); }
+      if (typeof window.__setRideData === 'function') {
+        window.__setRideData(data.routes || [], stopData);
+      }
+
+      // People Mover static layer: built once, toggled independently of the
+      // DDOT route filters. Absent (fetch failed) the map simply has no PM layer.
+      deePhase('peopleMover');
+      if (pmData && pmData.loop && pmData.stations) buildPeopleMover(pmData);
+      await deeMaybeYield(true);
+
+      // Belle Isle / water / landmarks / local streets / street names:
+      // pack B, progressive on idle or first interaction (Cycle 010).
+      deeScheduleDeferred();
+
+      // Alphabetize route lists by route name.
+      routeOrder.sort(function (a, b) {
+        return (routeNames[a] || '').localeCompare(routeNames[b] || '');
+      });
+      deePhase('filterPanel');
+      buildFilterPanel(data.groups);
+      await deeMaybeYield(true);
+      deePhase('applyFilters');
+      applyFilters();
+      syncFilterUI();
+      await deeMaybeYield(true);
+      deePhase('rebuildStops');
+      rebuildStops();
+      deeProgress(96);
+      await deeMaybeYield(true);
+      // First-view launcher sheet (Concept 3): shown once the map's
+      // data has landed, in its persisted open/collapsed state. There
+      // is no boot location prompt in any form (deleted above).
+      deePhase('firstView');
+      fvInitFirstView();
+      $('filter-btn').addEventListener('click', function () { togglePanel(); setBrowse(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') togglePanel(false);
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setBrowse(false); });
+      deePhase('guidewayAdd');
+      guidewayMeshes.forEach(function (m) { scene.add(m); });
+      deeProgress(100);
+      deeMark('bootComplete');
+
     })
     .catch(function () {
       fail('Could not load route data. Please check your connection and reload.');
