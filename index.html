@@ -3,15 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- 071 CSP via meta (GitHub Pages cannot set headers): inline script/style
-     are the register's own; no external subresources are loaded at all.
-     img-src https: covers adapter media thumbnails (052) only.
-     frame-ancestors/report-uri are ignored in meta CSP by spec. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-<!-- 072 privacy defaults -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()">
-<!-- 061 canonical -->
 <link rel="canonical" href="https://www.detroitautomationacademy.com/">
 <title>Detroit Automation Academy — Register of In-House Work</title>
 <meta name="description" content="Detroit Automation Academy: in-house applications — live transit, weather, clash, The Signal, distro — entered in a numbered register.">
@@ -21,7 +15,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Detroit Automation Academy register of in-house work, landscape sheets">
-<!-- 062 Twitter/X card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Detroit Automation Academy — Register of In-House Work">
 <meta name="twitter:description" content="In-house applications entered in a numbered register: live transit, weather, clash, The Signal, distro.">
@@ -30,16 +23,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Detroit Automation Academy">
 <meta property="og:url" content="https://www.detroitautomationacademy.com/">
-<!-- 065 favicon set: svg + png + touch icon (assets/ is a classified deploy dir) -->
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="icon" type="image/webp" sizes="192x192" href="/assets/icon-192.webp">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/touch-icon.png">
-<!-- 066 web app manifest (root .json is deploy-allowlist-only; assets/ is classified) -->
 <link rel="manifest" href="/assets/manifest.webmanifest">
-<!-- 075 preload critical font; all CSS is already inline in this document -->
 <link rel="preload" href="/assets/fonts/ibm-plex-serif-400.woff2" as="font" type="font/woff2" crossorigin>
-<!-- 064 structured data -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://www.detroitautomationacademy.com/#org","name":"Detroit Automation Academy","url":"https://www.detroitautomationacademy.com/","logo":"https://www.detroitautomationacademy.com/assets/icon-512.png","email":"justin@detroitautomationacademy.com","address":{"@type":"PostalAddress","addressLocality":"Detroit","addressRegion":"MI","addressCountry":"US"}},
@@ -85,7 +74,6 @@ footer{border-top:3px double var(--rule);padding:1rem 1.25rem;background:var(--g
 .rail{display:flex;gap:1rem;align-items:center;padding:.5rem 1.25rem;border-bottom:1px solid var(--rule);background:var(--ground3)}
 .rail button{font:inherit;background:none;border:1px solid var(--rule);padding:.2rem .7rem;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-/* features 001-020: progress rail, minimap, pressure readout, overview, scrollbars */
 #progress-thumb{position:absolute;top:0;bottom:0;background:var(--accent);background:var(--accent-p3)}
 #scroller{scrollbar-color:var(--accent) var(--ground2)}
 .sheet{scrollbar-color:var(--muted) var(--ground2)}
@@ -102,16 +90,10 @@ button:focus-visible,a:focus-visible,#scroller:focus-visible,summary:focus-visib
 #overview .grid button:hover{border-color:var(--accent)}
 #overview-close{font:inherit;background:none;border:1px solid var(--rule);padding:.25rem .8rem;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#overview,#overview .grid button{transition:none!important;animation:none!important}}
-
-/* features 021-040: accessibility + color */
-/* 021 skip link: first tab stop, revealed on focus */
 .skip-link{position:absolute;left:-9999px;top:0;z-index:30;background:var(--ground3);color:var(--ink);border:2px solid var(--rule);padding:.7rem 1rem;font-family:"IBM Plex Mono",monospace}
 .skip-link:focus{left:.5rem;top:.5rem}
-/* 022 focus-visible: 3px ring, contrast-checked on every ground, both schemes */
 button:focus-visible,a:focus-visible,#scroller:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-/* 024 visually-hidden live announcer */
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* 032 touch targets: 44px minimum on rail/header/swatch/summary controls */
 .rail button{min-height:44px}
 header.register-head nav a{display:inline-flex;align-items:center;min-height:44px}
 .swatches button{min-height:44px;min-width:44px}
@@ -119,20 +101,15 @@ header.register-head nav a{display:inline-flex;align-items:center;min-height:44p
 details.group summary{min-height:44px;padding:.55rem 0}
 #overview-close{min-height:44px}
 footer a{display:inline-block;padding:.35rem 0}
-/* 036 dark register grounds: system scheme, manual override wins both ways */
 @media (prefers-color-scheme:dark){
 :root:not([data-scheme="light"]){color-scheme:dark;--ground:#191917;--ground2:#201e1a;--ground3:#1e1e1c;--ground4:#232320;--ink:#ece9e2;--rule:#ece9e2;--hairline:#55524b;--muted:#a39e93;--accent:#e89b7d;--accent-p3:color(display-p3 .93 .62 .51);--focus:#e89b7d}
 }
 :root[data-scheme="dark"]{color-scheme:dark;--ground:#191917;--ground2:#201e1a;--ground3:#1e1e1c;--ground4:#232320;--ink:#ece9e2;--rule:#ece9e2;--hairline:#55524b;--muted:#a39e93;--accent:#e89b7d;--accent-p3:color(display-p3 .93 .62 .51);--focus:#e89b7d}
-/* 039 force-sRGB: sRGB accent values replace display-p3 everywhere */
 :root[data-srgb="force"] a{color:var(--accent)}
 :root[data-srgb="force"] #progress-thumb{background:var(--accent)}
 :root[data-srgb="force"] #scroller::-webkit-scrollbar-thumb{background:var(--accent)}
-/* 028 reduced-motion parity: no transitions/animations anywhere, stepped travel */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-/* 029 reduced-transparency: grounds stay fully opaque, no blur/wash layers */
 @media (prefers-reduced-transparency:reduce){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}#overview,.folio,header.register-head,.rail,footer{background-color:var(--ground2);opacity:1}}
-/* 030 forced-colors (Windows High Contrast): system colors carry the register */
 @media (forced-colors:active){
 :root{--ground:Canvas;--ground2:Canvas;--ground3:Canvas;--ground4:Canvas;--ink:CanvasText;--rule:CanvasText;--hairline:CanvasText;--muted:GrayText;--accent:LinkText;--accent-p3:LinkText;--focus:Highlight}
 .sheet,header.register-head,.rail,footer,#overview{forced-color-adjust:auto}
@@ -140,27 +117,19 @@ footer a{display:inline-block;padding:.35rem 0}
 #progress-thumb{background:Highlight}
 button:focus-visible,a:focus-visible,#scroller:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid Highlight}
 }
-/* 031 zoom/reflow: chrome caps its height and scrolls internally at 200% zoom */
 @media (max-height:520px){
 header.register-head,.rail,footer{flex:0 0 auto;overflow-y:auto}
 header.register-head{height:15dvh}.rail{height:26dvh}footer{height:10dvh}
 #scroller{min-height:22dvh}
 }
-/* 032 phone compaction: 44px targets kept, chrome rows scroll instead of stacking */
 @media (max-width:600px){
 header.register-head{padding:.6rem .8rem .4rem;gap:.25rem 1rem}
 header.register-head nav{flex:1 1 100%;display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%}
 header.register-head nav a{flex:0 0 auto}
 footer{max-height:15dvh;overflow-y:auto;padding:.6rem .8rem}
 }
-
-/* features 041-060: color 041-045, feed/data 046-054 */
-/* 041 print colour fidelity: grounds/accents print exact, not washed */
 html,body,.sheet,header.register-head,.rail,footer{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 @media print{body{height:auto;overflow:visible}#scroller{overflow:visible}.rail{display:none}}
-/* 042 HDR guard: accent capped at SDR values on high-dynamic-range displays;
-   cap = light color(display-p3 .55 .19 .13) / dark color(display-p3 .93 .62 .51),
-   no peak-brightness boost, grounds unchanged (documented fol. 12) */
 @media (dynamic-range:high){
 :root{--accent-p3:color(display-p3 .55 .19 .13)}
 }
@@ -169,23 +138,15 @@ html,body,.sheet,header.register-head,.rail,footer{print-color-adjust:exact;-web
 }
 :root[data-scheme="dark"]{--accent-g1:#e89b7d;--accent-g2:#e89b7d;--accent-g3:#e89b7d;--accent-g4:#eda583}
 @media (prefers-color-scheme:dark){:root:not([data-scheme="light"]){--accent-g1:#e89b7d;--accent-g2:#e89b7d;--accent-g3:#e89b7d;--accent-g4:#eda583}}
-/* 044 contrast-safe accent variants per ground (measured, all >=7.0:1):
-   light g1 #8a3324/#F5F5F7=7.48 g3 #8a3324/#F7F7F7=7.60 g2 #84301f/#F2F0EB=7.61 g4 #84301f/#EEEEEE=7.48
-   dark  g1 #e89b7d/#191917=7.89 g3 #e89b7d/#1e1e1c=7.49 g2 #e89b7d/#201e1a=7.46 g4 #eda583/#232320=7.74
-   043 CVD: accent is never the sole distinction - links underlined, current
-   sheet inverted + aria-current, progress has numeric counter; simulated
-   protan/deutan/tritan accent-vs-ink distance >=106, accent-vs-ground >=260 */
 :root{--accent-g1:#8a3324;--accent-g2:#84301f;--accent-g3:#8a3324;--accent-g4:#84301f}
 .sheet:nth-child(4n+1) a{color:var(--accent-g1)}
 .sheet:nth-child(4n+2) a{color:var(--accent-g3)}
 .sheet:nth-child(4n+3) a{color:var(--accent-g2)}
 .sheet:nth-child(4n) a{color:var(--accent-g4)}
 a{text-decoration:underline}
-/* 047/054 staleness + error surfaces */
 .feed-banner{border:1px solid var(--rule);padding:.5rem .8rem;margin:.6rem 0;background:var(--ground2)}
 .feed-banner.warn{border-width:2px;font-weight:600}
 .feed-banner[hidden],.feed-empty[hidden]{display:none}
-/* 048-050 feed controls */
 .feed-controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin:.6rem 0}
 .feed-controls label{display:flex;flex-direction:column;gap:.15rem;font-family:"IBM Plex Mono",monospace;font-size:.78em;text-transform:uppercase;letter-spacing:.05em}
 .feed-controls input,.feed-controls select,.feed-controls button{font:inherit;background:var(--ground3);color:var(--ink);border:1px solid var(--rule);padding:.35rem .5rem;min-height:44px}
@@ -195,35 +156,25 @@ tr.feed-highlight td{background:var(--ground4);outline:2px solid var(--accent)}
 .feed-thumb{width:72px;height:72px;object-fit:cover;display:block;margin:.3rem 0;border:1px solid var(--hairline)}
 .media-badge{font-family:"IBM Plex Mono",monospace;font-size:.78em;border:1px solid var(--hairline);padding:.05rem .35rem}
 .item-link{text-decoration:none}
-/* 074 self-hosted IBM Plex (subset woff2, SIL OFL 1.1, licence at
-   /assets/fonts/OFL.txt); display swap; no external font dependency,
-   which also closes 073 (no external subresources remain to pin) */
 @font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-serif-400.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-serif-400-italic.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/ibm-plex-serif-600.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/ibm-plex-serif-700.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-400.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-600.woff2) format("woff2")}
-/* 077 dimension attributes carry the box; aspect-ratio holds it pre-load */
 .feed-thumb{aspect-ratio:1}
-
-/* features 081-098 */
-/* 098  */
 #onboard-hint{display:flex;gap:1rem;align-items:center;padding:.45rem 1.25rem;border-bottom:1px solid var(--rule);background:var(--ground4)}
 #onboard-hint[hidden]{display:none}
 #onboard-hint button{font:inherit;background:none;border:1px solid var(--rule);padding:.2rem .7rem;cursor:pointer;min-height:44px;margin-left:auto}
-/* 097  */
 #help{position:fixed;inset:0;background:var(--ground2);z-index:21;padding:1.25rem;overflow:auto}
 #help[hidden]{display:none}
 #help h2{font-size:1.4rem}
 #help-close{font:inherit;background:none;border:1px solid var(--rule);padding:.25rem .8rem;cursor:pointer;min-height:44px}
 #help table{border-collapse:collapse;max-width:640px}
 #help td{border-bottom:1px solid var(--hairline);padding:.35rem 1rem .35rem 0;vertical-align:top}
-/* 093  */
 .pager{display:flex;gap:.6rem;align-items:center;margin:.6rem 0;flex-wrap:wrap}
 .pager button{font:inherit;background:none;border:1px solid var(--rule);padding:.2rem .7rem;cursor:pointer;min-height:44px}
 .pager button[disabled]{opacity:.45;cursor:default}
-/* 082  */
 @media print{
 body{height:auto;overflow:visible;display:block}
 header.register-head,footer{position:static}
@@ -235,8 +186,6 @@ header.register-head,footer{position:static}
 .folio{position:static}
 a{text-decoration:none}
 }
-
-/* cycle 008: one ruled rail; folio ledger index; apparatus entry */
 header.register-head{padding:.5rem 1.25rem .3rem}
 header.register-head h1{font-size:1.15rem}
 footer{padding:.5rem 1.25rem}
@@ -261,6 +210,16 @@ footer{padding:.5rem 1.25rem}
 @media(max-height:520px){.rail{height:auto}}
 @media(forced-colors:active){.rail .minimap button[aria-current="true"]{background:Highlight;color:HighlightText}}
 @media(max-width:700px){#pos,#pressure{display:none}.rail{gap:.7rem;padding:0 .8rem}}
+/* cycle 011: register-head merged into rail; item-link cue+target */
+.rail-title{font-size:1.02rem;margin:0;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.apparatus-panel .panel-sub{text-align:right}
+.apparatus-panel nav{display:flex;flex-wrap:wrap;gap:0 1rem;justify-content:flex-end}
+.apparatus-panel nav a{display:inline-flex;align-items:center;min-height:44px}
+.item-link{text-decoration:underline;text-underline-offset:2px;padding:.4rem .55rem;margin:-.4rem -.55rem}
+.sheet{padding-top:.6rem}
+td a,p a{padding-block:.12rem}
+@media(max-width:700px){.rail-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media print{.rail{display:block}.rail button,.rail .minimap,#apparatus,#pressure,#pos{display:none!important}.rail-title{position:static;width:auto;height:auto;clip:auto}}
 </style>
 <script>
 /* restore persisted ground/scheme/sRGB before paint (036/037/039) */
@@ -276,14 +235,8 @@ if(g&&/^#[0-9A-Fa-f]{6}$/.test(g)&&!dark)r.style.setProperty('--ground',g);
 </head>
 <body>
 <a class="skip-link" href="#scroller">Skip to register content</a>
-<header class="register-head">
-<h1>Detroit Automation Academy</h1>
-<span class="mono">Register of in-house work · Detroit, Michigan · entered 11 December 2026</span>
-<nav class="mono" aria-label="Primary sections">
-<a href="/live-transit.html">Live Transit</a><a href="/weather/">Weather</a><a href="/clash/">Clash</a><a href="/signal/">The Signal</a><a href="/software/">Distro</a><a href="/inquire.html">Contact</a>
-</nav>
-</header>
 <div class="rail mono" role="region" aria-label="Register controls">
+<h1 class="rail-title">Detroit Automation Academy</h1>
 <button id="prev" type="button" aria-label="Previous sheet">← previous</button>
 <button id="next" type="button" aria-label="Next sheet">next →</button>
 <span id="pos" aria-live="polite"></span>
@@ -292,6 +245,8 @@ if(g&&/^#[0-9A-Fa-f]{6}$/.test(g)&&!dark)r.style.setProperty('--ground',g);
 <details id="apparatus">
 <summary aria-label="Apparatus: secondary controls">apparatus</summary>
 <div class="apparatus-panel">
+<div class="row"><span>Register</span><span class="panel-sub">Register of in-house work · Detroit, Michigan · entered 11 December 2026</span></div>
+<div class="row"><span>Sections</span><nav aria-label="Primary sections"><a href="/live-transit.html">Live Transit</a><a href="/weather/">Weather</a><a href="/clash/">Clash</a><a href="/signal/">The Signal</a><a href="/software/">Distro</a><a href="/inquire.html">Contact</a></nav></div>
 <div class="row"><span>Pressure</span><button id="calibrate" type="button" title="Press lightly, then hard, then save">calibrate pressure</button></div>
 <div class="row"><span>Display</span><span id="gamut" title="Display gamut reported by this browser"></span></div>
 <div class="row"><span>Scheme</span><button id="scheme" type="button" title="Colour scheme: follow system, light, or dark">scheme: auto</button></div>
@@ -316,7 +271,6 @@ if(g&&/^#[0-9A-Fa-f]{6}$/.test(g)&&!dark)r.style.setProperty('--ground',g);
 <form class="feed-controls" id="feed-controls"><label>Search feed<input id="feed-search" type="search" placeholder="text, account, tag"></label><label>Platform<select id="feed-platform"><option value="">all platforms</option></select></label><label>Account<select id="feed-account"><option value="">all accounts</option></select></label><label>Group<select id="feed-group"><option value="">all groups</option></select></label><label>Sort<select id="feed-sort"><option value="date">date, newest first</option><option value="engagement">engagement, highest first</option></select></label><button id="feed-apply" type="submit">apply filters</button><button id="feed-reset" type="button">reset filters</button><span id="feed-count" class="mono" aria-live="polite"></span></form>
 <div id="feed-empty" class="feed-empty" hidden>No feed items match. <button id="feed-empty-reset" type="button">Reset filters</button></div>
 <table class="ledger" id="feed-table"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr id="item-weather" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-12-11" data-engagement="0" data-group="Academy & Transit"><td class="mono">2026-12-11 <a class="item-link" href="#item-weather" aria-label="Link to this feed item">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 016 issued; series 48H/74M of 122. <a href="/weather/">record</a></td><td class="mono">weather · in-house</td></tr><tr id="item-live-transit-html" data-platform="in-house" data-account="@detroitautomationacademy" data-date="2026-12-11" data-engagement="0" data-group="Academy & Transit"><td class="mono">2026-12-11 <a class="item-link" href="#item-live-transit-html" aria-label="Link to this feed item">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Live transit feed restored and served fresh, 06:51 EST. <a href="/live-transit.html">record</a></td><td class="mono">live transit · in-house</td></tr><tr id="item-horizara" data-platform="in-house" data-account="@detroitautomationacademy" data-date="2026-12-11" data-engagement="0" data-group="Academy & Transit"><td class="mono">2026-12-11 <a class="item-link" href="#item-horizara" aria-label="Link to this feed item">¶</a></td><td class="mono">@detroitautomationacademy</td><td>HORIZARA specification published; proposed name, trademark application pending. <a href="/horizara/">record</a></td><td class="mono">horizara · in-house</td></tr>
-<!-- 089/090/091 cross-feed completeness: Signal editions 01-11, weather briefs 001-015, transit dated pointer -->
 <tr id="item-signal-edition-01" data-platform="signal" data-account="@detroitautomationacademy" data-date="2026-09-23" data-group="Academy &amp; Transit"><td class="mono">2026-09-23 <a class="item-link" href="#item-signal-edition-01" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Signal Edition 1 — “BIOBUZZ Is Here: What the New FTC Season Demands.” <a href="/signal/edition-01/">record</a></td><td class="mono">signal · edition</td></tr>
 <tr id="item-signal-edition-02" data-platform="signal" data-account="@detroitautomationacademy" data-date="2026-09-25" data-group="Academy &amp; Transit"><td class="mono">2026-09-25 <a class="item-link" href="#item-signal-edition-02" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Signal Edition 2 — “BIOBUZZ, Week Two: The Three Bets That Win This Season.” <a href="/signal/edition-02/">record</a></td><td class="mono">signal · edition</td></tr>
 <tr id="item-signal-edition-03" data-platform="signal" data-account="@detroitautomationacademy" data-date="2026-09-28" data-group="Academy &amp; Transit"><td class="mono">2026-09-28 <a class="item-link" href="#item-signal-edition-03" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Signal Edition 3 — “Your Ballot, Decoded: The Detroit Voter Guide Is Live.” <a href="/signal/edition-03/">record</a></td><td class="mono">signal · edition</td></tr>
@@ -344,12 +298,10 @@ if(g&&/^#[0-9A-Fa-f]{6}$/.test(g)&&!dark)r.style.setProperty('--ground',g);
 <tr id="item-weather-brief-014" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-12-09" data-group="Academy &amp; Transit"><td class="mono">2026-12-09 <a class="item-link" href="#item-weather-brief-014" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 014 issued; scored in the accuracy ledger. <a href="/weather/">record</a></td><td class="mono">weather · brief</td></tr>
 <tr id="item-weather-brief-015" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-12-10" data-group="Academy &amp; Transit"><td class="mono">2026-12-10 <a class="item-link" href="#item-weather-brief-015" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 015 issued; scored in the accuracy ledger. <a href="/weather/">record</a></td><td class="mono">weather · brief</td></tr>
 <tr id="item-transit-alerts-2026-12-11" data-platform="transit" data-account="@detroitautomationacademy" data-date="2026-12-11" data-group="Academy &amp; Transit"><td class="mono">2026-12-11 <a class="item-link" href="#item-transit-alerts-2026-12-11" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Transit alerts stand on the live record, checked by its freshness guard; this dated entry points there and is not itself a live alert. <a href="/live-transit.html">record</a></td><td class="mono">transit · dated pointer</td></tr>
-<!-- SNAPSHOT:BEGIN -->
 <tr id="item-lichess-dTjaVwek" data-platform="lichess" data-account="@justin55mith" data-date="2026-12-11" data-engagement="0" data-group="Chess"><td class="mono">2026-12-11 <a class="item-link" href="#item-lichess-dTjaVwek" aria-label="Link to this feed item">¶</a></td><td class="mono">@justin55mith</td><td>bullet game vs Blund3r_king: won · Sicilian Defense: Alapin Variation <a href="https://lichess.org/dTjaVwek">record</a></td><td class="mono">lichess · adapter sample 2026-12-11</td></tr>
 <tr id="item-github-2a9b5de31e5b" data-platform="github" data-account="@AutomatedTechnologies" data-date="2026-12-11" data-engagement="0" data-group="Academy &amp; Transit"><td class="mono">2026-12-11 <a class="item-link" href="#item-github-2a9b5de31e5b" aria-label="Link to this feed item">¶</a></td><td class="mono">@AutomatedTechnologies</td><td>Homepage features 021-040: accessibility + colour (commit 2a9b5de, bot commits filtered) <a href="https://github.com/AutomatedTechnologies/detroit-automation-academy-public/commit/2a9b5de31e5bd5ac9710b0cc24018e91a018db85">record</a></td><td class="mono">github · adapter sample 2026-12-11</td></tr>
 
 <tr id="item-https-www-instagram-com-p-DgtCDhLhJhQ" data-platform="instagram" data-account="@justinspencersmith" data-date="2026-12-08" data-engagement="1" data-group=""><td class="mono">2026-12-08 <a class="item-link" href="#item-https-www-instagram-com-p-DgtCDhLhJhQ" aria-label="Link to this feed item">¶</a></td><td class="mono">@justinspencersmith</td><td>(no caption) <a href="https://www.instagram.com/p/DgtCDhLhJhQ/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr id="item-https-www-instagram-com-p-DgtB2aYH5f7" data-platform="instagram" data-account="@justinspencersmith" data-date="2026-12-08" data-engagement="1" data-group=""><td class="mono">2026-12-08 <a class="item-link" href="#item-https-www-instagram-com-p-DgtB2aYH5f7" aria-label="Link to this feed item">¶</a></td><td class="mono">@justinspencersmith</td><td>(no caption) <a href="https://www.instagram.com/p/DgtB2aYH5f7/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr id="item-signal-edition-12" data-platform="signal" data-account="@detroitautomationacademy" data-date="2026-12-08" data-engagement="0" data-group="Academy & Transit"><td class="mono">2026-12-08 <a class="item-link" href="#item-signal-edition-12" aria-label="Link to this feed item">¶</a></td><td class="mono">@detroitautomationacademy</td><td>The Signal, Edition 12 — “Bitcoin Is Not in a Correction.” <a href="/signal/edition-12/">record</a></td><td class="mono">signal · edition</td></tr><tr id="item-https-www-instagram-com-p-DgjS5VqCVyy" data-platform="instagram" data-account="@justins._smith" data-date="2026-12-04" data-engagement="2" data-group="Detroit|Photography"><td class="mono">2026-12-04 <a class="item-link" href="#item-https-www-instagram-com-p-DgjS5VqCVyy" aria-label="Link to this feed item">¶</a></td><td class="mono">@justins._smith</td><td>New headquarters. Same city. #Detroit #HudsonsDetroit #RenCen #DowntownDetroit #NightPhotography #GM <a href="https://www.instagram.com/p/DgjS5VqCVyy/">record</a></td><td class="mono">instagram · 2 likes</td></tr><tr id="item-https-www-instagram-com-p-DgiSnDzD5ml" data-platform="instagram" data-account="@justin55mith" data-date="2026-12-04" data-engagement="1" data-group="Clash"><td class="mono">2026-12-04 <a class="item-link" href="#item-https-www-instagram-com-p-DgiSnDzD5ml" aria-label="Link to this feed item">¶</a></td><td class="mono">@justin55mith</td><td>20,500,000 gold. 19,500,000 elixir. 250,000 dark elixir. Every storage on the base is full. tdeal08 · Athena Legends · TH14 #ClashOfClans #T… <a href="https://www.instagram.com/p/DgiSnDzD5ml/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr id="item-https-www-instagram-com-p-Dgc4i-QxwYJ" data-platform="instagram" data-account="@justinspencersmith" data-date="2026-12-02" data-engagement="0" data-group=""><td class="mono">2026-12-02 <a class="item-link" href="#item-https-www-instagram-com-p-Dgc4i-QxwYJ" aria-label="Link to this feed item">¶</a></td><td class="mono">@justinspencersmith</td><td>map of the Detroit United Railway <a href="https://www.instagram.com/p/Dgc4i_QxwYJ/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr id="item-https-www-instagram-com-p-DgbtUheCSiG" data-platform="instagram" data-account="@automatedtech_detroit" data-date="2026-12-01" data-engagement="0" data-group=""><td class="mono">2026-12-01 <a class="item-link" href="#item-https-www-instagram-com-p-DgbtUheCSiG" aria-label="Link to this feed item">¶</a></td><td class="mono">@automatedtech_detroit</td><td>The Combination, Installment 1: $187 Billion, Twice. One fact: on identical revenue, the gap between GM and Ford is $11.8 billion of earning… <a href="https://www.instagram.com/p/DgbtUheCSiG/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr id="item-https-www-instagram-com-p-DgbtR8Wibar" data-platform="instagram" data-account="@justinspencersmith" data-date="2026-12-01" data-engagement="0" data-group=""><td class="mono">2026-12-01 <a class="item-link" href="#item-https-www-instagram-com-p-DgbtR8Wibar" aria-label="Link to this feed item">¶</a></td><td class="mono">@justinspencersmith</td><td>Ford revenue, last twelve months: $187 billion. GM revenue: $187 billion. GM kept $4 billion. Ford lost $7.8 billion. Two of everything is n… <a href="https://www.instagram.com/p/DgbtR8Wibar/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr id="item-https-www-instagram-com-p-DgZEnzcx9sK" data-platform="instagram" data-account="@justin55mith" data-date="2026-11-30" data-engagement="0" data-group="Cars"><td class="mono">2026-11-30 <a class="item-link" href="#item-https-www-instagram-com-p-DgZEnzcx9sK" aria-label="Link to this feed item">¶</a></td><td class="mono">@justin55mith</td><td>american dream #MercedesBenz #SClass #AmericanDream <a href="https://www.instagram.com/p/DgZEnzcx9sK/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr id="item-https-www-instagram-com-p-DgZEfYyx6gU" data-platform="instagram" data-account="@justin55mith" data-date="2026-11-30" data-engagement="0" data-group="Cars"><td class="mono">2026-11-30 <a class="item-link" href="#item-https-www-instagram-com-p-DgZEfYyx6gU" aria-label="Link to this feed item">¶</a></td><td class="mono">@justin55mith</td><td>Bridgewater, New Jersey. The overlook was the point; the car is just how I got there. #BMW #Bridgewater #NewJersey <a href="https://www.instagram.com/p/DgZEfYyx6gU/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr id="item-https-www-instagram-com-p-DgZEIasRyoz" data-platform="instagram" data-account="@justin55mith" data-date="2026-11-30" data-engagement="1" data-group="Cars|Photography"><td class="mono">2026-11-30 <a class="item-link" href="#item-https-www-instagram-com-p-DgZEIasRyoz" aria-label="Link to this feed item">¶</a></td><td class="mono">@justin55mith</td><td>Silver 535i xDrive, Minnesota plates, Jones Beach. No Dope On Sundays — CyHi #BMW #535i #JonesBeach #BlackAndWhite <a href="https://www.instagram.com/p/DgZEIasRyoz/">record</a></td><td class="mono">instagram · 1 likes</td></tr>
-<!-- SNAPSHOT:END -->
 </tbody></table>
 </section>
 <section class="sheet wide" aria-label="Social groups">

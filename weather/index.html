@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weather — Four-Dimensional Map · Detroit Automation Academy</title>
+<link rel="canonical" href="https://www.detroitautomationacademy.com/weather/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/webp" sizes="64x64" href="/assets/logo-64.webp">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <meta name="description" content="A four-dimensional weather map for Detroit and the Great Lakes: longitude, latitude, pressure level, and time. Government data only — NOAA and Environment and Climate Change Canada.">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="leaflet.css">
 <style>
   :root { --ink:#1a1a1a; --line:#c9c9c9; --panel:#f6f4ef; --accent:#0b5394;
     /* Dee DAADV3 altitude tokens (spec: dee-daadv3-color-reincorporation-v1).
@@ -50,10 +53,39 @@
   .legendimg { max-width:100%; background:#F5F5F7; }
   footer { border-top:1px solid var(--line); margin-top:14px; padding:10px 18px 18px; font-size:13px; color:#444; max-width:1200px; margin-left:auto; margin-right:auto; }
   .leaflet-popup-content { font-family: Georgia, serif; font-size:13.5px; }
+
+  /* cycle 011: single rail, apparatus, targets */
+  .wx-rail{display:flex;align-items:center;gap:1rem;flex-wrap:nowrap;min-height:45px;padding:0 18px;
+    background:linear-gradient(180deg,#14202b 55%,var(--dee-alt-100k-4));color:#f2efe9;position:relative}
+  .wx-rail::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+    background:linear-gradient(90deg,var(--dee-alt-0-1),var(--dee-alt-0-3),var(--dee-alt-2k-1),var(--dee-alt-11k-1),var(--dee-alt-50k-3),var(--dee-alt-100k-1),var(--dee-alt-400k-1),var(--dee-alt-400k-3),var(--dee-alt-400k-4))}
+  .wx-rail h1{margin:0;font-size:19px;font-weight:normal;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wx-folio{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#cfd6dc}
+  .wx-back{margin-left:auto;color:#9fc3e8;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+  .lede{font-size:13.5px;margin:2px 0 8px;max-width:70em}
+  main{padding:8px 18px 6px}
+  .controls{padding:8px 12px;position:relative}
+  .controls .row{margin:2px 0;gap:10px 18px}
+  .controls select,.controls button{min-height:32px;padding:3px 10px}
+  .controls input[type=checkbox],.controls input[type=radio]{width:18px;height:18px;vertical-align:-3px}
+  .controls label{display:inline-flex;align-items:center;gap:.4rem;min-height:28px}
+  #timeslider{height:28px;flex:1 1 140px}
+  .wx-apparatus{margin-left:auto}
+  .wx-apparatus summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;list-style:none}
+  .wx-apparatus summary::-webkit-details-marker{display:none}
+  .wx-apparatus summary::after{content:" +"}
+  .wx-apparatus[open] summary::after{content:" -"}
+  .wx-panel{position:absolute;right:0;top:100%;z-index:600;width:min(340px,92vw);background:var(--panel);
+    border:1px solid var(--line);border-top:3px double var(--ink);padding:.4rem .9rem;display:flex;flex-direction:column;gap:.15rem}
+  .wx-panel label{min-height:36px}
+  .wx-axis{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:center;border-top:1px dotted var(--line);padding-top:.3rem}
+  .leaflet-control-attribution a{display:inline-block;padding:.32rem 0}
+  @media (max-width:760px){.wx-path{display:none}.wx-back{font-size:13px}.wx-rail{gap:.7rem;padding:0 12px}
+    main{padding:8px 12px 6px}.wx-rail h1{font-size:16px}}
 </style>
 <style id="daa-standards-20261211">
-/* DAA standards 2026-12-11: register language, soft whites, display-p3 */
-:root{--daa-ground:#F5F5F7;--daa-ink:#141414;--daa-accent:#0b5394;--daa-rule:#141414}
+/* DAA standards 2026-12-11 + cycle 011 dark scheme: register language, soft whites, display-p3 */
+:root{--daa-ground:#F5F5F7;--daa-ink:#141414;--daa-accent:#0b5394;--daa-rule:#141414;color-scheme:light}
 @supports (color:color(display-p3 1 1 1)){:root{--daa-accent:color(display-p3 0.02 0.32 0.62)}}
 html,body{background:#F5F5F7!important}
 body{color:#141414;font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif}
@@ -62,20 +94,30 @@ h1,h2{letter-spacing:.01em}
 a{color:var(--daa-accent)}
 *:not(svg):not(canvas){border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
 .sr-pill{border-radius:0!important}
-.daa-folio{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:3px solid #141414;border-bottom:1px solid #141414;padding:.45rem 0;margin:0 0 1rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
-.daa-folio a{color:#141414;text-decoration:none}
-.daa-foot{border-top:1px solid #141414;margin-top:2rem;padding:.6rem 0 1.2rem;font-size:.8rem;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.daa-folio{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:3px solid var(--daa-ink);border-bottom:1px solid var(--daa-ink);padding:.45rem 0;margin:0 0 1rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.daa-folio a{color:var(--daa-ink);text-decoration:none}
+.daa-foot{border-top:1px solid var(--daa-ink);margin-top:.7rem;padding:.35rem 0 .45rem;font-size:.76rem;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.daa-foot a{display:inline-block;padding:.2rem 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-color-scheme:dark){
+:root{--daa-ground:#191917;--daa-ink:#ece9e2;--daa-accent:#e89b7d;--daa-rule:#ece9e2;color-scheme:dark;
+--paper-0:#201e1a;--gray-20:#1e1e1c;--line:#55524b;--ink-800:#ece9e2;--ink-700:#ece9e2;--ink-500:#a39e93;--ink-400:#a39e93}
+html,body{background:#191917!important}
+body{color:#ece9e2}
+:root{--ink:#ece9e2;--line:#55524b;--panel:#201e1a;--accent:#e89b7d}
+.card{background:#201e1a}
+footer{color:#a39e93}
+.legendimg{background:#201e1a}
+.detroit-control button{background:#201e1a;color:#ece9e2}
+#status{color:#eda583}
+}
 </style></head>
-<body><div class="daa-folio"><span><a href="/">Detroit Automation Academy</a> — Register</span><span>/weather/</span><span>fol. 082 of 082</span></div>
-<header>
-  <h1>Weather — a four-dimensional map</h1>
-  <p>Detroit and the Great Lakes, drawn only from government data. The four dimensions:
+<body><header class="wx-rail"><h1>Weather — a four-dimensional map</h1><span class="wx-folio"><span class="wx-path">/weather/ · </span>fol. 082 of 083</span><a class="wx-back" href="/">Back to the Academy</a></header>
+<main>
+  <p class="lede">Detroit and the Great Lakes, drawn only from government data. The four dimensions:
      <strong>longitude × latitude × pressure level × time</strong> — move through the atmosphere
      vertically with the pressure-level selector, and through time with the slider.
-     A Detroit Automation Academy surface. <a href="/">Back to the Academy</a></p>
-</header>
-<main>
+     A Detroit Automation Academy surface.</p>
   <div class="controls" role="group" aria-label="Map controls">
     <div class="row">
       <label>Pressure level
@@ -87,14 +129,19 @@ a{color:var(--daa-accent)}
           <option value="250">250 hPa</option>
         </select>
       </label>
-      <label><input type="checkbox" id="tgl-model" checked> Model temperature (GDPS)</label>
-      <label><input type="checkbox" id="tgl-radar" checked> Radar (NEXRAD mosaic)</label>
-      <label><input type="checkbox" id="tgl-alerts" checked> Michigan alerts</label>
+      <details class="wx-apparatus"><summary aria-label="Apparatus: layers and time axis">apparatus</summary>
+        <div class="wx-panel">
+          <label><input type="checkbox" id="tgl-model" checked> Model temperature (GDPS)</label>
+          <label><input type="checkbox" id="tgl-radar" checked> Radar (NEXRAD mosaic)</label>
+          <label><input type="checkbox" id="tgl-alerts" checked> Michigan alerts</label>
+          <span class="wx-axis">Time axis:
+            <label><input type="radio" name="axis" value="forecast" checked> Forecast — GDPS</label>
+            <label><input type="radio" name="axis" value="radar"> Radar — nowCoast</label>
+          </span>
+        </div>
+      </details>
     </div>
     <div class="row">
-      <span>Time axis:</span>
-      <label><input type="radio" name="axis" value="forecast" checked> Forecast — GDPS</label>
-      <label><input type="radio" name="axis" value="radar"> Radar — nowCoast</label>
       <button id="playbtn" type="button">▶ Play</button>
       <button id="stepback" type="button" aria-label="Step back">‹</button>
       <input type="range" id="timeslider" min="0" max="80" step="1" value="4" aria-label="Time">
@@ -140,12 +187,12 @@ a{color:var(--daa-accent)}
   credited above. Forecasts are model output, not observations; for life-safety decisions use
   <a href="https://www.weather.gov">weather.gov</a> and Environment and Climate Change Canada directly.<br>
   Agent: Muse · Authorized: Justin Spencer Smith, Authorizing Director
+<div class="daa-foot">Detroit Automation Academy — /weather/ — fol. 082 of 083 — <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a></div>
 </footer>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="leaflet.js" defer></script>
 <script>
-(function () {
+document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   var GEOMET = 'https://geo.weather.gc.ca/geomet/';
@@ -500,8 +547,8 @@ a{color:var(--daa-accent)}
   loadAlerts();
   loadObs();
   setInterval(loadAlerts, 10 * 60 * 1000);
-})();
+});
 </script>
 <script src="/gatehouse.js" defer></script>
-<div class="daa-foot">Detroit Automation Academy — /weather/ — fol. 082 of 082 — <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a></div></body>
+</body>
 </html>

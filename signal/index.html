@@ -13,7 +13,9 @@
 <meta property="og:image:alt" content="The Signal — Detroit Automation Academy. The buses, the rails, the maps, and the people trying to move around this city.">
 <link rel="canonical" href="https://www.detroitautomationacademy.com/signal/">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/webp" href="../assets/logo.webp">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/webp" sizes="64x64" href="/assets/logo-64.webp">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="stylesheet" href="../styles.css?v=20261123-1427">
 <style>
 .signal-feature{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center;background:var(--paper-0);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;margin-top:1.5rem;}
@@ -31,7 +33,7 @@
 .archive-list a{color:var(--ink-700);font-weight:600;text-decoration:none;}
 .archive-list a:hover{color:var(--ink-500);}
 </style>
-<link rel="canonical" href="https://www.detroitautomationacademy.com/signal/">
+
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="Detroit Automation Academy">
 <meta property="og:url" content="https://www.detroitautomationacademy.com/signal/">
@@ -55,8 +57,8 @@
 </script>
   <link rel="alternate" type="application/rss+xml" title="Detroit Automation Academy — RSS feed" href="../feed.xml">
 <style id="daa-standards-20261211">
-/* DAA standards 2026-12-11: register language, soft whites, display-p3 */
-:root{--daa-ground:#F5F5F7;--daa-ink:#141414;--daa-accent:#0b5394;--daa-rule:#141414}
+/* DAA standards 2026-12-11 + cycle 011 dark scheme: register language, soft whites, display-p3 */
+:root{--daa-ground:#F5F5F7;--daa-ink:#141414;--daa-accent:#0b5394;--daa-rule:#141414;color-scheme:light}
 @supports (color:color(display-p3 1 1 1)){:root{--daa-accent:color(display-p3 0.02 0.32 0.62)}}
 html,body{background:#F5F5F7!important}
 body{color:#141414;font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif}
@@ -65,39 +67,75 @@ h1,h2{letter-spacing:.01em}
 a{color:var(--daa-accent)}
 *:not(svg):not(canvas){border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
 .sr-pill{border-radius:0!important}
-.daa-folio{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:3px solid #141414;border-bottom:1px solid #141414;padding:.45rem 0;margin:0 0 1rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
-.daa-folio a{color:#141414;text-decoration:none}
-.daa-foot{border-top:1px solid #141414;margin-top:2rem;padding:.6rem 0 1.2rem;font-size:.8rem;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.daa-folio{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:3px solid var(--daa-ink);border-bottom:1px solid var(--daa-ink);padding:.45rem 0;margin:0 0 1rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.daa-folio a{color:var(--daa-ink);text-decoration:none}
+.daa-foot{border-top:1px solid var(--daa-ink);margin-top:.7rem;padding:.35rem 0 .45rem;font-size:.76rem;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.daa-foot a{display:inline-block;padding:.2rem 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style></head>
-<body><div class="daa-folio"><span><a href="/">Detroit Automation Academy</a> — Register</span><span>/signal/</span><span>fol. 052 of 082</span></div>
+@media (prefers-color-scheme:dark){
+:root{--daa-ground:#191917;--daa-ink:#ece9e2;--daa-accent:#e89b7d;--daa-rule:#ece9e2;color-scheme:dark;
+--paper-0:#201e1a;--gray-20:#1e1e1c;--line:#55524b;--ink-800:#ece9e2;--ink-700:#ece9e2;--ink-500:#a39e93;--ink-400:#a39e93}
+html,body{background:#191917!important}
+body{color:#ece9e2}
 
-<!-- SR-CHROME:HEADER schema-v11 -->
+}
+</style></head>
+<body>
+<!-- SR-CHROME:HEADER schema-v11 cycle011-rail -->
 <div id="daa-nav" class="sr-chrome">
 <style>
+/* cycle 011: single ruled rail; folio merged; nav behind one apparatus entry */
 .sr-chrome{color:inherit;background:transparent;font-family:inherit}
-.sr-chrome .sr-header{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 0;border-bottom:2px solid currentColor}
-.sr-chrome .sr-brand{display:flex;align-items:center;gap:.55rem;color:inherit;text-decoration:none;font-weight:700;font-size:1.02rem;letter-spacing:.01em}
-.sr-chrome .sr-brand svg{width:30px;height:30px;flex:none;display:block}
-.sr-chrome .sr-nav{display:flex;gap:.45rem;flex-wrap:wrap;margin-left:auto}
-.sr-chrome .sr-pill{display:inline-block;padding:.42rem .95rem;border:1.5px solid currentColor;border-radius:0;color:inherit;text-decoration:none;font-size:.92rem;font-weight:600;line-height:1.2;background:transparent}
-.sr-chrome .sr-pill:hover{background:rgba(127,127,127,.18)}
-.sr-chrome-foot{color:inherit;background:transparent;font-family:inherit;border-top:3px solid currentColor;margin-top:22px;padding:22px 0 4px}
-.sr-chrome-foot .sr-lanegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem;padding:0}
-.sr-chrome-foot .sr-lane h3{margin:0 0 .5rem;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:.35rem}
-.sr-chrome-foot .sr-lane ul{list-style:none;margin:0;padding:0}
-.sr-chrome-foot .sr-lane li{margin:.3rem 0;font-size:.88rem;line-height:1.4}
-.sr-chrome-foot .sr-lane a{color:inherit;text-decoration:none}
+.sr-rail{display:flex;align-items:center;gap:1rem;min-height:45px;border-top:3px solid var(--daa-ink);border-bottom:2px solid var(--daa-ink);position:relative}
+.sr-brand{display:flex;align-items:center;gap:.55rem;min-height:44px;color:inherit;text-decoration:none;font-weight:700;font-size:1.02rem;letter-spacing:.01em;white-space:nowrap}
+.sr-brand svg{width:30px;height:30px;flex:none;display:block}
+.sr-folio{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.sr-apparatus{margin-left:auto;flex:none}
+.sr-apparatus summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.sr-apparatus summary::-webkit-details-marker{display:none}
+.sr-apparatus summary::after{content:" +"}
+.sr-apparatus[open] summary::after{content:" -"}
+.sr-panel{position:absolute;right:0;top:100%;z-index:25;width:min(320px,92vw);background:var(--daa-ground);border:1px solid var(--daa-ink);border-top:3px double var(--daa-ink);padding:.3rem .9rem}
+.sr-panel nav a{display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;border-bottom:1px dotted var(--daa-ink)}
+.sr-panel nav a:last-child{border-bottom:0}
+.sr-panel nav a:hover{text-decoration:underline;text-underline-offset:3px}
+.sr-chrome-foot{color:inherit;background:transparent;font-family:inherit;border-top:3px solid var(--daa-ink);margin-top:8px;padding:8px 0 2px}
+.sr-reg summary{display:none}
+.sr-chrome-foot .sr-lanegrid{display:block;padding:0}
+.sr-chrome-foot .sr-lane{display:flex;gap:1rem;align-items:baseline;border-bottom:1px dotted var(--daa-ink);padding:.08rem 0}
+.sr-chrome-foot .sr-lane h3{flex:0 0 7rem;white-space:nowrap;margin:0;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase}
+.sr-chrome-foot .sr-lane ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 .6rem;flex:1 1 auto}
+.sr-chrome-foot .sr-lane li{margin:0;font-size:.78rem;line-height:1.28}
+.sr-chrome-foot .sr-lane a{color:inherit;text-decoration:none;display:inline-block;padding:.08rem 0}
 .sr-chrome-foot .sr-lane a:hover{text-decoration:underline}
-.sr-chrome-foot .sr-fine{font-size:.82rem;line-height:1.55;margin:.45rem 0;opacity:.72}
-.sr-chrome-foot .sr-fine a{color:inherit}
-.sr-chrome-foot p.sr-fine:first-of-type{border-top:1px solid currentColor;margin-top:14px;padding-top:.7rem}
-@media (max-width:640px){.sr-chrome-foot .sr-lanegrid{grid-template-columns:repeat(2,1fr)}}
+.sr-chrome-foot .sr-fine{font-size:.72rem;line-height:1.3;margin:.2rem 0;opacity:.78}
+.sr-chrome-foot .sr-fine a{color:inherit;display:inline-block;padding:.1rem 0}
+.sr-chrome-foot p.sr-fine:first-of-type{border-top:1px solid var(--daa-ink);margin-top:8px;padding-top:.4rem}
+.footer{padding:8px 0 2px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 1.5rem}
+.footer>.wrap{flex:1 1 30rem;min-width:0}
+.footer .daa-foot{flex:3 1 26rem;min-width:0;border-top:0;margin-top:0}
+.sr-chrome-foot{flex:1 1 100%;order:3;display:flex;flex-wrap:wrap;gap:0 1.5rem}
+.sr-reg{flex:1 1 100%}
+.sr-chrome-foot p.sr-fine:first-of-type{flex:none}
+.sr-chrome-foot p.sr-fine:nth-of-type(2){flex:none;white-space:nowrap}
+.sr-chrome-foot p.sr-fine:nth-of-type(3){flex:1 1 100%;font-size:.68rem;line-height:1.28}
+.build-stamp{margin:.3rem 0!important;padding:.25rem .5rem!important;font-size:.66rem!important;overflow-wrap:anywhere;color:inherit!important;border-color:currentColor!important}
+@media (max-width:760px){
+.sr-brand span{display:none}
+.sr-folio .sr-path{display:none}
+.sr-reg summary{display:flex;align-items:center;min-height:40px;cursor:pointer;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.sr-reg summary::-webkit-details-marker{display:none}
+.sr-reg summary::after{content:" +"}
+.sr-reg[open] summary::after{content:" -"}
+.sr-chrome-foot .sr-lane{gap:.8rem;padding:.28rem 0}
+.sr-chrome-foot .sr-lane h3{flex:0 0 5.2rem}
+.sr-chrome-foot .sr-lane ul{gap:0 .9rem}
+}
 </style>
-<header class="sr-header"><a class="sr-brand" href="/" aria-label="Detroit Automation Academy — home"><svg viewBox="0 0 100 100" role="img" aria-label="Academy mark"><rect width="100" height="100" rx="21" fill="#141414"/><path d="M35 25v50M35 25h15a25 25 0 0 1 0 50H35" fill="none" stroke="#F5F5F7" stroke-width="8" stroke-linecap="square"/><circle cx="35" cy="25" r="4.5" fill="#F5F5F7"/><circle cx="35" cy="50" r="4.5" fill="#F5F5F7"/><circle cx="35" cy="75" r="4.5" fill="#F5F5F7"/></svg><span>Detroit Automation Academy</span></a><nav class="sr-nav" aria-label="Primary"><a class="sr-pill" href="/live-transit.html">Live Map</a><a class="sr-pill" href="/board/">Departure Board</a><a class="sr-pill" href="/cities/">Cities</a><a class="sr-pill" href="/programs.html">Programs</a><a class="sr-pill" href="/signal/">The Signal</a><a class="sr-pill" href="/the-index/">The Index</a><a class="sr-pill" href="/arcadia">Arcadia</a><a class="sr-pill" href="/inquire.html">Contact</a><a class="sr-pill" href="/find.html">Find</a></nav></header>
+<header class="sr-rail"><a class="sr-brand" href="/" aria-label="Detroit Automation Academy — home"><svg viewBox="0 0 100 100" role="img" aria-label="Academy mark"><rect width="100" height="100" rx="21" fill="#141414"/><path d="M35 25v50M35 25h15a25 25 0 0 1 0 50H35" fill="none" stroke="#F5F5F7" stroke-width="8" stroke-linecap="square"/><circle cx="35" cy="25" r="4.5" fill="#F5F5F7"/><circle cx="35" cy="50" r="4.5" fill="#F5F5F7"/><circle cx="35" cy="75" r="4.5" fill="#F5F5F7"/></svg><span>Detroit Automation Academy</span></a><span class="sr-folio"><span class="sr-path">/signal/ · </span>fol. 052 of 083</span><details class="sr-apparatus"><summary aria-label="Apparatus: site navigation">apparatus</summary><div class="sr-panel"><nav aria-label="Primary"><a class="sr-pill" href="/live-transit.html">Live Map</a><a class="sr-pill" href="/board/">Departure Board</a><a class="sr-pill" href="/cities/">Cities</a><a class="sr-pill" href="/programs.html">Programs</a><a class="sr-pill" href="/signal/">The Signal</a><a class="sr-pill" href="/the-index/">The Index</a><a class="sr-pill" href="/arcadia">Arcadia</a><a class="sr-pill" href="/inquire.html">Contact</a><a class="sr-pill" href="/find.html">Find</a></nav></div></details></header>
 </div>
 <!-- /SR-CHROME:HEADER -->
-<script src="../nav.js?v=20261118-0810"></script>
+<script src="../nav.js?v=20261118-0810" defer></script>
 
 <main id="top">
 
@@ -156,7 +194,7 @@ a{color:var(--daa-accent)}
       </div>
       <div class="cards">
         <article class="card">
-          <a href="the-combination-01/"><img src="assets/cover-the-combination-01.svg" alt="Cover: '$187 Billion, Twice' — The Combination, Installment 1, The Signal." style="width:100%;border-radius:8px;"></a>
+          <a href="the-combination-01/"><img src="assets/cover-the-combination-01.svg" alt="Cover: '$187 Billion, Twice' — The Combination, Installment 1, The Signal." width="1200" height="630" loading="eager" decoding="async" style="width:100%;height:auto"></a>
           <p class="fine"><span class="series-num">Installment 1</span><br>December 2026</p>
           <h3><a href="the-combination-01/">$187 Billion, Twice</a></h3>
           <p>Ford revenue: $187 billion. GM revenue: $187 billion. GM kept $4 billion; Ford lost $7.8 billion. Two of everything is not competition. It is a bill.</p>
@@ -175,14 +213,14 @@ a{color:var(--daa-accent)}
       </div>
       <div class="cards">
         <article class="card">
-          <a href="detroit-2126-02/"><img src="assets/cover-detroit-2126-02.jpg" alt="A wood-framed house glowing under construction at dusk, surrounded by older brick homes with the lit Detroit skyline behind it." style="width:100%;border-radius:8px;"></a>
+          <a href="detroit-2126-02/"><picture><source type="image/webp" srcset="assets/cover-detroit-2126-02-480.webp 480w, assets/cover-detroit-2126-02-900.webp 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px"><img src="assets/cover-detroit-2126-02-480.jpg" srcset="assets/cover-detroit-2126-02-480.jpg 480w, assets/cover-detroit-2126-02-900.jpg 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px" alt="A wood-framed house glowing under construction at dusk, surrounded by older brick homes with the lit Detroit skyline behind it." width="900" height="381" loading="eager" decoding="async" style="width:100%;height:auto"></picture></a>
           <p class="fine"><span class="series-num">Installment 2</span><br>October 2026</p>
           <h3><a href="detroit-2126-02/">Who Is It For?</a></h3>
           <p>Last time: the ride is free. This time: the roof over your head. Detroit's median household income is $39,938; new builds list at $511,180. Who is it for? It's arithmetic.</p>
           <a href="detroit-2126-02/" class="btn btn-ghost">Read the installment</a>
         </article>
         <article class="card">
-          <a href="detroit-2126-01/"><img src="assets/cover-detroit-2126-01.jpg" alt="Glowing colored transit lines flowing over a dark digital street grid." style="width:100%;border-radius:8px;"></a>
+          <a href="detroit-2126-01/"><picture><source type="image/webp" srcset="assets/cover-detroit-2126-01-480.webp 480w, assets/cover-detroit-2126-01-900.webp 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px"><img src="assets/cover-detroit-2126-01-480.jpg" srcset="assets/cover-detroit-2126-01-480.jpg 480w, assets/cover-detroit-2126-01-900.jpg 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px" alt="Glowing colored transit lines flowing over a dark digital street grid." width="900" height="600" loading="lazy" decoding="async" style="width:100%;height:auto"></picture></a>
           <p class="fine"><span class="series-num">Installment 1</span><br>September 2026</p>
           <h3><a href="detroit-2126-01/">The Ride Is Free</a></h3>
           <p>The region voted to connect its transit system. What a century of fare-free, automated movement looks like — and the two-hour Detroit–Chicago link.</p>
@@ -222,21 +260,21 @@ a{color:var(--daa-accent)}
           <a href="special-shut-down-by-the-meter/" class="btn btn-ghost">Read the special</a>
         </article>
         <article class="card">
-          <a href="special-live-transit/"><img src="assets/cover-special-live-transit.jpg" alt="An orange automated train with glowing windows on an elevated guideway above the Detroit skyline at night." style="width:100%;border-radius:8px;"></a>
+          <a href="special-live-transit/"><picture><source type="image/webp" srcset="assets/cover-special-live-transit-480.webp 480w, assets/cover-special-live-transit-900.webp 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px"><img src="assets/cover-special-live-transit-480.jpg" srcset="assets/cover-special-live-transit-480.jpg 480w, assets/cover-special-live-transit-900.jpg 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px" alt="An orange automated train with glowing windows on an elevated guideway above the Detroit skyline at night." width="900" height="450" loading="lazy" decoding="async" style="width:100%;height:auto"></picture></a>
           <p class="fine">Special edition · October 2026</p>
           <h3><a href="special-live-transit/">Every DDOT Bus, Live, in 3D</a></h3>
           <p>The Live Transit open beta — all 37 routes in 3D with real bus positions, now with trip planning, live delay badges, and ride guidance.</p>
           <a href="special-live-transit/" class="btn btn-ghost">Read the edition</a>
         </article>
         <article class="card">
-          <a href="special-accessibility/"><img src="assets/cover-special-accessibility.jpg" alt="Close-up of a hand on a purple refreshable braille display in front of a laptop keyboard, with an amber caption bar displaying the photograph's own alt text." style="width:100%;border-radius:8px;"></a>
+          <a href="special-accessibility/"><picture><source type="image/webp" srcset="assets/cover-special-accessibility-480.webp 480w, assets/cover-special-accessibility-900.webp 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px"><img src="assets/cover-special-accessibility-480.jpg" srcset="assets/cover-special-accessibility-480.jpg 480w, assets/cover-special-accessibility-900.jpg 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px" alt="Close-up of a hand on a purple refreshable braille display in front of a laptop keyboard, with an amber caption bar displaying the photograph's own alt text." width="900" height="602" loading="lazy" decoding="async" style="width:100%;height:auto"></picture></a>
           <p class="fine">Special edition · October 2026</p>
           <h3><a href="special-accessibility/">What the Pictures Say Now</a></h3>
           <p>A site-wide alt-text audit — 50 images across 16 pages — against the University of Michigan's 10-Week Accessibility Challenge guide. The logos are decorative now; the pictures speak for themselves.</p>
           <a href="special-accessibility/" class="btn btn-ghost">Read the special</a>
         </article>
         <article class="card">
-          <a href="special-food-coop/"><img src="assets/cover-special-food-coop.jpg" alt="A warmly lit brick corner grocery glowing at night, wrapped in swirling golden light trails under a stormy sky." style="width:100%;border-radius:8px;"></a>
+          <a href="special-food-coop/"><picture><source type="image/webp" srcset="assets/cover-special-food-coop-480.webp 480w, assets/cover-special-food-coop-900.webp 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px"><img src="assets/cover-special-food-coop-480.jpg" srcset="assets/cover-special-food-coop-480.jpg 480w, assets/cover-special-food-coop-900.jpg 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px" alt="A warmly lit brick corner grocery glowing at night, wrapped in swirling golden light trails under a stormy sky." width="900" height="600" loading="lazy" decoding="async" style="width:100%;height:auto"></picture></a>
           <p class="fine">Special edition · September 2026</p>
           <h3><a href="special-food-coop/">Thirty Days to Keep the Doors Open</a></h3>
           <p>The Detroit People's Food Co-op — a 15,000-square-foot, community-owned grocery store in the North End — made its situation public: a fundraising push to keep the doors open, with about a month on the clock.</p>
@@ -288,28 +326,28 @@ a{color:var(--daa-accent)}
           <a href="edition-05/" class="btn btn-ghost">Read the edition</a>
         </article>
         <article class="card">
-          <a href="edition-04/"><img src="assets/cover-edition-04.jpg" alt="Steampunk-style mechanical launcher firing glowing golden pollen spheres into the air against a dark hexagonal backdrop." style="width:100%;border-radius:8px;"></a>
+          <a href="edition-04/"><picture><source type="image/webp" srcset="assets/cover-edition-04-480.webp 480w, assets/cover-edition-04-900.webp 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px"><img src="assets/cover-edition-04-480.jpg" srcset="assets/cover-edition-04-480.jpg 480w, assets/cover-edition-04-900.jpg 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px" alt="Steampunk-style mechanical launcher firing glowing golden pollen spheres into the air against a dark hexagonal backdrop." width="900" height="300" loading="lazy" decoding="async" style="width:100%;height:auto"></picture></a>
           <p class="fine">Edition 4 · October 2026</p>
           <h3><a href="edition-04/">The Rulebook Changed Again — and the Robots Keep Moving to Detroit</a></h3>
           <p>Three weeks into BIOBUZZ, the rulebook has already changed twice — TU02 rewrites defense and turns the human player into a tactician. Meanwhile two global robotics companies plant flags in metro Detroit.</p>
           <a href="edition-04/" class="btn btn-ghost">Read the edition</a>
         </article>
         <article class="card">
-          <a href="edition-03/"><img src="assets/cover-edition-03.jpg" alt="Glowing circuit-pattern Forge D logo above a marked ballot with an envelope and magnifying glass." style="width:100%;border-radius:8px;"></a>
+          <a href="edition-03/"><picture><source type="image/webp" srcset="assets/cover-edition-03-480.webp 480w, assets/cover-edition-03-900.webp 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px"><img src="assets/cover-edition-03-480.jpg" srcset="assets/cover-edition-03-480.jpg 480w, assets/cover-edition-03-900.jpg 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px" alt="Glowing circuit-pattern Forge D logo above a marked ballot with an envelope and magnifying glass." width="900" height="506" loading="lazy" decoding="async" style="width:100%;height:auto"></picture></a>
           <p class="fine">Edition 3 · September 2026</p>
           <h3><a href="edition-03/">Your Ballot, Decoded: The Detroit Voter Guide Is Live</a></h3>
           <p>The Detroit Voter Guide is live: 10 races, 63 candidates, 3 ballot questions — every claim sourced, every gap flagged.</p>
           <a href="edition-03/" class="btn btn-ghost">Read the edition</a>
         </article>
         <article class="card">
-          <a href="edition-02/"><img src="assets/cover-edition-02.jpg" alt="Glowing gear-tooth letter D with circuit traces, lit from above against a dark city skyline." style="width:100%;border-radius:8px;"></a>
+          <a href="edition-02/"><picture><source type="image/webp" srcset="assets/cover-edition-02-480.webp 480w, assets/cover-edition-02-900.webp 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px"><img src="assets/cover-edition-02-480.jpg" srcset="assets/cover-edition-02-480.jpg 480w, assets/cover-edition-02-900.jpg 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px" alt="Glowing gear-tooth letter D with circuit traces, lit from above against a dark city skyline." width="900" height="506" loading="lazy" decoding="async" style="width:100%;height:auto"></picture></a>
           <p class="fine">Edition 2 · September 2026 · First series — pre-relaunch</p>
           <h3><a href="edition-02/">BIOBUZZ, Week Two: The Three Bets That Win This Season</a></h3>
           <p>The coach's read on the three bets that will decide the BIOBUZZ season: the launcher, the last 60 seconds, and the human player.</p>
           <a href="edition-02/" class="btn btn-ghost">Read the edition</a>
         </article>
         <article class="card">
-          <a href="edition-01/"><img src="assets/cover-edition-01.jpg" alt="Bold orange 'BIOBUZZ IS HERE' headline with a robotic bee, circuit traces, and a geometric flower on a dark background." style="width:100%;border-radius:8px;"></a>
+          <a href="edition-01/"><picture><source type="image/webp" srcset="assets/cover-edition-01-480.webp 480w, assets/cover-edition-01-900.webp 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px"><img src="assets/cover-edition-01-480.jpg" srcset="assets/cover-edition-01-480.jpg 480w, assets/cover-edition-01-900.jpg 900w" sizes="(max-width:640px) 86vw, (max-width:1100px) 44vw, 187px" alt="Bold orange 'BIOBUZZ IS HERE' headline with a robotic bee, circuit traces, and a geometric flower on a dark background." width="900" height="600" loading="lazy" decoding="async" style="width:100%;height:auto"></picture></a>
           <p class="fine">Edition 1 · September 2026 · First series — pre-relaunch</p>
           <h3><a href="edition-01/">BIOBUZZ Is Here: What the New FTC Season Demands</a></h3>
           <p>How the 2026-27 game scores, the six rule changes that matter, and why this year's rulebook rewards teams that build for the spirit of the rule.</p>
@@ -377,7 +415,7 @@ a{color:var(--daa-accent)}
   <article class="section">
     <div class="wrap">
       <p class="kicker"><a href="../">The Signal</a> · Relaunch Edition · October 2026</p>
-      <h1>The Signal is now <span class="accent">a transit newsletter.</span></h1>
+      <h2>The Signal is now <span class="accent">a transit newsletter.</span></h2>
       <p class="fine">Published October 11, 2026 · By Justin Spencer Smith · <a href="https://www.linkedin.com/pulse/signal-now-transit-newsletter-justin-spencer-smith-giftc/" target="_blank" rel="noopener">Also on LinkedIn</a></p>
       <div class="prose">
         <p>For its first run, The Signal covered automation, robotics, and the Detroiters building the future. Thirty-three subscribers, a handful of editions, modest numbers throughout. That was the academy's beat then. The academy's beat now is transit.</p>
@@ -426,16 +464,17 @@ a{color:var(--daa-accent)}
 <div class="wrap"><p class="build-stamp" style="font-size:.78rem;color:#444;border:1px solid #000;padding:.5rem .75rem;margin:1rem 0;">PAGE STAMP — Published: 2026-11-06 09:12 EST · Agent: Forge · Authorized: J. Spencer Smith, directive of 2026-11-07</p></div>
 <!-- SR-CHROME:FOOTER schema-v11 -->
 <div class="sr-chrome-foot">
-<nav class="sr-lanegrid" aria-label="Site"><div class="sr-lane"><h3>Ride</h3><ul><li><a href="/live-transit.html">Live Map</a></li><li><a href="/board/">Departure Board</a></li><li><a href="/cities/">Cities</a></li><li><a href="/live-transit-detroit/">Live Transit Detroit stories</a></li><li><a href="/live-transit/terms/">Live Transit Terms</a></li></ul></div><div class="sr-lane"><h3>Read</h3><ul><li><a href="/signal/">The Signal</a></li><li><a href="/notes/">Notes</a></li><li><a href="/press/">The Press</a></li><li><a href="/feed/">Latest</a></li><li><a href="/watch/">Watch</a></li><li><a href="/the-index/">The Index</a></li></ul></div><div class="sr-lane"><h3>Software</h3><ul><li><a href="/software/">Software</a></li><li><a href="/arcadia">Arcadia</a></li><li><a href="/api.html">API</a></li><li><a href="/registry/">Registry</a></li></ul></div><div class="sr-lane"><h3>Learn & work</h3><ul><li><a href="/programs.html">Programs</a></li><li><a href="/curriculum/online-safety/">Online Safety</a></li><li><a href="/apple-learning-coach/">Coach Profile</a></li><li><a href="/partners.html">Partners</a></li><li><a href="/services.html">Services</a></li><li><a href="/press/media-kit.html">Media Kit</a></li></ul></div><div class="sr-lane"><h3>Trust</h3><ul><li><a href="/inquire.html">Contact</a></li><li><a href="/find.html">Find</a></li><li><a href="/dashboard.html">Status</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms of Service</a></li></ul></div></nav>
+<details class="sr-reg" open><summary aria-label="Site register: footer navigation">site register</summary><nav class="sr-lanegrid" aria-label="Site"><div class="sr-lane"><h3>Ride</h3><ul><li><a href="/live-transit.html">Live Map</a></li><li><a href="/board/">Departure Board</a></li><li><a href="/cities/">Cities</a></li><li><a href="/live-transit-detroit/">Live Transit Detroit stories</a></li><li><a href="/live-transit/terms/">Live Transit Terms</a></li></ul></div><div class="sr-lane"><h3>Read</h3><ul><li><a href="/signal/">The Signal</a></li><li><a href="/notes/">Notes</a></li><li><a href="/press/">The Press</a></li><li><a href="/feed/">Latest</a></li><li><a href="/watch/">Watch</a></li><li><a href="/the-index/">The Index</a></li></ul></div><div class="sr-lane"><h3>Software</h3><ul><li><a href="/software/">Software</a></li><li><a href="/arcadia">Arcadia</a></li><li><a href="/api.html">API</a></li><li><a href="/registry/">Registry</a></li></ul></div><div class="sr-lane"><h3>Learn & work</h3><ul><li><a href="/programs.html">Programs</a></li><li><a href="/curriculum/online-safety/">Online Safety</a></li><li><a href="/apple-learning-coach/">Coach Profile</a></li><li><a href="/partners.html">Partners</a></li><li><a href="/services.html">Services</a></li><li><a href="/press/media-kit.html">Media Kit</a></li></ul></div><div class="sr-lane"><h3>Trust</h3><ul><li><a href="/inquire.html">Contact</a></li><li><a href="/find.html">Find</a></li><li><a href="/dashboard.html">Status</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms of Service</a></li></ul></div></nav></details><script>if(innerWidth<=760)document.querySelector(".sr-reg").removeAttribute("open")</script>
 <p class="sr-fine"><a href="/find.html">Find</a> (search) · <a href="/inquire.html">Contact</a></p>
 <p class="sr-fine">© 2026 AutomatedTechnologies d/b/a Detroit Automation Academy</p>
 <p class="sr-fine">© 2026 Detroit Automation Academy / Automated Technologies. All rights reserved. Detroit Automation Academy, Automated Technologies, Distro, Workbench, Live Transit Detroit, The Signal, and the Academy monochrome logo are marks of the Academy, used under the founder's permission. Academy-original works are licensed under the Academy License (revocable); upstream open-source components remain under their own licenses.</p>
 </div>
 <!-- /SR-CHROME:FOOTER -->
+<div class="daa-foot">Detroit Automation Academy — /signal/ — fol. 052 of 083 — <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a> References removed under the standing exclusion, 2026-12-11.</div>
 </footer>
 
-<script src="../script.js"></script>
+<script src="../script.js" defer></script>
 <script src="../assets/measure.js?v=20261023-o2" defer></script>
 <script src="/gatehouse.js" defer></script>
-<div class="daa-foot">Detroit Automation Academy — /signal/ — fol. 052 of 082 — <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a> References removed under the standing exclusion, 2026-12-11.</div></body>
+</body>
 </html>
