@@ -1845,6 +1845,19 @@ async function main() {
 
   const trackStats = processTracks(allVehicles, trackState, nowSec, nowIso, ddotPatterns);
   const v = writeIfChanged(path.join(OUT_DIR, 'vehicles.json'), vehiclesBody);
+  /* Per-agency splits (remedy 2026-12-12): vehicles-{ddot,smart,qline}.json
+   * were staged mirror snapshots the builder never rewrote, so they went
+   * stale while vehicles.json stayed fresh. Write them every run from the
+   * same allVehicles set, same envelope + agency field. */
+  for (const agency of ['ddot', 'smart', 'qline']) {
+    const subset = allVehicles.filter((x) => x.agency === agency);
+    writeIfChanged(path.join(OUT_DIR, `vehicles-${agency}.json`), {
+      generated_at: nowIso,
+      agency,
+      count: subset.length,
+      vehicles: subset,
+    });
+  }
   const a = reuse.reuse ? 'unchanged' : writeIfChanged(alertsPath, alertsBody);
 
   /* Canonical trip-updates (KAES-21) — honest empty envelope (T6.3b).
