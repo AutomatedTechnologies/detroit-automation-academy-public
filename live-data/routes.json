@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-13T07:59:14.000Z",
+ "generated_at": "2026-12-13T08:01:56.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-13T07:58:58.769Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-13T08:01:38.785Z"
  },
  "count": 84,
  "by_agency": {
@@ -51,6 +51,16 @@
    "route_short_name": "10",
    "route_long_name": "Greenfield",
    "trips_today": 76,
+   "window_minutes": 300,
+   "window_source": "gtfs-schedule-inferred",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "ddot",
+   "route_id": "12",
+   "route_short_name": "12",
+   "route_long_name": "Conant",
+   "trips_today": 27,
    "window_minutes": 300,
    "window_source": "gtfs-schedule-inferred",
    "attribution_basis": "complete"
@@ -197,6 +207,16 @@
   },
   {
    "agency": "ddot",
+   "route_id": "52",
+   "route_short_name": "52",
+   "route_long_name": "Chene",
+   "trips_today": 28,
+   "window_minutes": 300,
+   "window_source": "gtfs-schedule-inferred",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "ddot",
    "route_id": "54",
    "route_short_name": "54",
    "route_long_name": "Wyoming",
@@ -271,7 +291,7 @@
    "route_long_name": "Conant",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -496,7 +516,7 @@
    "route_long_name": "Chene",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
