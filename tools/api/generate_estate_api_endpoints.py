@@ -80,11 +80,24 @@ def main():
         return obj
 
     # ---- live sources -------------------------------------------------
-    vehicles = fetch_json(f"{DATA}/vehicles.json")
-    alerts = fetch_json(f"{DATA}/alerts.json")
-    adherence = fetch_json(f"{DATA}/adherence.json")
-    trip_updates = fetch_json(f"{DATA}/trip-updates.json")
-    smart_tu = fetch_json(f"{DATA}/smart-trip-updates.json")
+    # Remedy 2026-12-12: prefer the just-built local feed files in --out
+    # over the data-origin mirror. The mirror refreshes on its own sparse
+    # schedule, so fetching it made every split/status endpoint stale
+    # (vehicles-ddot.json froze at 18:54Z while vehicles.json was fresh).
+    def load_live(name):
+        local = os.path.join(args.out, name)
+        if os.path.exists(local):
+            try:
+                with open(local) as f:
+                    return json.load(f)
+            except Exception:
+                pass
+        return fetch_json(f"{DATA}/{name}")
+    vehicles = load_live("vehicles.json")
+    alerts = load_live("alerts.json")
+    adherence = load_live("adherence.json")
+    trip_updates = load_live("trip-updates.json")
+    smart_tu = load_live("smart-trip-updates.json")
     try:
         route_meta = fetch_json(f"{SITE}/live-data/route-meta.json")
         route_meta_src = f"{SITE}/live-data/route-meta.json"
