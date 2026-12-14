@@ -1,1053 +1,447 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detroit Automation Academy — Register</title>
+<meta name="description" content="Detroit Automation Academy. Software, audits, and instruments built in Detroit. Know every device you own.">
+<link rel="preload" href="assets/interface-4k/fonts/NotoSerifDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="assets/interface-4k/img/detroit-skyline-640.webp 640w, assets/interface-4k/img/detroit-skyline-900.webp 900w, assets/interface-4k/img/detroit-skyline-1440.webp 1440w, assets/interface-4k/img/detroit-skyline-2048.webp 2048w" imagesizes="100vw">
 <link rel="canonical" href="https://www.detroitautomationacademy.com/">
-<title>Detroit Automation Academy — Register of In-House Work</title>
-<meta name="description" content="Detroit Automation Academy: in-house applications — live transit, weather, clash, The Signal, distro — entered in a numbered register.">
-<meta property="og:title" content="Detroit Automation Academy — Register of In-House Work">
-<meta property="og:description" content="In-house applications entered in a numbered register: live transit, weather, clash, The Signal, distro.">
-<meta property="og:image" content="https://www.detroitautomationacademy.com/assets/og-register.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Detroit Automation Academy register of in-house work, landscape sheets">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Detroit Automation Academy — Register of In-House Work">
-<meta name="twitter:description" content="In-house applications entered in a numbered register: live transit, weather, clash, The Signal, distro.">
-<meta name="twitter:image" content="https://www.detroitautomationacademy.com/assets/og-register.png">
-<meta name="twitter:image:alt" content="Detroit Automation Academy register of in-house work, landscape sheets">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Detroit Automation Academy">
+<meta property="og:title" content="Detroit Automation Academy — Built in Detroit. Counted to the last device.">
+<meta property="og:description" content="Fleet audits, automation sprints, and instruments. Know every device you own.">
 <meta property="og:url" content="https://www.detroitautomationacademy.com/">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-<link rel="icon" type="image/webp" sizes="192x192" href="/assets/icon-192.webp">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/touch-icon.png">
-<link rel="manifest" href="/assets/manifest.webmanifest">
-<link rel="preload" href="/assets/fonts/ibm-plex-serif-400.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://www.detroitautomationacademy.com/#org","name":"Detroit Automation Academy","url":"https://www.detroitautomationacademy.com/","logo":"https://www.detroitautomationacademy.com/assets/icon-512.png","email":"justin@detroitautomationacademy.com","address":{"@type":"PostalAddress","addressLocality":"Detroit","addressRegion":"MI","addressCountry":"US"}},
-{"@type":"WebSite","@id":"https://www.detroitautomationacademy.com/#site","url":"https://www.detroitautomationacademy.com/","name":"Detroit Automation Academy — Register of In-House Work","publisher":{"@id":"https://www.detroitautomationacademy.com/#org"},"inLanguage":"en"}]}
-</script>
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F0EB">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#201e1a">
-<link rel="alternate" type="application/rss+xml" title="Detroit Automation Academy cross-feed (RSS)" href="/feed.xml">
-<link rel="alternate" type="application/feed+json" title="Detroit Automation Academy cross-feed (JSON Feed)" href="/feed/cross-feed.json">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#161a1e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161a1e'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='34' fill='%23c99a3c' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Detroit Automation Academy","url":"https://www.detroitautomationacademy.com/","email":"justin@detroitautomationacademy.com","address":{"@type":"PostalAddress","addressLocality":"Detroit","addressRegion":"MI","addressCountry":"US"},"founder":{"@type":"Person","name":"Justin Smith"}}</script>
 <style>
-:root{color-scheme:light;--ground:#F5F5F7;--ground2:#F2F0EB;--ground3:#F7F7F7;--ground4:#EEEEEE;--ink:#1a1a18;--rule:#1a1a18;--hairline:#b9b6ae;--muted:#8f8c84;--accent:#8a3324;--accent-p3:color(display-p3 .55 .19 .13);--focus:#8a3324}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--ground);color:var(--ink)}
-body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-header.register-head,.rail,footer{flex:0 0 auto}
-body{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif;font-size:17px;line-height:1.5}
-.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82em}
-a{color:var(--accent);color:var(--accent-p3);text-underline-offset:2px}
-header.register-head{border-bottom:3px double var(--rule);padding:1rem 1.25rem .75rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;background:var(--ground2)}
-header.register-head h1{font-size:1.35rem;margin:0;font-weight:600;letter-spacing:.01em}
-header.register-head nav a{margin-right:1rem}
-#scroller{flex:1 1 auto;min-height:0;overflow-x:auto;overflow-y:hidden;cursor:grab;scrollbar-width:thin;touch-action:pan-y;overflow-anchor:none;overscroll-behavior:contain}
-#scroller.dragging{cursor:grabbing}
-#track{display:flex;align-items:stretch;width:max-content;height:100%}
-.sheet{width:min(88vw,720px);flex:0 0 auto;border-right:1px solid var(--rule);padding:1.25rem 1.5rem 2rem;height:100%;overflow-y:auto;overscroll-behavior:contain;contain:layout paint;background:var(--ground);scrollbar-width:thin}
-.sheet:nth-child(4n+2){background:var(--ground3)}
-.sheet:nth-child(4n+3){background:var(--ground2)}
-.sheet:nth-child(4n){background:var(--ground4)}
-.sheet.wide{width:min(94vw,980px)}
-.folio{position:sticky;top:-1.25rem;background:inherit;border-bottom:1px solid var(--rule);padding:.9rem 0 .4rem;margin:-.65rem 0 1rem;text-transform:uppercase;letter-spacing:.08em;z-index:1}
-h2{font-size:1.9rem;line-height:1.15;margin:.2rem 0 .8rem;font-weight:600}
-table.ledger{border-collapse:collapse;width:100%}
-table.ledger th,table.ledger td{border-bottom:1px solid var(--hairline);padding:.32rem .5rem .32rem 0;text-align:left;vertical-align:top}
-table.ledger td:first-child{white-space:nowrap}
-table.ledger th{border-bottom:2px solid var(--rule);font-family:"IBM Plex Mono",monospace;font-size:.78em;text-transform:uppercase;letter-spacing:.06em}
-.contents{list-style:none;padding:0;margin:0}
-.contents li{display:flex;align-items:baseline;gap:.5rem;padding:.28rem 0;border-bottom:1px dotted var(--hairline)}
-.contents .dots{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-3px)}
-details.group{border-top:1px solid var(--rule);padding:.5rem 0}
-details.group summary{cursor:pointer;font-weight:600}
-.swatches button{font:inherit;background:var(--ground);border:1px solid var(--rule);padding:.25rem .6rem;margin-right:.4rem;cursor:pointer}
-footer{border-top:3px double var(--rule);padding:1rem 1.25rem;background:var(--ground2)}
-.rail{display:flex;gap:1rem;align-items:center;padding:.5rem 1.25rem;border-bottom:1px solid var(--rule);background:var(--ground3)}
-.rail button{font:inherit;background:none;border:1px solid var(--rule);padding:.2rem .7rem;cursor:pointer}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-#progress-thumb{position:absolute;top:0;bottom:0;background:var(--accent);background:var(--accent-p3)}
-#scroller{scrollbar-color:var(--accent) var(--ground2)}
-.sheet{scrollbar-color:var(--muted) var(--ground2)}
-#scroller::-webkit-scrollbar,.sheet::-webkit-scrollbar{height:8px;width:8px}
-#scroller::-webkit-scrollbar-track,.sheet::-webkit-scrollbar-track{background:var(--ground2)}
-#scroller::-webkit-scrollbar-thumb{background:var(--accent);background:var(--accent-p3)}
-.sheet::-webkit-scrollbar-thumb{background:var(--muted)}
-button:focus-visible,a:focus-visible,#scroller:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#overview{position:fixed;inset:0;background:var(--ground2);z-index:20;padding:1.25rem;overflow:auto}
-#overview[hidden]{display:none}
-#overview h2{font-size:1.4rem}
-#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem;margin-top:1rem}
-#overview .grid button{font:inherit;text-align:left;background:var(--ground);border:1px solid var(--rule);padding:.9rem;cursor:pointer;min-height:5.5rem}
-#overview .grid button:hover{border-color:var(--accent)}
-#overview-close{font:inherit;background:none;border:1px solid var(--rule);padding:.25rem .8rem;cursor:pointer}
-@media (prefers-reduced-motion:reduce){#overview,#overview .grid button{transition:none!important;animation:none!important}}
-.skip-link{position:absolute;left:-9999px;top:0;z-index:30;background:var(--ground3);color:var(--ink);border:2px solid var(--rule);padding:.7rem 1rem;font-family:"IBM Plex Mono",monospace}
-.skip-link:focus{left:.5rem;top:.5rem}
-button:focus-visible,a:focus-visible,#scroller:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.rail button{min-height:44px}
-header.register-head nav a{display:inline-flex;align-items:center;min-height:44px}
-.swatches button{min-height:44px;min-width:44px}
-.swatches button[aria-pressed="true"]{background:var(--ink);color:var(--ground3)}
-details.group summary{min-height:44px;padding:.55rem 0}
-#overview-close{min-height:44px}
-footer a{display:inline-block;padding:.35rem 0}
-@media (prefers-color-scheme:dark){
-:root:not([data-scheme="light"]){color-scheme:dark;--ground:#191917;--ground2:#201e1a;--ground3:#1e1e1c;--ground4:#232320;--ink:#ece9e2;--rule:#ece9e2;--hairline:#55524b;--muted:#a39e93;--accent:#e89b7d;--accent-p3:color(display-p3 .93 .62 .51);--focus:#e89b7d}
-}
-:root[data-scheme="dark"]{color-scheme:dark;--ground:#191917;--ground2:#201e1a;--ground3:#1e1e1c;--ground4:#232320;--ink:#ece9e2;--rule:#ece9e2;--hairline:#55524b;--muted:#a39e93;--accent:#e89b7d;--accent-p3:color(display-p3 .93 .62 .51);--focus:#e89b7d}
-:root[data-srgb="force"] a{color:var(--accent)}
-:root[data-srgb="force"] #progress-thumb{background:var(--accent)}
-:root[data-srgb="force"] #scroller::-webkit-scrollbar-thumb{background:var(--accent)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-@media (prefers-reduced-transparency:reduce){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}#overview,.folio,header.register-head,.rail,footer{background-color:var(--ground2);opacity:1}}
-@media (forced-colors:active){
-:root{--ground:Canvas;--ground2:Canvas;--ground3:Canvas;--ground4:Canvas;--ink:CanvasText;--rule:CanvasText;--hairline:CanvasText;--muted:GrayText;--accent:LinkText;--accent-p3:LinkText;--focus:Highlight}
-.sheet,header.register-head,.rail,footer,#overview{forced-color-adjust:auto}
-.rail .minimap button[aria-current="true"],.swatches button[aria-pressed="true"]{background:Highlight;color:HighlightText}
-#progress-thumb{background:Highlight}
-button:focus-visible,a:focus-visible,#scroller:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid Highlight}
-}
-@media (max-height:520px){
-header.register-head,.rail,footer{flex:0 0 auto;overflow-y:auto}
-header.register-head{height:15dvh}.rail{height:26dvh}footer{height:10dvh}
-#scroller{min-height:22dvh}
-}
-@media (max-width:600px){
-header.register-head{padding:.6rem .8rem .4rem;gap:.25rem 1rem}
-header.register-head nav{flex:1 1 100%;display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%}
-header.register-head nav a{flex:0 0 auto}
-footer{max-height:15dvh;overflow-y:auto;padding:.6rem .8rem}
-}
-html,body,.sheet,header.register-head,.rail,footer{print-color-adjust:exact;-webkit-print-color-adjust:exact}
-@media print{body{height:auto;overflow:visible}#scroller{overflow:visible}.rail{display:none}}
-@media (dynamic-range:high){
-:root{--accent-p3:color(display-p3 .55 .19 .13)}
-}
-@media (dynamic-range:high) and (prefers-color-scheme:dark){
-:root:not([data-scheme="light"]){--accent-p3:color(display-p3 .93 .62 .51)}
-}
-:root[data-scheme="dark"]{--accent-g1:#e89b7d;--accent-g2:#e89b7d;--accent-g3:#e89b7d;--accent-g4:#eda583}
-@media (prefers-color-scheme:dark){:root:not([data-scheme="light"]){--accent-g1:#e89b7d;--accent-g2:#e89b7d;--accent-g3:#e89b7d;--accent-g4:#eda583}}
-:root{--accent-g1:#8a3324;--accent-g2:#84301f;--accent-g3:#8a3324;--accent-g4:#84301f}
-.sheet:nth-child(4n+1) a{color:var(--accent-g1)}
-.sheet:nth-child(4n+2) a{color:var(--accent-g3)}
-.sheet:nth-child(4n+3) a{color:var(--accent-g2)}
-.sheet:nth-child(4n) a{color:var(--accent-g4)}
-a{text-decoration:underline}
-.feed-banner{border:1px solid var(--rule);padding:.5rem .8rem;margin:.6rem 0;background:var(--ground2)}
-.feed-banner.warn{border-width:2px;font-weight:600}
-.feed-banner[hidden],.feed-empty[hidden]{display:none}
-.feed-controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin:.6rem 0}
-.feed-controls label{display:flex;flex-direction:column;gap:.15rem;font-family:"IBM Plex Mono",monospace;font-size:.78em;text-transform:uppercase;letter-spacing:.05em}
-.feed-controls input,.feed-controls select,.feed-controls button{font:inherit;background:var(--ground3);color:var(--ink);border:1px solid var(--rule);padding:.35rem .5rem;min-height:44px}
-.feed-empty{border:1px dotted var(--rule);padding:.8rem;margin:.6rem 0}
-tr.feed-hidden{display:none}
-tr.feed-highlight td{background:var(--ground4);outline:2px solid var(--accent)}
-.feed-thumb{width:72px;height:72px;object-fit:cover;display:block;margin:.3rem 0;border:1px solid var(--hairline)}
-.media-badge{font-family:"IBM Plex Mono",monospace;font-size:.78em;border:1px solid var(--hairline);padding:.05rem .35rem}
-.item-link{text-decoration:none}
-@font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-serif-400.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-serif-400-italic.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/ibm-plex-serif-600.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/ibm-plex-serif-700.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-400.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-600.woff2) format("woff2")}
-.feed-thumb{aspect-ratio:1}
-#onboard-hint{display:flex;gap:1rem;align-items:center;padding:.45rem 1.25rem;border-bottom:1px solid var(--rule);background:var(--ground4)}
-#onboard-hint[hidden]{display:none}
-#onboard-hint button{font:inherit;background:none;border:1px solid var(--rule);padding:.2rem .7rem;cursor:pointer;min-height:44px;margin-left:auto}
-#help{position:fixed;inset:0;background:var(--ground2);z-index:21;padding:1.25rem;overflow:auto}
-#help[hidden]{display:none}
-#help h2{font-size:1.4rem}
-#help-close{font:inherit;background:none;border:1px solid var(--rule);padding:.25rem .8rem;cursor:pointer;min-height:44px}
-#help table{border-collapse:collapse;max-width:640px}
-#help td{border-bottom:1px solid var(--hairline);padding:.35rem 1rem .35rem 0;vertical-align:top}
-.pager{display:flex;gap:.6rem;align-items:center;margin:.6rem 0;flex-wrap:wrap}
-.pager button{font:inherit;background:none;border:1px solid var(--rule);padding:.2rem .7rem;cursor:pointer;min-height:44px}
-.pager button[disabled]{opacity:.45;cursor:default}
-@media print{
-body{height:auto;overflow:visible;display:block}
-header.register-head,footer{position:static}
-.rail,#onboard-hint,#help,#overview,.skip-link{display:none!important}
-#scroller{overflow:visible;height:auto}
-#track{display:block;width:auto;height:auto}
-.sheet{width:auto;height:auto;overflow:visible;border-right:none;border-bottom:2px solid var(--rule);page-break-after:always;contain:none}
-.sheet[data-clone]{display:none!important}
-.folio{position:static}
-a{text-decoration:none}
-}
-header.register-head{padding:.5rem 1.25rem .3rem}
-header.register-head h1{font-size:1.15rem}
-footer{padding:.5rem 1.25rem}
-.rail{flex-wrap:nowrap;gap:1.1rem;padding:0 1.25rem;position:relative;background:var(--ground2)}
-.rail button{border:0;background:none;padding:.2rem 0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.rail .minimap{display:flex;flex:1 1 auto;flex-wrap:nowrap;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;padding:0}
-.rail .minimap button{flex:0 0 auto;min-width:2.75rem;padding:.2rem .3rem;text-decoration:none;border-bottom:1px dotted var(--muted)}
-.rail .minimap button[aria-current="true"]{background:none;color:var(--ink);font-weight:700;border-bottom:3px solid var(--accent-p3)}
-#pos,#pressure{white-space:nowrap;color:var(--muted)}
-#pressure{min-width:0}
-#progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;border:0;background:none;min-width:0;flex:none}
-#apparatus{position:relative;margin-left:auto;flex:0 0 auto}
-#apparatus summary{cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none;text-decoration:underline;text-underline-offset:3px}
-#apparatus summary::-webkit-details-marker{display:none}
-#apparatus summary::after{content:" +"}
-#apparatus[open] summary::after{content:" -"}
-.apparatus-panel{position:absolute;right:0;top:100%;z-index:25;width:min(340px,92vw);background:var(--ground2);border:1px solid var(--rule);border-top:3px double var(--rule);padding:.3rem .9rem}
-.apparatus-panel .row{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px dotted var(--hairline)}
-.apparatus-panel .row:last-child{border:0}
-.apparatus-panel .row>span:first-child{color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-#onboard-hint{padding:.1rem 1.25rem}
-@media(max-height:520px){.rail{height:auto}}
-@media(forced-colors:active){.rail .minimap button[aria-current="true"]{background:Highlight;color:HighlightText}}
-@media(max-width:700px){#pos,#pressure{display:none}.rail{gap:.7rem;padding:0 .8rem}}
-/* cycle 011: register-head merged into rail; item-link cue+target */
-.rail-title{font-size:1.02rem;margin:0;font-weight:600;letter-spacing:.01em;white-space:nowrap}
-.apparatus-panel .panel-sub{text-align:right}
-.apparatus-panel nav{display:flex;flex-wrap:wrap;gap:0 1rem;justify-content:flex-end}
-.apparatus-panel nav a{display:inline-flex;align-items:center;min-height:44px}
-.item-link{text-decoration:underline;text-underline-offset:2px;padding:.4rem .55rem;margin:-.4rem -.55rem}
-.sheet{padding-top:.6rem}
-td a,p a{padding-block:.12rem}
-@media(max-width:700px){.rail-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
-@media print{.rail{display:block}.rail button,.rail .minimap,#apparatus,#pressure,#pos{display:none!important}.rail-title{position:static;width:auto;height:auto;clip:auto}}
+  @font-face{font-family:'Register Serif';src:url('assets/interface-4k/fonts/NotoSerifDisplay-Regular.woff2') format('woff2');
+    font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:'Register Serif';src:url('assets/interface-4k/fonts/NotoSerifDisplay-Italic.woff2') format('woff2');
+    font-weight:400;font-style:italic;font-display:swap}
+  @font-face{font-family:'Register Fallback';src:local('Georgia');
+    size-adjust:96%;ascent-override:92%;descent-override:24%;line-gap-override:0%}
+  :root{
+    --paper:#faf8f3; --paper2:#f3efe6; --ink:#161a1e; --muted:#4d545c;
+    --rule:#d9d2c2; --accent:#b34714; --accent2:#1f4d4a; --gold:#c99a3c;
+    --serif:'Register Serif','Register Fallback',Georgia,'Iowan Old Style',serif;
+    --sans:-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--serif);
+       -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  ::selection{background:var(--accent);color:#fff}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:12px 18px;z-index:100;font-family:var(--sans)}
+  .skip:focus{left:12px;top:12px}
+  .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .js .reveal.in{opacity:1;transform:none}
+  .wrap{max-width:1720px;margin:0 auto;padding:0 clamp(20px,4.5vw,84px)}
+
+  /* ---------- masthead ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--rule)}
+  .mast{display:flex;align-items:center;justify-content:space-between;gap:24px;
+    padding:14px clamp(20px,4.5vw,84px);max-width:1720px;margin:0 auto}
+  .brand{display:flex;align-items:baseline;gap:14px;text-decoration:none}
+  .brand b{font-family:var(--sans);font-weight:800;letter-spacing:.16em;font-size:14px}
+  .brand span{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
+  nav{display:flex;gap:clamp(14px,2.4vw,36px);align-items:center;font-family:var(--sans);
+      font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+  nav a{text-decoration:none;color:var(--ink);opacity:.78}
+  nav a:hover{opacity:1;color:var(--accent)}
+  nav .cta{opacity:1;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-weight:700}
+  nav .cta:hover{background:var(--accent);color:#fff}
+  @media(max-width:820px){.brand span{display:none}.mast{flex-wrap:wrap;gap:8px 16px;padding-top:10px;padding-bottom:10px}
+    .brand b{font-size:11.5px}nav{gap:16px;font-size:11px}nav .cta{padding:8px 14px}}
+  #progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:60}
+
+  /* ---------- hero / register folio ---------- */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+    position:relative;overflow:hidden;padding-top:110px}
+  .hero .sky{position:absolute;inset:0;
+    background:
+      radial-gradient(120% 70% at 78% 8%,rgba(201,154,60,.20),transparent 55%),
+      radial-gradient(90% 60% at 12% 20%,rgba(31,77,74,.10),transparent 60%),
+      linear-gradient(180deg,#fbf9f4 0%,#f6f1e6 52%,#efe7d6 100%)}
+  .hero picture.photo{position:absolute;inset:0;overflow:hidden}
+  .hero picture.photo img{width:100%;height:112%;object-fit:cover;object-position:center 58%;
+    transform:translate3d(0,0,0) scale(1.04);will-change:transform}
+  .hero .scrim{position:absolute;inset:0;pointer-events:none;background:
+    linear-gradient(180deg,rgba(250,248,243,.94) 0%,rgba(250,248,243,.82) 34%,rgba(250,248,243,.38) 62%,rgba(250,248,243,.06) 88%),
+    linear-gradient(90deg,rgba(250,248,243,.55),transparent 62%),radial-gradient(75% 46% at 18% 92%,rgba(250,248,243,.72),transparent 70%)}
+  .hero .credit{position:absolute;right:clamp(20px,4.5vw,84px);bottom:14px;z-index:2;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:rgba(250,248,243,.92);text-shadow:0 1px 8px rgba(22,26,30,.65)}
+  .grain{position:absolute;inset:0;pointer-events:none;opacity:.16;contain:strict;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .hero .light{position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(102deg,transparent 42%,rgba(201,154,60,.14) 58%,transparent 74%),
+               linear-gradient(180deg,transparent 55%,rgba(22,26,30,.10))}
+  .hero .inner{position:relative;z-index:2;width:100%}
+  .folio{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;margin-bottom:clamp(26px,5vh,58px)}
+  .folio b{color:var(--accent);font-weight:700}
+  h1{font-weight:400;font-size:clamp(52px,9.2vw,168px);line-height:.94;letter-spacing:-.015em;max-width:12ch}
+  h1 em{font-style:italic;color:var(--accent2)}
+  .standfirst{display:grid;grid-template-columns:minmax(0,640px) auto;gap:32px;align-items:end;
+    margin:clamp(24px,4vh,44px) 0 clamp(30px,6vh,64px)}
+  .standfirst p{font-size:clamp(18px,1.7vw,24px);line-height:1.5;color:#2b3138;max-width:56ch}
+  .standfirst p b{color:var(--ink)}
+  .actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    text-decoration:none;padding:17px 30px;border-radius:999px;border:1px solid var(--ink);transition:.25s}
+  .btn.solid{background:var(--ink);color:var(--paper)}
+  .btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+  @media(max-width:900px){.standfirst{grid-template-columns:1fr}}
+  @media(min-width:901px) and (max-height:980px){h1{font-size:clamp(52px,7.4vw,118px)}
+    .folio{margin-bottom:22px}.standfirst{margin:20px 0 34px}}
+
+  /* ---------- register entries ---------- */
+  section{padding:clamp(72px,11vh,150px) 0;content-visibility:auto;contain-intrinsic-size:auto 900px}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;
+    border-top:2px solid var(--ink);padding-top:18px;margin-bottom:clamp(34px,5vh,60px)}
+  .sec-head h2{font-weight:400;font-size:clamp(36px,4.6vw,72px);line-height:1.02}
+  .sec-head .no{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
+  .sec-head p{max-width:46ch;font-size:17px;line-height:1.55;color:var(--muted)}
+  .entries{border-top:1px solid var(--rule)}
+  .entry{display:grid;grid-template-columns:88px minmax(0,1.35fr) minmax(0,1fr) auto;gap:clamp(16px,3vw,48px);
+    align-items:baseline;padding:clamp(24px,3.4vh,40px) 6px;border-bottom:1px solid var(--rule);
+    text-decoration:none;transition:background .25s,padding-left .25s}
+  .entry:hover{background:var(--paper2);padding-left:16px}
+  .entry .idx{font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .entry h3{font-weight:400;font-size:clamp(26px,2.7vw,42px);line-height:1.08}
+  .entry h3 small{display:block;font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:9px}
+  .entry p{font-size:16.5px;line-height:1.55;color:#343b43;max-width:52ch}
+  .entry .price{font-family:var(--mono);font-size:clamp(16px,1.5vw,21px);white-space:nowrap;text-align:right}
+  .entry .price small{display:block;font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:5px}
+  @media(max-width:900px){.entry{grid-template-columns:44px minmax(0,1fr)}.entry h3{overflow-wrap:anywhere}.entry p{grid-column:2}.entry .price{grid-column:2;text-align:left}}
+
+  /* ---------- instrument band ---------- */
+  .band{background:var(--ink);color:var(--paper);border-radius:clamp(18px,2.4vw,36px);
+    padding:clamp(36px,6vw,84px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+    gap:clamp(30px,5vw,80px);align-items:center;overflow:hidden;position:relative}
+  .band::after{content:"";position:absolute;inset:auto -12% -55% auto;width:62%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,154,60,.30),transparent 65%)}
+  .band h2{font-weight:400;font-size:clamp(34px,4.2vw,64px);line-height:1.05;position:relative;z-index:1}
+  .band h2 em{color:var(--gold)}
+  .band p{margin-top:18px;font-size:17.5px;line-height:1.6;color:#cfd4da;max-width:52ch;position:relative;z-index:1}
+  .questions{position:relative;z-index:1;border-top:1px solid #39414b}
+  .questions li{list-style:none;display:flex;gap:18px;padding:15px 2px;border-bottom:1px solid #39414b;
+    font-size:16.5px;line-height:1.45}
+  .questions b{font-family:var(--mono);font-size:12px;color:var(--gold);padding-top:3px}
+  @media(max-width:900px){.band{grid-template-columns:1fr}}
+
+  /* ---------- feed tabs ---------- */
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .tabs button{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    padding:11px 20px;border-radius:999px;border:1px solid var(--ink);background:transparent;cursor:pointer;color:var(--ink)}
+  .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+  .panel{display:none}.panel.on{display:block}
+
+  /* ---------- footer ---------- */
+  footer{border-top:2px solid var(--ink);padding:clamp(44px,7vh,80px) 0 40px}
+  .foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:36px}
+  footer h4{font-family:var(--sans);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+  footer a{display:block;text-decoration:none;padding:5px 0;font-size:16.5px}
+  footer a:hover{color:var(--accent)}
+  .colophon{margin-top:54px;padding-top:20px;border-top:1px solid var(--rule);
+    display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  @media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+      /* 4K cinematic scale: type and measure grow with the canvas, never stranded */
+  @media(min-width:2400px){
+    .hero{justify-content:center;padding-top:190px}
+    .wrap,.mast{max-width:2640px}
+    .brand b{font-size:21px}.brand span{font-size:16px}
+    nav{font-size:18px} nav .cta{padding:15px 27px}
+    .folio{font-size:17px}
+    h1{font-size:clamp(168px,8.6vw,252px)}
+    .standfirst{grid-template-columns:minmax(0,980px) auto}
+    .standfirst p{font-size:33px}
+    .btn{font-size:18px;padding:24px 42px}
+    .sec-head h2{font-size:104px}.sec-head p{font-size:24px}.sec-head .no{font-size:17px}
+    .entry h3{font-size:58px}.entry p{font-size:24px}.entry .idx{font-size:18px}
+    .entry .price{font-size:30px}
+    .band h2{font-size:92px}.band p{font-size:25px}.questions li{font-size:24px}
+    footer a{font-size:23px}.colophon{font-size:16px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}
+  }
 </style>
-<script>
-/* restore persisted ground/scheme/sRGB before paint (036/037/039) */
-(function(){try{var r=document.documentElement;
-var sc=localStorage.getItem('horizara-scheme');
-if(sc==='light'||sc==='dark')r.setAttribute('data-scheme',sc);
-if(localStorage.getItem('horizara-srgb')==='force')r.setAttribute('data-srgb','force');
-var g=localStorage.getItem('horizara-ground');
-var dark=sc==='dark'||(sc!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
-if(g&&/^#[0-9A-Fa-f]{6}$/.test(g)&&!dark)r.style.setProperty('--ground',g);
-}catch(err){}})();
-</script>
 </head>
 <body>
-<a class="skip-link" href="#scroller">Skip to register content</a>
-<div class="rail mono" role="region" aria-label="Register controls">
-<h1 class="rail-title">Detroit Automation Academy</h1>
-<button id="prev" type="button" aria-label="Previous sheet">← previous</button>
-<button id="next" type="button" aria-label="Next sheet">next →</button>
-<span id="pos" aria-live="polite"></span>
-<nav id="minimap" class="minimap" aria-label="Sheet index, folio numbers"></nav>
-<span id="pressure" title="Live pointer pressure, calibrated">pressure —</span>
-<details id="apparatus">
-<summary aria-label="Apparatus: secondary controls">apparatus</summary>
-<div class="apparatus-panel">
-<div class="row"><span>Register</span><span class="panel-sub">Register of in-house work · Detroit, Michigan · entered 11 December 2026</span></div>
-<div class="row"><span>Sections</span><nav aria-label="Primary sections"><a href="/live-transit.html">Live Transit</a><a href="/weather/">Weather</a><a href="/clash/">Clash</a><a href="/signal/">The Signal</a><a href="/software/">Distro</a><a href="/inquire.html">Contact</a></nav></div>
-<div class="row"><span>Pressure</span><button id="calibrate" type="button" title="Press lightly, then hard, then save">calibrate pressure</button></div>
-<div class="row"><span>Display</span><span id="gamut" title="Display gamut reported by this browser"></span></div>
-<div class="row"><span>Scheme</span><button id="scheme" type="button" title="Colour scheme: follow system, light, or dark">scheme: auto</button></div>
-<div class="row"><span>Colour</span><button id="srgb" type="button" aria-pressed="false" title="Force sRGB accent values instead of display-p3">force sRGB</button></div>
-<div class="row"><span>Share</span><button id="share-sheet" type="button" title="Share or copy a link to the current sheet">share sheet</button></div>
-<div class="row"><span>Help</span><button id="help-open" type="button" aria-label="Keyboard shortcuts help" title="Keyboard shortcuts (?)">keyboard shortcuts</button></div>
-</div>
-</details>
-<div id="progress" role="progressbar" aria-label="Register progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-thumb"></div></div>
-<span id="sheet-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></span>
-</div>
-<div id="onboard-hint" class="mono" role="region" aria-label="Onboarding hint" hidden><span>This register travels sideways — drag, scroll, or use arrow keys. Press ? for shortcuts.</span><button id="hint-dismiss" type="button">dismiss hint</button></div>
-<main id="scroller" tabindex="0" aria-label="Landscape register, scrolls horizontally without end">
-<div id="track">
+<a class="skip" href="#offers">Skip to offers</a>
+<div id="progress" aria-hidden="true"></div>
+<header>
+  <div class="mast">
+    <a class="brand" href="#top"><b>DETROIT AUTOMATION ACADEMY</b><span>EST. DETROIT · REGISTER EDITION</span></a>
+    <nav aria-label="Primary">
+      <a href="#offers">Offers</a><a href="#products">Products</a>
+      <a href="#evidence">Evidence</a><a href="#contact" class="cta">Start</a>
+    </nav>
+  </div>
+</header>
 
-<section class="sheet wide" aria-label="Social record" id="cross-feed" data-snapshot-date="2026-12-14">
-<div class="folio mono">fol. 1 · cross-feed — primary view</div>
-<h2>The cross-feed. One schema, every feed.</h2>
-<p>Primary view, by directive 11 December 2026: social, Signal, and in-house application updates in one landscape stream, interleaved by date. Static snapshot, harvested 14 December 2026: 393 items across Instagram, Facebook, Threads, Lichess, and GitHub, normalized to one schema — source, author, timestamp, text, media, permalink, metrics. Default view: own-authored only (381 items), most recent first; the table below shows the most recent own items alongside the in-house record. 12 incoming items by other authors are counted here and not republished. GitHub returned 4 non-bot commits in this harvest, and YouTube remains gated pending channel confirmation (057). The stream also carries Signal editions 1–11, weather briefs 001–015, and a dated transit-alerts pointer. Syndication: <a href="/feed.xml">RSS</a> · <a href="/feed/cross-feed.json">JSON Feed</a>. Snapshot refreshes daily (046); age and staleness are shown, never hidden.</p>
-<div id="feed-banner" class="feed-banner mono" role="status"></div>
-<div id="feed-error" class="feed-banner mono" role="alert" hidden></div>
-<form class="feed-controls" id="feed-controls"><label>Search feed<input id="feed-search" type="search" placeholder="text, account, tag"></label><label>Platform<select id="feed-platform"><option value="">all platforms</option></select></label><label>Account<select id="feed-account"><option value="">all accounts</option></select></label><label>Group<select id="feed-group"><option value="">all groups</option></select></label><label>Sort<select id="feed-sort"><option value="date">date, newest first</option><option value="engagement">engagement, highest first</option></select></label><button id="feed-apply" type="submit">apply filters</button><button id="feed-reset" type="button">reset filters</button><span id="feed-count" class="mono" aria-live="polite"></span></form>
-<div id="feed-empty" class="feed-empty" hidden>No feed items match. <button id="feed-empty-reset" type="button">Reset filters</button></div>
-<table class="ledger" id="feed-table"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr id="item-weather" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-12-11" data-engagement="0" data-group="Academy & Transit"><td class="mono">2026-12-11 <a class="item-link" href="#item-weather" aria-label="Link to this feed item">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 016 issued; series 48H/74M of 122. <a href="/weather/">record</a></td><td class="mono">weather · in-house</td></tr><tr id="item-live-transit-html" data-platform="in-house" data-account="@detroitautomationacademy" data-date="2026-12-11" data-engagement="0" data-group="Academy & Transit"><td class="mono">2026-12-11 <a class="item-link" href="#item-live-transit-html" aria-label="Link to this feed item">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Live transit feed restored and served fresh, 06:51 EST. <a href="/live-transit.html">record</a></td><td class="mono">live transit · in-house</td></tr><tr id="item-horizara" data-platform="in-house" data-account="@detroitautomationacademy" data-date="2026-12-11" data-engagement="0" data-group="Academy & Transit"><td class="mono">2026-12-11 <a class="item-link" href="#item-horizara" aria-label="Link to this feed item">¶</a></td><td class="mono">@detroitautomationacademy</td><td>HORIZARA specification published; proposed name, trademark application pending. <a href="/horizara/">record</a></td><td class="mono">horizara · in-house</td></tr>
-<tr id="item-signal-edition-01" data-platform="signal" data-account="@detroitautomationacademy" data-date="2026-09-23" data-group="Academy &amp; Transit"><td class="mono">2026-09-23 <a class="item-link" href="#item-signal-edition-01" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Signal Edition 1 — “BIOBUZZ Is Here: What the New FTC Season Demands.” <a href="/signal/edition-01/">record</a></td><td class="mono">signal · edition</td></tr>
-<tr id="item-signal-edition-02" data-platform="signal" data-account="@detroitautomationacademy" data-date="2026-09-25" data-group="Academy &amp; Transit"><td class="mono">2026-09-25 <a class="item-link" href="#item-signal-edition-02" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Signal Edition 2 — “BIOBUZZ, Week Two: The Three Bets That Win This Season.” <a href="/signal/edition-02/">record</a></td><td class="mono">signal · edition</td></tr>
-<tr id="item-signal-edition-03" data-platform="signal" data-account="@detroitautomationacademy" data-date="2026-09-28" data-group="Academy &amp; Transit"><td class="mono">2026-09-28 <a class="item-link" href="#item-signal-edition-03" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Signal Edition 3 — “Your Ballot, Decoded: The Detroit Voter Guide Is Live.” <a href="/signal/edition-03/">record</a></td><td class="mono">signal · edition</td></tr>
-<tr id="item-signal-edition-04" data-platform="signal" data-account="@detroitautomationacademy" data-date="2026-10-05" data-group="Academy &amp; Transit"><td class="mono">2026-10-05 <a class="item-link" href="#item-signal-edition-04" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Signal Edition 4 — “The Rulebook Changed Again — and the Robots Keep Moving to Detroit.” <a href="/signal/edition-04/">record</a></td><td class="mono">signal · edition</td></tr>
-<tr id="item-signal-edition-05" data-platform="signal" data-account="@detroitautomationacademy" data-date="2026-10-15" data-group="Academy &amp; Transit"><td class="mono">2026-10-15 <a class="item-link" href="#item-signal-edition-05" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Signal Edition 5 — “Every Stop, Counted.” <a href="/signal/edition-05/">record</a></td><td class="mono">signal · edition</td></tr>
-<tr id="item-signal-edition-06" data-platform="signal" data-account="@detroitautomationacademy" data-date="2026-10-23" data-group="Academy &amp; Transit"><td class="mono">2026-10-23 <a class="item-link" href="#item-signal-edition-06" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Signal Edition 6 — “The Week We Audited Ourselves.” <a href="/signal/edition-06/">record</a></td><td class="mono">signal · edition</td></tr>
-<tr id="item-signal-edition-07" data-platform="signal" data-account="@detroitautomationacademy" data-date="2026-10-30" data-group="Academy &amp; Transit"><td class="mono">2026-10-30 <a class="item-link" href="#item-signal-edition-07" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Signal Edition 7 — “Detroit Votes This Week.” <a href="/signal/edition-07/">record</a></td><td class="mono">signal · edition</td></tr>
-<tr id="item-signal-edition-08" data-platform="signal" data-account="@detroitautomationacademy" data-date="2026-11-06" data-group="Academy &amp; Transit"><td class="mono">2026-11-06 <a class="item-link" href="#item-signal-edition-08" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Signal Edition 8 — “The Machine That Corrects Itself.” <a href="/signal/edition-08/">record</a></td><td class="mono">signal · edition</td></tr>
-<tr id="item-signal-edition-09" data-platform="signal" data-account="@detroitautomationacademy" data-date="2026-11-11" data-group="Academy &amp; Transit"><td class="mono">2026-11-11 <a class="item-link" href="#item-signal-edition-09" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Signal Edition 9 — “The Route Home.” <a href="/signal/edition-09/">record</a></td><td class="mono">signal · edition</td></tr>
-<tr id="item-signal-edition-10" data-platform="signal" data-account="@detroitautomationacademy" data-date="2026-11-20" data-group="Academy &amp; Transit"><td class="mono">2026-11-20 <a class="item-link" href="#item-signal-edition-10" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Signal Edition 10 — “The Region Voted for the Bus.” <a href="/signal/edition-10/">record</a></td><td class="mono">signal · edition</td></tr>
-<tr id="item-signal-edition-11" data-platform="signal" data-account="@detroitautomationacademy" data-date="2026-11-27" data-group="Academy &amp; Transit"><td class="mono">2026-11-27 <a class="item-link" href="#item-signal-edition-11" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Signal Edition 11 — “The Illegal Move.” <a href="/signal/edition-11/">record</a></td><td class="mono">signal · edition</td></tr>
-<tr id="item-weather-brief-001" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-11-26" data-group="Academy &amp; Transit"><td class="mono">2026-11-26 <a class="item-link" href="#item-weather-brief-001" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 001 issued; scored in the accuracy ledger. <a href="/weather/">record</a></td><td class="mono">weather · brief</td></tr>
-<tr id="item-weather-brief-002" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-11-27" data-group="Academy &amp; Transit"><td class="mono">2026-11-27 <a class="item-link" href="#item-weather-brief-002" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 002 issued; scored in the accuracy ledger. <a href="/weather/">record</a></td><td class="mono">weather · brief</td></tr>
-<tr id="item-weather-brief-003" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-11-28" data-group="Academy &amp; Transit"><td class="mono">2026-11-28 <a class="item-link" href="#item-weather-brief-003" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 003 issued; scored in the accuracy ledger. <a href="/weather/">record</a></td><td class="mono">weather · brief</td></tr>
-<tr id="item-weather-brief-004" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-11-29" data-group="Academy &amp; Transit"><td class="mono">2026-11-29 <a class="item-link" href="#item-weather-brief-004" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 004 issued; scored in the accuracy ledger. <a href="/weather/">record</a></td><td class="mono">weather · brief</td></tr>
-<tr id="item-weather-brief-005" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-11-30" data-group="Academy &amp; Transit"><td class="mono">2026-11-30 <a class="item-link" href="#item-weather-brief-005" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 005 issued; scored in the accuracy ledger. <a href="/weather/">record</a></td><td class="mono">weather · brief</td></tr>
-<tr id="item-weather-brief-006" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-12-01" data-group="Academy &amp; Transit"><td class="mono">2026-12-01 <a class="item-link" href="#item-weather-brief-006" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 006 issued; scored in the accuracy ledger. <a href="/weather/">record</a></td><td class="mono">weather · brief</td></tr>
-<tr id="item-weather-brief-007" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-12-02" data-group="Academy &amp; Transit"><td class="mono">2026-12-02 <a class="item-link" href="#item-weather-brief-007" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 007 issued; scored in the accuracy ledger. <a href="/weather/">record</a></td><td class="mono">weather · brief</td></tr>
-<tr id="item-weather-brief-008" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-12-03" data-group="Academy &amp; Transit"><td class="mono">2026-12-03 <a class="item-link" href="#item-weather-brief-008" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 008 issued; scored in the accuracy ledger. <a href="/weather/">record</a></td><td class="mono">weather · brief</td></tr>
-<tr id="item-weather-brief-009" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-12-04" data-group="Academy &amp; Transit"><td class="mono">2026-12-04 <a class="item-link" href="#item-weather-brief-009" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 009 issued; scored in the accuracy ledger. <a href="/weather/">record</a></td><td class="mono">weather · brief</td></tr>
-<tr id="item-weather-brief-010" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-12-05" data-group="Academy &amp; Transit"><td class="mono">2026-12-05 <a class="item-link" href="#item-weather-brief-010" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 010 issued; scored in the accuracy ledger. <a href="/weather/">record</a></td><td class="mono">weather · brief</td></tr>
-<tr id="item-weather-brief-011" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-12-06" data-group="Academy &amp; Transit"><td class="mono">2026-12-06 <a class="item-link" href="#item-weather-brief-011" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 011 issued; scored in the accuracy ledger. <a href="/weather/">record</a></td><td class="mono">weather · brief</td></tr>
-<tr id="item-weather-brief-012" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-12-07" data-group="Academy &amp; Transit"><td class="mono">2026-12-07 <a class="item-link" href="#item-weather-brief-012" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 012 issued; scored in the accuracy ledger. <a href="/weather/">record</a></td><td class="mono">weather · brief</td></tr>
-<tr id="item-weather-brief-013" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-12-08" data-group="Academy &amp; Transit"><td class="mono">2026-12-08 <a class="item-link" href="#item-weather-brief-013" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 013 issued; scored in the accuracy ledger. <a href="/weather/">record</a></td><td class="mono">weather · brief</td></tr>
-<tr id="item-weather-brief-014" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-12-09" data-group="Academy &amp; Transit"><td class="mono">2026-12-09 <a class="item-link" href="#item-weather-brief-014" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 014 issued; scored in the accuracy ledger. <a href="/weather/">record</a></td><td class="mono">weather · brief</td></tr>
-<tr id="item-weather-brief-015" data-platform="weather" data-account="@detroitautomationacademy" data-date="2026-12-10" data-group="Academy &amp; Transit"><td class="mono">2026-12-10 <a class="item-link" href="#item-weather-brief-015" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Weather Brief 015 issued; scored in the accuracy ledger. <a href="/weather/">record</a></td><td class="mono">weather · brief</td></tr>
-<tr id="item-transit-alerts-2026-12-11" data-platform="transit" data-account="@detroitautomationacademy" data-date="2026-12-11" data-group="Academy &amp; Transit"><td class="mono">2026-12-11 <a class="item-link" href="#item-transit-alerts-2026-12-11" aria-label="Item link">¶</a></td><td class="mono">@detroitautomationacademy</td><td>Transit alerts stand on the live record, checked by its freshness guard; this dated entry points there and is not itself a live alert. <a href="/live-transit.html">record</a></td><td class="mono">transit · dated pointer</td></tr>
-<!-- SNAPSHOT:BEGIN -->
-<tr id="item-github-AutomatedTechnologies/detroit-automation-academy-public@e3aabce9489d" data-platform="github" data-account="@AutomatedTechnologies/detroit-automation-academy-public" data-date="2026-12-14" data-engagement="0" data-group=""><td class="mono">2026-12-14 <a class="item-link" href="#item-github-AutomatedTechnologies/detroit-automation-academy-public@e3aabce9489d" aria-label="Link to this feed item">¶</a></td><td class="mono">@AutomatedTechnologies/detroit-automation-academy-public</td><td>Fleet Audit premium reprice: $15,000 flat (Justin directive 2026-12-14, stop making things cheap) <a href="https://github.com/AutomatedTechnologies/detroit-automation-academy-public/commit/e3aabce9489d19e6e5a8ef9b63025e221e13afa9">record</a></td><td class="mono">github</td></tr>
-<tr id="item-github-AutomatedTechnologies/detroit-automation-academy-public@7ab909490171" data-platform="github" data-account="@AutomatedTechnologies/detroit-automation-academy-public" data-date="2026-12-14" data-engagement="0" data-group=""><td class="mono">2026-12-14 <a class="item-link" href="#item-github-AutomatedTechnologies/detroit-automation-academy-public@7ab909490171" aria-label="Link to this feed item">¶</a></td><td class="mono">@AutomatedTechnologies/detroit-automation-academy-public</td><td>sitemap 86 + snapshot v11-0110 (0110) <a href="https://github.com/AutomatedTechnologies/detroit-automation-academy-public/commit/7ab909490171941f279452ec74f759760b899d05">record</a></td><td class="mono">github</td></tr>
-<tr id="item-github-AutomatedTechnologies/detroit-automation-academy-public@163d143c93f9" data-platform="github" data-account="@AutomatedTechnologies/detroit-automation-academy-public" data-date="2026-12-14" data-engagement="0" data-group=""><td class="mono">2026-12-14 <a class="item-link" href="#item-github-AutomatedTechnologies/detroit-automation-academy-public@163d143c93f9" aria-label="Link to this feed item">¶</a></td><td class="mono">@AutomatedTechnologies/detroit-automation-academy-public</td><td>fleet-audit landing + ten questions (0109) <a href="https://github.com/AutomatedTechnologies/detroit-automation-academy-public/commit/163d143c93f9283bbf213b92183f24a059972d86">record</a></td><td class="mono">github</td></tr>
-<tr id="item-lichess-e7DjHIFb" data-platform="lichess" data-account="@justin55mith" data-date="2026-12-14" data-engagement="0" data-group=""><td class="mono">2026-12-14 <a class="item-link" href="#item-lichess-e7DjHIFb" aria-label="Link to this feed item">¶</a></td><td class="mono">@justin55mith</td><td>bullet game vs easy-money-sniper: lost · Indian Defense: Spielmann-Indian <a href="https://lichess.org/e7DjHIFb">record</a></td><td class="mono">lichess</td></tr>
-<tr id="item-lichess-cK7xqaKR" data-platform="lichess" data-account="@justin55mith" data-date="2026-12-14" data-engagement="0" data-group=""><td class="mono">2026-12-14 <a class="item-link" href="#item-lichess-cK7xqaKR" aria-label="Link to this feed item">¶</a></td><td class="mono">@justin55mith</td><td>bullet game vs silfwerpihl: lost · Queen&#x27;s Gambit Declined: Marshall Defense <a href="https://lichess.org/cK7xqaKR">record</a></td><td class="mono">lichess</td></tr>
-<tr id="item-lichess-yamiZSgt" data-platform="lichess" data-account="@justin55mith" data-date="2026-12-14" data-engagement="0" data-group=""><td class="mono">2026-12-14 <a class="item-link" href="#item-lichess-yamiZSgt" aria-label="Link to this feed item">¶</a></td><td class="mono">@justin55mith</td><td>bullet game vs Ghostiey: lost · Queen&#x27;s Gambit Declined: Marshall Defense <a href="https://lichess.org/yamiZSgt">record</a></td><td class="mono">lichess</td></tr>
-<tr id="item-lichess-XkKQnd0c" data-platform="lichess" data-account="@justin55mith" data-date="2026-12-14" data-engagement="0" data-group=""><td class="mono">2026-12-14 <a class="item-link" href="#item-lichess-XkKQnd0c" aria-label="Link to this feed item">¶</a></td><td class="mono">@justin55mith</td><td>bullet game vs Zilliax: lost · Yusupov-Rubinstein System <a href="https://lichess.org/XkKQnd0c">record</a></td><td class="mono">lichess</td></tr>
-<tr id="item-lichess-BXAWf51r" data-platform="lichess" data-account="@justin55mith" data-date="2026-12-14" data-engagement="0" data-group=""><td class="mono">2026-12-14 <a class="item-link" href="#item-lichess-BXAWf51r" aria-label="Link to this feed item">¶</a></td><td class="mono">@justin55mith</td><td>bullet game vs darmoul: lost · Sicilian Defense: Alapin Variation <a href="https://lichess.org/BXAWf51r">record</a></td><td class="mono">lichess</td></tr>
-<tr id="item-lichess-girxprl2" data-platform="lichess" data-account="@justin55mith" data-date="2026-12-14" data-engagement="0" data-group=""><td class="mono">2026-12-14 <a class="item-link" href="#item-lichess-girxprl2" aria-label="Link to this feed item">¶</a></td><td class="mono">@justin55mith</td><td>bullet game vs Alex_N123: won · Yusupov-Rubinstein System <a href="https://lichess.org/girxprl2">record</a></td><td class="mono">lichess</td></tr>
-<tr id="item-lichess-uS4OWdBY" data-platform="lichess" data-account="@justin55mith" data-date="2026-12-14" data-engagement="0" data-group=""><td class="mono">2026-12-14 <a class="item-link" href="#item-lichess-uS4OWdBY" aria-label="Link to this feed item">¶</a></td><td class="mono">@justin55mith</td><td>bullet game vs Tuvik: lost · Zukertort Opening: Vos Gambit <a href="https://lichess.org/uS4OWdBY">record</a></td><td class="mono">lichess</td></tr>
-<tr id="item-lichess-XMGl8wjM" data-platform="lichess" data-account="@justin55mith" data-date="2026-12-14" data-engagement="0" data-group=""><td class="mono">2026-12-14 <a class="item-link" href="#item-lichess-XMGl8wjM" aria-label="Link to this feed item">¶</a></td><td class="mono">@justin55mith</td><td>bullet game vs Islom083: won · Van&#x27;t Kruijs Opening <a href="https://lichess.org/XMGl8wjM">record</a></td><td class="mono">lichess</td></tr>
-<tr id="item-lichess-63R3vLlO" data-platform="lichess" data-account="@justin55mith" data-date="2026-12-14" data-engagement="0" data-group=""><td class="mono">2026-12-14 <a class="item-link" href="#item-lichess-63R3vLlO" aria-label="Link to this feed item">¶</a></td><td class="mono">@justin55mith</td><td>bullet game vs El_Heapo: won · Blackmar-Diemer Gambit <a href="https://lichess.org/63R3vLlO">record</a></td><td class="mono">lichess</td></tr>
-<tr id="item-lichess-iaSI6FsN" data-platform="lichess" data-account="@justin55mith" data-date="2026-12-14" data-engagement="0" data-group=""><td class="mono">2026-12-14 <a class="item-link" href="#item-lichess-iaSI6FsN" aria-label="Link to this feed item">¶</a></td><td class="mono">@justin55mith</td><td>bullet game vs ct4ulep: lost · Sicilian Defense: Bowdler Attack <a href="https://lichess.org/iaSI6FsN">record</a></td><td class="mono">lichess</td></tr>
-<tr id="item-lichess-GKPcpIrz" data-platform="lichess" data-account="@justin55mith" data-date="2026-12-14" data-engagement="0" data-group=""><td class="mono">2026-12-14 <a class="item-link" href="#item-lichess-GKPcpIrz" aria-label="Link to this feed item">¶</a></td><td class="mono">@justin55mith</td><td>bullet game vs katet766: lost · Hungarian Opening <a href="https://lichess.org/GKPcpIrz">record</a></td><td class="mono">lichess</td></tr>
-<!-- SNAPSHOT:END -->
-</tbody></table>
-</section>
-<section class="sheet wide" aria-label="Social groups">
-<div class="folio mono">fol. 2 · social record, grouped</div>
-<h2>Grouped: group → tag → account → item.</h2>
-<p>Cross-posts of identical content collapse into one entry with per-platform children; none were found in this harvest, and that is stated rather than smoothed over.</p>
-<details class="group"><summary>Detroit <span class="mono">— 26 tagged in harvest; tags #detroit #downtowndetroit #hudsonsdetroit #rencen</span></summary>
-<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-12-04</td><td class="mono">@justins._smith</td><td>New headquarters. Same city. #Detroit #HudsonsDetroit #RenCen #DowntownDetroit #NightPhotography #GM <a href="https://www.instagram.com/p/DgjS5VqCVyy/">record</a></td><td class="mono">instagram · 2 likes</td></tr><tr><td class="mono">2026-12-01</td><td class="mono">@automatedtech_detroit</td><td>The Combination, Installment 1: $187 Billion, Twice. One fact: on identical revenue, the gap between GM and Ford is $11.8 billion of earning… <a href="https://www.instagram.com/p/DgbtUheCSiG/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-12-01</td><td class="mono">@justinspencersmith</td><td>Ford revenue, last twelve months: $187 billion. GM revenue: $187 billion. GM kept $4 billion. Ford lost $7.8 billion. Two of everything is n… <a href="https://www.instagram.com/p/DgbtR8Wibar/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-28</td><td class="mono">@justins._smith</td><td>422 of 500. Stand goal already beat — 13 of 12 hours. Home screen, November: Fitness, Transit home, Find My, Muse, and Spotify running “Want… <a href="https://www.instagram.com/p/DgTskGsD89t/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-28</td><td class="mono">@justin55mith</td><td>The algorithm read the room. Alternative R&amp;B and neo-soul up front — BLK ODYSSY, agajon, SiR, SIPHO. #AboutMe #NeoSoul #AltRnB #Detroit <a href="https://www.instagram.com/p/DgSncOkRpIA/">record</a></td><td class="mono">instagram · 9 likes</td></tr><tr><td class="mono">2026-11-23</td><td class="mono">@justins._smith</td><td>I just really like this song. #Detroit #JPMC #GS <a href="https://www.instagram.com/p/DgGUkOGghQS/">record</a></td><td class="mono">instagram · 1 likes</td></tr></tbody></table></details><details class="group"><summary>Academy &amp; Transit <span class="mono">— 21 tagged in harvest; tags #detroitautomationacademy #ddot #livetransitdetroit #publictransit #qline #civictech</span></summary>
-<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-11-14</td><td class="mono">@automatedtech_detroit</td><td>OBSOLETE IS A SALES WORD. Your 2015 MacBook still browses, writes, records, and runs a business. The only thing that expired is the manufact… <a href="https://www.instagram.com/p/DfuhEc0jzCy/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-11-14</td><td class="mono">@automatedtech_detroit</td><td>SATURDAY IN DETROIT runs on this map. Games, markets, church, second shift — the city&#x27;s weekend moves on DDOT, SMART, the QLINE and the Peop… <a href="https://www.instagram.com/p/DfuhBWHj332/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-13</td><td class="mono">@automatedtech_detroit</td><td>Every bus. Live. On one map. Right now. Live Transit Detroit puts DDOT, SMART, the QLINE and the People Mover on a single live map — because… <a href="https://www.instagram.com/p/Dfr1YwDE2H7/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-10-14</td><td class="mono">@automatedtech_detroit</td><td>QLINE streetcars are now live on Live Transit Detroit — on their real track alignments. Our real-time 3D map now carries the QLINE built fro… <a href="https://www.instagram.com/p/DefPga4D3B-/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-10-11</td><td class="mono">@automatedtech_detroit</td><td>Every DDOT bus in Detroit. Live. In 3D. 🚌 This is Live Transit Detroit — every bus drawn on the actual streets, positioned from real vehicle… <a href="https://www.instagram.com/reel/DeXTlUaj1vH/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-10-03</td><td class="mono">@automatedtech_detroit</td><td>Somebody should’ve built this years ago. So we did. 🚌 Every DDOT bus in Detroit — 37 routes, 5,120 stops — drawn on the actual streets in 3D… <a href="https://www.instagram.com/reel/DeCUe8pONr6/">record</a></td><td class="mono">instagram · 0 likes</td></tr></tbody></table></details><details class="group"><summary>Clash <span class="mono">— 13 tagged in harvest; tags #clashofclans #coc #warbase #th14 #hammerjam #baselayout</span></summary>
-<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-12-04</td><td class="mono">@justin55mith</td><td>20,500,000 gold. 19,500,000 elixir. 250,000 dark elixir. Every storage on the base is full. tdeal08 · Athena Legends · TH14 #ClashOfClans #T… <a href="https://www.instagram.com/p/DgiSnDzD5ml/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-11-27</td><td class="mono">@justinspencersmith</td><td>Hammer Jam receipt. 🔨 Builders: 0 of 6 available. Dark elixir: 250,000. Full. Nowhere left to put it. The base: a diamond. tdeal08 · Athena … <a href="https://www.instagram.com/p/DgRM1MrD7jd/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-27</td><td class="mono">@justin55mith</td><td>Triangular. Golden walls. Everything where it belongs. #ClashOfClans #CoC #BaseLayout #WarBase <a href="https://www.instagram.com/p/DgRJxXyRDiZ/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-09-06</td><td class="mono">@justin55mith</td><td>#clashofclans #clashroyale #fyp #gamer <a href="https://www.instagram.com/p/Dc-TJ7zxhxT/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-07-19</td><td class="mono">@justin55mith</td><td>tdeal08, level 121. 1,461,868 elixir in storage and the village still standing. #ClashOfClans #CoC #tdeal08 <a href="https://www.instagram.com/p/Da_14zasQrQ/">record</a></td><td class="mono">instagram · 0 likes</td></tr></tbody></table></details><details class="group"><summary>Identity <span class="mono">— 13 tagged in harvest; tags #jss #birthday #duo #36 #aboutme</span></summary>
-<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-11-28</td><td class="mono">@justin55mith</td><td>The algorithm read the room. Alternative R&amp;B and neo-soul up front — BLK ODYSSY, agajon, SiR, SIPHO. #AboutMe #NeoSoul #AltRnB #Detroit <a href="https://www.instagram.com/p/DgSncOkRpIA/">record</a></td><td class="mono">instagram · 9 likes</td></tr><tr><td class="mono">2026-11-21</td><td class="mono">@justins._smith</td><td>phenomenal. Happy Birthday to Me. #36 #Birthday #Detroit <a href="https://www.instagram.com/p/DgA01pVGY8N/">record</a></td><td class="mono">instagram · 8 likes</td></tr><tr><td class="mono">2026-11-17</td><td class="mono">@justin55mith</td><td>Never Interrupt — 2026-11-17 Never interrupt your opponent when he&#x27;s making a mistake. 21 moves. Zero mistakes, zero blunders. ACPL 14.7. Li… <a href="https://www.instagram.com/reel/Df2fQYMBTHU/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-11-17</td><td class="mono">@justins._smith</td><td>35 was not what I expected. I tried new things, made new friends broke up with old ones. God bless Detroit, and no place else. #Detroit #Bir… <a href="https://www.instagram.com/p/Df2cgz8ILQX/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-11-14</td><td class="mono">@automatedtech_detroit</td><td>OBSOLETE IS A SALES WORD. Your 2015 MacBook still browses, writes, records, and runs a business. The only thing that expired is the manufact… <a href="https://www.instagram.com/p/DfuhEc0jzCy/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-11-14</td><td class="mono">@automatedtech_detroit</td><td>SATURDAY IN DETROIT runs on this map. Games, markets, church, second shift — the city&#x27;s weekend moves on DDOT, SMART, the QLINE and the Peop… <a href="https://www.instagram.com/p/DfuhBWHj332/">record</a></td><td class="mono">instagram · 0 likes</td></tr></tbody></table></details><details class="group"><summary>Cars <span class="mono">— 11 tagged in harvest; tags #bmw #mb #ford #mercedesbenz #sclass #535i</span></summary>
-<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-12-01</td><td class="mono">@automatedtech_detroit</td><td>The Combination, Installment 1: $187 Billion, Twice. One fact: on identical revenue, the gap between GM and Ford is $11.8 billion of earning… <a href="https://www.instagram.com/p/DgbtUheCSiG/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-12-01</td><td class="mono">@justinspencersmith</td><td>Ford revenue, last twelve months: $187 billion. GM revenue: $187 billion. GM kept $4 billion. Ford lost $7.8 billion. Two of everything is n… <a href="https://www.instagram.com/p/DgbtR8Wibar/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-30</td><td class="mono">@justin55mith</td><td>american dream #MercedesBenz #SClass #AmericanDream <a href="https://www.instagram.com/p/DgZEnzcx9sK/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-30</td><td class="mono">@justin55mith</td><td>Bridgewater, New Jersey. The overlook was the point; the car is just how I got there. #BMW #Bridgewater #NewJersey <a href="https://www.instagram.com/p/DgZEfYyx6gU/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-30</td><td class="mono">@justin55mith</td><td>Silver 535i xDrive, Minnesota plates, Jones Beach. No Dope On Sundays — CyHi #BMW #535i #JonesBeach #BlackAndWhite <a href="https://www.instagram.com/p/DgZEIasRyoz/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-08-11</td><td class="mono">@justins._smith</td><td>American Dream #mb <a href="https://www.instagram.com/p/Db7JlvYtM9W/">record</a></td><td class="mono">instagram · 0 likes</td></tr></tbody></table></details><details class="group"><summary>Photography <span class="mono">— 8 tagged in harvest; tags #blackandwhite #nightphotography #citywalk</span></summary>
-<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-12-04</td><td class="mono">@justins._smith</td><td>New headquarters. Same city. #Detroit #HudsonsDetroit #RenCen #DowntownDetroit #NightPhotography #GM <a href="https://www.instagram.com/p/DgjS5VqCVyy/">record</a></td><td class="mono">instagram · 2 likes</td></tr><tr><td class="mono">2026-11-30</td><td class="mono">@justin55mith</td><td>Silver 535i xDrive, Minnesota plates, Jones Beach. No Dope On Sundays — CyHi #BMW #535i #JonesBeach #BlackAndWhite <a href="https://www.instagram.com/p/DgZEIasRyoz/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-11-22</td><td class="mono">@justins._smith</td><td>Morning Walk. #Detroit #MorningWalk #CityWalk <a href="https://www.instagram.com/p/DgD_HQfmf5d/">record</a></td><td class="mono">instagram · 3 likes</td></tr><tr><td class="mono">2026-07-13</td><td class="mono">@justins._smith</td><td>Brooklyn, New York. The sign says WELCOME. #Brooklyn #NewYork #WELCOME #BlackAndWhite <a href="https://www.instagram.com/p/Daww1yXOOzD/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-07-03</td><td class="mono">@justin55mith</td><td>It’s almost that time! #UniversityOfMinnesota #TwinCities #BlackAndWhite <a href="https://www.instagram.com/p/DaWdbUFRfVa/">record</a></td><td class="mono">instagram · 3 likes</td></tr><tr><td class="mono">2026-05-27</td><td class="mono">@justin55mith</td><td>Book Tower, an alley patio, and a sculpture doing laps. Downtown Detroit on foot. #Detroit #BookTower #DowntownDetroit #CityWalk <a href="https://www.instagram.com/p/DY33q9dDmwS/">record</a></td><td class="mono">instagram · 1 likes</td></tr></tbody></table></details><details class="group"><summary>Places away <span class="mono">— 7 tagged in harvest; tags #newark #newjersey #bridgewater #jonesbeach #pinehall</span></summary>
-<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-11-30</td><td class="mono">@justin55mith</td><td>Bridgewater, New Jersey. The overlook was the point; the car is just how I got there. #BMW #Bridgewater #NewJersey <a href="https://www.instagram.com/p/DgZEfYyx6gU/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-30</td><td class="mono">@justin55mith</td><td>Silver 535i xDrive, Minnesota plates, Jones Beach. No Dope On Sundays — CyHi #BMW #535i #JonesBeach #BlackAndWhite <a href="https://www.instagram.com/p/DgZEIasRyoz/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-09-13</td><td class="mono">@justins._smith</td><td>Newark, New Jersey. Sixty seconds. The rooftop at the end. #Newark #NewJersey #Rooftop #ApartmentTour <a href="https://www.instagram.com/reel/DdQQYtONH9n/">record</a></td><td class="mono">instagram · 1 likes</td></tr><tr><td class="mono">2026-04-25</td><td class="mono">@justin55mith</td><td>Full moon over Newark. City lit, streets quiet. #Newark #NightPhotography #FullMoon #Skyline <a href="https://www.instagram.com/p/DXkvb7FDEh8/">record</a></td><td class="mono">instagram · 3 likes</td></tr></tbody></table></details><details class="group"><summary>Signal &amp; GM <span class="mono">— 4 tagged in harvest; tags #gm #thecombination</span></summary>
-<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-12-04</td><td class="mono">@justins._smith</td><td>New headquarters. Same city. #Detroit #HudsonsDetroit #RenCen #DowntownDetroit #NightPhotography #GM <a href="https://www.instagram.com/p/DgjS5VqCVyy/">record</a></td><td class="mono">instagram · 2 likes</td></tr><tr><td class="mono">2026-12-01</td><td class="mono">@automatedtech_detroit</td><td>The Combination, Installment 1: $187 Billion, Twice. One fact: on identical revenue, the gap between GM and Ford is $11.8 billion of earning… <a href="https://www.instagram.com/p/DgbtUheCSiG/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-12-01</td><td class="mono">@justinspencersmith</td><td>Ford revenue, last twelve months: $187 billion. GM revenue: $187 billion. GM kept $4 billion. Ford lost $7.8 billion. Two of everything is n… <a href="https://www.instagram.com/p/DgbtR8Wibar/">record</a></td><td class="mono">instagram · 0 likes</td></tr></tbody></table></details><details class="group"><summary>Music <span class="mono">— 3 tagged in harvest; tags #neosoul #altrnb #spotify</span></summary>
-<table class="ledger"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody><tr><td class="mono">2026-11-28</td><td class="mono">@justins._smith</td><td>422 of 500. Stand goal already beat — 13 of 12 hours. Home screen, November: Fitness, Transit home, Find My, Muse, and Spotify running “Want… <a href="https://www.instagram.com/p/DgTskGsD89t/">record</a></td><td class="mono">instagram · 0 likes</td></tr><tr><td class="mono">2026-11-28</td><td class="mono">@justin55mith</td><td>The algorithm read the room. Alternative R&amp;B and neo-soul up front — BLK ODYSSY, agajon, SiR, SIPHO. #AboutMe #NeoSoul #AltRnB #Detroit <a href="https://www.instagram.com/p/DgSncOkRpIA/">record</a></td><td class="mono">instagram · 9 likes</td></tr></tbody></table></details>
-<details class="group" id="ungrouped"><summary>Ungrouped <span class="mono">— 251 own items matching no group tag; paged browse, 25 per page</span></summary>
-<p class="mono" id="ungrouped-status">Ungrouped record loads from /feed/ungrouped.json when this group opens.</p>
-<div class="pager"><button id="ungrouped-prev" type="button" disabled>← previous page</button><span id="ungrouped-page" class="mono" aria-live="polite"></span><button id="ungrouped-next" type="button" disabled>next page →</button></div>
-<table class="ledger" id="ungrouped-table"><thead><tr><th>Date</th><th>Account</th><th>Entry (excerpt)</th><th>Source</th></tr></thead><tbody></tbody></table>
-</details>
-<details class="group"><summary>Incoming <span class="mono">— 13 items by other authors; counted, not republished</span></summary>
-<p>Ranking by engagement would put strangers first; the default view therefore does not.</p></details>
-</section>
-<section class="sheet" aria-label="Contents">
-<div class="folio mono">fol. 3 · contents</div>
-<h2>Where Detroit builds what's next — entered in the register.</h2>
-<p>This page is a landscape register. It scrolls sideways, with inertia, and without end: the last sheet joins the first. Press harder to travel faster; touch lightly for fine control. Everything entered here was built in-house.</p>
-<p>The register covers the full sitemap: <strong>85 entries entered here of 86 URLs in the served sitemap</strong>, numbered 001–085 across fol. 4–11, each URL a ledger row. One sitemap entry is omitted under the standing exclusion and disclosed here; no other URL is omitted.</p>
-<ul class="contents">
-<li><span>Cross-feed — primary view</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 1–2</span></li>
-<li><span>In-house applications</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 4</span></li>
-<li><span>Root register</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 5</span></li>
-<li><span>The Signal — editions</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 6</span></li>
-<li><span>The Signal — specials</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 7</span></li>
-<li><span>Live Transit Detroit</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 8</span></li>
-<li><span>Notes</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 9</span></li>
-<li><span>Tools and registers</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 10</span></li>
-<li><span>Academy and city sections</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 11</span></li>
-<li><span>Build standard; correspondence</span><span class="dots" aria-hidden="true"></span><span class="mono">fol. 12</span></li>
-</ul>
-<p class="mono">Grounds, soft whites only in the light scheme — no pure white anywhere on this page; the dark scheme carries dark register grounds. Choice persists on this device:</p>
-<p class="swatches">
-<button type="button" data-ground="#F5F5F7" aria-pressed="false">#F5F5F7</button>
-<button type="button" data-ground="#F2F0EB" aria-pressed="false">#F2F0EB</button>
-<button type="button" data-ground="#F7F7F7" aria-pressed="false">#F7F7F7</button>
-<button type="button" data-ground="#EEEEEE" aria-pressed="false">#EEEEEE</button>
-</p>
-</section>
-<section class="sheet" aria-label="In-house applications">
-<div class="folio mono">fol. 4 · in-house applications</div>
-<h2>In-house applications.</h2>
-<p>Entries 059–063. Live Transit Detroit is entered at fol. 8 and The Signal at fol. 6–7; the remaining in-house applications stand here.</p><table class="ledger"><tbody><tr><th>Application</th><th>Record</th></tr>
-<tr><td>Clash</td><td>Complete captured dataset for one Clash of Clans base; live mirror returned null from 8 Dec 2026, page serves the captured 6 Dec record, conflicts carried openly</td></tr>
-<tr><td>Weather</td><td>Detroit forecast briefs from government data only; Brief 016 issued 11 Dec 2026; 48 hits, 74 misses over 122 scored rows</td></tr>
-<tr><td>Distro</td><td>Custom Academy High Sierra spec build, revived 10 Dec 2026; awaiting payload, base image, and target-machine inputs; correction amendment gated</td></tr>
-<tr><td>HORIZARA</td><td><a href="/horizara/">/horizara/</a> — proposed name for this landscape pattern; trademark application pending, not registered</td></tr></tbody></table>
-<table class="ledger"><thead><tr><th>No.</th><th>Path</th></tr></thead><tbody><tr data-register-entry="059"><td class="mono">059</td><td><a href="/clash/">/clash/</a></td></tr><tr data-register-entry="060"><td class="mono">060</td><td><a href="/weather/">/weather/</a></td></tr><tr data-register-entry="061"><td class="mono">061</td><td><a href="/software/">/software/</a></td></tr><tr data-register-entry="062"><td class="mono">062</td><td><a href="/software/kismac/">/software/kismac/</a></td></tr><tr data-register-entry="063"><td class="mono">063</td><td><a href="/horizara/">/horizara/</a></td></tr></tbody></table>
-</section>
-<section class="sheet" aria-label="Root register">
-<div class="folio mono">fol. 5 · root register</div>
-<h2>Root pages, numbered.</h2>
-<p>Entries 001–015: the pages at the root of the site, including this register and Live Transit Detroit at <a href="/live-transit.html">/live-transit.html</a>.</p>
-<table class="ledger"><thead><tr><th>No.</th><th>Path</th></tr></thead><tbody><tr data-register-entry="001"><td class="mono">001</td><td><a href="/">/</a></td></tr><tr data-register-entry="002"><td class="mono">002</td><td><a href="/404.html">/404.html</a></td></tr><tr data-register-entry="003"><td class="mono">003</td><td><a href="/api.html">/api.html</a></td></tr><tr data-register-entry="004"><td class="mono">004</td><td><a href="/arcadia.html">/arcadia.html</a></td></tr><tr data-register-entry="005"><td class="mono">005</td><td><a href="/dashboard.html">/dashboard.html</a></td></tr><tr data-register-entry="006"><td class="mono">006</td><td><a href="/find.html">/find.html</a></td></tr><tr data-register-entry="007"><td class="mono">007</td><td><a href="/inquire.html">/inquire.html</a></td></tr><tr data-register-entry="008"><td class="mono">008</td><td><a href="/live-transit-2d.html">/live-transit-2d.html</a></td></tr><tr data-register-entry="009"><td class="mono">009</td><td><a href="/live-transit.html">/live-transit.html</a></td></tr><tr data-register-entry="010"><td class="mono">010</td><td><a href="/partners.html">/partners.html</a></td></tr><tr data-register-entry="011"><td class="mono">011</td><td><a href="/privacy.html">/privacy.html</a></td></tr><tr data-register-entry="012"><td class="mono">012</td><td><a href="/programs.html">/programs.html</a></td></tr><tr data-register-entry="013"><td class="mono">013</td><td><a href="/services.html">/services.html</a></td></tr><tr data-register-entry="014"><td class="mono">014</td><td><a href="/signal-animation.html">/signal-animation.html</a></td></tr><tr data-register-entry="015"><td class="mono">015</td><td><a href="/terms.html">/terms.html</a></td></tr></tbody></table>
-</section>
-<section class="sheet wide" aria-label="The Signal — editions">
-<div class="folio mono">fol. 6 · the signal — editions</div>
-<h2>The Signal, editions 01–12.</h2>
-<p>Entries 016–029. Editions 01–12 served; latest, Edition 12, “Bitcoin Is Not in a Correction,” 8 Dec 2026. Five further drafts are held unpublished pending the Director's ruling. The Combination, Installment 1, is entered with the editions.</p>
-<table class="ledger"><thead><tr><th>No.</th><th>Path</th></tr></thead><tbody><tr data-register-entry="016"><td class="mono">016</td><td><a href="/signal/">/signal/</a></td></tr><tr data-register-entry="017"><td class="mono">017</td><td><a href="/signal/edition-01/">/signal/edition-01/</a></td></tr><tr data-register-entry="018"><td class="mono">018</td><td><a href="/signal/edition-02/">/signal/edition-02/</a></td></tr><tr data-register-entry="019"><td class="mono">019</td><td><a href="/signal/edition-03/">/signal/edition-03/</a></td></tr><tr data-register-entry="020"><td class="mono">020</td><td><a href="/signal/edition-04/">/signal/edition-04/</a></td></tr><tr data-register-entry="021"><td class="mono">021</td><td><a href="/signal/edition-05/">/signal/edition-05/</a></td></tr><tr data-register-entry="022"><td class="mono">022</td><td><a href="/signal/edition-06/">/signal/edition-06/</a></td></tr><tr data-register-entry="023"><td class="mono">023</td><td><a href="/signal/edition-07/">/signal/edition-07/</a></td></tr><tr data-register-entry="024"><td class="mono">024</td><td><a href="/signal/edition-08/">/signal/edition-08/</a></td></tr><tr data-register-entry="025"><td class="mono">025</td><td><a href="/signal/edition-09/">/signal/edition-09/</a></td></tr><tr data-register-entry="026"><td class="mono">026</td><td><a href="/signal/edition-10/">/signal/edition-10/</a></td></tr><tr data-register-entry="027"><td class="mono">027</td><td><a href="/signal/edition-11/">/signal/edition-11/</a></td></tr><tr data-register-entry="028"><td class="mono">028</td><td><a href="/signal/edition-12/">/signal/edition-12/</a></td></tr><tr data-register-entry="029"><td class="mono">029</td><td><a href="/signal/the-combination-01/">/signal/the-combination-01/</a></td></tr></tbody></table>
-</section>
-<section class="sheet wide" aria-label="The Signal — specials">
-<div class="folio mono">fol. 7 · the signal — specials</div>
-<h2>The Signal, specials and series.</h2>
-<p>Entries 030–040: special editions, the Detroit 2126 series, and the support-group edition.</p>
-<table class="ledger"><thead><tr><th>No.</th><th>Path</th></tr></thead><tbody><tr data-register-entry="030"><td class="mono">030</td><td><a href="/signal/day-one-promise/">/signal/day-one-promise/</a></td></tr><tr data-register-entry="031"><td class="mono">031</td><td><a href="/signal/detroit-2126-01/">/signal/detroit-2126-01/</a></td></tr><tr data-register-entry="032"><td class="mono">032</td><td><a href="/signal/detroit-2126-02/">/signal/detroit-2126-02/</a></td></tr><tr data-register-entry="033"><td class="mono">033</td><td><a href="/signal/special-accessibility/">/signal/special-accessibility/</a></td></tr><tr data-register-entry="034"><td class="mono">034</td><td><a href="/signal/special-food-coop/">/signal/special-food-coop/</a></td></tr><tr data-register-entry="035"><td class="mono">035</td><td><a href="/signal/special-live-transit/">/signal/special-live-transit/</a></td></tr><tr data-register-entry="036"><td class="mono">036</td><td><a href="/signal/special-shut-down-by-the-meter/">/signal/special-shut-down-by-the-meter/</a></td></tr><tr data-register-entry="037"><td class="mono">037</td><td><a href="/signal/special-the-trip-your-app-doesnt-show-you/">/signal/special-the-trip-your-app-doesnt-show-you/</a></td></tr><tr data-register-entry="038"><td class="mono">038</td><td><a href="/signal/special-triumphant-return/">/signal/special-triumphant-return/</a></td></tr><tr data-register-entry="039"><td class="mono">039</td><td><a href="/signal/special-uplift-defined/">/signal/special-uplift-defined/</a></td></tr><tr data-register-entry="040"><td class="mono">040</td><td><a href="/signal/support-group/edition-01/">/signal/support-group/edition-01/</a></td></tr></tbody></table>
-</section>
-<section class="sheet wide" aria-label="Live Transit Detroit">
-<div class="folio mono">fol. 8 · live transit detroit</div>
-<h2>Live Transit Detroit.</h2>
-<p>Entries 041–051. Live vehicle positions, adherence, and alerts for Detroit transit, published as open data and checked by a freshness guard every thirty minutes. Feed stalled and was restored 11 Dec 2026; served data verified fresh the same morning.</p><table class="ledger"><tbody><tr><th>Entry</th><th>Record</th></tr><tr><td>Guard</td><td>Freshness checked every thirty minutes; stall reported, not concealed</td></tr><tr><td>Known defect</td><td>Route tagging and stop-name join gaps carried openly in the record</td></tr></tbody></table>
-<table class="ledger"><thead><tr><th>No.</th><th>Path</th></tr></thead><tbody><tr data-register-entry="041"><td class="mono">041</td><td><a href="/live-transit-detroit/">/live-transit-detroit/</a></td></tr><tr data-register-entry="042"><td class="mono">042</td><td><a href="/live-transit-detroit/2b-ii-postmortem/">/live-transit-detroit/2b-ii-postmortem/</a></td></tr><tr data-register-entry="043"><td class="mono">043</td><td><a href="/live-transit-detroit/belle-isle/">/live-transit-detroit/belle-isle/</a></td></tr><tr data-register-entry="044"><td class="mono">044</td><td><a href="/live-transit-detroit/beyond-8-mile/">/live-transit-detroit/beyond-8-mile/</a></td></tr><tr data-register-entry="045"><td class="mono">045</td><td><a href="/live-transit-detroit/people-mover-under-construction/">/live-transit-detroit/people-mover-under-construction/</a></td></tr><tr data-register-entry="046"><td class="mono">046</td><td><a href="/live-transit-detroit/qline-announcement/">/live-transit-detroit/qline-announcement/</a></td></tr><tr data-register-entry="047"><td class="mono">047</td><td><a href="/live-transit-detroit/qline-sign-error/">/live-transit-detroit/qline-sign-error/</a></td></tr><tr data-register-entry="048"><td class="mono">048</td><td><a href="/live-transit-detroit/ship-day-20261006/">/live-transit-detroit/ship-day-20261006/</a></td></tr><tr data-register-entry="049"><td class="mono">049</td><td><a href="/live-transit-detroit/the-invisible-middle-leg/">/live-transit-detroit/the-invisible-middle-leg/</a></td></tr><tr data-register-entry="050"><td class="mono">050</td><td><a href="/live-transit/">/live-transit/</a></td></tr><tr data-register-entry="051"><td class="mono">051</td><td><a href="/live-transit/terms/">/live-transit/terms/</a></td></tr></tbody></table>
-</section>
-<section class="sheet" aria-label="Notes">
-<div class="folio mono">fol. 9 · notes</div>
-<h2>Notes.</h2>
-<p>Entries 052–058: engineering notes and postmortems, entered as published.</p>
-<table class="ledger"><thead><tr><th>No.</th><th>Path</th></tr></thead><tbody><tr data-register-entry="052"><td class="mono">052</td><td><a href="/notes/">/notes/</a></td></tr><tr data-register-entry="053"><td class="mono">053</td><td><a href="/notes/app-group-stability/">/notes/app-group-stability/</a></td></tr><tr data-register-entry="054"><td class="mono">054</td><td><a href="/notes/at-diary-sprint-2/">/notes/at-diary-sprint-2/</a></td></tr><tr data-register-entry="055"><td class="mono">055</td><td><a href="/notes/at-diary-sprint-3/">/notes/at-diary-sprint-3/</a></td></tr><tr data-register-entry="056"><td class="mono">056</td><td><a href="/notes/cicd-pipeline-postmortem/">/notes/cicd-pipeline-postmortem/</a></td></tr><tr data-register-entry="057"><td class="mono">057</td><td><a href="/notes/daa-crm-cloud-run-deployment/">/notes/daa-crm-cloud-run-deployment/</a></td></tr><tr data-register-entry="058"><td class="mono">058</td><td><a href="/notes/pause-and-pivot-protocol/">/notes/pause-and-pivot-protocol/</a></td></tr></tbody></table>
-</section>
-<section class="sheet" aria-label="Tools and registers">
-<div class="folio mono">fol. 10 · tools and registers</div>
-<h2>Tools and registers.</h2>
-<p>Entries 064–070: Gatehouse, the registry, route finder, keyboard, domain landing, and Night Deck.</p>
-<table class="ledger"><thead><tr><th>No.</th><th>Path</th></tr></thead><tbody><tr data-register-entry="064"><td class="mono">064</td><td><a href="/gatehouse/">/gatehouse/</a></td></tr><tr data-register-entry="065"><td class="mono">065</td><td><a href="/registry/">/registry/</a></td></tr><tr data-register-entry="066"><td class="mono">066</td><td><a href="/route-finder/">/route-finder/</a></td></tr><tr data-register-entry="067"><td class="mono">067</td><td><a href="/ios-keyboard/">/ios-keyboard/</a></td></tr><tr data-register-entry="068"><td class="mono">068</td><td><a href="/ios-keyboard/install.html">/ios-keyboard/install.html</a></td></tr><tr data-register-entry="069"><td class="mono">069</td><td><a href="/domain/">/domain/</a></td></tr><tr data-register-entry="070"><td class="mono">070</td><td><a href="/night-deck/">/night-deck/</a></td></tr></tbody></table>
-</section>
-<section class="sheet wide" aria-label="Academy and city sections">
-<div class="folio mono">fol. 11 · academy and city sections</div>
-<h2>Academy and city sections.</h2>
-<p>Entries 071–085: Periodical, city sections, curriculum, feed, press, the index, watch, evidence, the Gems/Opal rescue checklist, the Rammstein petition, and the Fleet Audit.</p>
-<table class="ledger"><thead><tr><th>No.</th><th>Path</th></tr></thead><tbody><tr data-register-entry="071"><td class="mono">071</td><td><a href="/Periodical/">/Periodical/</a></td></tr><tr data-register-entry="072"><td class="mono">072</td><td><a href="/atc/">/atc/</a></td></tr><tr data-register-entry="073"><td class="mono">073</td><td><a href="/board/">/board/</a></td></tr><tr data-register-entry="074"><td class="mono">074</td><td><a href="/cities/">/cities/</a></td></tr><tr data-register-entry="075"><td class="mono">075</td><td><a href="/curriculum/online-safety/">/curriculum/online-safety/</a></td></tr><tr data-register-entry="076"><td class="mono">076</td><td><a href="/curriculum/online-safety/youth.html">/curriculum/online-safety/youth.html</a></td></tr><tr data-register-entry="077"><td class="mono">077</td><td><a href="/feed/">/feed/</a></td></tr><tr data-register-entry="078"><td class="mono">078</td><td><a href="/press/">/press/</a></td></tr><tr data-register-entry="079"><td class="mono">079</td><td><a href="/press/media-kit.html">/press/media-kit.html</a></td></tr><tr data-register-entry="080"><td class="mono">080</td><td><a href="/the-index/">/the-index/</a></td></tr><tr data-register-entry="081"><td class="mono">081</td><td><a href="/watch/">/watch/</a></td></tr><tr data-register-entry="082"><td class="mono">082</td><td><a href="/evidence/">/evidence/</a></td></tr><tr data-register-entry="083"><td class="mono">083</td><td><a href="/gems-opal-rescue.html">/gems-opal-rescue.html</a></td></tr><tr data-register-entry="084"><td class="mono">084</td><td><a href="/rammstein-petition.html">/rammstein-petition.html</a></td></tr><tr data-register-entry="085"><td class="mono">085</td><td><a href="/fleet-audit.html">/fleet-audit.html</a></td></tr></tbody></table>
-</section>
-<section class="sheet" aria-label="Build standard and correspondence">
-<div class="folio mono">fol. 12 · build standard; correspondence</div>
-<h2>The standard.</h2>
-<table class="ledger"><tbody>
-<tr><td class="mono">Scroll</td><td>Landscape, infinite in both directions, inertia with pressure-sensitive speed: harder press, faster travel and lower friction; light touch, fine control. Where pressure is unavailable, velocity alone governs. Reduced-motion disables the glide.</td></tr>
-<tr><td class="mono">Colour</td><td>Soft whites only in the light scheme, dark register grounds in the dark scheme (system preference, manual scheme control in the apparatus); display-p3 accents with exact sRGB fallbacks and a force-sRGB toggle; gamut entry in the apparatus; ground choice persists. Tokens entered at <a href="/horizara/">/horizara/</a>. Print colour exact (print-color-adjust); HDR accent capped at SDR display-p3 values, no peak boost; per-ground accent variants measured 7.46–7.89:1 on every ground; colour-vision simulation checked — accent never the sole distinction (links underlined, current sheet inverted). Browser chrome themed per scheme. No washes over imagery.</td></tr>
-<tr><td class="mono">Coverage</td><td>85 register entries of 86 served-sitemap URLs; one entry omitted under the standing exclusion, disclosed at fol. 3.</td></tr>
-<tr><td class="mono">Evidence</td><td>Figures carry their record and date. Gaps are entered as gaps.</td></tr>
-<tr><td class="mono">Held</td><td>Signal drafts unpublished; distro correction amendment gated; minified transit script unshipped.</td></tr>
-<tr><td class="mono">Mark</td><td><a href="/horizara/">HORIZARA</a> — proposed name for this scrolling pattern; trademark application pending, not registered. Specification at <a href="/horizara/">/horizara/</a>.</td></tr>
-<tr><td class="mono">Language</td><td>English, declared <span class="mono">lang="en"</span>; interface strings stand in the document and are extraction-ready. Additional languages await the Director's ruling (083, prepared).</td></tr>
-<tr><td class="mono">Measurement</td><td>Analytics-free: no analytics, no advertising, no tracking cookies, no third-party calls from this page. Preferences (ground, scheme, sheet, group state) persist in this device's local storage only. The host's standard server logs are the only measurement surface and are not read for audience measurement (084).</td></tr>
-<tr><td class="mono">Kit</td><td>HORIZARA reference kit downloadable at <a href="/horizara/horizara-kit.zip">/horizara/horizara-kit.zip</a>; conformance checklist at <a href="/horizara/conformance.html">/horizara/conformance.html</a> (095/096). A downloadable kit is the IC 009 trigger in the trademark pack — filing remains the Director's act.</td></tr>
-<tr><td class="mono">Registry</td><td>Ledger head 0110; snapshot v11-0110; sitemap 86 URLs.</td></tr>
-</tbody></table>
-<p>Correspondence: <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a></p>
-<p class="mono">End of register. The register does not end; continue scrolling.</p>
-</section>
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <picture class="photo">
+      <source type="image/webp" srcset="assets/interface-4k/img/detroit-skyline-640.webp 640w, assets/interface-4k/img/detroit-skyline-900.webp 900w, assets/interface-4k/img/detroit-skyline-1440.webp 1440w, assets/interface-4k/img/detroit-skyline-2048.webp 2048w" sizes="100vw">
+      <img src="assets/interface-4k/img/detroit-skyline-1440.jpg" srcset="assets/interface-4k/img/detroit-skyline-640.jpg 640w, assets/interface-4k/img/detroit-skyline-900.jpg 900w, assets/interface-4k/img/detroit-skyline-1440.jpg 1440w, assets/interface-4k/img/detroit-skyline-2048.jpg 2048w" sizes="100vw" width="2048" height="1080" alt="" fetchpriority="high" decoding="async">
+    </picture><div class="scrim"></div>
+    <div class="light"></div><div class="grain"></div><div class="credit">Detroit skyline · CC0 via Wikimedia Commons</div>
+    <div class="inner wrap">
+      <div class="folio">
+        <span>Detroit, Michigan</span>
+        <span id="clock">—</span>
+        <span>Software · Audits · Instruments</span>
+        <span><b>Know every device you own</b></span>
+      </div>
+      <h1>Built in Detroit. <em>Counted</em> to the last device.</h1>
+      <div class="standfirst">
+        <p>The Academy builds software and audits the fleets other people guess about.
+           <b>One specific fact carries the argument</b> — enrollment, patching, encryption,
+           compliance — measured on your machines, written down, priced flat.</p>
+        <div class="actions">
+          <a class="btn solid" href="#offers">See the offers</a>
+          <a class="btn ghost" href="#evidence">Read the evidence</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
-</div>
+  <!-- ================= OFFERS ================= -->
+  <section id="offers" class="wrap reveal">
+    <div class="sec-head">
+      <div><div class="no">§ 01 — Offers</div><h2>Fixed price.<br>Written findings.</h2></div>
+      <p>Engagements led by a former JPMorgan VP for the global Mac fleet, Jamf Certified
+         Expert (400). No retainer pitch attached to an audit.</p>
+    </div>
+    <div class="entries">
+      <a class="entry" href="https://www.detroitautomationacademy.com/fleet-audit.html">
+        <span class="idx">001</span>
+        <h3><small>Fleet Audit</small>Know every device you own</h3>
+        <p>For IT directors who cannot list their fleet. One week from access: enrollment,
+           patching, FileVault, compliance — written findings, prioritized fix plan, readout.
+           Close: start on the audit page; $7,500 deposit.</p>
+        <span class="price">$15,000<small>flat · 50 / 50</small></span>
+      </a>
+      <a class="entry" href="automation-sprint.html">
+        <span class="idx">002</span>
+        <h3><small>Automation Sprint</small>One system, automated end to end</h3>
+        <p>For operations leads with one manual workflow costing real hours. A bounded build
+           that reports its own failures. Close: email the workflow; fixed scope in writing.</p>
+        <span class="price">$35,000<small>fixed scope</small></span>
+      </a>
+      <a class="entry" href="operator-retainer.html">
+        <span class="idx">003</span>
+        <h3><small>Operator Retainer</small>An operator, not a ticket queue</h3>
+        <p>For owners who need an operator after the audit or sprint. Monthly operation,
+           measured and reported, closed only on read-back. Close: email to start month one.</p>
+        <span class="price">$12,500<small>per month</small></span>
+      </a>
+      <a class="entry" href="horizara.html">
+        <span class="idx">004</span>
+        <h3><small>HORIZARA</small>The register, implemented for you</h3>
+        <p>For institutions whose public record deserves a register, not a template. This
+           interface pattern, built for your organization. Close: email for the scope call.</p>
+        <span class="price">$50,000<small>implementation</small></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= INSTRUMENT ================= -->
+  <section class="wrap reveal" style="padding-top:0">
+    <div class="band">
+      <div>
+        <h2>Ten questions your fleet should already <em>answer.</em></h2>
+        <p>The Fleet Audit opens with ten questions. Every “don't know” is a finding.
+           The audit exists to close that gap — in writing, in one week.</p>
+      </div>
+      <ul class="questions">
+        <li><b>Q1</b>Can you list every device your organization owns — right now, in one minute?</li>
+        <li><b>Q2</b>For each device, can you name its owner?</li>
+        <li><b>Q3</b>For each device, can you state its operating-system version?</li>
+        <li><b>Q4</b>For each device, can you state whether its disk is encrypted?</li>
+        <li><b>Q5</b>For each device, can you state when it last checked in?</li>
+        <li><b>Q6</b>Who can wipe a lost device, and how long would that take?</li>
+        <li><b>Q7</b>When someone leaves, what happens to their device, accounts, and data — step by step?</li>
+        <li><b>Q8</b>Does a new device enroll itself in management on first boot, or does someone set it up by hand?</li>
+        <li><b>Q9</b>How many devices are behind on security patches today?</li>
+        <li><b>Q10</b>Who holds local admin rights and recovery keys — and are those keys escrowed anywhere you control?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCTS / FEED ================= -->
+  <section id="products" class="wrap reveal" style="padding-top:0">
+    <div class="sec-head">
+      <div><div class="no">§ 02 — Products</div><h2>Instruments,<br>priced to own.</h2></div>
+      <p>Small tools from the same bench as the audits. Sold direct, updated in the open.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Products, transit, and register">
+      <button role="tab" aria-selected="true" id="tab-p-products" aria-controls="p-products" tabindex="0" data-panel="p-products">Products</button>
+      <button role="tab" aria-selected="false" id="tab-p-transit" aria-controls="p-transit" tabindex="-1" data-panel="p-transit">Live transit</button>
+      <button role="tab" aria-selected="false" id="tab-p-register" aria-controls="p-register" tabindex="-1" data-panel="p-register">Register</button>
+    </div>
+    <div class="panel on" id="p-products" role="tabpanel" aria-labelledby="tab-p-products" tabindex="0"><div class="entries">
+      <a class="entry" href="https://www.detroitautomationacademy.com/clash/">
+        <span class="idx">101</span>
+        <h3><small>Clash Base Tracker</small>The full dataset, on one page</h3>
+        <p>Every hero, building, and upgrade timer — captured complete, not sampled.</p>
+        <span class="price">$1.99<small>one-time</small></span>
+      </a>
+      <a class="entry" href="https://dbkrsmith.gumroad.com/l/rbbzrm">
+        <span class="idx">102</span>
+        <h3><small>Chess Error-Pattern Tracker</small>Count the leak, not the accuracy</h3>
+        <p>Your recurring error patterns, tallied from your own games.</p>
+        <span class="price">$19<small>one-time</small></span>
+      </a>
+      <a class="entry" href="https://dbkrsmith.gumroad.com/l/kmwhtg">
+        <span class="idx">103</span>
+        <h3><small>Stuck at 1800</small>A ledger of 181 games</h3>
+        <p>Ten chapters and a ledger appendix, built from briefs 001–181.</p>
+        <span class="price">$49<small>book · PDF</small></span>
+      </a>
+    </div></div>
+    <div class="panel" id="p-transit" role="tabpanel" aria-labelledby="tab-p-transit" tabindex="0"><div class="entries">
+      <a class="entry" href="https://www.detroitautomationacademy.com/live-transit-detroit/">
+        <span class="idx">201</span>
+        <h3><small>Live Transit Detroit</small>Every bus, on the record</h3>
+        <p>SMART, DDOT, and QLINE vehicles from the live feed — the same data the
+           Academy audits for fidelity.</p>
+        <span class="price">Live<small>free</small></span>
+      </a>
+    </div></div>
+    <div class="panel" id="p-register" role="tabpanel" aria-labelledby="tab-p-register" tabindex="0"><div class="entries">
+      <a class="entry" href="#evidence">
+        <span class="idx">301</span>
+        <h3><small>The Register</small>Promises, kept or retracted in public</h3>
+        <p>Every public commitment is fulfilled, or formally amended with a correction.
+           Nothing is silently abandoned.</p>
+        <span class="price">Open<small>read</small></span>
+      </a>
+    </div></div>
+  </section>
+
+  <!-- ================= EVIDENCE ================= -->
+  <section id="evidence" class="wrap reveal" style="padding-top:0">
+    <div class="sec-head">
+      <div><div class="no">§ 03 — Evidence</div><h2>Completion is<br>read-back.</h2></div>
+      <p>A dispatch is not done. A registry flag is not done. Done is the served state,
+         read back and measured — on the surface you use.</p>
+    </div>
+    <div class="entries">
+      <a class="entry" href="https://www.detroitautomationacademy.com/evidence/">
+        <span class="idx">401</span>
+        <h3><small>Evidence portfolio</small>Every figure, sourced</h3>
+        <p>Credentials, fleet scale, and outcomes with their sources attached.</p>
+        <span class="price">Read<small>portfolio</small></span>
+      </a>
+      <a class="entry" href="mailto:justin@detroitautomationacademy.com">
+        <span class="idx">402</span>
+        <h3><small>Direct</small>justin@detroitautomationacademy.com</h3>
+        <p>One inbox, read by the Director. State the fleet size and the question.</p>
+        <span class="price">Write<small>mailto</small></span>
+      </a>
+    </div>
+  </section>
 </main>
-<footer class="mono">
-Detroit Automation Academy · Detroit, Michigan · <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a> · Snapshot data dated 14 December 2026. <a href="/horizara/">HORIZARA</a> — proposed name for this landscape pattern; trademark application pending, not registered. Scroll: drag, wheel, two-finger swipe, keys 1–0, Home/End; pinch for sheet overview.
-</footer>
-<div id="overview" role="dialog" aria-modal="true" aria-label="Sheet overview" hidden inert>
-<h2>Sheet overview</h2>
-<button id="overview-close" type="button">close overview</button>
-<div class="grid" id="overview-grid"></div>
-</div>
-<div id="help" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" hidden inert>
-<h2>Keyboard shortcuts</h2>
-<button id="help-close" type="button">close help</button>
-<table>
-<tr><td class="mono">← / →</td><td>previous / next sheet</td></tr>
-<tr><td class="mono">PageUp / PageDown</td><td>previous / next sheet</td></tr>
-<tr><td class="mono">Home / End</td><td>first / last sheet</td></tr>
-<tr><td class="mono">1–9, 0, -, =</td><td>jump to sheet 1–12</td></tr>
-<tr><td class="mono">?</td><td>this help sheet</td></tr>
-<tr><td class="mono">Esc</td><td>close help or sheet overview</td></tr>
-<tr><td class="mono">pinch / ctrl-wheel</td><td>sheet overview; tap a card to return</td></tr>
-<tr><td class="mono">gamepad</td><td>d-pad steps sheets; left stick scrolls</td></tr>
-</table>
-<p class="mono">Every sheet has a shareable link: #fol-1 … #fol-12 (share sheet, in the apparatus).</p>
-</div>
+
+<footer id="contact"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <h4>Detroit Automation Academy</h4>
+      <p style="font-size:19px;line-height:1.55;max-width:38ch">A software firm that teaches
+      the antithesis of the aggregation shell: build original software, state facts,
+      own the surface, answer for it.</p>
+    </div>
+    <div><h4>Offers</h4>
+      <a href="https://www.detroitautomationacademy.com/fleet-audit.html">Fleet Audit</a>
+      <a href="automation-sprint.html">Automation Sprint</a>
+      <a href="operator-retainer.html">Operator Retainer</a>
+      <a href="horizara.html">HORIZARA</a></div>
+    <div><h4>Products</h4>
+      <a href="#products">Clash Base Tracker</a><a href="#products">Chess Tracker</a>
+      <a href="#products">Stuck at 1800</a></div>
+    <div><h4>Record</h4>
+      <a href="#evidence">Evidence</a>
+      <a href="https://www.detroitautomationacademy.com/live-transit-detroit/">Live Transit</a>
+      <a href="mailto:justin@detroitautomationacademy.com">Contact</a></div>
+  </div>
+  <div class="colophon">
+    <span>© Detroit Automation Academy</span>
+    <span>God bless Detroit, and no place else</span>
+    <span>Email capture: Kit account pending — direct mail until wired</span>
+    <span id="year"></span>
+  </div>
+</div></footer>
+
 <script>
 (function(){
-"use strict";
+  document.documentElement.classList.add('js');
+  // Detroit clock
+  var clock=document.getElementById('clock');
+  function tick(){
+    try{
+      clock.textContent=new Intl.DateTimeFormat('en-US',{timeZone:'America/Detroit',
+        weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date())+' ET';
+    }catch(e){clock.textContent='Detroit, Michigan'}
+  }
+  tick(); setInterval(tick,30000);
+  document.getElementById('year').textContent=new Date().getFullYear();
 
-var TUNING=Object.freeze({
-  FRICTION_MIN:0.90,FRICTION_MAX:0.98,
-  PRESSURE_GAIN_MIN:0.6,PRESSURE_GAIN_MAX:2.2,
-  RELEASE_BOOST_MIN:0.7,RELEASE_BOOST_MAX:2.0,
-  MAX_VELOCITY:2.4,SNAP_VELOCITY:0.35,SNAP_SETTLE_MS:180,
-  RUBBER_PX:48,RUBBER_MIN:0.35,CLICK_SUPPRESS_PX:6,
-  WHEEL_LINE_PX:16,WHEEL_MAX_DELTA:320,WHEEL_CURVE:1.5,
-  SWIPE_STEP_PX:60,SWIPE_COOLDOWN_MS:400,
-  TILT_GAIN_MAX:0.3,GAMEPAD_DEADZONE:0.35,GAMEPAD_STEP_MS:260,
-  PINCH_RATIO:0.75
-});
-var scroller=document.getElementById('scroller'),track=document.getElementById('track');
-var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* gamut badge (038): reports the display gamut matchMedia actually returns */
-function gamutName(){
-  if(window.matchMedia('(color-gamut: rec2020)').matches)return 'rec2020';
-  if(window.matchMedia('(color-gamut: p3)').matches)return 'display-p3';
-  return 'sRGB';
-}
-function showGamut(){document.getElementById('gamut').textContent='gamut '+gamutName();}
-showGamut();
-['(color-gamut: rec2020)','(color-gamut: p3)'].forEach(function(q){
-  var mq=window.matchMedia(q);
-  if(mq.addEventListener)mq.addEventListener('change',showGamut);
-});
-/* duplicate track once for seamless wrap; clones are inert (020) */
-var originals=Array.prototype.slice.call(track.children);
-originals.forEach(function(n){var c=n.cloneNode(true);c.setAttribute('aria-hidden','true');c.setAttribute('inert','');c.querySelectorAll('a,button,summary,[tabindex]').forEach(function(el){el.setAttribute('tabindex','-1');});c.querySelectorAll('[id]').forEach(function(el){el.removeAttribute('id');});c.setAttribute('data-clone','true');track.appendChild(c);});
-var cloneStart=track.children[originals.length];
-var sheets=originals.length;
-function half(){return cloneStart?cloneStart.offsetLeft:track.scrollWidth/2;}
-function wrap(){var h=half();if(h<=0)return;if(scroller.scrollLeft>=h)scroller.scrollLeft-=h;else if(scroller.scrollLeft<0)scroller.scrollLeft+=h;}
-function offsetX(){var h=half();return h?((scroller.scrollLeft%h)+h)%h:0;}
-function currentIndex(){var x=offsetX(),idx=0;for(var i=0;i<sheets;i++){if(originals[i].offsetLeft<=x+1)idx=i;}return idx;}
-function capVelocity(v){return Math.max(-TUNING.MAX_VELOCITY,Math.min(TUNING.MAX_VELOCITY,v));} /* 002 */
-/* progress rail (004) + position + minimap current marker (005) */
-var thumb=document.getElementById('progress-thumb'),progress=document.getElementById('progress');
-var minimapButtons=[];
-var itemHashActive=location.hash.indexOf('#item-')===0; /* 080 guard */
-var hashWritten=null; /* only hashes we wrote (or adopted on travel) are rewritten,
-   so an incoming #fol-N is never clobbered before hashchange reads it */
-originals.forEach(function(sheet,i){if(!sheet.id)sheet.id='fol-'+(i+1);}); /* 080 anchors (clones already id-stripped) */
-['wheel','pointerdown','keydown'].forEach(function(ev){
-  document.addEventListener(ev,function(){itemHashActive=false;
-    if(/^#fol-\d+$/.test(location.hash))hashWritten=location.hash;},{passive:true});});
-var lastAnnounced=-1;
-function updatePos(){
-  var idx=currentIndex();
-  document.getElementById('pos').textContent='sheet '+(idx+1)+' of '+sheets;
-  if(idx!==lastAnnounced){lastAnnounced=idx;
-    var t=originals[idx].getAttribute('aria-label')||('sheet '+(idx+1));
-    document.getElementById('sheet-announcer').textContent='Sheet '+(idx+1)+' of '+sheets+': '+t;
-    /* 079 last sheet persisted; 080 hash follows the sheet (never
-       clobbering an #item- deep link until the reader travels) */
-    try{localStorage.setItem('horizara-sheet',String(idx+1));}catch(err){}
-    if(!itemHashActive&&(location.hash===''||location.hash===hashWritten)
-       &&location.hash!=='#fol-'+(idx+1)){
-      hashWritten='#fol-'+(idx+1);
-      try{history.replaceState(null,'',hashWritten);}catch(err){}}}
-  var h=half();
-  if(h>0){var x=offsetX(),w=Math.min(1,scroller.clientWidth/h);
-    thumb.style.left=(x/h*100)+'%';thumb.style.width=(w*100)+'%';
-    progress.setAttribute('aria-valuenow',String(Math.round(x/h*100)));}
-  minimapButtons.forEach(function(b,i){if(i===idx)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
-  var mb=minimapButtons[idx];if(mb&&mb.parentNode&&mb.parentNode.scrollWidth>mb.parentNode.clientWidth)mb.parentNode.scrollLeft=Math.max(0,mb.offsetLeft-mb.parentNode.offsetLeft-mb.parentNode.clientWidth/2);
-}
-scroller.addEventListener('scroll',function(){if(!dragging&&!gliding)wrap();updatePos();},{passive:true});
-function scrollToX(target){
-  if(reduced){scroller.scrollLeft=target;wrap();updatePos();return;}
-  var start=scroller.scrollLeft,dist=target-start;
-  if(Math.abs(dist)<2){scroller.scrollLeft=target;wrap();updatePos();return;}
-  var dur=Math.max(250,Math.min(650,250+Math.abs(dist)*0.12)),t0=performance.now();
-  gliding=true;cancelAnimationFrame(raf);
-  function frame(now){
-    var t=Math.min(1,(now-t0)/dur),ease=1-Math.pow(1-t,3);
-    scroller.scrollLeft=start+dist*ease;updatePos();
-    if(t<1){raf=requestAnimationFrame(frame);}
-    else{gliding=false;wrap();updatePos();}
+  // scroll progress + parallax skyline
+  var bar=document.getElementById('progress'),
+      sky=document.querySelector('.hero picture.photo img'), ticking=false;
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(max>0?(h.scrollTop/max):0)+')';
+    if(sky && h.scrollTop<innerHeight && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      sky.style.transform='translate3d(0,'+Math.min(h.scrollTop*0.08,72)+'px,0) scale(1.04)';
+    ticking=false;
   }
-  raf=requestAnimationFrame(frame);
-}
-function jumpTo(i){ /* 005/015/016 */
-  i=((i%sheets)+sheets)%sheets;stopGlide();scrollToX(originals[i].offsetLeft);
-}
-function step(dir){
-  var cur=currentIndex(),nxt=((cur+dir)%sheets+sheets)%sheets,h=half();
-  stopGlide();
-  if(dir>0&&nxt===0){scrollToX(h);return;}
-  if(dir<0&&cur===0){scroller.scrollLeft=originals[sheets-1].offsetLeft;updatePos();return;}
-  scrollToX(originals[nxt].offsetLeft);
-}
-/* snap-to-sheet (001): settle aligned to the nearest sheet edge */
-function snapToNearest(){
-  var x=offsetX(),h=half(),best=0,bestDist=Infinity;
-  for(var i=0;i<sheets;i++){var d=Math.abs(originals[i].offsetLeft-x);if(d<bestDist){bestDist=d;best=i;}}
-  if(h-x<bestDist){scrollToX(h);return 0;} /* nearest is sheet 1 across the wrap */
-  scrollToX(originals[best].offsetLeft);return best;
-}
-document.getElementById('prev').addEventListener('click',function(){step(-1);});
-document.getElementById('next').addEventListener('click',function(){step(1);});
-/* minimap / index jump (005); visible number leads the accessible name (019) */
-var minimap=document.getElementById('minimap');
-originals.forEach(function(sheet,i){
-  var b=document.createElement('button');b.type='button';b.textContent=String(i+1);
-  b.setAttribute('aria-label',(i+1)+' · '+(sheet.getAttribute('aria-label')||('sheet '+(i+1))));
-  b.addEventListener('click',function(){jumpTo(i);});
-  minimap.appendChild(b);minimapButtons.push(b);
-});
-/* keyboard (015/016): Home/End/PageUp/PageDown and number keys */
-document.addEventListener('keydown',function(e){
-  if(e.metaKey||e.ctrlKey||e.altKey)return;
-  var t=e.target;
-  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
-  if(e.key==='Home'){e.preventDefault();jumpTo(0);}
-  else if(e.key==='End'){e.preventDefault();jumpTo(sheets-1);}
-  else if(e.key==='PageDown'){e.preventDefault();step(1);}
-  else if(e.key==='PageUp'){e.preventDefault();step(-1);}
-  else if(/^[0-9]$/.test(e.key)){var n=e.key==='0'?10:parseInt(e.key,10);if(n<=sheets)jumpTo(n-1);}
-  else if(e.key==='-'&&sheets>=11)jumpTo(10);
-  else if(e.key==='='&&sheets>=12)jumpTo(11);
-  else if(e.key==='Escape'&&!overview.hidden)closeOverview();
-});
-scroller.addEventListener('keydown',function(e){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
-/* pressure: readout (011), calibration (012), tilt (013) */
-var pressureRaw=0.5,pressureSeen=false,tiltGain=1;
-var cal={min:0,max:1};
-try{var saved=JSON.parse(localStorage.getItem('horizara-pressure-cal')||'null');
-  if(saved&&typeof saved.min==='number'&&typeof saved.max==='number'&&saved.max-saved.min>=0.05)cal=saved;}catch(err){}
-function pressureNorm(){
-  if(!pressureSeen)return 0.5;
-  return Math.max(0,Math.min(1,(pressureRaw-cal.min)/(cal.max-cal.min)));
-}
-var pressureEl=document.getElementById('pressure');
-function showPressure(){
-  pressureEl.textContent=pressureSeen?('pressure '+pressureNorm().toFixed(2)):'pressure —';
-}
-var calibrating=false,calSamples=null,calBtn=document.getElementById('calibrate');
-calBtn.addEventListener('click',function(){
-  if(!calibrating){calibrating=true;calSamples={min:1,max:0};calBtn.textContent='save calibration';pressureEl.textContent='press lightly, then hard';}
-  else{calibrating=false;calBtn.textContent='calibrate pressure';
-    if(calSamples&&calSamples.max-calSamples.min>=0.05){cal=calSamples;
-      try{localStorage.setItem('horizara-pressure-cal',JSON.stringify(cal));}catch(err){}}
-    showPressure();}
-});
-function samplePressure(e){
-  if(e.pressure>0){pressureRaw=e.pressure;pressureSeen=true;
-    if(calibrating&&calSamples){calSamples.min=Math.min(calSamples.min,e.pressure);calSamples.max=Math.max(calSamples.max,e.pressure);
-      pressureEl.textContent='cal '+calSamples.min.toFixed(2)+'–'+calSamples.max.toFixed(2);return;}
-    showPressure();}
-  /* tilt/azimuth (013): Pencil tilt magnitude modulates gain; absent = 1 */
-  var tx=e.tiltX||0,ty=e.tiltY||0;
-  if(tx||ty){var mag=Math.min(1,Math.sqrt(tx*tx+ty*ty)/60);tiltGain=1+TUNING.TILT_GAIN_MAX*mag;}
-  else if(typeof e.altitudeAngle==='number'&&e.pointerType==='pen'){
-    tiltGain=1+TUNING.TILT_GAIN_MAX*Math.min(1,Math.max(0,1-e.altitudeAngle/(Math.PI/2)));}
-  else tiltGain=1;
-}
-/* pressure-sensitive inertia */
-var dragging=false,gliding=false,lastX=0,lastT=0,velocity=0,raf=null;
-var dragDist=0,lastDragEnd=0,activePointers={};
-function friction(){var p=pressureNorm();
-  return TUNING.FRICTION_MIN+(TUNING.FRICTION_MAX-TUNING.FRICTION_MIN)*p;}
-function stopGlide(){gliding=false;velocity=0;cancelAnimationFrame(raf);}
-function glide(){
-  if(reduced){snapToNearest();return;}
-  velocity=capVelocity(velocity);
-  if(Math.abs(velocity)<TUNING.SNAP_VELOCITY){snapToNearest();return;} /* 001 */
-  gliding=true;
-  function frame(){
-    velocity*=friction();
-    if(Math.abs(velocity)<0.02){gliding=false;wrap();snapToNearest();return;}
-    scroller.scrollLeft+=velocity*16.7;wrap();updatePos();
-    raf=requestAnimationFrame(frame);
-  }
-  cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
-}
-/* pause glide on hover/focus (006) */
-scroller.addEventListener('mouseenter',function(){if(gliding&&!dragging)stopGlide();});
-scroller.addEventListener('mousemove',function(e){if(gliding&&!dragging&&e.buttons===0)stopGlide();});
-document.addEventListener('focusin',function(){if(gliding)stopGlide();});
-scroller.addEventListener('pointerdown',function(e){
-  if(e.target.closest&&e.target.closest('input,select,button,a,summary,label,textarea'))return;
-  activePointers[e.pointerId]={x:e.clientX,y:e.clientY};
-  if(Object.keys(activePointers).length===2){pinchStart();return;} /* 017 */
-  dragging=true;gliding=false;cancelAnimationFrame(raf);
-  lastX=e.clientX;lastT=performance.now();velocity=0;dragDist=0;
-  samplePressure(e);
-  scroller.classList.add('dragging');
-  try{scroller.setPointerCapture(e.pointerId);}catch(err){}
-});
-scroller.addEventListener('pointermove',function(e){
-  if(activePointers[e.pointerId])activePointers[e.pointerId]={x:e.clientX,y:e.clientY};
-  if(pinching){pinchMove();return;}
-  if(!dragging)return;
-  samplePressure(e);
-  var now=performance.now(),dt=Math.max(now-lastT,1),dx=e.clientX-lastX;
-  dragDist+=Math.abs(dx);
-  /* rubber-band resistance at drag start (003) */
-  var rubber=TUNING.RUBBER_MIN+(1-TUNING.RUBBER_MIN)*Math.min(1,dragDist/TUNING.RUBBER_PX);
-  var p=pressureNorm();
-  var gain=(pressureSeen?(TUNING.PRESSURE_GAIN_MIN+(TUNING.PRESSURE_GAIN_MAX-TUNING.PRESSURE_GAIN_MIN)*p):1)*rubber*tiltGain;
-  scroller.scrollLeft-=dx*gain;wrap();updatePos();
-  velocity=capVelocity((-dx*gain)/dt);lastX=e.clientX;lastT=now;
-});
-function endDrag(e){
-  if(e&&activePointers[e.pointerId])delete activePointers[e.pointerId];
-  if(pinching&&Object.keys(activePointers).length<2)pinching=false;
-  if(!dragging)return;dragging=false;scroller.classList.remove('dragging');
-  lastDragEnd=performance.now();
-  if(pressureSeen)velocity*=(TUNING.RELEASE_BOOST_MIN+(TUNING.RELEASE_BOOST_MAX-TUNING.RELEASE_BOOST_MIN)*pressureNorm());
-  velocity=capVelocity(velocity);
-  glide();
-}
-scroller.addEventListener('pointerup',endDrag);
-scroller.addEventListener('pointercancel',endDrag);
-/* drag threshold vs click discrimination (009) */
-scroller.addEventListener('click',function(e){
-  if(dragDist>TUNING.CLICK_SUPPRESS_PX&&performance.now()-lastDragEnd<400){
-    e.preventDefault();e.stopPropagation();dragDist=0;}
-},true);
-/* wheel: delta normalization (007) + two-finger swipe step (018) */
-function normalizeWheel(delta,mode,pageSize){
-  var d=delta*(mode===1?TUNING.WHEEL_LINE_PX:mode===2?(pageSize||scroller.clientWidth):1);
-  return Math.max(-TUNING.WHEEL_MAX_DELTA,Math.min(TUNING.WHEEL_MAX_DELTA,d));
-}
-var swipeAccum=0,lastSwipe=0,wheelTimer=null;
-scroller.addEventListener('wheel',function(e){
-  if(e.ctrlKey){e.preventDefault();openOverview();return;} /* trackpad pinch (017) */
-  var dx=normalizeWheel(e.deltaX,e.deltaMode),dy=normalizeWheel(e.deltaY,e.deltaMode);
-  if(Math.abs(dx)>Math.abs(dy)){ /* 018: two-finger horizontal swipe steps one sheet */
-    e.preventDefault();swipeAccum+=dx;
-    var now=performance.now();
-    if(Math.abs(swipeAccum)>=TUNING.SWIPE_STEP_PX&&now-lastSwipe>=TUNING.SWIPE_COOLDOWN_MS){
-      step(swipeAccum>0?1:-1);swipeAccum=0;lastSwipe=now;}
-    clearTimeout(wheelTimer);wheelTimer=setTimeout(function(){swipeAccum=0;},250);
-    return;
-  }
-  if(dy===0)return;
-  e.preventDefault();
-  var curve=1+Math.min(Math.abs(dy)/240,TUNING.WHEEL_CURVE);
-  if(reduced){scroller.scrollLeft+=dy;wrap();updatePos();
-    clearTimeout(wheelTimer);wheelTimer=setTimeout(snapToNearest,TUNING.SNAP_SETTLE_MS);return;}
-  velocity=capVelocity(velocity+dy*curve/16.7*0.35);pressureSeen=false;showPressure();
-  gliding=false;glide();
-  clearTimeout(wheelTimer);
-  wheelTimer=setTimeout(function(){if(!gliding)snapToNearest();},TUNING.SNAP_SETTLE_MS+400);
-},{passive:false});
-/* gamepad navigation (014): d-pad steps, left stick scrolls */
-var gamepadRaf=null,lastPadStep=0,padButtons={};
-function pollGamepad(){
-  var pads=navigator.getGamepads?navigator.getGamepads():[],pad=null;
-  for(var i=0;i<pads.length;i++){if(pads[i]&&pads[i].connected){pad=pads[i];break;}}
-  if(!pad){gamepadRaf=null;return;}
-  var now=performance.now();
-  var left=pad.buttons[14]&&pad.buttons[14].pressed,right=pad.buttons[15]&&pad.buttons[15].pressed;
-  if((left||right)&&now-lastPadStep>=TUNING.GAMEPAD_STEP_MS){step(right?1:-1);lastPadStep=now;}
-  var axis=pad.axes[0]||0;
-  if(Math.abs(axis)>TUNING.GAMEPAD_DEADZONE&&!dragging){
-    stopGlide();scroller.scrollLeft+=axis*14;wrap();updatePos();}
-  gamepadRaf=requestAnimationFrame(pollGamepad);
-}
-window.addEventListener('gamepadconnected',function(){if(!gamepadRaf)pollGamepad();});
-/* pinch to sheet-overview (017) */
-var overview=document.getElementById('overview'),overviewGrid=document.getElementById('overview-grid');
-var pinching=false,pinchDist0=0,lastFocus=null;
-originals.forEach(function(sheet,i){
-  var folio=sheet.querySelector('.folio');
-  var b=document.createElement('button');b.type='button';
-  b.textContent=(folio?folio.textContent:'fol. '+(i+1))+' — '+(sheet.getAttribute('aria-label')||('sheet '+(i+1)));
-  b.addEventListener('click',function(){closeOverview();scroller.focus({preventScroll:true});jumpTo(i);});
-  overviewGrid.appendChild(b);
-});
-function openOverview(){
-  if(!overview.hidden)return;stopGlide();lastFocus=document.activeElement;
-  overview.hidden=false;overview.removeAttribute('inert');
-  document.getElementById('overview-close').focus();
-}
-function closeOverview(){
-  overview.hidden=true;overview.setAttribute('inert','');
-  if(lastFocus&&lastFocus.focus)lastFocus.focus();
-}
-document.getElementById('overview-close').addEventListener('click',closeOverview);
-function pointerDist(){
-  var pts=Object.keys(activePointers).map(function(k){return activePointers[k];});
-  if(pts.length<2)return 0;
-  return Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
-}
-function pinchStart(){pinching=true;dragging=false;scroller.classList.remove('dragging');stopGlide();pinchDist0=pointerDist();}
-function pinchMove(){
-  var d=pointerDist();
-  if(pinchDist0>0&&d>0&&d/pinchDist0<TUNING.PINCH_RATIO){pinching=false;openOverview();}
-}
-/* touch pinch: two touches, single-touch drag untouched */
-var touchDist0=0;
-scroller.addEventListener('touchstart',function(e){
-  if(e.touches.length===2){touchDist0=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-    dragging=false;stopGlide();}
-},{passive:true});
-scroller.addEventListener('touchmove',function(e){
-  if(e.touches.length===2&&touchDist0>0){
-    e.preventDefault();
-    var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-    if(d/touchDist0<TUNING.PINCH_RATIO){touchDist0=0;openOverview();}
-  }
-},{passive:false});
-/* grounds (037): manual switcher, persisted; light grounds apply in light scheme,
-   dark register grounds take over in dark scheme (036) */
-var rootEl=document.documentElement;
-var schemePref='auto';
-try{var sp=localStorage.getItem('horizara-scheme');if(sp==='light'||sp==='dark')schemePref=sp;}catch(err){}
-var groundPref=null;
-try{var gp=localStorage.getItem('horizara-ground');if(gp&&/^#[0-9A-Fa-f]{6}$/.test(gp))groundPref=gp;}catch(err){}
-var darkMq=window.matchMedia('(prefers-color-scheme: dark)');
-function effectiveDark(){return schemePref==='dark'||(schemePref==='auto'&&darkMq.matches);}
-function applyGround(){
-  if(groundPref&&!effectiveDark())rootEl.style.setProperty('--ground',groundPref);
-  else rootEl.style.removeProperty('--ground');
-  document.querySelectorAll('[data-ground]').forEach(function(b){
-    b.setAttribute('aria-pressed',String(b.getAttribute('data-ground')===groundPref));});
-}
-function applyScheme(){
-  if(schemePref==='auto')rootEl.removeAttribute('data-scheme');
-  else rootEl.setAttribute('data-scheme',schemePref);
-  document.getElementById('scheme').textContent='scheme: '+schemePref;
-  applyGround();
-}
-document.querySelectorAll('[data-ground]').forEach(function(b){
-  b.addEventListener('click',function(){
-    groundPref=b.getAttribute('data-ground');
-    try{localStorage.setItem('horizara-ground',groundPref);}catch(err){}
-    applyGround();
-  });
-});
-document.getElementById('scheme').addEventListener('click',function(){
-  schemePref=schemePref==='auto'?'light':(schemePref==='light'?'dark':'auto');
-  try{if(schemePref==='auto')localStorage.removeItem('horizara-scheme');
-      else localStorage.setItem('horizara-scheme',schemePref);}catch(err){}
-  applyScheme();
-});
-if(darkMq.addEventListener)darkMq.addEventListener('change',applyGround);
-/* force-sRGB toggle (039), persisted */
-var srgbBtn=document.getElementById('srgb');
-function applySrgb(){
-  var forced=rootEl.getAttribute('data-srgb')==='force';
-  srgbBtn.setAttribute('aria-pressed',String(forced));
-}
-srgbBtn.addEventListener('click',function(){
-  var forced=rootEl.getAttribute('data-srgb')==='force';
-  if(forced){rootEl.removeAttribute('data-srgb');try{localStorage.removeItem('horizara-srgb');}catch(err){}}
-  else{rootEl.setAttribute('data-srgb','force');try{localStorage.setItem('horizara-srgb','force');}catch(err){}}
-  applySrgb();
-});
-applyScheme();applySrgb();
-/* 079/080 opening sheet: #fol-N wins, then #item- (051, handled below),
-   then the persisted last sheet; instant, no glide on load */
-(function(){
-  var m=/^#fol-(\d+)$/.exec(location.hash),target=null;
-  if(m)target=parseInt(m[1],10)-1;
-  else if(!itemHashActive){
-    try{var savedSheet=parseInt(localStorage.getItem('horizara-sheet')||'',10);
-      if(savedSheet>=1&&savedSheet<=sheets)target=savedSheet-1;}catch(err){}}
-  if(target!==null&&target>0&&target<sheets)scroller.scrollLeft=originals[target].offsetLeft;
-})();
-showPressure();updatePos();
+  addEventListener('scroll',function(){
+    if(!ticking){ticking=true;requestAnimationFrame(onScroll)}
+  },{passive:true});
+  onScroll();
 
-/* features 046-054: snapshot age/staleness, search/filter/sort, deep-links,
-   lazy thumbnails, empty + error states. Controls map to adapter
-   filter_items(platform, account, search) + group taxonomy (049). */
-var feedSection=document.getElementById('cross-feed');
-var feedRows=Array.prototype.slice.call(document.querySelectorAll('#feed-table tbody tr'));
-function snapshotAgeDays(now){
-  var d=feedSection&&feedSection.getAttribute('data-snapshot-date');
-  if(!d)return null;
-  var then=new Date(d+'T12:00:00Z'); if(isNaN(then))return null;
-  return Math.max(0,Math.floor(((now||new Date())-then)/86400000));
-}
-function renderFeedBanner(){
-  var banner=document.getElementById('feed-banner'),err=document.getElementById('feed-error');
-  var age=snapshotAgeDays(),date=feedSection&&feedSection.getAttribute('data-snapshot-date');
-  if(age===null||!feedRows.length){ /* 054 error state: dated fallback, never blank */
-    err.hidden=false;
-    err.textContent='Feed snapshot unavailable or undated. Last dated snapshot on record: '+(date||'14 December 2026')+'. The register below remains readable; refresh pipeline (046) restores the snapshot.';
-    banner.hidden=true;return;
-  }
-  banner.hidden=false;
-  banner.textContent='Snapshot dated '+date+' · age '+age+' day'+(age===1?'':'s')+
-    (age>7?' · STALE — older than 7 days; treat as dated record, not current.':' · current within 7 days.');
-  banner.classList.toggle('warn',age>7);
-}
-function fillSelect(id,values){
-  var sel=document.getElementById(id);
-  values.sort().forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;sel.appendChild(o);});
-}
-fillSelect('feed-platform',Array.from(new Set(feedRows.map(function(r){return r.getAttribute('data-platform');}))));
-fillSelect('feed-account',Array.from(new Set(feedRows.map(function(r){return r.getAttribute('data-account');}))));
-fillSelect('feed-group',Array.from(new Set(feedRows.flatMap(function(r){return (r.getAttribute('data-group')||'').split('|').filter(Boolean);}))));
-function applyFeed(){
-  var q=document.getElementById('feed-search').value.trim().toLowerCase();
-  var pf=document.getElementById('feed-platform').value;
-  var ac=document.getElementById('feed-account').value;
-  var gr=document.getElementById('feed-group').value;
-  var shown=0;
-  feedRows.forEach(function(r){
-    var keep=(!q||r.textContent.toLowerCase().indexOf(q)>-1)
-      &&(!pf||r.getAttribute('data-platform')===pf)
-      &&(!ac||r.getAttribute('data-account')===ac)
-      &&(!gr||(r.getAttribute('data-group')||'').split('|').indexOf(gr)>-1);
-    r.classList.toggle('feed-hidden',!keep); if(keep)shown++;
-  });
-  document.getElementById('feed-count').textContent=shown+' of '+feedRows.length+' items shown';
-  document.getElementById('feed-empty').hidden=shown!==0; /* 053 empty state */
-  return shown;
-}
-function sortFeed(){
-  var mode=document.getElementById('feed-sort').value;
-  var tbody=document.querySelector('#feed-table tbody');
-  feedRows.slice().sort(function(a,b){
-    if(mode==='engagement')return (+b.getAttribute('data-engagement'))-(+a.getAttribute('data-engagement'))
-      || (b.getAttribute('data-date')||'').localeCompare(a.getAttribute('data-date')||'');
-    return (b.getAttribute('data-date')||'').localeCompare(a.getAttribute('data-date')||'');
-  }).forEach(function(r){tbody.appendChild(r);});
-}
-function resetFeed(){
-  ['feed-search','feed-platform','feed-account','feed-group'].forEach(function(id){document.getElementById(id).value='';});
-  document.getElementById('feed-sort').value='date';sortFeed();applyFeed();
-}
-['feed-search','feed-platform','feed-account','feed-group'].forEach(function(id){
-  document.getElementById(id).addEventListener('input',applyFeed);
-  document.getElementById(id).addEventListener('change',applyFeed);
-});
-document.getElementById('feed-sort').addEventListener('change',function(){sortFeed();applyFeed();});
-document.getElementById('feed-reset').addEventListener('click',resetFeed);
-document.getElementById('feed-empty-reset').addEventListener('click',resetFeed);
-document.getElementById('feed-controls').addEventListener('submit',function(e){e.preventDefault();applyFeed();});
-/* 052 lazy thumbnails: only rows carrying data-thumb (adapter thumbnail_url);
-   expiring CDN URLs drop to the media-type badge on error, never a broken img */
-feedRows.forEach(function(r){
-  var media=r.getAttribute('data-media'),thumb=r.getAttribute('data-thumb');
-  if(!media&&!thumb)return;
-  var cell=r.children[2],badge=document.createElement('span');
-  badge.className='media-badge';badge.textContent=media||'media';
-  cell.appendChild(document.createTextNode(' '));cell.appendChild(badge);
-  if(thumb){
-    var img=document.createElement('img');
-    img.className='feed-thumb';img.loading='lazy';img.decoding='async';img.alt='';
-    img.width=72;img.height=72;img.src=thumb;
-    img.addEventListener('error',function(){img.remove();});
-    cell.appendChild(img);
-  }
-});
-/* 051 item deep-links: #item-... lands on fol.1 and highlights the row */
-function openFeedItem(id){
-  var row=document.getElementById(id);
-  if(!row||feedRows.indexOf(row)<0)return false;
-  resetFeed();jumpTo(0);
-  feedRows.forEach(function(r){r.classList.toggle('feed-highlight',r===row);});
-  setTimeout(function(){row.scrollIntoView({block:'center'});},reduced?50:700);
-  return true;
-}
-if(location.hash.indexOf('#item-')===0)openFeedItem(location.hash.slice(1));
-window.addEventListener('hashchange',function(){
-  if(location.hash.indexOf('#item-')===0){itemHashActive=true;openFeedItem(location.hash.slice(1));return;}
-  var m=/^#fol-(\d+)$/.exec(location.hash); /* 080 */
-  if(m){itemHashActive=false;hashWritten=location.hash;var n=parseInt(m[1],10);
-    if(n>=1&&n<=sheets&&n-1!==currentIndex())jumpTo(n-1);}
-});
-renderFeedBanner();applyFeed();
-/* 067 offline shell: root /sw.js (root *.js deploys by glob), network-first */
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
-  navigator.serviceWorker.register('/sw.js').catch(function(){});}
+  // reveal on entry
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+    },{threshold:0.08});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  } else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
 
-/* features 081-098 */
-/* 081  */
-function sheetLink(i){return location.origin+location.pathname+'#fol-'+(i+1);}
-var shareBtn=document.getElementById('share-sheet');
-shareBtn.addEventListener('click',function(){
-  var i=currentIndex(),url=sheetLink(i),
-      title='Detroit Automation Academy register — sheet '+(i+1)+' of '+sheets;
-  function done(msg){shareBtn.textContent=msg;
-    setTimeout(function(){shareBtn.textContent='share sheet';},2200);}
-  if(navigator.share){navigator.share({title:title,url:url}).then(
-    function(){done('shared');},function(){});return;}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(url).then(
-      function(){done('link copied');},
-      function(){window.prompt('Copy this sheet link:',url);});return;}
-  window.prompt('Copy this sheet link:',url);
-});
-/* 097  */
-var help=document.getElementById('help'),helpReturn=null;
-function openHelp(){helpReturn=document.activeElement;help.hidden=false;
-  help.removeAttribute('inert');document.getElementById('help-close').focus();}
-function closeHelp(){help.hidden=true;help.setAttribute('inert','');
-  if(helpReturn&&helpReturn.focus)helpReturn.focus({preventScroll:true});}
-document.getElementById('help-open').addEventListener('click',openHelp);
-document.getElementById('help-close').addEventListener('click',closeHelp);
-document.addEventListener('keydown',function(e){
-  var t=e.target;
-  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
-  if(e.key==='?'&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();
-    if(help.hidden)openHelp();else closeHelp();}
-  else if(e.key==='Escape'&&!help.hidden)closeHelp();
-});
-/* 098  */
-var hint=document.getElementById('onboard-hint');
-function dismissHint(){hint.hidden=true;
-  try{localStorage.setItem('horizara-hint-seen','1');}catch(err){}}
-try{if(!localStorage.getItem('horizara-hint-seen'))hint.hidden=false;}catch(err){}
-document.getElementById('hint-dismiss').addEventListener('click',dismissHint);
-var hintSheet=currentIndex();
-scroller.addEventListener('scroll',function(){
-  if(!hint.hidden&&currentIndex()!==hintSheet)dismissHint();},{passive:true});
-/* 092  */
-var groupState={};
-try{groupState=JSON.parse(localStorage.getItem('horizara-groups')||'{}');}catch(err){}
-document.querySelectorAll('#track > section details.group').forEach(function(d){
-  var name=(d.querySelector('summary').textContent||'').trim().split('—')[0].trim();
-  d.setAttribute('data-group-name',name);
-  if(groupState[name])d.open=true;
-  d.addEventListener('toggle',function(){
-    groupState[name]=d.open;
-    try{localStorage.setItem('horizara-groups',JSON.stringify(groupState));}catch(err){}
+  // feed tabs
+  var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+  tabs.forEach(function(t,i){
+    t.addEventListener('keydown',function(e){
+      var n=null;
+      if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];
+      if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+      if(n){n.focus();n.click()}
+    });
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.tabIndex=x===t?0:-1});
+      tabs.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false')});
+      document.querySelectorAll('.panel').forEach(function(p){
+        p.classList.toggle('on',p.id===t.dataset.panel)});
+    });
   });
-});
-/* 082  */
-var printOpened=[];
-window.addEventListener('beforeprint',function(){
-  printOpened=[];
-  document.querySelectorAll('#track > section details.group').forEach(function(d){
-    if(!d.open){d.open=true;printOpened.push(d);}});
-});
-window.addEventListener('afterprint',function(){
-  printOpened.forEach(function(d){d.open=false;});printOpened=[];});
-/* 093  */
-var ung={items:null,page:0,per:25,loading:false};
-function renderUngrouped(){
-  var tbody=document.querySelector('#ungrouped-table tbody');
-  tbody.textContent='';
-  var start=ung.page*ung.per,slice=ung.items.slice(start,start+ung.per);
-  slice.forEach(function(it){
-    var tr=document.createElement('tr');
-    [it.date,'@'+it.account].forEach(function(v){
-      var td=document.createElement('td');td.className='mono';td.textContent=v;tr.appendChild(td);});
-    var td=document.createElement('td');
-    td.textContent=(it.text||'(no caption)')+' ';
-    if(it.permalink){var a=document.createElement('a');a.href=it.permalink;
-      a.textContent='record';td.appendChild(a);}
-    tr.appendChild(td);
-    var src=document.createElement('td');src.className='mono';
-    src.textContent=it.platform+(it.likes!=null?' · '+it.likes+' likes':'');
-    tr.appendChild(src);tbody.appendChild(tr);
-  });
-  var pages=Math.ceil(ung.items.length/ung.per);
-  document.getElementById('ungrouped-page').textContent=
-    'page '+(ung.page+1)+' of '+pages+' · items '+(start+1)+'–'+(start+slice.length)+' of '+ung.items.length;
-  document.getElementById('ungrouped-prev').disabled=ung.page===0;
-  document.getElementById('ungrouped-next').disabled=ung.page>=pages-1;
-  document.getElementById('ungrouped-status').textContent=
-    'Ungrouped own items, most recent first; snapshot dated 2026-12-14.';
-}
-function loadUngrouped(){
-  if(ung.items||ung.loading)return;ung.loading=true;
-  fetch('/feed/ungrouped.json').then(function(r){
-    if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
-  .then(function(d){ung.items=d.items;renderUngrouped();})
-  .catch(function(e){ung.loading=false;
-    document.getElementById('ungrouped-status').textContent=
-      'Ungrouped record unavailable ('+e.message+'); the grouped record above remains readable.';});
-}
-var ungDetails=document.getElementById('ungrouped');
-if(ungDetails){ungDetails.addEventListener('toggle',function(){
-  if(ungDetails.open)loadUngrouped();});
-  if(ungDetails.open)loadUngrouped();}
-document.getElementById('ungrouped-prev').addEventListener('click',function(){
-  if(ung.page>0){ung.page--;renderUngrouped();}});
-document.getElementById('ungrouped-next').addEventListener('click',function(){
-  if(ung.items&&(ung.page+1)*ung.per<ung.items.length){ung.page++;renderUngrouped();}});
-/* 089-091 date order */
-sortFeed();applyFeed();
-/* test/inspection surface */
-window.HORIZARA={tuning:TUNING,capVelocity:capVelocity,normalizeWheel:normalizeWheel,
-  currentSheet:function(){return currentIndex()+1;},jumpTo:jumpTo,step:step,
-  snap:snapToNearest,openOverview:openOverview,closeOverview:closeOverview,
-  velocity:function(){return velocity;},state:function(){return{sheet:currentIndex()+1,hash:location.hash,savedSheet:localStorage.getItem('horizara-sheet')};},
-  pressure:function(){return{raw:pressureRaw,normalized:pressureNorm(),cal:{min:cal.min,max:cal.max},tiltGain:tiltGain};},
-  color:function(){return{scheme:schemePref,dark:effectiveDark(),ground:groundPref,gamut:gamutName(),srgbForced:rootEl.getAttribute('data-srgb')==='force'};},share:{link:sheetLink},help:{open:openHelp,close:closeHelp},ungrouped:{load:loadUngrouped,state:function(){return{loaded:!!ung.items,count:ung.items?ung.items.length:0,page:ung.page};}},feed:{ageDays:snapshotAgeDays,apply:applyFeed,sort:sortFeed,reset:resetFeed,openItem:openFeedItem,rows:function(){return feedRows.length;},shown:function(){return feedRows.filter(function(r){return !r.classList.contains('feed-hidden');}).length;}}};
 })();
 </script>
 </body>
