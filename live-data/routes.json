@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-14T03:22:59.000Z",
+ "generated_at": "2026-12-14T03:25:36.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-14T03:22:44.560Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-14T03:25:22.327Z"
  },
  "count": 84,
  "by_agency": {
@@ -272,6 +272,16 @@
    "route_long_name": "Mound/Hamtramck",
    "trips_today": 20,
    "window_minutes": 595,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "560",
+   "route_short_name": "560",
+   "route_long_name": "Gratiot Local",
+   "trips_today": 31,
+   "window_minutes": 952,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -918,7 +928,7 @@
    "route_long_name": "Gratiot Local",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
