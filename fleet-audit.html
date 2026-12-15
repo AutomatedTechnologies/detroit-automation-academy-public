@@ -170,7 +170,7 @@ form.qualify button{min-height:52px;padding:.7rem 1.2rem;border:2px solid var(--
 </div></li>
 </ol>
 <div class="score" aria-live="polite" aria-atomic="true">
-<p class="big" id="score-line">0 of 10 you can&rsquo;t answer = 0 findings.</p>
+<p class="big" id="score-line">Ten questions. Mark each one.</p>
 <p class="mono" id="score-progress">Answered 0 of 10.</p>
 </div>
 <p>Every &ldquo;don&rsquo;t know&rdquo; is a finding. The audit closes them for $15,000 flat.</p>
@@ -246,7 +246,11 @@ var QUESTIONS = [
 function answers(){var a=[];for(var i=1;i<=10;i++){var r=document.querySelector('input[name="q'+i+'"]:checked');a.push(r?r.value:null);}return a;}
 function score(){var a=answers(),answered=0,findings=0;a.forEach(function(v){if(v){answered++;if(v==="dont-know")findings++;}});return{answered:answered,findings:findings,answers:a};}
 function render(){var s=score();
- document.getElementById("score-line").textContent=s.findings+" of 10 you can\u2019t answer = "+s.findings+(s.findings===1?" finding.":" findings.");
+function scoreLine(s){var f=s.findings+(s.findings===1?" finding":" findings");
+ if(s.answered===0)return "Ten questions. Mark each one.";
+ if(s.answered<10)return f+" so far \u2014 "+(10-s.answered)+" still unmarked.";
+ return s.findings+" of 10 you can\u2019t answer = "+f+".";}
+ document.getElementById("score-line").textContent=scoreLine(s);
  document.getElementById("score-progress").textContent="Answered "+s.answered+" of 10.";
  try{sessionStorage.setItem("fleet-audit-answers",JSON.stringify(s.answers));}catch(e){}}
 document.querySelectorAll('input[type="radio"][name^="q"]').forEach(function(r){r.addEventListener("change",render);});
@@ -259,7 +263,7 @@ function composeMailto(){
  var lines=["Fleet Audit \u2014 qualification reply","",
   "Name: "+v("name"),"Organisation: "+v("org"),"Work email: "+v("email"),
   "Fleet size (devices): "+v("fleet"),"MDM: "+v("mdm"),"",
-  "Self-check: "+s.findings+" of 10 I can\u2019t answer = "+s.findings+" findings. Answered "+s.answered+" of 10.",""];
+  s.answered===10?"Self-check: "+s.findings+" of 10 I can\u2019t answer = "+s.findings+(s.findings===1?" finding.":" findings."):s.answered===0?"Self-check: not marked. Answered 0 of 10.":"Self-check: "+s.findings+(s.findings===1?" finding":" findings")+" among "+s.answered+" marked; "+(10-s.answered)+" unmarked.",""];
  QUESTIONS.forEach(function(q,i){var a=s.answers[i];
   lines.push((i+1)+". "+q+" \u2014 "+(a==="can-answer"?"Can answer":a==="dont-know"?"Don\u2019t know":"Not answered"));});
  lines.push("","Fleet Audit: $15,000 flat. $7,500 to start, $7,500 on report delivery.");
