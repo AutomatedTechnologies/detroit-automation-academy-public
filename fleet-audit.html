@@ -31,6 +31,7 @@ html,body{margin:0;padding:0;background:var(--ground);color:var(--ink)}
 body{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif;font-size:17px;line-height:1.55}
 .mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82em}
 a{color:var(--accent);color:var(--accent-p3);text-underline-offset:2px;overflow-wrap:anywhere}
+p{overflow-wrap:break-word}
 header.register-head{border-bottom:3px double var(--rule);padding:1rem 1.25rem .75rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;background:var(--ground2)}
 header.register-head h1{font-size:1.35rem;margin:0;font-weight:600;letter-spacing:.01em}
 header.register-head nav a{margin-right:1rem}
@@ -230,7 +231,7 @@ Detroit Automation Academy · Detroit, Michigan · <a href="mailto:justin@detroi
    Empty string = Kit form hidden, mailto path is the live path.
    Do not invent an endpoint.
    ============================================================ */
-var KIT_FORM_ACTION = "";
+var KIT_FORM_ACTION = "https://app.kit.com/forms/10339013/subscriptions";
 var QUESTIONS = [
 "Can you list every device your organisation owns \u2014 right now, in one minute?",
 "For each device, can you name its owner?",
@@ -269,7 +270,7 @@ if(KIT_FORM_ACTION){
  var slot=document.getElementById("kit-slot");slot.hidden=false;
  slot.innerHTML='<h3>Ten questions by email</h3><form class="qualify" method="post" action=""></form>';
  var kf=slot.querySelector("form");kf.action=KIT_FORM_ACTION;
- kf.innerHTML='<div class="field wide"><label for="kit-email">Work email</label><input id="kit-email" name="email_address" type="email" autocomplete="email" required></div><div class="field wide"><button type="submit">Send the ten questions</button></div>';
+ kf.innerHTML='<div class="field wide"><label for="kit-email">Work email</label><input id="kit-email" name="email_address" type="email" autocomplete="email" required></div><div class="field wide"><button type="submit">Subscribe for the ten questions</button></div>';
 }
 var cta=document.getElementById("thumb-cta"),qual=document.getElementById("qualify");
 if("IntersectionObserver" in window){new IntersectionObserver(function(es){cta.hidden=es[0].isIntersecting;}).observe(qual);}
