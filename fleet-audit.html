@@ -115,60 +115,61 @@ form.qualify button{min-height:52px;padding:.7rem 1.2rem;border:2px solid var(--
 <section class="sheet alt" aria-label="Ten questions">
 <div class="folio mono">fol. 2 · self-check · print this page</div>
 <h3>Ten questions your MDM should answer today</h3>
+<p>Mark each one: <strong>can answer</strong>, or <strong>don&rsquo;t know</strong>.</p>
 <ol class="ten">
 <li><p class="q" id="q1-text">Can you list every device your organisation owns — right now, in one minute?</p>
 <div class="choices" role="radiogroup" aria-labelledby="q1-text">
-<label><input type="radio" name="q1" value="yes"> Yes</label>
+<label><input type="radio" name="q1" value="can-answer"> Can answer</label>
 <label><input type="radio" name="q1" value="dont-know"> Don&rsquo;t know</label>
 </div></li>
 <li><p class="q" id="q2-text">For each device, can you name its owner?</p>
 <div class="choices" role="radiogroup" aria-labelledby="q2-text">
-<label><input type="radio" name="q2" value="yes"> Yes</label>
+<label><input type="radio" name="q2" value="can-answer"> Can answer</label>
 <label><input type="radio" name="q2" value="dont-know"> Don&rsquo;t know</label>
 </div></li>
 <li><p class="q" id="q3-text">For each device, can you state its operating-system version?</p>
 <div class="choices" role="radiogroup" aria-labelledby="q3-text">
-<label><input type="radio" name="q3" value="yes"> Yes</label>
+<label><input type="radio" name="q3" value="can-answer"> Can answer</label>
 <label><input type="radio" name="q3" value="dont-know"> Don&rsquo;t know</label>
 </div></li>
 <li><p class="q" id="q4-text">For each device, can you state whether its disk is encrypted?</p>
 <div class="choices" role="radiogroup" aria-labelledby="q4-text">
-<label><input type="radio" name="q4" value="yes"> Yes</label>
+<label><input type="radio" name="q4" value="can-answer"> Can answer</label>
 <label><input type="radio" name="q4" value="dont-know"> Don&rsquo;t know</label>
 </div></li>
 <li><p class="q" id="q5-text">For each device, can you state when it last checked in?</p>
 <div class="choices" role="radiogroup" aria-labelledby="q5-text">
-<label><input type="radio" name="q5" value="yes"> Yes</label>
+<label><input type="radio" name="q5" value="can-answer"> Can answer</label>
 <label><input type="radio" name="q5" value="dont-know"> Don&rsquo;t know</label>
 </div></li>
 <li><p class="q" id="q6-text">Who can wipe a lost device, and how long would that take?</p>
 <div class="choices" role="radiogroup" aria-labelledby="q6-text">
-<label><input type="radio" name="q6" value="yes"> Yes</label>
+<label><input type="radio" name="q6" value="can-answer"> Can answer</label>
 <label><input type="radio" name="q6" value="dont-know"> Don&rsquo;t know</label>
 </div></li>
 <li><p class="q" id="q7-text">When someone leaves, what happens to their device, accounts, and data — step by step?</p>
 <div class="choices" role="radiogroup" aria-labelledby="q7-text">
-<label><input type="radio" name="q7" value="yes"> Yes</label>
+<label><input type="radio" name="q7" value="can-answer"> Can answer</label>
 <label><input type="radio" name="q7" value="dont-know"> Don&rsquo;t know</label>
 </div></li>
 <li><p class="q" id="q8-text">Does a new device enrol itself in management on first boot, or does someone set it up by hand?</p>
 <div class="choices" role="radiogroup" aria-labelledby="q8-text">
-<label><input type="radio" name="q8" value="yes"> Yes</label>
+<label><input type="radio" name="q8" value="can-answer"> Can answer</label>
 <label><input type="radio" name="q8" value="dont-know"> Don&rsquo;t know</label>
 </div></li>
 <li><p class="q" id="q9-text">How many devices are behind on security patches today?</p>
 <div class="choices" role="radiogroup" aria-labelledby="q9-text">
-<label><input type="radio" name="q9" value="yes"> Yes</label>
+<label><input type="radio" name="q9" value="can-answer"> Can answer</label>
 <label><input type="radio" name="q9" value="dont-know"> Don&rsquo;t know</label>
 </div></li>
 <li><p class="q" id="q10-text">Who holds local admin rights and recovery keys — and are those keys escrowed anywhere you control?</p>
 <div class="choices" role="radiogroup" aria-labelledby="q10-text">
-<label><input type="radio" name="q10" value="yes"> Yes</label>
+<label><input type="radio" name="q10" value="can-answer"> Can answer</label>
 <label><input type="radio" name="q10" value="dont-know"> Don&rsquo;t know</label>
 </div></li>
 </ol>
 <div class="score" aria-live="polite" aria-atomic="true">
-<p class="big" id="score-line">0 of 10 unanswered (&ldquo;don&rsquo;t know&rdquo;) = 0 findings.</p>
+<p class="big" id="score-line">0 of 10 you can&rsquo;t answer = 0 findings.</p>
 <p class="mono" id="score-progress">Answered 0 of 10.</p>
 </div>
 <p>Every &ldquo;don&rsquo;t know&rdquo; is a finding. The audit closes them for $15,000 flat.</p>
@@ -244,7 +245,7 @@ var QUESTIONS = [
 function answers(){var a=[];for(var i=1;i<=10;i++){var r=document.querySelector('input[name="q'+i+'"]:checked');a.push(r?r.value:null);}return a;}
 function score(){var a=answers(),answered=0,findings=0;a.forEach(function(v){if(v){answered++;if(v==="dont-know")findings++;}});return{answered:answered,findings:findings,answers:a};}
 function render(){var s=score();
- document.getElementById("score-line").textContent=s.findings+" of 10 unanswered (\u201cdon\u2019t know\u201d) = "+s.findings+(s.findings===1?" finding.":" findings.");
+ document.getElementById("score-line").textContent=s.findings+" of 10 you can\u2019t answer = "+s.findings+(s.findings===1?" finding.":" findings.");
  document.getElementById("score-progress").textContent="Answered "+s.answered+" of 10.";
  try{sessionStorage.setItem("fleet-audit-answers",JSON.stringify(s.answers));}catch(e){}}
 document.querySelectorAll('input[type="radio"][name^="q"]').forEach(function(r){r.addEventListener("change",render);});
@@ -257,9 +258,9 @@ function composeMailto(){
  var lines=["Fleet Audit \u2014 qualification reply","",
   "Name: "+v("name"),"Organisation: "+v("org"),"Work email: "+v("email"),
   "Fleet size (devices): "+v("fleet"),"MDM: "+v("mdm"),"",
-  "Self-check: "+s.findings+" of 10 unanswered (don\u2019t know) = "+s.findings+" findings. Answered "+s.answered+" of 10.",""];
+  "Self-check: "+s.findings+" of 10 I can\u2019t answer = "+s.findings+" findings. Answered "+s.answered+" of 10.",""];
  QUESTIONS.forEach(function(q,i){var a=s.answers[i];
-  lines.push((i+1)+". "+q+" \u2014 "+(a==="yes"?"Yes":a==="dont-know"?"Don\u2019t know":"Not answered"));});
+  lines.push((i+1)+". "+q+" \u2014 "+(a==="can-answer"?"Can answer":a==="dont-know"?"Don\u2019t know":"Not answered"));});
  lines.push("","Fleet Audit: $15,000 flat. $7,500 to start, $7,500 on report delivery.");
  return "mailto:justin@detroitautomationacademy.com?subject="+encodeURIComponent("Fleet Audit \u2014 fleet size and MDM")+"&body="+encodeURIComponent(lines.join("\n"));}
 window.__fleetAuditCompose = composeMailto; /* verification hook: returns the mailto, sends nothing */
