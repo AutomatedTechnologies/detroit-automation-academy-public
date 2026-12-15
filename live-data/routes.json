@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-15T03:55:36.000Z",
+ "generated_at": "2026-12-15T03:58:18.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-15T03:55:15.952Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-15T03:58:01.650Z"
  },
  "count": 84,
  "by_agency": {
@@ -52,6 +52,16 @@
    "route_long_name": "Fenkell",
    "trips_today": 50,
    "window_minutes": 1074,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "ddot",
+   "route_id": "27",
+   "route_short_name": "27",
+   "route_long_name": "Joy",
+   "trips_today": 46,
+   "window_minutes": 1088,
    "window_source": "gtfs-schedule",
    "attribution_basis": "complete"
   },
@@ -202,6 +212,16 @@
    "route_long_name": "Wixom",
    "trips_today": 38,
    "window_minutes": 963,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "405",
+   "route_short_name": "405",
+   "route_long_name": "Northwestern Hwy",
+   "trips_today": 34,
+   "window_minutes": 1047,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -442,7 +462,7 @@
    "route_long_name": "Joy",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -784,7 +804,7 @@
    "route_long_name": "Northwestern Hwy",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
