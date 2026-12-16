@@ -135,9 +135,11 @@
 <header>
   <div class="kicker">Detroit Automation Academy · Vehicle Fleet Model · Highest-End Dealerships</div>
   <h1><span>Know every vehicle you own.</span><span><em>And what each day costs you.</em></span></h1>
-  <p class="stand"><b>Twenty cents a second.</b> That is the floorplan interest on the
-     <span class="sample">SAMPLE</span> store below — 850 units at $99,000, 7.50% APR:
-     $17,291 a day before insurance, lot, or depreciation. Days supply, aging, carry,
+  <p class="stand"><b id="hero-rate">Twenty cents a second.</b> That is the floorplan interest on the
+     <span class="sample">SAMPLE</span> store below — <span id="hero-setting">850 units at $99,000, 7.50% APR:
+     $17,291 a day</span> before insurance, lot, or depreciation. Move any slider in Module 02 and
+     every module on this page — lot, aging, carry counter, market comparisons — recomputes from
+     the same four settings. Days supply, aging, carry,
      and turn, counted in one surface from your DMS and floorplan feeds. Industry
      benchmarks are sourced and dated; dealer figures are sample until your data is connected.</p>
 
@@ -161,7 +163,7 @@
     <div><b id="m-units">—</b><span>Units in stock — sample store, Module 02 setting</span></div>
     <div><b id="m-days">—</b><span>Days supply at the sample sales pace</span></div>
     <div><b id="m-carry">—</b><span>Floorplan carry per day at sample settings</span></div>
-    <div><b id="m-aged">—</b><span>Units aged 90+ days — sample estimate, 15% of stock</span></div>
+    <div><b id="m-aged">—</b><span>Units aged 91+ days — sample mix, 16% of stock</span></div>
   </div>
 </header>
 
@@ -170,10 +172,11 @@
     <div>
       <div class="kicker">Module 01 · The lot <span class="sample">SAMPLE STORE</span></div>
       <h2><span>Every unit,</span><span>plotted where it sits</span></h2>
-      <p>Sample 850-unit high-end group store — new, used, EV, recon, loaners. Colour is age:
+      <p>Sample high-end group store at the Module 02 setting — <span id="lot-units">850 units</span>
+         across new, used, EV, recon, loaners, split in the sample zone mix. Colour is age:
          green under 30 days, amber 31–90, red 90+. In production every block is a VIN
          with cost, age, and floorplan clock.</p>
-      <svg class="lot" viewBox="0 0 760 430" role="img" aria-label="Sample dealer lot by zone and vehicle age: new 420, used 260, EV 85, recon 45, loaners 40; colour shows age band">
+      <svg class="lot" viewBox="0 0 760 430" role="img" id="lot-svg" aria-label="Sample dealer lot by zone and vehicle age; counts follow the Module 02 units setting; colour shows age band">
         <rect x="0" y="0" width="760" height="430" fill="#f7f3ea"/>
         <rect x="0" y="0" width="380" height="270" fill="#efe9da" stroke="#c9c0aa"/>
         <rect x="380" y="0" width="380" height="270" fill="#f3efe6" stroke="#c9c0aa"/>
@@ -181,9 +184,9 @@
         <rect x="250" y="270" width="260" height="160" fill="#efe9da" stroke="#c9c0aa"/>
         <rect x="510" y="270" width="250" height="160" fill="#e9e2d2" stroke="#c9c0aa"/>
         <g font-family="ui-monospace,Menlo,monospace" font-size="13" letter-spacing="2" fill="#454d55">
-          <text x="18" y="34">NEW · 420</text><text x="398" y="34">USED · 260</text>
-          <text x="18" y="302">EV · 85</text><text x="268" y="302">RECON · 45</text>
-          <text x="528" y="302">LOANERS · 40</text>
+          <text x="18" y="34" id="zone-new">NEW · 420</text><text x="398" y="34" id="zone-used">USED · 260</text>
+          <text x="18" y="302" id="zone-ev">EV · 85</text><text x="268" y="302" id="zone-recon">RECON · 45</text>
+          <text x="528" y="302" id="zone-loaners">LOANERS · 40</text>
         </g>
         <g id="cars"></g>
       </svg>
@@ -192,7 +195,7 @@
         <span><i style="background:#c99a3c"></i>31–90 days</span>
         <span><i style="background:#a4262c"></i>90+ days — carry compounds</span>
       </div>
-      <div class="src">SAMPLE LOT — production: DMS inventory + floorplan feed, refreshed daily, VIN-level.</div>
+      <div class="src"><span id="lot-src">SAMPLE LOT at 850 units — zone mix and age mix are the labelled sample; counts scale with Module 02.</span> Production: DMS inventory + floorplan feed, refreshed daily, VIN-level.</div>
     </div>
 
     <div>
@@ -202,7 +205,7 @@
          Every output below is arithmetic on the four settings you choose.</p>
       <div class="ctl">
         <label for="units">Units in stock <output class="val" id="v-units" for="units"></output></label>
-        <input type="range" id="units" min="40" max="2500" step="5" value="850">
+        <input type="range" id="units" min="40" max="25000" step="10" value="850">
       </div>
       <div class="ctl">
         <label for="cost">Average unit cost <output class="val" id="v-cost" for="cost"></output></label>
@@ -214,7 +217,7 @@
       </div>
       <div class="ctl">
         <label for="pace">Sales pace, units per month <output class="val" id="v-pace" for="pace"></output></label>
-        <input type="range" id="pace" min="20" max="1500" step="5" value="420">
+        <input type="range" id="pace" min="20" max="10000" step="10" value="420">
       </div>
       <div class="out">
         <div><b id="o-days">—</b><span>Days supply at that pace</span></div>
@@ -224,8 +227,9 @@
         <div><b id="o-inv">—</b><span>Inventory value at cost</span></div>
         <div><b id="o-yr">—</b><span>Floorplan carry per year</span></div>
       </div>
-      <div class="src">Arithmetic only: units × cost × APR ÷ 365. Maximums reach 2,500 units ×
-        $500,000 — exotic and group scale. Your rate and curtailments plug in at audit.</div>
+      <div class="src">Arithmetic only: units × cost × APR ÷ 365. Maximums reach 25,000 units ×
+        $500,000 at 10,000 sales a month — multi-store group scale. Every module below reads
+        these same four settings. Your rate and curtailments plug in at audit.</div>
     </div>
   </div>
 </section>
@@ -236,14 +240,15 @@
   <div class="scroll" tabindex="0" aria-label="Sample aging table, scrollable">
   <table>
     <tr><th>Age bucket</th><th>Units</th><th>Share of stock</th><th>Share, drawn</th><th>Capital parked</th></tr>
-    <tr><td>0–30 days</td><td>340</td><td>40%</td><td><div class="bar"><i style="width:40%;background:#2e6b34"></i></div></td><td>$33.5M</td></tr>
-    <tr><td>31–60 days</td><td>221</td><td>26%</td><td><div class="bar"><i style="width:26%;background:#8aa653"></i></div></td><td>$21.8M</td></tr>
-    <tr><td>61–90 days</td><td>153</td><td>18%</td><td><div class="bar"><i style="width:18%;background:#c99a3c"></i></div></td><td>$15.1M</td></tr>
-    <tr><td>91–180 days</td><td>102</td><td>12%</td><td><div class="bar"><i style="width:12%;background:#a4262c"></i></div></td><td>$10.0M</td></tr>
-    <tr><td>180+ days</td><td>34</td><td>4%</td><td><div class="bar"><i style="width:4%;background:#5d1014"></i></div></td><td>$3.3M</td></tr>
+    <tr><td>0–30 days</td><td id="age-u0">340</td><td>40%</td><td><div class="bar"><i id="age-b0" style="width:40%;background:#2e6b34"></i></div></td><td id="age-c0">$33.5M</td></tr>
+    <tr><td>31–60 days</td><td id="age-u1">221</td><td>26%</td><td><div class="bar"><i id="age-b1" style="width:26%;background:#8aa653"></i></div></td><td id="age-c1">$21.8M</td></tr>
+    <tr><td>61–90 days</td><td id="age-u2">153</td><td>18%</td><td><div class="bar"><i id="age-b2" style="width:18%;background:#c99a3c"></i></div></td><td id="age-c2">$15.1M</td></tr>
+    <tr><td>91–180 days</td><td id="age-u3">102</td><td>12%</td><td><div class="bar"><i id="age-b3" style="width:12%;background:#a4262c"></i></div></td><td id="age-c3">$10.0M</td></tr>
+    <tr><td>180+ days</td><td id="age-u4">34</td><td>4%</td><td><div class="bar"><i id="age-b4" style="width:4%;background:#5d1014"></i></div></td><td id="age-c4">$3.3M</td></tr>
   </table>
   </div>
-  <div class="src">SAMPLE 850 units at $99,000 average cost = $84.2M parked. Arithmetic, labelled
+  <div class="src"><span id="age-src">SAMPLE 850 units at $99,000 average cost = $84.2M parked — the same
+    inventory value as Module 02, split by the sample age mix.</span> Arithmetic, labelled
     sample; your DMS replaces it.</div>
 </section>
 
@@ -263,6 +268,7 @@
     <tr><td>Average store</td><td>$76.6M · 955 new/yr</td><td>$23.5M revenue Q3</td><td>—</td><td>NADA 2025; Presidio-NCM Q3 2026</td></tr>
   </table>
   </div>
+  <div class="src" id="mkt-cmp">Your setting against the market: —</div>
   <div class="src">Forecasts labelled forecast, ranges shown where forecasters disagree. 2027 sales are
     projections, not results. Cox Q4 2026 / 2027 outlook was scheduled Dec 16, 2026 — after this
     page's Dec 15 data cut.</div>
@@ -287,6 +293,7 @@
     <tr><td>$60–80K price band supply</td><td>112 days — heaviest band</td><td>Cox vAuto, Nov 2026</td></tr>
   </table>
   </div>
+  <div class="src" id="econ-cmp">Your setting against highest-end economics: —</div>
   <div class="src">Blue-sky multiples are buy-sell market ranges on adjusted pre-tax earnings, not
     valuations of any named store.</div>
 </section>
@@ -308,6 +315,7 @@
     <tr><td>Industry ATP / EV ATP</td><td>$49,814 / $58,638</td><td>Industry ATP $51,091 Nov 2026</td></tr>
   </table>
   </div>
+  <div class="src" id="price-cmp">Your setting against price architecture: —</div>
   <div class="src">ATP: Kelley Blue Book Nov 2025 (latest segment cut retrieved). 2027 MSRPs:
     manufacturer U.S. pricing as published Dec 2026, base trim unless range shown, destination
     excluded unless stated.</div>
@@ -316,7 +324,8 @@
 <section class="close">
   <div class="kicker">Fleet Audit · Dealers · $15,000 flat</div>
   <h2>Which third-party services can read your DMS, CRM, and mail right now?</h2>
-  <p>Ten questions for your devices and data. One more for everything that can read them.
+  <p id="close-setting">At the current setting — 850 units, $84.2M parked, $17,291 a day in carry.</p>
+     <p>Ten questions for your devices and data. One more for everything that can read them.
      Written findings in one week. For the dealer principal or GM who signs for the floorplan.</p>
   <div class="steps">Reply by email &rarr; 30-minute readout &rarr; statement of work &rarr; findings in one week</div>
   <a href="mailto:justin@detroitautomationacademy.com?subject=Vehicle%20Fleet%20Audit">Count my fleet — $15,000 flat</a>
@@ -336,54 +345,118 @@
 (function(){
   var $=function(id){return document.getElementById(id)},
       money=function(n){return '$'+Math.round(n).toLocaleString('en-US')},
-      carryPerDay=0, accrued=0, last=Date.now(),
-      reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      big=function(n){return n>=1e9?'$'+(n/1e9).toFixed(2)+'B':'$'+(n/1e6).toFixed(1)+'M'},
+      num=function(n){return Math.round(n).toLocaleString('en-US')},
+      carryPerDay=0, accrued=0, last=Date.now(), lotQueued=false,
+      reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      ageShare=[0.40,0.26,0.18,0.12,0.04],
+      zoneShare=[['new',420/850,18,52,340,196],['used',260/850,398,52,340,196],
+                 ['ev',85/850,18,322,214,78],['recon',45/850,268,322,224,78],
+                 ['loaners',40/850,528,322,214,78]],
+      ageCols=['#2e6b34','#8aa653','#c99a3c','#a4262c','#5d1014'];
   function tick(){
     var now=Date.now();
     accrued+=carryPerDay/86400*((now-last)/1000); last=now;
     $('ticker-amt').textContent='$'+accrued.toLocaleString('en-US',
       {minimumFractionDigits:2,maximumFractionDigits:2});
   }
+  function split(total,shares){
+    var out=shares.map(function(sh){return Math.floor(total*sh)}),
+        rem=total-out.reduce(function(a,b){return a+b},0), i=0;
+    while(rem>0){out[i%out.length]++;rem--;i++}
+    return out;
+  }
+  function drawLot(u){
+    var counts=split(u,zoneShare.map(function(z){return z[1]})),
+        dots=Math.min(600,Math.max(60,Math.round(u/2))),
+        dotCounts=split(dots,zoneShare.map(function(z){return z[1]})),
+        s='', seed=7;
+    function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+    zoneShare.forEach(function(z,zi){
+      $('zone-'+z[0]).textContent=z[0].toUpperCase()+' \u00b7 '+num(counts[zi]);
+      for(var i=0;i<dotCounts[zi];i++){
+        var r=rnd(), acc=0, ci=0;
+        while(ci<4 && r>(acc+=ageShare[ci])) ci++;
+        var x=z[2]+rnd()*(z[4]-26), y=z[3]+rnd()*z[5];
+        s+='<rect x="'+x.toFixed(0)+'" y="'+y.toFixed(0)+'" width="24" height="11" fill="'+
+           ageCols[ci]+'" opacity="0.88"/>';
+      }
+    });
+    $('cars').innerHTML=s;
+    $('lot-svg').setAttribute('aria-label','Sample dealer lot at '+num(u)+
+      ' units by zone and vehicle age: new '+num(counts[0])+', used '+num(counts[1])+
+      ', EV '+num(counts[2])+', recon '+num(counts[3])+', loaners '+num(counts[4])+
+      '; colour shows age band');
+  }
   function calc(){
     var u=+$('units').value,c=+$('cost').value,a=+$('apr').value/100,p=+$('pace').value;
-    $('v-units').textContent=u.toLocaleString('en-US')+' units';
+    $('v-units').textContent=num(u)+' units';
     $('v-cost').textContent=money(c);
     $('v-apr').textContent=(a*100).toFixed(2)+'%';
-    $('v-pace').textContent=p.toLocaleString('en-US')+' / month';
-    var days=u/(p/30.44);
-    carryPerDay=u*c*a/365;
-    $('o-days').textContent=Math.round(days)+' d';
-    $('o-turn').textContent=(365/days).toFixed(1)+'×';
+    $('v-pace').textContent=num(p)+' / month';
+    var days=u/(p/30.44), inv=u*c;
+    carryPerDay=inv*a/365;
+    var perSec=carryPerDay/86400;
+    $('o-days').textContent=num(days)+' d';
+    $('o-turn').textContent=(365/days).toFixed(1)+'\u00d7';
     $('o-day').textContent=money(carryPerDay);
     $('o-unit').textContent=money(carryPerDay*30.44/u);
-    $('o-inv').textContent='$'+(u*c/1e6).toFixed(1)+'M';
-    $('o-yr').textContent='$'+(carryPerDay*365/1e6).toFixed(2)+'M';
-    $('m-units').textContent=u.toLocaleString('en-US');
-    $('m-days').textContent=Math.round(days)+' d';
+    $('o-inv').textContent=big(inv);
+    $('o-yr').textContent=big(carryPerDay*365);
+    $('m-units').textContent=num(u);
+    $('m-days').textContent=num(days)+' d';
     $('m-carry').textContent=money(carryPerDay);
-    $('m-aged').textContent=Math.round(u*0.15).toLocaleString('en-US');
+    var ageCounts=split(u,ageShare);
+    $('m-aged').textContent=num(ageCounts[3]+ageCounts[4]);
+    $('hero-rate').textContent=perSec<1?Math.round(perSec*100)+' cents a second.':
+      money(perSec)+' a second.';
+    $('hero-setting').textContent=num(u)+' units at '+money(c)+', '+(a*100).toFixed(2)+
+      '% APR: '+money(carryPerDay)+' a day';
+    $('lot-units').textContent=num(u)+' units';
+    $('lot-src').textContent='SAMPLE LOT at '+num(u)+' units \u2014 zone mix and age mix are '+
+      'the labelled sample; counts scale with Module 02.';
+    ageCounts.forEach(function(n,i){
+      $('age-u'+i).textContent=num(n);
+      $('age-c'+i).textContent=big(n*c);
+    });
+    $('age-src').textContent='SAMPLE '+num(u)+' units at '+money(c)+' average cost = '+
+      big(inv)+' parked \u2014 the same inventory value as Module 02, split by the sample age mix. '+
+      'Aged 91+ days: '+num(ageCounts[3]+ageCounts[4])+' units, '+
+      big((ageCounts[3]+ageCounts[4])*c)+' of it.';
+    $('mkt-cmp').textContent='Your setting against the market: '+num(days)+
+      ' days supply vs 92 d industry (Cox, Nov 2026); '+money(c)+' average cost vs $51,091 '+
+      'industry ATP (KBB, Nov 2026), '+(c/51091).toFixed(1)+'\u00d7; '+big(inv)+
+      ' inventory vs $76.6M average-store annual sales (NADA 2025), '+(inv/76.6e6).toFixed(1)+
+      '\u00d7; pace '+num(p)+'/month vs ~80/month average store (955 new/yr, NADA 2025).';
+    var carryUnitMo=carryPerDay*30.44/u;
+    $('econ-cmp').textContent='Your setting against highest-end economics: carry '+
+      money(carryUnitMo)+' per unit per month eats a $5,193 luxury gross (Presidio-NCM Q3 2026) '+
+      'in '+(5193/carryUnitMo).toFixed(1)+' months parked; a year of carry, '+
+      big(carryPerDay*365)+', is '+(carryPerDay*365/15000).toFixed(0)+
+      '\u00d7 the $15,000 Fleet Audit.';
+    $('price-cmp').textContent='Your setting against price architecture: '+money(c)+
+      ' average cost is '+(c/122674).toFixed(2)+'\u00d7 Porsche brand ATP $122,674 and '+
+      (c/51091).toFixed(1)+'\u00d7 industry ATP $51,091 (KBB). At '+num(u)+' units, every '+
+      '$1,000 of average cost is '+big(u*1000)+' of parked capital.';
+    $('close-setting').textContent='At the current setting \u2014 '+num(u)+' units, '+big(inv)+
+      ' parked, '+money(carryPerDay)+' a day in carry, '+num(ageCounts[3]+ageCounts[4])+
+      ' units aged 91+ days.';
     if(reduced){
-      $('ticker-amt').textContent='$'+(carryPerDay/86400).toFixed(2)+' / sec';
-      $('ticker-cap').textContent='Floorplan carry per second — sample store, at the '+
-        'calculator settings in Module 02. Static: reduced-motion preference honoured. '+
-        'Arithmetic, not a meter on your lot.';
+      $('ticker-amt').textContent='$'+perSec.toFixed(2)+' / sec';
+      $('ticker-cap').textContent='Floorplan carry per second \u2014 sample store at '+
+        num(u)+' units, '+money(c)+', '+(a*100).toFixed(2)+'% APR (Module 02). Static: '+
+        'reduced-motion preference honoured. Arithmetic, not a meter on your lot.';
+    }else{
+      $('ticker-cap').textContent='Floorplan carry accrued since this page opened \u2014 '+
+        'sample store at '+num(u)+' units, '+money(c)+', '+(a*100).toFixed(2)+
+        '% APR (Module 02). Arithmetic, not a meter on your lot.';
     }
+    if(!lotQueued){lotQueued=true;requestAnimationFrame(function(){
+      lotQueued=false;drawLot(+$('units').value);});}
   }
   ['units','cost','apr','pace'].forEach(function(id){$(id).addEventListener('input',calc)});
   calc();
   if(!reduced){ last=Date.now(); setInterval(tick,250); }
-  // sample lot cars — flat register plate, deterministic
-  var zones=[[18,52,210,340],[398,52,150,340],[18,322,60,214],[268,322,40,224],[528,322,35,214]],
-      cols=['#2e6b34','#2e6b34','#2e6b34','#8aa653','#c99a3c','#a4262c'], s='', seed=7;
-  function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
-  zones.forEach(function(z){
-    for(var i=0;i<z[2];i++){
-      var x=z[0]+rnd()*(z[3]-26), y=z[1]+rnd()*(z[1]>300?78:196);
-      s+='<rect x="'+x.toFixed(0)+'" y="'+y.toFixed(0)+'" width="24" height="11" fill="'+
-         cols[Math.floor(rnd()*cols.length)]+'" opacity="0.88"/>';
-    }
-  });
-  $('cars').innerHTML=s;
 })();
 </script>
 <script src="/gatehouse.js" defer></script>
