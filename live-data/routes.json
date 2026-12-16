@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T11:12:35.000Z",
+ "generated_at": "2026-12-16T11:15:36.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-16T11:12:07.197Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-16T11:15:07.892Z"
  },
  "count": 84,
  "by_agency": {
@@ -26,22 +26,22 @@
    "attribution_basis": "complete"
   },
   {
-   "agency": "ddot",
-   "route_id": "42",
-   "route_short_name": "42",
-   "route_long_name": "Mid-City Loop",
-   "trips_today": 28,
-   "window_minutes": 300,
-   "window_source": "gtfs-schedule-inferred",
-   "attribution_basis": "complete"
-  },
-  {
    "agency": "smart",
    "route_id": "615",
    "route_short_name": "615",
    "route_long_name": "Jefferson",
    "trips_today": 31,
-   "window_minutes": 47,
+   "window_minutes": 50,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "759",
+   "route_short_name": "759",
+   "route_long_name": "Highland Road",
+   "trips_today": 41,
+   "window_minutes": 30,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   }
@@ -261,7 +261,7 @@
    "route_long_name": "Mid-City Loop",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "ddot",
@@ -729,7 +729,7 @@
    "route_long_name": "Highland Road",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
