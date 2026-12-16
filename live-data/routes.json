@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T22:58:55.000Z",
+ "generated_at": "2026-12-16T23:01:58.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-16T22:58:37.392Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-16T23:01:38.851Z"
  },
  "count": 84,
  "by_agency": {
@@ -31,7 +31,17 @@
    "route_short_name": "415",
    "route_long_name": "Greenfield",
    "trips_today": 29,
-   "window_minutes": 703,
+   "window_minutes": 706,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "615",
+   "route_short_name": "615",
+   "route_long_name": "Jefferson",
+   "trips_today": 31,
+   "window_minutes": 756,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -51,7 +61,7 @@
    "route_short_name": "805",
    "route_long_name": "Grand River P&R",
    "trips_today": 6,
-   "window_minutes": 758,
+   "window_minutes": 761,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -62,6 +72,16 @@
    "route_long_name": "Downriver P&R",
    "trips_today": 6,
    "window_minutes": 705,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "851",
+   "route_short_name": "851",
+   "route_long_name": "W Bloomfield-Farmington Hls P&R",
+   "trips_today": 6,
+   "window_minutes": 750,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   }
@@ -695,7 +715,7 @@
    "route_long_name": "Jefferson",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
@@ -803,7 +823,7 @@
    "route_long_name": "W Bloomfield-Farmington Hls P&R",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "qline",
