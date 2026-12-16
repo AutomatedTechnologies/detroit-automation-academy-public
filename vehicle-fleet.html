@@ -61,13 +61,13 @@
   footer{border-top:1px solid var(--rule);padding:20px 0 34px;font-family:ui-monospace,Menlo,monospace;
          font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;
          display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-  @media(max-width:640px){table{font-size:13px}td,th{overflow-wrap:anywhere}.bar{min-width:56px}}
+@media(max-width:700px){table{font-size:13px}td,th{padding:8px 4px;overflow-wrap:anywhere}.bar{min-width:44px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="kicker">Detroit Automation Academy · Vehicle Fleet Model · Demo</div>
+  <div class="kicker">Detroit Automation Academy · Vehicle Fleet Model · Highest-End Dealerships</div>
   <h1>Know every vehicle you own. <em>And what each day costs you.</em></h1>
   <p class="stand">Days supply, aging, floorplan carry, and turn — counted in one surface,
      from your DMS and floorplan feeds. Industry benchmarks sourced and dated;
@@ -84,7 +84,7 @@
   <div class="card">
     <div class="kicker">Module 01 · The lot <span class="sample-tag">SAMPLE STORE</span></div>
     <h2>Every unit, plotted where it sits</h2>
-    <p>Sample 180-unit store. Colour is age: green under 30 days, amber 31–90, red 90+.
+    <p>Sample 850-unit high-end group store — new, used, EV, recon, loaners. Colour is age: green under 30 days, amber 31–90, red 90+.
        In production every block is a VIN with cost, age, and floorplan clock.</p>
     <svg class="lot" viewBox="0 0 760 430" role="img" aria-label="Sample dealer lot by zone and vehicle age">
       <rect x="10" y="10" width="740" height="410" fill="#f7f3ea" stroke="#161a1e" stroke-width="3"/>
@@ -94,9 +94,9 @@
       <rect x="250" y="270" width="250" height="150" fill="#efe9da" stroke="#d9d2c2"/>
       <rect x="500" y="270" width="250" height="150" fill="#e9e2d2" stroke="#d9d2c2"/>
       <g font-family="Helvetica,Arial" font-size="13" letter-spacing="2" fill="#5d646c">
-        <text x="28" y="42">NEW · 84</text><text x="398" y="42">USED · 62</text>
-        <text x="28" y="300">EV · 18</text><text x="268" y="300">RECON / SERVICE · 9</text>
-        <text x="518" y="300">LOANERS · 7</text>
+        <text x="28" y="42">NEW · 420</text><text x="398" y="42">USED · 260</text>
+        <text x="28" y="300">EV · 85</text><text x="268" y="300">RECON · 45</text>
+        <text x="518" y="300">LOANERS · 40</text>
       </g>
       <g id="cars"></g>
     </svg>
@@ -113,18 +113,18 @@
     <h2>What a day on the lot costs</h2>
     <p>Move the store. Floorplan interest only — before insurance, lot, and depreciation.</p>
     <label>Units in stock <span class="val" id="v-units"></span></label>
-    <input type="range" id="units" min="40" max="600" step="5" value="180">
+    <input type="range" id="units" min="40" max="2500" step="5" value="850">
     <label>Average unit cost <span class="val" id="v-cost"></span></label>
-    <input type="range" id="cost" min="12000" max="90000" step="1000" value="42000">
+    <input type="range" id="cost" min="12000" max="500000" step="1000" value="99000">
     <label>Floorplan APR <span class="val" id="v-apr"></span></label>
-    <input type="range" id="apr" min="3" max="14" step="0.25" value="8.5">
+    <input type="range" id="apr" min="2" max="18" step="0.25" value="7.5">
     <label>Sales pace, units / month <span class="val" id="v-pace"></span></label>
-    <input type="range" id="pace" min="20" max="400" step="5" value="110">
+    <input type="range" id="pace" min="20" max="1500" step="5" value="420">
     <div class="out">
       <div><b id="o-days">—</b><span>Days supply</span></div>
       <div><b id="o-turn">—</b><span>Annual turn</span></div>
       <div><b id="o-day">—</b><span>Carry / day</span></div>
-      <div><b id="o-unit">—</b><span>Carry / unit / month</span></div>
+      <div><b id="o-unit">—</b><span>Carry / unit / month</span></div><div><b id="o-inv">—</b><span>Inventory value at cost</span></div><div><b id="o-yr">—</b><span>Floorplan carry / year</span></div>
     </div>
     <div class="src">Arithmetic only: units × cost × APR ÷ 365. Your rate and curtailments plug in at audit.</div>
   </div>
@@ -135,33 +135,68 @@
   <h2>Where the money is parked</h2>
   <table>
     <tr><th>Age bucket</th><th>Units</th><th>Share</th><th></th><th>Capital parked</th></tr>
-    <tr><td>0–30 days</td><td>74</td><td>41%</td><td><div class="bar"><i style="width:41%;background:#2e6b34"></i></div></td><td>$3.11M</td></tr>
-    <tr><td>31–60 days</td><td>48</td><td>27%</td><td><div class="bar"><i style="width:27%;background:#8aa653"></i></div></td><td>$2.02M</td></tr>
-    <tr><td>61–90 days</td><td>31</td><td>17%</td><td><div class="bar"><i style="width:17%;background:#c99a3c"></i></div></td><td>$1.30M</td></tr>
-    <tr><td>90+ days</td><td>27</td><td>15%</td><td><div class="bar"><i style="width:15%;background:#a4262c"></i></div></td><td>$1.13M</td></tr>
+    <tr><td>0–30 days</td><td>340</td><td>40%</td><td><div class="bar"><i style="width:40%;background:#2e6b34"></i></div></td><td>$33.5M</td></tr>
+    <tr><td>31–60 days</td><td>221</td><td>26%</td><td><div class="bar"><i style="width:26%;background:#8aa653"></i></div></td><td>$21.8M</td></tr>
+    <tr><td>61–90 days</td><td>153</td><td>18%</td><td><div class="bar"><i style="width:18%;background:#c99a3c"></i></div></td><td>$15.1M</td></tr>
+    <tr><td>91–180 days</td><td>102</td><td>12%</td><td><div class="bar"><i style="width:12%;background:#a4262c"></i></div></td><td>$10.0M</td></tr>
+    <tr><td>180+ days</td><td>34</td><td>4%</td><td><div class="bar"><i style="width:4%;background:#5d1014"></i></div></td><td>$3.3M</td></tr>
   </table>
-  <div class="src">SAMPLE at $42,000 average cost. Industry benchmark table ships with sourced figures — see outreach pack.</div>
+  <div class="src">SAMPLE 850 units at $99,000 average cost = $84.2M parked. Arithmetic, labelled sample; your DMS replaces it.</div>
 </div>
 
 <div class="card">
-  <div class="kicker">Module 04 · Industry benchmarks · sourced</div>
-  <h2>The numbers your lot is judged against</h2>
+  <div class="kicker">Module 04 · Market 2025–2027 · sourced</div>
+  <h2>The market your capital sits in</h2>
+  <table>
+    <tr><th>Measure</th><th>2025</th><th>2026</th><th>2027</th><th>Source / date</th></tr>
+    <tr><td>U.S. new light-vehicle sales</td><td>16.2–16.3M</td><td>15.8–16.1M forecast</td><td>15.6–16.2M forecast</td><td>NADA Data 2025; Cox / S&amp;P Global Mobility forecasts, Dec 2026</td></tr>
+    <tr><td>New-vehicle ATP</td><td>$49,814 Nov</td><td><b>$51,091 Nov</b></td><td>—</td><td>Kelley Blue Book, Nov 2025 / Nov 2026</td></tr>
+    <tr><td>Average MSRP</td><td>$51,986 Nov</td><td><b>$53,167 Nov</b></td><td>MY2027 arriving</td><td>KBB Nov 2026; Cox inventory Nov 2026</td></tr>
+    <tr><td>New inventory / days supply</td><td>90 d Nov</td><td><b>2.98M · 92 d Nov</b></td><td>—</td><td>Cox vAuto, Nov 2025 / Nov 2026</td></tr>
+    <tr><td>Used inventory / days supply</td><td>50 d Dec</td><td>2.21M · 53 d Nov</td><td>38.8M used sales fcst</td><td>Cox, Dec 2025 / Nov 2026; CarGurus 2027 fcst</td></tr>
+    <tr><td>New EV days supply</td><td>149 d Nov</td><td>92 d Nov</td><td>—</td><td>Cox EV Monitor Nov 2025; Cox Nov 2026</td></tr>
+    <tr><td>Franchised dealers / sales</td><td>16,990 · $1.30T</td><td>16,991 midyear · $640B H1</td><td>—</td><td>NADA Data 2025; NADA Midyear 2026</td></tr>
+    <tr><td>Average store</td><td>$76.6M · 955 new/yr</td><td>$23.5M revenue Q3</td><td>—</td><td>NADA 2025; Presidio-NCM Q3 2026</td></tr>
+  </table>
+  <div class="src">Forecasts labelled forecast, ranges shown where forecasters disagree. 2027 sales are projections, not results. Cox Q4 2026 / 2027 outlook was scheduled Dec 16, 2026 — after this page's Dec 15 data cut.</div>
+</div>
+
+<div class="card">
+  <div class="kicker">Module 05 · Highest-end economics · sourced</div>
+  <h2>Why the top of the market carries differently</h2>
   <table>
     <tr><th>Metric</th><th>Figure</th><th>Source</th></tr>
-    <tr><td>New-vehicle days supply</td><td><b>90 days</b> · 3.01M units</td><td>Cox Automotive, Dec 1 2025</td></tr>
-    <tr><td>Used-vehicle days supply</td><td><b>50 days</b> · avg listing $25,730</td><td>Cox Automotive, Dec 1 2025</td></tr>
-    <tr><td>New EV days supply</td><td><b>149 days</b> · 5.4% share</td><td>Cox EV Monitor, Nov 2025</td></tr>
-    <tr><td>New-vehicle ATP</td><td><b>$49,814</b></td><td>Kelley Blue Book, Nov 2025</td></tr>
-    <tr><td>Front gross / new unit</td><td><b>$2,128</b></td><td>Presidio-NCM, Q2 2025</td></tr>
-    <tr><td>Front gross / used unit</td><td><b>$1,567</b></td><td>Presidio-NCM, Q2 2025</td></tr>
-    <tr><td>F&amp;I PVR</td><td><b>$1,765</b></td><td>Presidio-NCM, Q4 2025</td></tr>
-    <tr><td>Floorplan carry</td><td><b>$200–$400 / unit / month</b></td><td>Public-group filings analysis, 2025</td></tr>
-    <tr><td>All-in holding cost</td><td><b>$37–$50 / vehicle / day</b></td><td>NCM/Rapid Recon benchmark guidance</td></tr>
-    <tr><td>Recon cost / time</td><td><b>$1,679 · 10–12 days</b> vs 3-day target</td><td>NIADA 2024 · NADA guidance</td></tr>
-    <tr><td>Inventory turn</td><td><b>New 4.1× · Used 7.3×</b> vs 12× gold standard</td><td>Derived from Cox days supply</td></tr>
-    <tr><td>Sales / salesperson</td><td><b>114 new · 139 used / yr</b></td><td>NADA Data 2025</td></tr>
+    <tr><td>Luxury new gross / unit</td><td><b>$5,193</b> vs $1,741 all-store</td><td>Presidio-NCM Q3 2026</td></tr>
+    <tr><td>Used gross / unit</td><td>$1,286</td><td>Presidio-NCM Q3 2026</td></tr>
+    <tr><td>F&amp;I PVR</td><td>$1,738 average · $2,503 public groups</td><td>Presidio-NCM / Haig Q3 2026</td></tr>
+    <tr><td>Fixed ops share of gross</td><td>54.2%</td><td>Presidio-NCM Q3 2026</td></tr>
+    <tr><td>Advertising / vehicle retailed</td><td>~$411</td><td>Presidio-NCM Q3 2026</td></tr>
+    <tr><td>Floorplan interest trend</td><td>−35.8% YoY Q3, lower rates + faster turns</td><td>Presidio-NCM Q3 2026</td></tr>
+    <tr><td>Blue-sky multiple — Porsche / Lexus</td><td>8.0–10.0× / 9.0–10.0×</td><td>Haig / Kerrigan, 2025</td></tr>
+    <tr><td>Blue-sky — BMW / Mercedes-Benz</td><td>7.5–9.0× / 7.25–8.75×</td><td>Haig / Kerrigan, 2025</td></tr>
+    <tr><td>Days supply — Lexus / Toyota</td><td>42 d / 41 d vs 92 d industry</td><td>Cox vAuto, Nov 2026</td></tr>
+    <tr><td>Heaviest supply</td><td>Jeep 180 d · Ram 162 d · Ford 123 d</td><td>Cox vAuto, Nov 2026</td></tr>
+    <tr><td>$60–80K price band supply</td><td>112 days — heaviest band</td><td>Cox vAuto, Nov 2026</td></tr>
   </table>
-  <div class="src">Reported figures labelled by source and date. Benchmark guidance is consultant target, not measured average. EV supply swung around the Sep 30 2025 credit expiry — month attached, always.</div>
+  <div class="src">Blue-sky multiples are buy-sell market ranges on adjusted pre-tax earnings, not valuations of any named store.</div>
+</div>
+
+<div class="card">
+  <div class="kicker">Module 06 · Price architecture 2025–2027 · sourced</div>
+  <h2>What a unit on your lot is worth</h2>
+  <table>
+    <tr><th>Segment / brand ATP</th><th>Nov 2025 ATP</th><th>2027 entry MSRP</th></tr>
+    <tr><td>High-performance car</td><td>$134,538</td><td>AMG GT 43 $108,850 → GT 63 Pro $205,000</td></tr>
+    <tr><td>High-end luxury car</td><td>$125,823</td><td>Panamera $113,000 → Turbo S E-Hybrid $245,200</td></tr>
+    <tr><td>Porsche (brand ATP)</td><td>$122,674</td><td>Cayenne $89,900 · Taycan $111,900 → Turbo GT $243,700</td></tr>
+    <tr><td>Luxury full-size SUV</td><td>$98,538</td><td>Range Rover Sport from $83,700</td></tr>
+    <tr><td>Cadillac (brand ATP)</td><td>$87,739</td><td>—</td></tr>
+    <tr><td>Luxury mid-size SUV</td><td>$74,082</td><td>BMW X5 $69,800 · Audi Q7 $70,900 · GLE $68,400</td></tr>
+    <tr><td>Flagship sedans</td><td>—</td><td>S-Class $114,100 · BMW 7 $101,350 · A8 L $96,495 incl. destination</td></tr>
+    <tr><td>Entry luxury / compact SUV</td><td>$57,414 / $52,587</td><td>Macan Electric $80,300 · GLC $52,400 · Q5 $53,300</td></tr>
+    <tr><td>Industry ATP / EV ATP</td><td>$49,814 / $58,638</td><td>Industry ATP $51,091 Nov 2026</td></tr>
+  </table>
+  <div class="src">ATP: Kelley Blue Book Nov 2025 (latest segment cut retrieved). 2027 MSRPs: manufacturer U.S. pricing as published Dec 2026, base trim unless range shown, destination excluded unless stated. Calculator maximums now reach 2,500 units × $500,000 — exotic and group scale.</div>
 </div>
 
 <div class="close">
@@ -173,7 +208,7 @@
 </div>
 
 <footer>
-  <span>Detroit Automation Academy · Vehicle Fleet Model — demo surface</span>
+  <span>Detroit Automation Academy · Highest-end edition · data cut Dec 15, 2026</span>
   <span>Sample labelled in-frame · Benchmarks sourced in pack</span>
   <span>justin@detroitautomationacademy.com</span>
 </footer>
@@ -190,14 +225,14 @@
     $('o-days').textContent=Math.round(days)+' d';
     $('o-turn').textContent=(365/days).toFixed(1)+'×';
     $('o-day').textContent=money(carry);
-    $('o-unit').textContent=money(carry*30.44/u);
+    $('o-unit').textContent=money(carry*30.44/u); $('o-inv').textContent='$'+(u*c/1e6).toFixed(1)+'M'; $('o-yr').textContent='$'+(carry*365/1e6).toFixed(2)+'M';
     $('m-units').textContent=u; $('m-days').textContent=Math.round(days)+' d';
-    $('m-carry').textContent=money(carry); $('m-aged').textContent='27';
+    $('m-carry').textContent=money(carry); $('m-aged').textContent=Math.round(u*0.15);
   }
   ['units','cost','apr','pace'].forEach(function(id){$(id).addEventListener('input',calc)});
   calc();
   // sample lot cars
-  var zones=[[30,70,84,330],[400,70,62,330],[30,320,18,210],[270,320,9,210],[520,320,7,210]],
+  var zones=[[30,70,210,330],[400,70,150,330],[30,320,60,210],[270,320,40,210],[520,320,35,210]],
       cols=['#2e6b34','#2e6b34','#2e6b34','#8aa653','#c99a3c','#a4262c'], s='', seed=7;
   function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
   zones.forEach(function(z){
