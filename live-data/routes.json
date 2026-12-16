@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T13:24:50.000Z",
+ "generated_at": "2026-12-16T13:28:03.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-16T13:24:28.744Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-16T13:27:32.812Z"
  },
  "count": 84,
  "by_agency": {
@@ -17,13 +17,33 @@
  "routes_dark": [
   {
    "agency": "ddot",
+   "route_id": "11",
+   "route_short_name": "11",
+   "route_long_name": "Clairmount",
+   "trips_today": 32,
+   "window_minutes": 207,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
+   "agency": "ddot",
    "route_id": "42",
    "route_short_name": "42",
    "route_long_name": "Mid-City Loop",
    "trips_today": 28,
-   "window_minutes": 129,
+   "window_minutes": 132,
    "window_source": "gtfs-schedule",
    "attribution_basis": "complete"
+  },
+  {
+   "agency": "smart",
+   "route_id": "200",
+   "route_short_name": "200",
+   "route_long_name": "Michigan Local",
+   "trips_today": 25,
+   "window_minutes": 212,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
   },
   {
    "agency": "smart",
@@ -31,7 +51,7 @@
    "route_short_name": "255",
    "route_long_name": "Ford Rd Express",
    "trips_today": 4,
-   "window_minutes": 148,
+   "window_minutes": 151,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -41,17 +61,7 @@
    "route_short_name": "415",
    "route_long_name": "Greenfield",
    "trips_today": 29,
-   "window_minutes": 129,
-   "window_source": "gtfs-schedule",
-   "attribution_basis": "vp-attributed"
-  },
-  {
-   "agency": "smart",
-   "route_id": "615",
-   "route_short_name": "615",
-   "route_long_name": "Jefferson",
-   "trips_today": 31,
-   "window_minutes": 179,
+   "window_minutes": 132,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -61,7 +71,7 @@
    "route_short_name": "805",
    "route_long_name": "Grand River P&R",
    "trips_today": 6,
-   "window_minutes": 184,
+   "window_minutes": 187,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -71,7 +81,7 @@
    "route_short_name": "830",
    "route_long_name": "Downriver P&R",
    "trips_today": 6,
-   "window_minutes": 150,
+   "window_minutes": 153,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   }
@@ -102,7 +112,7 @@
    "route_long_name": "Clairmount",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -444,7 +454,7 @@
    "route_long_name": "Michigan Local",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
@@ -705,7 +715,7 @@
    "route_long_name": "Jefferson",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "smart",
