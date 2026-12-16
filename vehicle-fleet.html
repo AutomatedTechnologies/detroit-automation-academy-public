@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle Fleet Model — Detroit Automation Academy (Demo)</title>
+<meta name="description" content="Know every vehicle you own: days supply, aging, floorplan cost, and turn — counted in one surface.">
+<style>
+  :root{--paper:#faf8f3;--ink:#161a1e;--muted:#5d646c;--rule:#d9d2c2;--accent:#b34714;
+        --teal:#1f4d4a;--gold:#c99a3c;--bad:#a4262c;--good:#2e6b34}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+  .wrap{max-width:1560px;margin:0 auto;padding:0 clamp(16px,3.5vw,56px)}
+  header{border-bottom:2px solid var(--ink);padding:26px 0 18px}
+  .kicker{font-family:Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;
+          text-transform:uppercase;color:var(--accent)}
+  h1{font-weight:400;font-size:clamp(36px,5vw,72px);line-height:1.0;margin:10px 0 12px}
+  h1 em{color:var(--teal)}
+  .stand{font-size:clamp(16px,1.5vw,20px);line-height:1.5;max-width:68ch;color:#2b3138}
+  .sample-tag{display:inline-block;font-family:Helvetica,Arial,sans-serif;font-size:10px;font-weight:800;
+    letter-spacing:.18em;color:#fff;background:var(--accent);border-radius:3px;padding:3px 8px;vertical-align:2px}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;
+           background:var(--rule);border:1px solid var(--rule);margin:22px 0}
+  .metrics div{background:var(--paper);padding:18px}
+  .metrics b{font-size:clamp(28px,3.2vw,44px);font-weight:400;display:block;line-height:1}
+  .metrics span{font-family:Helvetica,Arial,sans-serif;font-size:10.5px;letter-spacing:.13em;
+                text-transform:uppercase;color:var(--muted);display:block;margin-top:8px;line-height:1.5}
+  .grid{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;padding:6px 0 22px}
+  @media(max-width:980px){.grid{grid-template-columns:1fr}}
+  .card{background:#fffdf8;border:1px solid var(--rule);border-radius:14px;padding:22px;margin-bottom:22px}
+  .card h2{font-weight:400;font-size:clamp(22px,2.4vw,32px);margin:6px 0}
+  .card p{font-size:15.5px;line-height:1.55;color:#343b43}
+  .src{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--muted);margin-top:14px;
+       border-top:1px solid var(--rule);padding-top:10px}
+  svg.lot{width:100%;height:auto;display:block;margin-top:14px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-family:Helvetica,Arial,sans-serif;font-size:12px;margin-top:12px}
+  .legend i{width:11px;height:11px;border-radius:2px;display:inline-block;margin-right:6px}
+  label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;
+        letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .val{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--ink)}
+  .out{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);
+       border:1px solid var(--rule);margin-top:20px}
+  .out div{background:var(--paper);padding:16px}
+  .out b{font-size:28px;font-weight:400;display:block}
+  .out span{font-family:Helvetica,Arial,sans-serif;font-size:10px;letter-spacing:.12em;
+            text-transform:uppercase;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+  th{font-family:Helvetica,Arial,sans-serif;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+     color:var(--muted);text-align:left;padding:8px 6px;border-bottom:2px solid var(--ink)}
+  td{padding:10px 6px;border-bottom:1px solid var(--rule)}
+  .bar{height:14px;background:#e7dfcd;border-radius:3px;overflow:hidden;min-width:110px}
+  .bar i{display:block;height:100%}
+  .close{background:var(--ink);color:var(--paper);border-radius:14px;padding:clamp(26px,4vw,52px);margin-bottom:26px}
+  .close .kicker{color:var(--gold)}
+  .close h2{font-weight:400;font-size:clamp(26px,3.6vw,48px);line-height:1.15;margin:12px 0;max-width:28ch}
+  .close p{color:#cfd4da;font-size:17px;line-height:1.6;max-width:62ch}
+  .close a{display:inline-block;margin-top:22px;background:var(--accent);color:#fff;text-decoration:none;
+    font-family:Helvetica,Arial,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;
+    text-transform:uppercase;padding:15px 28px;border-radius:999px}
+  footer{border-top:1px solid var(--rule);padding:20px 0 34px;font-family:ui-monospace,Menlo,monospace;
+         font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;
+         display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  @media(max-width:640px){table{font-size:13px}td,th{overflow-wrap:anywhere}.bar{min-width:56px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Detroit Automation Academy · Vehicle Fleet Model · Demo</div>
+  <h1>Know every vehicle you own. <em>And what each day costs you.</em></h1>
+  <p class="stand">Days supply, aging, floorplan carry, and turn — counted in one surface,
+     from your DMS and floorplan feeds. Industry benchmarks sourced and dated;
+     dealer figures below are <span class="sample-tag">SAMPLE</span> until your data is connected.</p>
+  <div class="metrics">
+    <div><b id="m-units">—</b><span>Units in stock (sample)</span></div>
+    <div><b id="m-days">—</b><span>Days supply at current pace</span></div>
+    <div><b id="m-carry">—</b><span>Floorplan carry per day</span></div>
+    <div><b id="m-aged">—</b><span>Units aged 90+ days</span></div>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <div class="kicker">Module 01 · The lot <span class="sample-tag">SAMPLE STORE</span></div>
+    <h2>Every unit, plotted where it sits</h2>
+    <p>Sample 180-unit store. Colour is age: green under 30 days, amber 31–90, red 90+.
+       In production every block is a VIN with cost, age, and floorplan clock.</p>
+    <svg class="lot" viewBox="0 0 760 430" role="img" aria-label="Sample dealer lot by zone and vehicle age">
+      <rect x="10" y="10" width="740" height="410" fill="#f7f3ea" stroke="#161a1e" stroke-width="3"/>
+      <rect x="10" y="10" width="370" height="260" fill="#efe9da" stroke="#d9d2c2"/>
+      <rect x="380" y="10" width="370" height="260" fill="#f3efe6" stroke="#d9d2c2"/>
+      <rect x="10" y="270" width="240" height="150" fill="#f3efe6" stroke="#d9d2c2"/>
+      <rect x="250" y="270" width="250" height="150" fill="#efe9da" stroke="#d9d2c2"/>
+      <rect x="500" y="270" width="250" height="150" fill="#e9e2d2" stroke="#d9d2c2"/>
+      <g font-family="Helvetica,Arial" font-size="13" letter-spacing="2" fill="#5d646c">
+        <text x="28" y="42">NEW · 84</text><text x="398" y="42">USED · 62</text>
+        <text x="28" y="300">EV · 18</text><text x="268" y="300">RECON / SERVICE · 9</text>
+        <text x="518" y="300">LOANERS · 7</text>
+      </g>
+      <g id="cars"></g>
+    </svg>
+    <div class="legend">
+      <span><i style="background:#2e6b34"></i>0–30 days</span>
+      <span><i style="background:#c99a3c"></i>31–90 days</span>
+      <span><i style="background:#a4262c"></i>90+ days — carry compounds</span>
+    </div>
+    <div class="src">SAMPLE LOT — production: DMS inventory + floorplan feed, refreshed daily, VIN-level.</div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">Module 02 · Carry calculator</div>
+    <h2>What a day on the lot costs</h2>
+    <p>Move the store. Floorplan interest only — before insurance, lot, and depreciation.</p>
+    <label>Units in stock <span class="val" id="v-units"></span></label>
+    <input type="range" id="units" min="40" max="600" step="5" value="180">
+    <label>Average unit cost <span class="val" id="v-cost"></span></label>
+    <input type="range" id="cost" min="12000" max="90000" step="1000" value="42000">
+    <label>Floorplan APR <span class="val" id="v-apr"></span></label>
+    <input type="range" id="apr" min="3" max="14" step="0.25" value="8.5">
+    <label>Sales pace, units / month <span class="val" id="v-pace"></span></label>
+    <input type="range" id="pace" min="20" max="400" step="5" value="110">
+    <div class="out">
+      <div><b id="o-days">—</b><span>Days supply</span></div>
+      <div><b id="o-turn">—</b><span>Annual turn</span></div>
+      <div><b id="o-day">—</b><span>Carry / day</span></div>
+      <div><b id="o-unit">—</b><span>Carry / unit / month</span></div>
+    </div>
+    <div class="src">Arithmetic only: units × cost × APR ÷ 365. Your rate and curtailments plug in at audit.</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="kicker">Module 03 · Aging <span class="sample-tag">SAMPLE</span></div>
+  <h2>Where the money is parked</h2>
+  <table>
+    <tr><th>Age bucket</th><th>Units</th><th>Share</th><th></th><th>Capital parked</th></tr>
+    <tr><td>0–30 days</td><td>74</td><td>41%</td><td><div class="bar"><i style="width:41%;background:#2e6b34"></i></div></td><td>$3.11M</td></tr>
+    <tr><td>31–60 days</td><td>48</td><td>27%</td><td><div class="bar"><i style="width:27%;background:#8aa653"></i></div></td><td>$2.02M</td></tr>
+    <tr><td>61–90 days</td><td>31</td><td>17%</td><td><div class="bar"><i style="width:17%;background:#c99a3c"></i></div></td><td>$1.30M</td></tr>
+    <tr><td>90+ days</td><td>27</td><td>15%</td><td><div class="bar"><i style="width:15%;background:#a4262c"></i></div></td><td>$1.13M</td></tr>
+  </table>
+  <div class="src">SAMPLE at $42,000 average cost. Industry benchmark table ships with sourced figures — see outreach pack.</div>
+</div>
+
+<div class="card">
+  <div class="kicker">Module 04 · Industry benchmarks · sourced</div>
+  <h2>The numbers your lot is judged against</h2>
+  <table>
+    <tr><th>Metric</th><th>Figure</th><th>Source</th></tr>
+    <tr><td>New-vehicle days supply</td><td><b>90 days</b> · 3.01M units</td><td>Cox Automotive, Dec 1 2025</td></tr>
+    <tr><td>Used-vehicle days supply</td><td><b>50 days</b> · avg listing $25,730</td><td>Cox Automotive, Dec 1 2025</td></tr>
+    <tr><td>New EV days supply</td><td><b>149 days</b> · 5.4% share</td><td>Cox EV Monitor, Nov 2025</td></tr>
+    <tr><td>New-vehicle ATP</td><td><b>$49,814</b></td><td>Kelley Blue Book, Nov 2025</td></tr>
+    <tr><td>Front gross / new unit</td><td><b>$2,128</b></td><td>Presidio-NCM, Q2 2025</td></tr>
+    <tr><td>Front gross / used unit</td><td><b>$1,567</b></td><td>Presidio-NCM, Q2 2025</td></tr>
+    <tr><td>F&amp;I PVR</td><td><b>$1,765</b></td><td>Presidio-NCM, Q4 2025</td></tr>
+    <tr><td>Floorplan carry</td><td><b>$200–$400 / unit / month</b></td><td>Public-group filings analysis, 2025</td></tr>
+    <tr><td>All-in holding cost</td><td><b>$37–$50 / vehicle / day</b></td><td>NCM/Rapid Recon benchmark guidance</td></tr>
+    <tr><td>Recon cost / time</td><td><b>$1,679 · 10–12 days</b> vs 3-day target</td><td>NIADA 2024 · NADA guidance</td></tr>
+    <tr><td>Inventory turn</td><td><b>New 4.1× · Used 7.3×</b> vs 12× gold standard</td><td>Derived from Cox days supply</td></tr>
+    <tr><td>Sales / salesperson</td><td><b>114 new · 139 used / yr</b></td><td>NADA Data 2025</td></tr>
+  </table>
+  <div class="src">Reported figures labelled by source and date. Benchmark guidance is consultant target, not measured average. EV supply swung around the Sep 30 2025 credit expiry — month attached, always.</div>
+</div>
+
+<div class="close">
+  <div class="kicker">Fleet Audit · Dealers</div>
+  <h2>Which third-party services can read your DMS, CRM, and mail right now?</h2>
+  <p>Ten questions for your devices and data. One more for everything that can read them.
+     Written findings in one week. $15,000 flat.</p>
+  <a href="mailto:justin@detroitautomationacademy.com?subject=Vehicle%20Fleet%20Audit">Count my fleet</a>
+</div>
+
+<footer>
+  <span>Detroit Automation Academy · Vehicle Fleet Model — demo surface</span>
+  <span>Sample labelled in-frame · Benchmarks sourced in pack</span>
+  <span>justin@detroitautomationacademy.com</span>
+</footer>
+</div>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)},
+      money=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+  function calc(){
+    var u=+$('units').value,c=+$('cost').value,a=+$('apr').value/100,p=+$('pace').value;
+    $('v-units').textContent=u; $('v-cost').textContent=money(c);
+    $('v-apr').textContent=(a*100).toFixed(2)+'%'; $('v-pace').textContent=p;
+    var days=u/(p/30.44), carry=u*c*a/365;
+    $('o-days').textContent=Math.round(days)+' d';
+    $('o-turn').textContent=(365/days).toFixed(1)+'×';
+    $('o-day').textContent=money(carry);
+    $('o-unit').textContent=money(carry*30.44/u);
+    $('m-units').textContent=u; $('m-days').textContent=Math.round(days)+' d';
+    $('m-carry').textContent=money(carry); $('m-aged').textContent='27';
+  }
+  ['units','cost','apr','pace'].forEach(function(id){$(id).addEventListener('input',calc)});
+  calc();
+  // sample lot cars
+  var zones=[[30,70,84,330],[400,70,62,330],[30,320,18,210],[270,320,9,210],[520,320,7,210]],
+      cols=['#2e6b34','#2e6b34','#2e6b34','#8aa653','#c99a3c','#a4262c'], s='', seed=7;
+  function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+  zones.forEach(function(z){
+    for(var i=0;i<z[2];i++){
+      var x=z[0]+rnd()*(z[3]-26), y=z[1]+rnd()*150;
+      if(z[1]>300) y=z[1]+rnd()*70;
+      s+='<rect x="'+x.toFixed(0)+'" y="'+y.toFixed(0)+'" width="24" height="11" rx="3" fill="'+cols[Math.floor(rnd()*cols.length)]+'" opacity="0.88"/>';
+    }
+  });
+  $('cars').innerHTML=s;
+})();
+</script>
+<script src="/gatehouse.js" defer></script></body>
+</html>
