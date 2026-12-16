@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T20:07:16.000Z",
+ "generated_at": "2026-12-16T20:10:20.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-16T20:06:25.278Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-16T20:09:59.939Z"
  },
  "count": 84,
  "by_agency": {
@@ -16,22 +16,42 @@
  },
  "routes_dark": [
   {
+   "agency": "ddot",
+   "route_id": "42",
+   "route_short_name": "42",
+   "route_long_name": "Mid-City Loop",
+   "trips_today": 28,
+   "window_minutes": 534,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
    "agency": "smart",
    "route_id": "255",
    "route_short_name": "255",
    "route_long_name": "Ford Rd Express",
    "trips_today": 4,
-   "window_minutes": 550,
+   "window_minutes": 553,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
   {
    "agency": "smart",
-   "route_id": "420",
-   "route_short_name": "420",
-   "route_long_name": "Southfield",
-   "trips_today": 28,
-   "window_minutes": 555,
+   "route_id": "415",
+   "route_short_name": "415",
+   "route_long_name": "Greenfield",
+   "trips_today": 29,
+   "window_minutes": 534,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "vp-attributed"
+  },
+  {
+   "agency": "smart",
+   "route_id": "450",
+   "route_short_name": "450",
+   "route_long_name": "Woodward Local",
+   "trips_today": 39,
+   "window_minutes": 641,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -41,7 +61,7 @@
    "route_short_name": "530",
    "route_long_name": "Schoenherr",
    "trips_today": 4,
-   "window_minutes": 561,
+   "window_minutes": 564,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -51,7 +71,7 @@
    "route_short_name": "615",
    "route_long_name": "Jefferson",
    "trips_today": 31,
-   "window_minutes": 581,
+   "window_minutes": 584,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -61,7 +81,7 @@
    "route_short_name": "620",
    "route_long_name": "Charlevoix",
    "trips_today": 4,
-   "window_minutes": 530,
+   "window_minutes": 533,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -71,7 +91,7 @@
    "route_short_name": "635",
    "route_long_name": "East Jefferson",
    "trips_today": 4,
-   "window_minutes": 546,
+   "window_minutes": 549,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -81,7 +101,7 @@
    "route_short_name": "760",
    "route_long_name": "13 Mile / 14 Mile Crosstown",
    "trips_today": 34,
-   "window_minutes": 619,
+   "window_minutes": 622,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   }
@@ -301,7 +321,7 @@
    "route_long_name": "Mid-City Loop",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -553,7 +573,7 @@
    "route_long_name": "Greenfield",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
@@ -562,7 +582,7 @@
    "route_long_name": "Southfield",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "smart",
@@ -580,7 +600,7 @@
    "route_long_name": "Woodward Local",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "smart",
