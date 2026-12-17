@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-17T15:28:40.000Z",
+ "generated_at": "2026-12-17T15:31:36.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "https://www.detroitautomationacademy.com/live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-17T15:28:09.794Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-17T15:31:14.086Z"
  },
  "count": 84,
  "by_agency": {
@@ -16,12 +16,22 @@
  },
  "routes_dark": [
   {
+   "agency": "ddot",
+   "route_id": "46",
+   "route_short_name": "46",
+   "route_long_name": "Southfield",
+   "trips_today": 22,
+   "window_minutes": 285,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
    "agency": "smart",
    "route_id": "255",
    "route_short_name": "255",
    "route_long_name": "Ford Rd Express",
    "trips_today": 4,
-   "window_minutes": 272,
+   "window_minutes": 275,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -31,7 +41,7 @@
    "route_short_name": "530",
    "route_long_name": "Schoenherr",
    "trips_today": 4,
-   "window_minutes": 283,
+   "window_minutes": 286,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -41,7 +51,7 @@
    "route_short_name": "620",
    "route_long_name": "Charlevoix",
    "trips_today": 4,
-   "window_minutes": 252,
+   "window_minutes": 255,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -51,17 +61,7 @@
    "route_short_name": "635",
    "route_long_name": "East Jefferson",
    "trips_today": 4,
-   "window_minutes": 268,
-   "window_source": "gtfs-schedule",
-   "attribution_basis": "vp-attributed"
-  },
-  {
-   "agency": "smart",
-   "route_id": "760",
-   "route_short_name": "760",
-   "route_long_name": "13 Mile / 14 Mile Crosstown",
-   "trips_today": 34,
-   "window_minutes": 341,
+   "window_minutes": 271,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -71,7 +71,7 @@
    "route_short_name": "805",
    "route_long_name": "Grand River P&R",
    "trips_today": 6,
-   "window_minutes": 308,
+   "window_minutes": 311,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -81,7 +81,7 @@
    "route_short_name": "830",
    "route_long_name": "Downriver P&R",
    "trips_today": 6,
-   "window_minutes": 274,
+   "window_minutes": 277,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -91,7 +91,7 @@
    "route_short_name": "851",
    "route_long_name": "W Bloomfield-Farmington Hls P&R",
    "trips_today": 6,
-   "window_minutes": 297,
+   "window_minutes": 300,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   }
@@ -329,7 +329,7 @@
    "route_long_name": "Southfield",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -788,7 +788,7 @@
    "route_long_name": "13 Mile / 14 Mile Crosstown",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "smart",
