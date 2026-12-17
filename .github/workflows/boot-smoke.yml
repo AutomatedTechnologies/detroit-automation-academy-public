@@ -12,9 +12,9 @@
 name: Live Transit boot smoke
 
 on:
+  # Single-page mode (census 0133+, 2026-12-17): hourly city boot
+  # smoke retired; dispatch-only single-page check below.
   workflow_dispatch:
-  schedule:
-    - cron: "17 * * * *"
 
 permissions:
   contents: read
@@ -29,14 +29,31 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Boot smoke check
+      - name: Single-page production check
         id: smoke
         run: |
           set -eo pipefail
-          cd tools/cicd
-          npm init -y >/dev/null 2>&1
-          npm install puppeteer@23.11.1 --no-audit --no-fund
-          node boot_smoke.mjs --out smoke-summary.json 2>&1 | tee ../../gate-smoke.log
+          python3 - <<'PY' 2>&1 | tee gate-smoke.log
+          import hashlib, urllib.request, urllib.error
+          BASE = "https://www.detroitautomationacademy.com"
+          want = hashlib.sha256(open("index.html","rb").read()).hexdigest()
+          def fetch(path):
+              try:
+                  with urllib.request.urlopen(BASE+path, timeout=20) as r:
+                      return r.status, r.read()
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read()
+          code, body = fetch("/")
+          got = hashlib.sha256(body).hexdigest()
+          assert code == 200 and got == want, f"/ status={code} sha={got} want={want}"
+          code, sm = fetch("/sitemap.xml")
+          assert code == 200 and sm.count(b"<loc>") == 1, "sitemap not 1 URL"
+          for p in ("/fleet-audit.html","/vehicle-fleet.html","/signal/","/feed.xml"):
+              c,_ = fetch(p)
+              assert c == 404, f"{p} status={c} want 404"
+          print("single-page production OK")
+          print("EVIDENCE gate=boot-smoke class=behavior verdict=pass")
+          PY
 
       - name: Evidence verdict
         if: always()
@@ -48,15 +65,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cities=$(python3 -c "
-          import json
-          try:
-              d = json.load(open('tools/cicd/smoke-summary.json'))
-              bad = [r['city'] for r in d if not r['booted']]
-              print(', '.join(bad) if bad else 'summary unavailable')
-          except Exception:
-              print('summary unavailable')
-          ")
+          cities="single-page"
           {
             echo "Standalone boot smoke failed against production."
             echo ""
