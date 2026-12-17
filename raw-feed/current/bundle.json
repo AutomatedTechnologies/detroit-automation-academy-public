@@ -1,6 +1,6 @@
 {
   "kind": "feed-raw-bundle/v1",
-  "collected_at": "2026-12-17T20:29:39.844Z",
+  "collected_at": "2026-12-17T20:32:52.029Z",
   "ddot": {
     "configured": true,
     "vehicle_batches": [
@@ -19,8 +19,8 @@
         ],
         "ok": true,
         "file": "ddot-vehicles-0.json",
-        "bytes": 33161,
-        "sha256": "1924fd95dd5bf29e2ecf53afcf96bc39ed6ee4ba66c81c678ee9a52ca0bb277f"
+        "bytes": 33180,
+        "sha256": "4994c894d7d42d1f50af00c27b40fd754492b9d627b72d89a3f3fad8d60ce66f"
       },
       {
         "routes": [
@@ -37,8 +37,8 @@
         ],
         "ok": true,
         "file": "ddot-vehicles-1.json",
-        "bytes": 16618,
-        "sha256": "ce7b2e692e55ca7ecf6d3924af4f26397f3fdbcb21c69e358b34c262cb67a203"
+        "bytes": 17512,
+        "sha256": "8b61b62b89ac2ac820b7757bf74915fd27a73bc03540171eac0d96a1efded0f3"
       },
       {
         "routes": [
@@ -55,8 +55,8 @@
         ],
         "ok": true,
         "file": "ddot-vehicles-2.json",
-        "bytes": 11542,
-        "sha256": "8ba75261cc15617f9a4a20ff13fe160b662e7fbc67e76e15561230289c67a344"
+        "bytes": 11899,
+        "sha256": "268218255c64eb8523ba40f165b89be4745605f14a747e613eb335f0038588ef"
       },
       {
         "routes": [
@@ -70,8 +70,8 @@
         ],
         "ok": true,
         "file": "ddot-vehicles-3.json",
-        "bytes": 7454,
-        "sha256": "277de5eef317a45dbe42c2d930252e5c63b7071096c984b3381b70a442bf46b5"
+        "bytes": 7893,
+        "sha256": "8a551712110cc83093e413677ea9a4fba7ac3ab8a074ef81433928af4b5d941e"
       }
     ],
     "bulletins": {
@@ -83,21 +83,17 @@
     "ok": true,
     "file": "qline-vp.pb",
     "bytes": 263,
-    "sha256": "cb47e3775631ae51c99afe678f89bee4d4bea1d36dbeabca3dfe456f4ec7bdc4"
+    "sha256": "5a782f086049a71632675b491a0747b2a2926f69c560f8f27eb9dcee7f86f962"
   },
   "smart": {
     "active": true,
     "vp": {
-      "ok": true,
-      "file": "smart-vp.pb",
-      "bytes": 13553,
-      "sha256": "4b3ab516c813a2f3e2397090fdef65e143bd49d909bdc6955ea05def7f6d26e1"
+      "ok": false,
+      "error": "HTTP 403 from https://api.goswift.ly/real-time/detroit-smartbus/gtfs-rt-vehicle-positions"
     },
     "tu": {
-      "ok": true,
-      "file": "smart-tu.pb",
-      "bytes": 291857,
-      "sha256": "1a5a8f8803d43897d9cb2aa4753c732c268a6ca1c6a3c07e26f246753226dcf1"
+      "ok": false,
+      "error": "HTTP 403 from https://api.goswift.ly/real-time/detroit-smartbus/gtfs-rt-trip-updates"
     }
   }
 }
