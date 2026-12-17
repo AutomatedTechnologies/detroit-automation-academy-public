@@ -1,6 +1,6 @@
 {
   "kind": "feed-raw-bundle/v1",
-  "collected_at": "2026-12-17T10:24:37.043Z",
+  "collected_at": "2026-12-17T10:27:27.890Z",
   "ddot": {
     "configured": true,
     "vehicle_batches": [
@@ -19,8 +19,8 @@
         ],
         "ok": true,
         "file": "ddot-vehicles-0.json",
-        "bytes": 15973,
-        "sha256": "b66f1526d5a6c522a2f72a045ae1ccef8dcd5ebc10bf658c892b2878aad1fa33"
+        "bytes": 15905,
+        "sha256": "e8f6d6b4939b75cdd6a469f661e7cdca644c86ca4c0f4d32b089d796736c71c5"
       },
       {
         "routes": [
@@ -37,8 +37,8 @@
         ],
         "ok": true,
         "file": "ddot-vehicles-1.json",
-        "bytes": 9356,
-        "sha256": "2aff6c24477781440d8faeb68430819c03fe0b635077dc05661825f098340ec4"
+        "bytes": 9378,
+        "sha256": "a720e693385ae8f3166c823d8ae6b0d9a4cc271520468ceca9875c1bd2b8fbee"
       },
       {
         "routes": [
@@ -55,8 +55,8 @@
         ],
         "ok": true,
         "file": "ddot-vehicles-2.json",
-        "bytes": 6049,
-        "sha256": "2c83e340cb55dcf3c5c8443641cbf668dbd2966d9de52d7bec87c2996bf6e1c5"
+        "bytes": 6923,
+        "sha256": "eb47d5157e252cd7202f2757e31b2579620ad428861279927f2431fa2db8c52a"
       },
       {
         "routes": [
@@ -70,8 +70,8 @@
         ],
         "ok": true,
         "file": "ddot-vehicles-3.json",
-        "bytes": 3279,
-        "sha256": "f7f4740695e04f5be96e9906bd7fbbf1469f3df99f8864ba2d55fc7f8357ab3e"
+        "bytes": 3697,
+        "sha256": "3cb208ec3985e11cff0e9ae1e42076d15774e6664ea6e21199bfc115d4e1b3af"
       }
     ],
     "bulletins": {
@@ -83,17 +83,21 @@
     "ok": true,
     "file": "qline-vp.pb",
     "bytes": 15,
-    "sha256": "06e58086b9cad5830bbe8d1ba241b55123e8b373517bd04003dc2e22eae566d6"
+    "sha256": "13e7b07e730980ce6abdf3b0bca8fa6dbf446e41fd4fe8ba6710b2104f9a8133"
   },
   "smart": {
     "active": true,
     "vp": {
-      "ok": false,
-      "error": "HTTP 403 from https://api.goswift.ly/real-time/detroit-smartbus/gtfs-rt-vehicle-positions"
+      "ok": true,
+      "file": "smart-vp.pb",
+      "bytes": 8601,
+      "sha256": "a100a1ebd047f7844f83714a802c4f49a2b0e033da11ef0e24ad5ea2dca9ac5c"
     },
     "tu": {
-      "ok": false,
-      "error": "HTTP 403 from https://api.goswift.ly/real-time/detroit-smartbus/gtfs-rt-trip-updates"
+      "ok": true,
+      "file": "smart-tu.pb",
+      "bytes": 282423,
+      "sha256": "62b1da8e4edeb6c10a8ffac2cdde006b19a2f9d9ebcdc000daeb7d066bc3ce22"
     }
   }
 }
