@@ -1,86 +1,63 @@
 # deploy-manifest.txt — GENERATED render of the Singular Reference (DAADV5 V5-T5c; absorbs V4-T8 R6).
 # Source: AutomatedTechnologies/academy-registry registry.db (page_checks census) + site tree snapshot (tools/site_tree_snapshot.json),
 # via tools/generate_deploy_manifest.py. Do not hand-edit; regenerate.
-# Registry state: schema v11 · census pages 376 · page-bearing directories 32 (computed from page_checks).
-# Site state: AutomatedTechnologies/detroit-automation-academy-public @ cdcf3c73811a249b0c21b077f498bcde0313e76f · tree entries 1380 · tree directories 47 = deploy 40 + excluded 7.
-# Rule: root *.html/*.css/*.js by glob; root .json by the reviewed allowlist (security class, R2 2026-10-23); named root files;
-# directories = page-bearing (computed) + named non-page classes (metadata / shared assets / feed data / generated endpoints).
+# Registry state: schema v11 · census pages 386 · page-bearing directories 32 (computed from page_checks).
+# Site state: AutomatedTechnologies/detroit-automation-academy-public @ afca8708d613290ed6fdde189c8781a16f1574ff · tree entries 1547 · tree directories 47 = deploy 0 + excluded 47.
+# Rule: SINGLE-PAGE MODE (changes/0133, 2026-12-17 ruling): index.html + CNAME + .nojekyll + sitemap.xml only;
+# every tree directory excluded; repo files retained.
 # A tree directory in neither the deploy set nor the exclude set fails generation and fails the deploy check — no silent drift.
-glob *.html
-glob *.css
-glob *.js
-file build-manifest.json
-file commentary.json
-file ddot-fleet.json
-file ddot-routes-3d.json
-file ddot-timetable-S1000182.json
-file first-look-geo-2d.json
-file geometry-manifest.json
-file landmarks.json
-file live.json
-file peoplemover-3d.json
-file places.json
-file planner-timetable-S1000182-S1000147.json
-file qline-3d.json
-file search-index.json
-file smart-routes-3d.json
+file index.html
 file CNAME
 file .nojekyll
-file robots.txt
-file ai.txt
 file sitemap.xml
-file feed.xml
-file feed.xsl
-file LICENSE-ACADEMY.md
-file NOTICE
-dir .well-known
-dir Periodical
-dir apple-learning-coach
-dir assets
-dir atc
-dir blog
-dir board
-dir branding
-dir cities
-dir clash
-dir curriculum
-dir domain
-dir engineering
-dir evidence
-dir feed
-dir find
-dir gatehouse
-dir geist
-dir horizara
-dir ios-keyboard
-dir live-data
-dir live-transit
-dir live-transit-detroit
-dir night-deck
-dir notes
-dir periodical
-dir planner
-dir press
-dir qr_codes
-dir registry
-dir releases
-dir route-finder
-dir signal
-dir software
-dir store
-dir the-index
-dir updates
-dir voter-guide
-dir watch
-dir weather
 exclude .git
 exclude .githooks
 exclude .github
+exclude .well-known
+exclude Periodical
+exclude apple-learning-coach
+exclude assets
+exclude atc
+exclude blog
+exclude board
+exclude branding
 exclude cad
+exclude cities
+exclude clash
+exclude curriculum
 exclude docs
+exclude domain
+exclude engineering
+exclude evidence
+exclude feed
+exclude find
+exclude gatehouse
+exclude geist
+exclude horizara
+exclude ios-keyboard
+exclude live-data
+exclude live-transit
+exclude live-transit-detroit
 exclude mobile-portal
+exclude night-deck
+exclude notes
+exclude periodical
+exclude planner
 exclude plans
+exclude press
 exclude proposals
+exclude qr_codes
+exclude registry
+exclude releases
+exclude route-finder
 exclude scripts
+exclude signal
+exclude software
 exclude specs
+exclude store
+exclude the-index
 exclude tools
+exclude updates
+exclude voter-guide
+exclude watch
+exclude weather
