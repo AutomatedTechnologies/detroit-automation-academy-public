@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-18T13:24:10.000Z",
+ "generated_at": "2026-12-18T13:27:09.000Z",
  "nature": "registry \u2014 static GTFS-derived sources; regenerated when route-meta / routes-3d sources change. dark_at_generation mirrors routes_dark in vehicles.json at generation time",
  "sources": {
   "route_meta": "repo copy live-data/route-meta.json",
   "qline": "qline-3d.json (repo copy)",
   "peoplemover": "peoplemover-3d.json (repo copy)",
-  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-18T13:23:45.493Z"
+  "routes_dark": "https://automatedtechnologies.github.io/detroit-live-data/live-data/vehicles.json @ 2026-12-18T13:26:45.943Z"
  },
  "count": 84,
  "by_agency": {
@@ -16,12 +16,22 @@
  },
  "routes_dark": [
   {
+   "agency": "ddot",
+   "route_id": "39",
+   "route_short_name": "39",
+   "route_long_name": "Puritan",
+   "trips_today": 32,
+   "window_minutes": 146,
+   "window_source": "gtfs-schedule",
+   "attribution_basis": "complete"
+  },
+  {
    "agency": "smart",
    "route_id": "255",
    "route_short_name": "255",
    "route_long_name": "Ford Rd Express",
    "trips_today": 4,
-   "window_minutes": 147,
+   "window_minutes": 150,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -31,7 +41,7 @@
    "route_short_name": "415",
    "route_long_name": "Greenfield",
    "trips_today": 29,
-   "window_minutes": 128,
+   "window_minutes": 131,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -41,17 +51,7 @@
    "route_short_name": "530",
    "route_long_name": "Schoenherr",
    "trips_today": 4,
-   "window_minutes": 158,
-   "window_source": "gtfs-schedule",
-   "attribution_basis": "vp-attributed"
-  },
-  {
-   "agency": "smart",
-   "route_id": "615",
-   "route_short_name": "615",
-   "route_long_name": "Jefferson",
-   "trips_today": 31,
-   "window_minutes": 178,
+   "window_minutes": 161,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -61,7 +61,7 @@
    "route_short_name": "805",
    "route_long_name": "Grand River P&R",
    "trips_today": 6,
-   "window_minutes": 183,
+   "window_minutes": 186,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   },
@@ -71,7 +71,7 @@
    "route_short_name": "830",
    "route_long_name": "Downriver P&R",
    "trips_today": 6,
-   "window_minutes": 149,
+   "window_minutes": 152,
    "window_source": "gtfs-schedule",
    "attribution_basis": "vp-attributed"
   }
@@ -255,7 +255,7 @@
    "route_long_name": "Puritan",
    "feed_version": "S1000182",
    "source": "route-meta.json",
-   "dark_at_generation": false
+   "dark_at_generation": true
   },
   {
    "agency": "ddot",
@@ -705,7 +705,7 @@
    "route_long_name": "Jefferson",
    "feed_version": "S1000147",
    "source": "route-meta.json",
-   "dark_at_generation": true
+   "dark_at_generation": false
   },
   {
    "agency": "smart",
