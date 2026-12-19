@@ -2,8 +2,8 @@
 # Source: AutomatedTechnologies/academy-registry registry.db (page_checks census) + site tree snapshot (tools/site_tree_snapshot.json),
 # via tools/generate_deploy_manifest.py. Do not hand-edit; regenerate.
 # Registry state: schema v11 · census pages 386 · page-bearing directories 32 (computed from page_checks).
-# Site state: AutomatedTechnologies/detroit-automation-academy-public @ afca8708d613290ed6fdde189c8781a16f1574ff · tree entries 1547 · tree directories 47 = deploy 1 + excluded 46.
-# Rule: SINGLE-PAGE MODE (changes/0133, 2026-12-17 ruling) + restored directories (changes/0141, 2026-12-19 JavaDistro): index.html + CNAME + .nojekyll + sitemap.xml + dir software only;
+# Site state: AutomatedTechnologies/detroit-automation-academy-public @ afca8708d613290ed6fdde189c8781a16f1574ff · tree entries 1547 · tree directories 47 = deploy 2 + excluded 45.
+# Rule: SINGLE-PAGE MODE (changes/0133, 2026-12-17 ruling) + restored directories (changes/0141+0142, 2026-12-19 JavaDistro): index.html + CNAME + .nojekyll + sitemap.xml + dirs software, store only;
 # every other tree directory excluded; repo files retained.
 # A tree directory in neither the deploy set nor the exclude set fails generation and fails the deploy check — no silent drift.
 file index.html
@@ -11,6 +11,7 @@ file CNAME
 file .nojekyll
 file sitemap.xml
 dir software
+dir store
 exclude .git
 exclude .githooks
 exclude .github
@@ -54,7 +55,6 @@ exclude route-finder
 exclude scripts
 exclude signal
 exclude specs
-exclude store
 exclude the-index
 exclude tools
 exclude updates

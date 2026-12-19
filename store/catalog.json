@@ -1,9 +1,18 @@
 {
   "apps": [
     {
+      "audit": {
+        "complete": true,
+        "disassembled": true,
+        "recompiled": true,
+        "ref": "bundle-carried audit entry (Distro files/08 rule) + SDS-10 conformance entry (Standard SDS-10; Logo / VersionAtStartup / StartupSound / MenuBar / NotificationIdentity all true; Date 2026-11-13); fresh-download readback verified 2026-11-13 for the SDS-10 10.6 Growl-excision build (test-build-20, SHA-256 db596f2372f48ad9beba949f078a20da122301272f3bb7d26bf4f25d7736cbc8): no Growl.framework in bundle, no Growl link or bridge symbols in binary, native NSUserNotificationCenter posting; bundled startup-sound.wav byte-identical to the SDS-10 master (SHA-256 07a113244c6b432b22954a089ce519bd239311b14a48f26ae85214ed8c25b09a)",
+        "scanned": true
+      },
+      "buildNotes": "The Growl notification channel is excised on this line too (SDS-10 10.6, both halves): Growl.framework no longer ships in the bundle, and scan banners post natively via NSUserNotificationCenter from the main bundle, so Notification Center attributes them to this app \u2014 its own bundle identity and icon \u2014 by construction. The self-asserted sender-identity vulnerability the inherited Growl registration created (a retired, unpatched third-party intermediary holding a user-facing trust surface) is closed estate-wide with this build: no Academy bundle ships the Growl channel any longer. The bundle stamps the SDS-10 conformance entry, including NotificationIdentity, beside the Academy audit entry.",
+      "bundleId": "com.detroitautomationacademy.kismac",
       "category": "Network",
       "datePublished": "2026-11-13",
-      "description": "The Academy's maintained build of KisMac: passive Wi-Fi scanning, hidden-SSID detection, client mapping, and GPS/KML export, remediated and rebuilt for macOS High Sierra. For network education and authorized testing of your own networks only. Installs as KisMac2.app under the Academy's own bundle identity (com.detroitautomationacademy.kismac) and carries the Academy audit entry. The bundle identity changed from the upstream com.igrsoft.kismac in this build, so the first launch is a fresh profile — preferences, Keychain items, and saved state do not carry over. It installs side by side with the Workbench entry (Workbench.app). Its app icon is the Academy re-cut under the amended SDS-3 construction (ink silhouette on the white tile) — the upstream color art no longer ships in the build.",
+      "description": "The Academy's maintained build of KisMac: passive Wi-Fi scanning, hidden-SSID detection, client mapping, and GPS/KML export, remediated and rebuilt for macOS High Sierra. For network education and authorized testing of your own networks only. Installs as KisMac2.app under the Academy's own bundle identity (com.detroitautomationacademy.kismac) and carries the Academy audit entry. The bundle identity changed from the upstream com.igrsoft.kismac in this build, so the first launch is a fresh profile \u2014 preferences, Keychain items, and saved state do not carry over. It installs side by side with the Workbench entry (Workbench.app). Its app icon is the Academy re-cut under the amended SDS-3 construction (ink silhouette on the white tile) \u2014 the upstream color art no longer ships in the build.",
       "downloadURL": "https://github.com/AutomatedTechnologies/KisMac2/releases/download/test-build-20/KisMac-test.zip",
       "iconURL": "https://detroitautomationacademy.com/store/icons/kismac.png",
       "id": "kismac",
@@ -15,21 +24,21 @@
       "sourceURL": "https://github.com/AutomatedTechnologies/KisMac2",
       "status": "release-candidate",
       "tagline": "Wireless network discovery for education and authorized testing.",
-      "version": "test-build-20",
-      "buildNotes": "The Growl notification channel is excised on this line too (SDS-10 10.6, both halves): Growl.framework no longer ships in the bundle, and scan banners post natively via NSUserNotificationCenter from the main bundle, so Notification Center attributes them to this app — its own bundle identity and icon — by construction. The self-asserted sender-identity vulnerability the inherited Growl registration created (a retired, unpatched third-party intermediary holding a user-facing trust surface) is closed estate-wide with this build: no Academy bundle ships the Growl channel any longer. The bundle stamps the SDS-10 conformance entry, including NotificationIdentity, beside the Academy audit entry.",
-      "bundleId": "com.detroitautomationacademy.kismac",
-      "audit": {
-        "disassembled": true,
-        "scanned": true,
-        "recompiled": true,
-        "complete": true,
-        "ref": "bundle-carried audit entry (Distro files/08 rule) + SDS-10 conformance entry (Standard SDS-10; Logo / VersionAtStartup / StartupSound / MenuBar / NotificationIdentity all true; Date 2026-11-13); fresh-download readback verified 2026-11-13 for the SDS-10 10.6 Growl-excision build (test-build-20, SHA-256 db596f2372f48ad9beba949f078a20da122301272f3bb7d26bf4f25d7736cbc8): no Growl.framework in bundle, no Growl link or bridge symbols in binary, native NSUserNotificationCenter posting; bundled startup-sound.wav byte-identical to the SDS-10 master (SHA-256 07a113244c6b432b22954a089ce519bd239311b14a48f26ae85214ed8c25b09a)"
-      }
+      "version": "test-build-20"
     },
     {
+      "audit": {
+        "complete": true,
+        "disassembled": true,
+        "recompiled": true,
+        "ref": "bundle-carried audit entry (Distro files/08 rule) attested on the shipped artifact's own Info.plist (audit dict all-true, dated 2026-11-10; SDS-10 conformance dict complete on its own schema \u2014 Standard SDS-10, Logo / VersionAtStartup / StartupSound / MenuBar true), plus THIS pass (the Accessibility-dialog modal-trap repair, Distro goal files/47): the bundle is signed with the Academy self-signed identity (CN \"Academy Code Signing (Self-Signed)\", cert SHA-256 6A:9E:DC:89:7A:11:1E:75:A0:E7:18:3A:92:B8:8E:DD:07:01:D4:20:D1:67:CF:83:92:6E:C9:BA:D1:0F:C1:12) by estate CI (run 44335109554, macos-15-intel, x86_64, LSMinimumSystemVersion 10.13) with loose Mach-O executables discovered dynamically and signed inside-out (fileop included, entitlements empty) and a CI gate of codesign --verify --deep --strict plus a per-Mach-O Academy-leaf assertion, both green on the runner; fresh-download verification 2026-11-18: bundle com.detroitautomationacademy.spectacle, CFBundleVersion spectacle-test-22, exactly 4 Mach-O files, all carrying the certificate leaf hash 6b6f0c224d90f67ce4331368e5156f3e02ea182a in their Requirements blob with non-empty CMS, fileop entitlements empty, main-app CodeResources 57 files 0 mismatches; designated requirement extracted from the shipped bundle: identifier \"com.detroitautomationacademy.spectacle\" and certificate leaf = H\"6b6f0c224d90f67ce4331368e5156f3e02ea182a\" (byte-identical to spectacle-test-18's); double-build proof: run 44336466187 (spectacle-test-23, proof only, unregistered) extracted a byte-identical requirement file (SHA-256 8af99f9d...) and identical signing-verification outputs; startup-sound.wav byte-identical to the SDS-10 master (07a11324...); the Accessibility dialog is no longer modal in source \u2014 SpectacleAppDelegate presents accessiblityAccessDialogWindow non-modally via showAccessibilityAccessDialog:, with closeAccessibilityAccessDialog: on a new XIB Close button, a 1-second + on-activation trust re-check that auto-dismisses the dialog when the grant registers, and a status-item menu re-show entry visible only while untrusted; the AXIsProcessTrustedWithOptions(NULL) trust check call itself is unmodified, and the launch-path guard keeps precedence",
+        "scanned": true
+      },
+      "buildNotes": "Dialog-trap repair build: Spectacle's Accessibility dialog is no longer a modal window you cannot put away. It opens as a normal closable window with its own Close button; closing it never quits Spectacle and never dismisses the underlying check \u2014 while access is still missing the dialog returns at the next launch and from the status-item menu, and the moment access is granted in System Preferences it closes by itself. The signing story is unchanged from the previous build \u2014 same Academy identity, same designated requirement, every executable in the bundle signed with it, whole bundle deep-verified in CI \u2014 and a copy launched from Downloads or a translocated path still gets the install-location explanation instead of the Accessibility prompt. Everything before it carries over: SDS-10 conformance (the build identifier is read from the bundle's own Info.plist at runtime and shown in the About panel and the status-item menu; the standard startup sound plays once at first presentation), LICENSE-ACADEMY.txt + NOTICE.txt bundled (Academy layer only). The owner's dialog retest and grant-persistence verdict on the High Sierra rig (Distro files/47 + files/46) are the remaining checks. Signed with a self-signed identity \u2014 not an Apple Developer ID signature, and not notarized.",
+      "bundleId": "",
       "category": "Productivity",
       "datePublished": "2026-11-18",
-      "description": "The Academy's maintained build of Spectacle, the keyboard-driven window manager. The inherited Sparkle 1.22/DSA update channel is replaced under the Academy Update Infrastructure Standard (Sparkle 2.9.6, EdDSA, Academy appcast) at packaging. Academy bundle identity and the Academy audit entry are verified in the shipped bundle. The app icon is cut to the amended SDS-3 construction — white tile, ink glyph, no black field; the earlier color-icon gap is closed. Current builds are signed with the Academy's self-signed code-signing identity (CN \"Academy Code Signing (Self-Signed)\"), so each build carries one stable designated requirement — identifier \"com.detroitautomationacademy.spectacle\" and certificate leaf = H\"6b6f0c224d90f67ce4331368e5156f3e02ea182a\" — and a macOS permission grant such as Accessibility stays attached to the app across updates instead of being asked for again on every build. Every Mach-O executable in the bundle — including Sparkle's fileop helper, which shipped with an upstream ad-hoc signature in an earlier build — is signed with that same identity, and CI deep-verifies the whole bundle (codesign --verify --deep --strict) and asserts the identity on every Mach-O before the build can publish. If Spectacle is launched from outside /Applications or from a translocated path, it names that install-location problem directly instead of showing the Accessibility prompt, because a grant cannot follow such a copy; the Accessibility check itself is unchanged for a correctly installed copy. The Accessibility dialog itself is a normal, closable window — never a modal trap: it has a working close button and its own Close button, Spectacle keeps running whether it is open or dismissed, it can be re-opened from the status-item menu while access is still missing, and it closes by itself the moment access is granted. This is not an Apple Developer ID signature and the build is not notarized. Run on the High Sierra rig: the grant-persistence verdict and the dialog retest are the owner's, at his next sitting (Distro files/46 + files/47). The bundled Sparkle updater stays at 1.22.0 in this candidate; the 2.9.6 + EdDSA step is a packaging-tranche decision.",
+      "description": "The Academy's maintained build of Spectacle, the keyboard-driven window manager. The inherited Sparkle 1.22/DSA update channel is replaced under the Academy Update Infrastructure Standard (Sparkle 2.9.6, EdDSA, Academy appcast) at packaging. Academy bundle identity and the Academy audit entry are verified in the shipped bundle. The app icon is cut to the amended SDS-3 construction \u2014 white tile, ink glyph, no black field; the earlier color-icon gap is closed. Current builds are signed with the Academy's self-signed code-signing identity (CN \"Academy Code Signing (Self-Signed)\"), so each build carries one stable designated requirement \u2014 identifier \"com.detroitautomationacademy.spectacle\" and certificate leaf = H\"6b6f0c224d90f67ce4331368e5156f3e02ea182a\" \u2014 and a macOS permission grant such as Accessibility stays attached to the app across updates instead of being asked for again on every build. Every Mach-O executable in the bundle \u2014 including Sparkle's fileop helper, which shipped with an upstream ad-hoc signature in an earlier build \u2014 is signed with that same identity, and CI deep-verifies the whole bundle (codesign --verify --deep --strict) and asserts the identity on every Mach-O before the build can publish. If Spectacle is launched from outside /Applications or from a translocated path, it names that install-location problem directly instead of showing the Accessibility prompt, because a grant cannot follow such a copy; the Accessibility check itself is unchanged for a correctly installed copy. The Accessibility dialog itself is a normal, closable window \u2014 never a modal trap: it has a working close button and its own Close button, Spectacle keeps running whether it is open or dismissed, it can be re-opened from the status-item menu while access is still missing, and it closes by itself the moment access is granted. This is not an Apple Developer ID signature and the build is not notarized. Run on the High Sierra rig: the grant-persistence verdict and the dialog retest are the owner's, at his next sitting (Distro files/46 + files/47). The bundled Sparkle updater stays at 1.22.0 in this candidate; the 2.9.6 + EdDSA step is a packaging-tranche decision.",
       "downloadURL": "https://github.com/AutomatedTechnologies/spectacle/releases/download/spectacle-test-22/Spectacle-test.zip",
       "iconURL": "https://detroitautomationacademy.com/store/icons/spectacle.png",
       "id": "spectacle",
@@ -41,21 +50,21 @@
       "sourceURL": "https://github.com/AutomatedTechnologies/spectacle",
       "status": "release-candidate",
       "tagline": "Move and resize windows with the keyboard, maintained for High Sierra.",
-      "version": "spectacle-test-22",
-      "buildNotes": "Dialog-trap repair build: Spectacle's Accessibility dialog is no longer a modal window you cannot put away. It opens as a normal closable window with its own Close button; closing it never quits Spectacle and never dismisses the underlying check — while access is still missing the dialog returns at the next launch and from the status-item menu, and the moment access is granted in System Preferences it closes by itself. The signing story is unchanged from the previous build — same Academy identity, same designated requirement, every executable in the bundle signed with it, whole bundle deep-verified in CI — and a copy launched from Downloads or a translocated path still gets the install-location explanation instead of the Accessibility prompt. Everything before it carries over: SDS-10 conformance (the build identifier is read from the bundle's own Info.plist at runtime and shown in the About panel and the status-item menu; the standard startup sound plays once at first presentation), LICENSE-ACADEMY.txt + NOTICE.txt bundled (Academy layer only). The owner's dialog retest and grant-persistence verdict on the High Sierra rig (Distro files/47 + files/46) are the remaining checks. Signed with a self-signed identity — not an Apple Developer ID signature, and not notarized.",
-      "bundleId": "",
-      "audit": {
-        "disassembled": true,
-        "scanned": true,
-        "recompiled": true,
-        "complete": true,
-        "ref": "bundle-carried audit entry (Distro files/08 rule) attested on the shipped artifact's own Info.plist (audit dict all-true, dated 2026-11-10; SDS-10 conformance dict complete on its own schema — Standard SDS-10, Logo / VersionAtStartup / StartupSound / MenuBar true), plus THIS pass (the Accessibility-dialog modal-trap repair, Distro goal files/47): the bundle is signed with the Academy self-signed identity (CN \"Academy Code Signing (Self-Signed)\", cert SHA-256 6A:9E:DC:89:7A:11:1E:75:A0:E7:18:3A:92:B8:8E:DD:07:01:D4:20:D1:67:CF:83:92:6E:C9:BA:D1:0F:C1:12) by estate CI (run 44335109554, macos-15-intel, x86_64, LSMinimumSystemVersion 10.13) with loose Mach-O executables discovered dynamically and signed inside-out (fileop included, entitlements empty) and a CI gate of codesign --verify --deep --strict plus a per-Mach-O Academy-leaf assertion, both green on the runner; fresh-download verification 2026-11-18: bundle com.detroitautomationacademy.spectacle, CFBundleVersion spectacle-test-22, exactly 4 Mach-O files, all carrying the certificate leaf hash 6b6f0c224d90f67ce4331368e5156f3e02ea182a in their Requirements blob with non-empty CMS, fileop entitlements empty, main-app CodeResources 57 files 0 mismatches; designated requirement extracted from the shipped bundle: identifier \"com.detroitautomationacademy.spectacle\" and certificate leaf = H\"6b6f0c224d90f67ce4331368e5156f3e02ea182a\" (byte-identical to spectacle-test-18's); double-build proof: run 44336466187 (spectacle-test-23, proof only, unregistered) extracted a byte-identical requirement file (SHA-256 8af99f9d...) and identical signing-verification outputs; startup-sound.wav byte-identical to the SDS-10 master (07a11324...); the Accessibility dialog is no longer modal in source — SpectacleAppDelegate presents accessiblityAccessDialogWindow non-modally via showAccessibilityAccessDialog:, with closeAccessibilityAccessDialog: on a new XIB Close button, a 1-second + on-activation trust re-check that auto-dismisses the dialog when the grant registers, and a status-item menu re-show entry visible only while untrusted; the AXIsProcessTrustedWithOptions(NULL) trust check call itself is unmodified, and the launch-path guard keeps precedence"
-      }
+      "version": "spectacle-test-22"
     },
     {
+      "audit": {
+        "complete": true,
+        "disassembled": true,
+        "recompiled": true,
+        "ref": "bundle-carried audit entry (Distro files/08 rule) + SDS-10 conformance entry (all four clauses true); fresh-download plist readback verified 2026-11-10: Markdown document type carries LSHandlerRank Alternate, plain-text and public.data entries carry no rank (Distro files/24 section 6, gap G1)",
+        "scanned": true
+      },
+      "buildNotes": "Handler-rank build (MD-T5, Distro files/24): the Markdown document type now declares LSHandlerRank Alternate \u2014 MacDown presents itself as an alternate handler for markdown, deliberately not the system default and not the owner. Routing from Muse (Academy Build) opens files in MacDown explicitly; any system-default change is the owner's consented act in Muse, never something MacDown claims by installing. The plain-text and catch-all document entries are unchanged and carry no rank. Everything else stands from the SDS-10 conformance build: SDS-8 welcome screen (MPWelcomeController), SDS-10 conformance entry, Academy audit entry, Academy bundle ID, trimmed monochrome icon.",
+      "bundleId": "",
       "category": "Productivity",
       "datePublished": "2026-11-10",
-      "description": "The Academy's maintained build of MacDown. Uplift includes the Hoedown recursion-bound fix and the planned migration from legacy WebView to WKWebView; zero telemetry, MathJax bundled locally. Release candidate: first Academy build — Academy bundle identity and the Academy audit entry verified in the shipped bundle. The app icon is cut to the amended SDS-3 construction — white tile, ink glyph, no black field; the earlier color-icon gap is closed. Not yet run on the High Sierra rig. Audit findings F-01/F-02/F-03/F-05/F-06 remain open.",
+      "description": "The Academy's maintained build of MacDown. Uplift includes the Hoedown recursion-bound fix and the planned migration from legacy WebView to WKWebView; zero telemetry, MathJax bundled locally. Release candidate: first Academy build \u2014 Academy bundle identity and the Academy audit entry verified in the shipped bundle. The app icon is cut to the amended SDS-3 construction \u2014 white tile, ink glyph, no black field; the earlier color-icon gap is closed. Not yet run on the High Sierra rig. Audit findings F-01/F-02/F-03/F-05/F-06 remain open.",
       "downloadURL": "https://github.com/AutomatedTechnologies/macdown/releases/download/macdown-test-13/MacDown-test.zip",
       "iconURL": "https://detroitautomationacademy.com/store/icons/macdown.png",
       "id": "macdown",
@@ -67,21 +76,21 @@
       "sourceURL": "https://github.com/AutomatedTechnologies/macdown",
       "status": "release-candidate",
       "tagline": "Markdown editor with live preview, maintained for High Sierra.",
-      "version": "macdown-test-13",
-      "buildNotes": "Handler-rank build (MD-T5, Distro files/24): the Markdown document type now declares LSHandlerRank Alternate — MacDown presents itself as an alternate handler for markdown, deliberately not the system default and not the owner. Routing from Muse (Academy Build) opens files in MacDown explicitly; any system-default change is the owner's consented act in Muse, never something MacDown claims by installing. The plain-text and catch-all document entries are unchanged and carry no rank. Everything else stands from the SDS-10 conformance build: SDS-8 welcome screen (MPWelcomeController), SDS-10 conformance entry, Academy audit entry, Academy bundle ID, trimmed monochrome icon.",
-      "bundleId": "",
-      "audit": {
-        "disassembled": true,
-        "scanned": true,
-        "recompiled": true,
-        "complete": true,
-        "ref": "bundle-carried audit entry (Distro files/08 rule) + SDS-10 conformance entry (all four clauses true); fresh-download plist readback verified 2026-11-10: Markdown document type carries LSHandlerRank Alternate, plain-text and public.data entries carry no rank (Distro files/24 section 6, gap G1)"
-      }
+      "version": "macdown-test-13"
     },
     {
+      "audit": {
+        "complete": true,
+        "disassembled": true,
+        "recompiled": true,
+        "ref": "bundle-carried audit entry (Distro files/08 rule) + SDS-10 conformance entry (Standard SDS-10, Logo/VersionAtStartup/StartupSound/MenuBar all true, Date 2026-11-10); fresh-download plist readback verified 2026-11-10 for the SDS10-T4 conformance build (sequelpro-test-8, SHA-256 0868ab558a94324f2f8afb198e4e717f5e00392039a4f9c89697367221ff732a); bundled startup-sound.wav SHA-256 07a113244c6b432b22954a089ce519bd239311b14a48f26ae85214ed8c25b09a = the SDS-10 master",
+        "scanned": true
+      },
+      "buildNotes": "SDS10-T4 conformance build: the SDS-8 welcome screen (`SPWelcomeController`, presented at launch) draws the bundle AppIcon composition, displays the build's version read from the bundle's Info.plist at runtime, and plays the standard startup sound \u2014 `startup-sound.wav` in Resources, byte-identical to the Academy master. The bundle carries the SDS-10 conformance entry beside the Academy audit entry (all four clauses true). Academy bundle ID, trimmed monochrome cylinder icon, audit entry stand. Bundled MySQL client is 5.5.56 (end-of-life), unchanged in this tranche; its replacement is a separate owner decision. New glyph: the Cylinder (branding distinctiveness refresh).",
+      "bundleId": "",
       "category": "Utilities",
       "datePublished": "2026-11-10",
-      "description": "The Academy's maintained build of Sequel Pro. Passwords stay in the macOS Keychain, as upstream correctly designed; the uplift addresses the MySQL 8 authentication gap left by the bundled MySQL 5.5-era client library. Release candidate: first Academy build — Academy bundle identity and the Academy audit entry verified in the shipped bundle. The app icon is cut to the amended SDS-3 construction — white tile, ink glyph, no black field; the earlier color-icon gap is closed. Not yet run on the High Sierra rig. The bundled MySQL client library is 5.5.56 (end-of-life; the MariaDB swap is a later tranche).",
+      "description": "The Academy's maintained build of Sequel Pro. Passwords stay in the macOS Keychain, as upstream correctly designed; the uplift addresses the MySQL 8 authentication gap left by the bundled MySQL 5.5-era client library. Release candidate: first Academy build \u2014 Academy bundle identity and the Academy audit entry verified in the shipped bundle. The app icon is cut to the amended SDS-3 construction \u2014 white tile, ink glyph, no black field; the earlier color-icon gap is closed. Not yet run on the High Sierra rig. The bundled MySQL client library is 5.5.56 (end-of-life; the MariaDB swap is a later tranche).",
       "downloadURL": "https://github.com/AutomatedTechnologies/sequelpro/releases/download/sequelpro-test-8/SequelPro-test.zip",
       "iconURL": "https://detroitautomationacademy.com/store/icons/sequelpro.png",
       "id": "sequelpro",
@@ -93,21 +102,21 @@
       "sourceURL": "https://github.com/AutomatedTechnologies/sequelpro",
       "status": "release-candidate",
       "tagline": "MySQL database client, maintained for High Sierra.",
-      "version": "sequelpro-test-8",
-      "buildNotes": "SDS10-T4 conformance build: the SDS-8 welcome screen (`SPWelcomeController`, presented at launch) draws the bundle AppIcon composition, displays the build's version read from the bundle's Info.plist at runtime, and plays the standard startup sound — `startup-sound.wav` in Resources, byte-identical to the Academy master. The bundle carries the SDS-10 conformance entry beside the Academy audit entry (all four clauses true). Academy bundle ID, trimmed monochrome cylinder icon, audit entry stand. Bundled MySQL client is 5.5.56 (end-of-life), unchanged in this tranche; its replacement is a separate owner decision. New glyph: the Cylinder (branding distinctiveness refresh).",
-      "bundleId": "",
-      "audit": {
-        "disassembled": true,
-        "scanned": true,
-        "recompiled": true,
-        "complete": true,
-        "ref": "bundle-carried audit entry (Distro files/08 rule) + SDS-10 conformance entry (Standard SDS-10, Logo/VersionAtStartup/StartupSound/MenuBar all true, Date 2026-11-10); fresh-download plist readback verified 2026-11-10 for the SDS10-T4 conformance build (sequelpro-test-8, SHA-256 0868ab558a94324f2f8afb198e4e717f5e00392039a4f9c89697367221ff732a); bundled startup-sound.wav SHA-256 07a113244c6b432b22954a089ce519bd239311b14a48f26ae85214ed8c25b09a = the SDS-10 master"
-      }
+      "version": "sequelpro-test-8"
     },
     {
+      "audit": {
+        "complete": true,
+        "disassembled": true,
+        "recompiled": true,
+        "ref": "bundle-carried audit entry (Distro files/08 rule) + SDS-10 conformance entry (Standard SDS-10; Logo / VersionAtStartup / StartupSound / MenuBar / NotificationIdentity all true; Date 2026-11-13); fresh-download readback verified 2026-11-13 for the identity-follow-up build (staged-v1-27, SHA-256 879633d06c214afa4a22a5c350421faa4022a58b1312c8f4c8b141a80dc73e59): compiled-nib census clean of all eight inherited menu labels, short version 1.27, GetInfo + HelpBookName at ship identity, Growl census still zero; bundled startup-sound.wav byte-identical to the SDS-10 master (SHA-256 07a113244c6b432b22954a089ce519bd239311b14a48f26ae85214ed8c25b09a); AppIcon.icns unchanged (SHA-256 b1d0c57e29c12fa344563dee06469f2e4ad8739a67a0b37510f58a6260cf426b)",
+        "scanned": true
+      },
+      "buildNotes": "Menu identity completed: every label in the menu bar now speaks in this product's own name \u2014 About, Hide, and Quit read Workbench, the Help menu offers the Workbench website (the Academy's own page for this build) and Workbench Help, and the inherited Donate / FAQ / Forums items that routed users to the upstream project are removed. The short version leaves the inherited upstream numbering behind (1.27, tracking the staged-v1 line), and the Get Info string carries the Academy attribution with provenance to the fork record. The Growl excision and native notification posting of the previous build stand unchanged. Rig verification of the rendered menus joins the banner check at the owner's next Air sitting.",
+      "bundleId": "com.detroitautomationacademy.workbench",
       "category": "Network",
       "datePublished": "2026-11-13",
-      "description": "Staged internal build of Workbench, the Academy's unified network utility, CI-built 2026-11-08; launched on the High Sierra rig 2026-11-08: the remediated KisMac discovery engine hosted in a new unified shell, a read-only AirPort base-station configuration view, Ping / Netstat / Traceroute / Speed Test diagnostics, and a local-only journal. Manage is read-only in this build — there is no configuration write path. Installs as Workbench.app under its own Academy bundle identity (com.detroitautomationacademy.workbench) and carries the Academy audit entry, distinct from KisMac — the two install side by side. (The earlier staged-v1-1 build shared the KisMac bundle identity and installing one replaced the other; corrected in staged-v1-2.) The Networks header now reads “Workbench” — staged-v1-4 is the surgical repair of the inherited “KisMac v0.3.4” header (ScanController), one line, nothing else changed. staged-v1-5 additionally re-cuts the app icon to the amended SDS-3 tile construction (the v1-4 header repair is carried in). staged-v1-6 adds the Optimizations panel.",
+      "description": "Staged internal build of Workbench, the Academy's unified network utility, CI-built 2026-11-08; launched on the High Sierra rig 2026-11-08: the remediated KisMac discovery engine hosted in a new unified shell, a read-only AirPort base-station configuration view, Ping / Netstat / Traceroute / Speed Test diagnostics, and a local-only journal. Manage is read-only in this build \u2014 there is no configuration write path. Installs as Workbench.app under its own Academy bundle identity (com.detroitautomationacademy.workbench) and carries the Academy audit entry, distinct from KisMac \u2014 the two install side by side. (The earlier staged-v1-1 build shared the KisMac bundle identity and installing one replaced the other; corrected in staged-v1-2.) The Networks header now reads \u201cWorkbench\u201d \u2014 staged-v1-4 is the surgical repair of the inherited \u201cKisMac v0.3.4\u201d header (ScanController), one line, nothing else changed. staged-v1-5 additionally re-cuts the app icon to the amended SDS-3 tile construction (the v1-4 header repair is carried in). staged-v1-6 adds the Optimizations panel.",
       "downloadURL": "https://github.com/AutomatedTechnologies/KisMac2/releases/download/staged-v1-27/Workbench-test.zip",
       "iconURL": "https://detroitautomationacademy.com/store/icons/workbench.png",
       "id": "switchboard",
@@ -118,48 +127,22 @@
       "sizeBytes": 2318933,
       "sourceURL": "https://github.com/AutomatedTechnologies/KisMac2",
       "status": "release-candidate",
-      "tagline": "One network utility: discovery, diagnostics, and read-only base-station view — staged test build.",
-      "version": "staged-v1-27",
-      "buildNotes": "Menu identity completed: every label in the menu bar now speaks in this product's own name — About, Hide, and Quit read Workbench, the Help menu offers the Workbench website (the Academy's own page for this build) and Workbench Help, and the inherited Donate / FAQ / Forums items that routed users to the upstream project are removed. The short version leaves the inherited upstream numbering behind (1.27, tracking the staged-v1 line), and the Get Info string carries the Academy attribution with provenance to the fork record. The Growl excision and native notification posting of the previous build stand unchanged. Rig verification of the rendered menus joins the banner check at the owner's next Air sitting.",
-      "bundleId": "com.detroitautomationacademy.workbench",
-      "audit": {
-        "disassembled": true,
-        "scanned": true,
-        "recompiled": true,
-        "complete": true,
-        "ref": "bundle-carried audit entry (Distro files/08 rule) + SDS-10 conformance entry (Standard SDS-10; Logo / VersionAtStartup / StartupSound / MenuBar / NotificationIdentity all true; Date 2026-11-13); fresh-download readback verified 2026-11-13 for the identity-follow-up build (staged-v1-27, SHA-256 879633d06c214afa4a22a5c350421faa4022a58b1312c8f4c8b141a80dc73e59): compiled-nib census clean of all eight inherited menu labels, short version 1.27, GetInfo + HelpBookName at ship identity, Growl census still zero; bundled startup-sound.wav byte-identical to the SDS-10 master (SHA-256 07a113244c6b432b22954a089ce519bd239311b14a48f26ae85214ed8c25b09a); AppIcon.icns unchanged (SHA-256 b1d0c57e29c12fa344563dee06469f2e4ad8739a67a0b37510f58a6260cf426b)"
-      }
+      "tagline": "One network utility: discovery, diagnostics, and read-only base-station view \u2014 staged test build.",
+      "version": "staged-v1-27"
     },
     {
-      "category": "Transit",
-      "datePublished": "2026-11-13",
-      "description": "The Academy's native macOS edition of Live Transit Detroit: the whole regional network (DDOT, SMART, QLINE, People Mover) as one live map and vehicle list, rendered in native Core Graphics with no WebView or browser engine. Only the small live vehicle feed is fetched, on a conditional-GET refresh. Release candidate: live merged-network vehicles and alerts on the regional map; GTFS route polylines are not in this build yet. It carries the Academy audit entry and has not yet been launched on the High Sierra rig.",
-      "downloadURL": "https://github.com/AutomatedTechnologies/live-transit-detroit/releases/download/v0.1.0-rc4/LiveTransitDetroit-v0.1.0-rc4.zip",
-      "iconURL": "https://detroitautomationacademy.com/store/icons/live-transit-detroit.png",
-      "id": "live-transit-detroit",
-      "license": "Academy License (revocable)",
-      "minMacOS": "10.13",
-      "name": "Live Transit Detroit",
-      "sha256": "e5cf890d8ae63164807f8ff532b4609bf61fef63bd58b276660ef524ed3c60c5",
-      "sizeBytes": 815854,
-      "sourceURL": null,
-      "status": "release-candidate",
-      "tagline": "Live regional transit for the District of Detroit — native, no browser, built for High Sierra.",
-      "version": "v0.1.0-rc4",
-      "buildNotes": "Native map and live vehicles for the District of Detroit. Route polylines not yet included. New glyph: the Bus (branding distinctiveness refresh). The conformance uplift build closes the 2026-11-13 listing's DOES NOT CONFORM set: the map renders on the SDS-1 paper field with monochrome ink vehicle markers; the status line reads in Detroit local time (\"Updated 5:00 PM EST\") with correct singular/plural counts; the live vehicle table is read-only by construction; and the welcome sheet carries the AppIcon mark with the standard signal-arc pulse (static under Reduce Motion) plus its verified-state line. The SDS-10 conformance entry is attested honestly for the clauses this build meets. Release candidate — the High Sierra rig pass and the owner's verdict remain the released gate.",
-      "bundleId": "com.detroitautomationacademy.livetransit",
       "audit": {
-        "disassembled": true,
-        "scanned": true,
-        "recompiled": true,
         "complete": true,
-        "ref": "bundle-carried audit entry (Distro files/08 rule) + SDS-10 conformance entry (Standard SDS-10; Logo / VersionAtStartup / StartupSound / MenuBar all true; Date 2026-11-13), both asserted by the CI audit + conformance gates at packaging; fresh-download plist readback verified 2026-11-13 for the conformance uplift build (v0.1.0-rc4, SHA-256 e5cf890d8ae63164807f8ff532b4609bf61fef63bd58b276660ef524ed3c60c5): bundle com.detroitautomationacademy.livetransit, CFBundleVersion v0.1.0-rc4, LSMinimumSystemVersion 10.13, AppIcon.icns byte-identical to rc3 (98a70dbb...), startup-sound.wav byte-identical to the SDS-10 master (SHA-256 07a113244c6b432b22954a089ce519bd239311b14a48f26ae85214ed8c25b09a); binary carries LTDWelcomeMarkView + America/Detroit status formatter; shipped source grep-verified zero hue constructors; the conformance Logo flag is attested for a clause this build meets (welcome AppIcon composition), closing listing row 21 honestly"
-      }
-    },
-    {
+        "disassembled": true,
+        "recompiled": true,
+        "ref": "bundle-carried audit entry (Distro files/08 rule) identical to test-43 (all-true, Date 2026-11-08) + SDS-10 conformance entry intact (Standard SDS-10; Logo / VersionAtStartup / StartupSound / MenuBar / NotificationIdentity all true; Date 2026-11-13) \u2014 fresh-download readback verified 2026-11-23 (distro-test-44, SHA-256 96cbc0d478d930f1d881d737562a4d0d8e549da828c1c9e07fb84764778d183e): audit + conformance dicts present as attested; the DistroInstaller identity-guard messages (errors 18 and 32) read back from the shipped executable (error 32 as a plain string, error 18 as a UTF-16 CFString \u2014 its text carries an em-dash); source change is exactly Sources/DistroInstaller.m (destination identity check in runPreflightForEntry:stagedBundle:dest:error: + recorded-path identity check in uninstallEntry:records:error:) plus the build workflow registry pin advance v7-0034 -> v11-0077, one commit 7f7b8e8f873e",
+        "scanned": true
+      },
+      "buildNotes": "Distro itself, with the installer hardened at the exact seam the Photos failure exposed. Pre-flight already identity-checked the copies it found by record and by scan; the one path it trusted blindly was the destination \u2014 if another application already sits at the destination name, the old build tried to move it aside, whoever it belonged to. This build checks the destination bundle's identity like every other candidate: a match replaces as always; anything else \u2014 Apple's Photos included \u2014 is never moved, and the install stops with a message naming the application in the way and the identity it carries. Uninstall gets the same discipline: the recorded path is only ever the bundle the record was written for. Everything else stands: SHA-256 verification and the Academy audit gate before pre-flight, polite close of a running app, academy-distro:// deep links, the SDS-10 conformance entry the bundle attests in its own Info.plist.",
+      "bundleId": "com.detroitautomationacademy.distro",
       "category": "Distribution",
       "datePublished": "2026-11-23",
-      "description": "Distro is the Detroit Automation Academy's native application-store app for macOS High Sierra: it browses the Academy catalog, downloads Academy-maintained apps from the AutomatedTechnologies GitHub org, verifies every download by SHA-256 before install, and carries no privileged helper. Prepared at DAADV3 T1 codification (2026-11-07); not yet published — publication remains gated on Distro tranche D-T5. Disassembled. Scanned. Recompiled. Distro distributes only apps carrying the Academy audit entry in their plist — proof of the Academy pipeline. distro-test-17 applies the SDS-9 liquid-glass cues to the store chrome: layered tint depth, the glass hairline pair on the dividers and sheet edges, capsule state controls, and the status word in a capsule chip — flat tints only, no behavior change.\n\n© 2026 Detroit Automation Academy / Automated Technologies. All rights reserved. Detroit Automation Academy, Automated Technologies, Distro, Workbench, Live Transit Detroit, The Signal, and the Academy monochrome logo are marks of the Academy, used under the founder's permission. Academy-original works are licensed under the Academy License (revocable); upstream open-source components remain under their own licenses. distro-test-22 adds Update All: when updates are pending, one button runs them sequentially — each app still verified by SHA-256 and the audit gate on its own — and ends with a single summary. The detail pane now shows build notes for the catalog version and the installed app's file path. Catalog fetches now bypass HTTP caches, so Refresh always returns the current catalog.",
+      "description": "Distro is the Detroit Automation Academy's native application-store app for macOS High Sierra: it browses the Academy catalog, downloads Academy-maintained apps from the AutomatedTechnologies GitHub org, verifies every download by SHA-256 before install, and carries no privileged helper. Prepared at DAADV3 T1 codification (2026-11-07); not yet published \u2014 publication remains gated on Distro tranche D-T5. Disassembled. Scanned. Recompiled. Distro distributes only apps carrying the Academy audit entry in their plist \u2014 proof of the Academy pipeline. distro-test-17 applies the SDS-9 liquid-glass cues to the store chrome: layered tint depth, the glass hairline pair on the dividers and sheet edges, capsule state controls, and the status word in a capsule chip \u2014 flat tints only, no behavior change.\n\n\u00a9 2026 Detroit Automation Academy / Automated Technologies. All rights reserved. Detroit Automation Academy, Automated Technologies, Distro, Workbench, Live Transit Detroit, The Signal, and the Academy monochrome logo are marks of the Academy, used under the founder's permission. Academy-original works are licensed under the Academy License (revocable); upstream open-source components remain under their own licenses. distro-test-22 adds Update All: when updates are pending, one button runs them sequentially \u2014 each app still verified by SHA-256 and the audit gate on its own \u2014 and ends with a single summary. The detail pane now shows build notes for the catalog version and the installed app's file path. Catalog fetches now bypass HTTP caches, so Refresh always returns the current catalog.",
       "downloadURL": "https://github.com/AutomatedTechnologies/distro/releases/download/distro-test-44/Distro-test.zip",
       "iconURL": "https://detroitautomationacademy.com/store/icons/distro.png",
       "id": "distro",
@@ -170,22 +153,22 @@
       "sizeBytes": 744619,
       "sourceURL": "https://github.com/AutomatedTechnologies/distro",
       "status": "release-candidate",
-      "tagline": "The Academy's application store for High Sierra — browse, install, and update Academy apps.",
-      "version": "distro-test-44",
-      "buildNotes": "Distro itself, with the installer hardened at the exact seam the Photos failure exposed. Pre-flight already identity-checked the copies it found by record and by scan; the one path it trusted blindly was the destination — if another application already sits at the destination name, the old build tried to move it aside, whoever it belonged to. This build checks the destination bundle's identity like every other candidate: a match replaces as always; anything else — Apple's Photos included — is never moved, and the install stops with a message naming the application in the way and the identity it carries. Uninstall gets the same discipline: the recorded path is only ever the bundle the record was written for. Everything else stands: SHA-256 verification and the Academy audit gate before pre-flight, polite close of a running app, academy-distro:// deep links, the SDS-10 conformance entry the bundle attests in its own Info.plist.",
-      "bundleId": "com.detroitautomationacademy.distro",
-      "audit": {
-        "disassembled": true,
-        "scanned": true,
-        "recompiled": true,
-        "complete": true,
-        "ref": "bundle-carried audit entry (Distro files/08 rule) identical to test-43 (all-true, Date 2026-11-08) + SDS-10 conformance entry intact (Standard SDS-10; Logo / VersionAtStartup / StartupSound / MenuBar / NotificationIdentity all true; Date 2026-11-13) — fresh-download readback verified 2026-11-23 (distro-test-44, SHA-256 96cbc0d478d930f1d881d737562a4d0d8e549da828c1c9e07fb84764778d183e): audit + conformance dicts present as attested; the DistroInstaller identity-guard messages (errors 18 and 32) read back from the shipped executable (error 32 as a plain string, error 18 as a UTF-16 CFString — its text carries an em-dash); source change is exactly Sources/DistroInstaller.m (destination identity check in runPreflightForEntry:stagedBundle:dest:error: + recorded-path identity check in uninstallEntry:records:error:) plus the build workflow registry pin advance v7-0034 -> v11-0077, one commit 7f7b8e8f873e"
-      }
+      "tagline": "The Academy's application store for High Sierra \u2014 browse, install, and update Academy apps.",
+      "version": "distro-test-44"
     },
     {
+      "audit": {
+        "complete": true,
+        "disassembled": true,
+        "recompiled": true,
+        "ref": "bundle-carried audit entry (Distro files/08 rule) on the changes/0034 scope (Distro files/26) as carried by changes/0038 (Distro files/19 section 17), changes/0039 (Distro files/32) and changes/0048 (Distro files/39), plus THIS pass (Minion CLI goal files/M13-MINION-NAME-FIX-2026-11-14): the complete source diff 0.4.3->0.4.4 (8 repo files) dissected line by line \u2014 the identity set only: explicit 'Hide Minion' / 'Quit Minion' labels pinned on the application menu's hide/quit role items in academy.cjs (a bare role item's label is runtime-generated from app.getName(), the plumbing package identity \u2014 the last surface that value reached; teardown finding M-13, owner screenshot 2026-11-14), version bumps (package.json, assembler VERSION, build label, About fallbacks, workflow release step), INSTALL.txt/README consequence copy, and the test suite (53/53 incl. the new 0.4.4 menu-label group; the 0.4.2 auth-continuity and obliteration-census groups pass unchanged); shipped-artifact census: the bundled academy.cjs carries both pinned labels and no bare hide/quit role item, main.cjs carries exactly 3 \"persist:muse\" sites and 0 \"persist:minion\" and the bundle-identity userData pin (the session-survival identities untouched), package.json reads the pre-rename package identity at version 0.4.4 with productName Minion; fresh-download plist readback verified 2026-11-14 (Minion / com.detroitautomationacademy.minion, 0.4.4, floor 10.13, audit + SDS-10 conformance complete); startup sound byte-identical to the SDS-10 master; icon byte-identical to the monochrome master; zip census 274 entries",
+        "scanned": true
+      },
+      "buildNotes": "Minion 0.4.4 \u2014 the menu identity fix. In 0.4.3 the application menu's Hide and Quit items carried the app's internal package identifier instead of its name: those two labels are generated from the runtime app name, and the earlier rename pass had pinned every other surface \u2014 bundle, title bar, menu title, About panel \u2014 but left those two items to the generator. 0.4.4 pins the labels in the menu itself: the items now read Hide Minion and Quit Minion. The internal identifier itself does not move \u2014 it is plumbing the sign-in machinery keys on, it is displayed nowhere else, and renaming it is what broke sign-in in 0.4.1 \u2014 so a sign-in made in an earlier build carries into this one exactly as before. Everything else stands: the 0.4.3 avatar governor (the hosted page's looping avatar animation pauses whenever the page is hidden, the window is not frontmost, or the app sits idle for 45 seconds, and resumes the moment you click, type, or a reply starts streaming; while you are working in the app the avatar animates exactly as before), bundle Minion.app under com.detroitautomationacademy.minion, Minion's own mark (the scheming side-eye dog, Academy monochrome standard), title bar pinned to Minion, dark by default (View \u2192 Appearance records your explicit choice and later launches honor it). App data is stored separately at ~/Library/Application Support/com.detroitautomationacademy.minion. Standing features: the genuine Terminal view (View menu, Command-T) over the live hosted session, markdown routing to MacDown with the consented system default, window repair, up-arrow message history, the SDS-8 welcome. Unsigned test build; the runtime verdict is the owner's, at the Air sitting.",
+      "bundleId": "com.detroitautomationacademy.minion",
       "category": "Productivity",
       "datePublished": "2026-11-14",
-      "description": "Minion is the Detroit Automation Academy's desktop client for Intel Macs running macOS High Sierra (10.13), assembled on Electron 22.3.27 — the last Electron that runs on macOS 10.13 — so High Sierra machines can run a client at all; the official client for the hosted service requires Apple Silicon and a current macOS. Minion ships under the Academy bundle identity com.detroitautomationacademy.minion, under its own name and its own mark: the scheming side-eye dog, cut to the SDS-3 construction — white tile and ink artwork, no black field, fully monochrome. Version 0.4.4 is identified by version alone. App data is stored separately, outside the bundle, at ~/Library/Application Support/com.detroitautomationacademy.minion. The feature layer: repaired window management (no window opens partially off-screen; your window arrangement is restored), up-arrow sent-message history in the message box, markdown downloads that open in MacDown with a consented system-default offer, and a genuine Terminal view (View menu, Command-T): the app's own terminal window over the live hosted session. The window title bar reads Minion, and the app presents dark by default (View → Appearance records an explicit Dark / Light / System choice, which later launches honor). Unofficial build: not a Meta product and not endorsed by Meta. Unsigned test build.",
+      "description": "Minion is the Detroit Automation Academy's desktop client for Intel Macs running macOS High Sierra (10.13), assembled on Electron 22.3.27 \u2014 the last Electron that runs on macOS 10.13 \u2014 so High Sierra machines can run a client at all; the official client for the hosted service requires Apple Silicon and a current macOS. Minion ships under the Academy bundle identity com.detroitautomationacademy.minion, under its own name and its own mark: the scheming side-eye dog, cut to the SDS-3 construction \u2014 white tile and ink artwork, no black field, fully monochrome. Version 0.4.4 is identified by version alone. App data is stored separately, outside the bundle, at ~/Library/Application Support/com.detroitautomationacademy.minion. The feature layer: repaired window management (no window opens partially off-screen; your window arrangement is restored), up-arrow sent-message history in the message box, markdown downloads that open in MacDown with a consented system-default offer, and a genuine Terminal view (View menu, Command-T): the app's own terminal window over the live hosted session. The window title bar reads Minion, and the app presents dark by default (View \u2192 Appearance records an explicit Dark / Light / System choice, which later launches honor). Unofficial build: not a Meta product and not endorsed by Meta. Unsigned test build.",
       "downloadURL": "https://github.com/AutomatedTechnologies/minion/releases/download/minion-0.4.4/Minion-1013-x64.zip",
       "iconURL": "https://detroitautomationacademy.com/store/icons/minion.png",
       "id": "minion",
@@ -196,22 +179,22 @@
       "sizeBytes": 92273189,
       "sourceURL": "https://github.com/benjaminkitt/muse-desktop",
       "status": "testing",
-      "tagline": "The Academy's Minion client for High Sierra — under its own name and mark.",
-      "version": "0.4.4",
-      "buildNotes": "Minion 0.4.4 — the menu identity fix. In 0.4.3 the application menu's Hide and Quit items carried the app's internal package identifier instead of its name: those two labels are generated from the runtime app name, and the earlier rename pass had pinned every other surface — bundle, title bar, menu title, About panel — but left those two items to the generator. 0.4.4 pins the labels in the menu itself: the items now read Hide Minion and Quit Minion. The internal identifier itself does not move — it is plumbing the sign-in machinery keys on, it is displayed nowhere else, and renaming it is what broke sign-in in 0.4.1 — so a sign-in made in an earlier build carries into this one exactly as before. Everything else stands: the 0.4.3 avatar governor (the hosted page's looping avatar animation pauses whenever the page is hidden, the window is not frontmost, or the app sits idle for 45 seconds, and resumes the moment you click, type, or a reply starts streaming; while you are working in the app the avatar animates exactly as before), bundle Minion.app under com.detroitautomationacademy.minion, Minion's own mark (the scheming side-eye dog, Academy monochrome standard), title bar pinned to Minion, dark by default (View → Appearance records your explicit choice and later launches honor it). App data is stored separately at ~/Library/Application Support/com.detroitautomationacademy.minion. Standing features: the genuine Terminal view (View menu, Command-T) over the live hosted session, markdown routing to MacDown with the consented system default, window repair, up-arrow message history, the SDS-8 welcome. Unsigned test build; the runtime verdict is the owner's, at the Air sitting.",
-      "bundleId": "com.detroitautomationacademy.minion",
-      "audit": {
-        "disassembled": true,
-        "scanned": true,
-        "recompiled": true,
-        "complete": true,
-        "ref": "bundle-carried audit entry (Distro files/08 rule) on the changes/0034 scope (Distro files/26) as carried by changes/0038 (Distro files/19 section 17), changes/0039 (Distro files/32) and changes/0048 (Distro files/39), plus THIS pass (Minion CLI goal files/M13-MINION-NAME-FIX-2026-11-14): the complete source diff 0.4.3->0.4.4 (8 repo files) dissected line by line — the identity set only: explicit 'Hide Minion' / 'Quit Minion' labels pinned on the application menu's hide/quit role items in academy.cjs (a bare role item's label is runtime-generated from app.getName(), the plumbing package identity — the last surface that value reached; teardown finding M-13, owner screenshot 2026-11-14), version bumps (package.json, assembler VERSION, build label, About fallbacks, workflow release step), INSTALL.txt/README consequence copy, and the test suite (53/53 incl. the new 0.4.4 menu-label group; the 0.4.2 auth-continuity and obliteration-census groups pass unchanged); shipped-artifact census: the bundled academy.cjs carries both pinned labels and no bare hide/quit role item, main.cjs carries exactly 3 \"persist:muse\" sites and 0 \"persist:minion\" and the bundle-identity userData pin (the session-survival identities untouched), package.json reads the pre-rename package identity at version 0.4.4 with productName Minion; fresh-download plist readback verified 2026-11-14 (Minion / com.detroitautomationacademy.minion, 0.4.4, floor 10.13, audit + SDS-10 conformance complete); startup sound byte-identical to the SDS-10 master; icon byte-identical to the monochrome master; zip census 274 entries"
-      }
+      "tagline": "The Academy's Minion client for High Sierra \u2014 under its own name and mark.",
+      "version": "0.4.4"
     },
     {
+      "audit": {
+        "complete": true,
+        "disassembled": true,
+        "recompiled": true,
+        "ref": "bundle-carried audit entry (Distro files/08 rule) + SDS-10 conformance entry (Standard SDS-10; Logo / VersionAtStartup / StartupSound / MenuBar / NotificationIdentity all true; Date 2026-11-13) \u2014 first APD build carrying the attestation, and the first whose executable reads and renders its own version at startup; fresh-download readback verified 2026-11-13 (apd-test-6, SHA-256 bcb352ea6e30af6cdba0c6ce6b1c5a3b68e1182d7b9030dcf79c652ecac7e599): conformance dict present as attested, CFBundleVersion referenced by the executable, notification census zero; bundled startup-sound.wav byte-identical to the SDS-10 master (SHA-256 07a113244c6b432b22954a089ce519bd239311b14a48f26ae85214ed8c25b09a)",
+        "scanned": true
+      },
+      "buildNotes": "The diagnostics build now meets the same identity standard as the rest of the catalog: its welcome screen shows the version read from the app's own bundle at runtime \u2014 never a hardcoded string \u2014 and the bundle carries the full SDS-10 conformance entry beside the Academy audit entry, closing the two absence gaps (no attestation, no rendered version) recorded against the previous build. Diagnostics behavior is unchanged, including its privilege posture: the one escalation is transient and user-consented, and no helper or persistent privileged surface exists.",
+      "bundleId": "com.detroitautomationacademy.airpodsmaxdiag",
       "category": "Utilities",
       "datePublished": "2026-11-13",
-      "description": "An Academy-original utility for a USB-connected AirPods Max (Lightning generation) that will not respond. Five-section diagnostics — USB enumeration and power, IORegistry device node, CoreAudio device list, Bluetooth pairing and link, recent bluetoothd/coreaudiod log evidence — with a branching verdict; guided Restart and Factory Reset sheets for the headphones (including the 15-second reset hold timer); a Restart Services action for coreaudiod and bluetoothd; and a Firmware panel that reads the device firmware and compares it with the latest for this model (6F25, Apple Support 106340), evaluating Apple's automatic-update conditions live. Installs as AirPodsMaxDiag.app under its own Academy bundle identity (com.detroitautomationacademy.airpodsmaxdiag) and carries the Academy audit entry. AirPods Max is a trademark of Apple Inc.; this utility is not affiliated with or endorsed by Apple Inc.",
+      "description": "An Academy-original utility for a USB-connected AirPods Max (Lightning generation) that will not respond. Five-section diagnostics \u2014 USB enumeration and power, IORegistry device node, CoreAudio device list, Bluetooth pairing and link, recent bluetoothd/coreaudiod log evidence \u2014 with a branching verdict; guided Restart and Factory Reset sheets for the headphones (including the 15-second reset hold timer); a Restart Services action for coreaudiod and bluetoothd; and a Firmware panel that reads the device firmware and compares it with the latest for this model (6F25, Apple Support 106340), evaluating Apple's automatic-update conditions live. Installs as AirPodsMaxDiag.app under its own Academy bundle identity (com.detroitautomationacademy.airpodsmaxdiag) and carries the Academy audit entry. AirPods Max is a trademark of Apple Inc.; this utility is not affiliated with or endorsed by Apple Inc.",
       "downloadURL": "https://github.com/AutomatedTechnologies/airpods-max-diag/releases/download/apd-test-6/AirPodsMaxDiag-test.zip",
       "iconURL": "https://detroitautomationacademy.com/store/icons/airpods-max-diag.png",
       "id": "airpods-max-diag",
@@ -222,22 +205,22 @@
       "sizeBytes": 720354,
       "sourceURL": "https://github.com/AutomatedTechnologies/airpods-max-diag",
       "status": "testing",
-      "tagline": "Diagnose and recover a non-responsive AirPods Max (Lightning) — USB, Bluetooth, audio, firmware.",
-      "version": "apd-test-6",
-      "buildNotes": "The diagnostics build now meets the same identity standard as the rest of the catalog: its welcome screen shows the version read from the app's own bundle at runtime — never a hardcoded string — and the bundle carries the full SDS-10 conformance entry beside the Academy audit entry, closing the two absence gaps (no attestation, no rendered version) recorded against the previous build. Diagnostics behavior is unchanged, including its privilege posture: the one escalation is transient and user-consented, and no helper or persistent privileged surface exists.",
-      "bundleId": "com.detroitautomationacademy.airpodsmaxdiag",
-      "audit": {
-        "disassembled": true,
-        "scanned": true,
-        "recompiled": true,
-        "complete": true,
-        "ref": "bundle-carried audit entry (Distro files/08 rule) + SDS-10 conformance entry (Standard SDS-10; Logo / VersionAtStartup / StartupSound / MenuBar / NotificationIdentity all true; Date 2026-11-13) — first APD build carrying the attestation, and the first whose executable reads and renders its own version at startup; fresh-download readback verified 2026-11-13 (apd-test-6, SHA-256 bcb352ea6e30af6cdba0c6ce6b1c5a3b68e1182d7b9030dcf79c652ecac7e599): conformance dict present as attested, CFBundleVersion referenced by the executable, notification census zero; bundled startup-sound.wav byte-identical to the SDS-10 master (SHA-256 07a113244c6b432b22954a089ce519bd239311b14a48f26ae85214ed8c25b09a)"
-      }
+      "tagline": "Diagnose and recover a non-responsive AirPods Max (Lightning) \u2014 USB, Bluetooth, audio, firmware.",
+      "version": "apd-test-6"
     },
     {
+      "audit": {
+        "complete": true,
+        "disassembled": true,
+        "recompiled": true,
+        "ref": "bundle-carried audit entry (Distro files/08 rule) attested on the shipped artifact's own Info.plist (audit dict all-true, dated 2026-11-12, the build line's carried attestation as at test-8; SDS-10 conformance dict complete on its own schema), plus THIS pass: the test-9 delta (TerminalViewController as the 10th segment and launch home over the M3 shared session core, vendored byte-identical as MinionCore/ with bridge.h at its contract hash; the minion CLI binary bundled at Contents/MacOS/minion from the same stamped core build) dissected against the merge architecture of record (minion-cli-high-sierra/files/MERGE-ARCHITECTURE-2026-11-14.md + the 2026-11-15 Piles addendum); scanned: no schema change to the snapshot, no write-back-flag change (SNOWFELL_WRITEBACK_ENABLED still 0; \"Write-back is compiled OFF\" in the shipped bytes), no satellite-window symbols in the shipped binary (test-6 lifetime fix intact), the bundled snapshot byte-identical to test-8's (v10-0058), the wire seam still unconfirmed (MINION_WIRE_CONFIRMED 0) with the auth-boundary stop present in both front-ends; recompiled from that source by estate CI (run 44113556004, macos-15, clang, x86_64, LSMinimumSystemVersion 10.13, all steps green; tree AutomatedTechnologies/snowfell @ 4358a34d build-test, identical on main); fresh-download verification 2026-11-17: bundle com.detroitautomationacademy.snowfell, 0.1.0 (snowfell-test-9), three Mach-O x86_64 executables, startup-sound.wav byte-identical to the SDS-10 master (07a11324...), bundled registry.db == canonical snapshot v10-0058 (3af8e8a8...), version stamp 0.1.0 in the bundled minion binary; local verification: 37-source syntax pass ALL SYNTAX OK (10.13 SDK), core gate 6/6, segment-sweep harness ALL PASS (61 checks) at 10 segments, estate smokes exit 0 including smoke_terminal (vendored tree byte-identical to the M3 tree of record; both core soaks PASS), StorageService suites unmodified (45/83/87/50/81) + bind clamp ALL PASS",
+        "scanned": true
+      },
+      "buildNotes": "Snowfell gains the Terminal lens: the merged application's primary interface, as a tenth segment and the window's launch home. The Terminal is a true command-line interface to Minion over the one shared session core \u2014 every line is enqueued first and drained head-first, in order, never superseded and never cut off by a timer \u2014 and the bundled minion command-line binary in the app package is the same core's second front-end, reporting the same version. The status strip keeps session state, snapshot freshness, and queue depth in one glance. One honest limit, stated on the surface: the bridge's wire seam is unconfirmed until the owner's T4 capture, so in this build a send with no session cookie stops at the auth boundary and nothing is sent. Everything else carries over: the Piles lens with its one-pile-per-item order and NEXT ACTION card, the single-window navigation with Item Detail as an in-place drill-down, every board's \u201cOpen in GitHub\u201d link, the Portfolio Updated column and glanceable snapshot freshness on the bundled snapshot (83 boards, 763 items), the storage helper that refuses any non-loopback bind unless the operator separately sets SNOWFELL_CLOUD_ALLOW_REMOTE=1, and the decluttered staging language with the technical record behind Details. Write-back is compiled OFF: changes stage locally and nothing is sent to GitHub. Unsigned test build; the runtime verdict is the owner's, at the Air sitting.",
+      "bundleId": "com.detroitautomationacademy.snowfell",
       "category": "Productivity",
       "datePublished": "2026-11-17",
-      "description": "Snowfell is the Detroit Automation Academy's Jira-style board application for Intel Macs running macOS High Sierra (10.13): every Academy project board in one native window. The bundled registry snapshot (v10-0058) carries 83 GitHub Projects boards and 763 items — the Academy's GitHub across the user smit4786 and the AutomatedTechnologies organization — with a portfolio rollup (health dot, an Open / Done split per board, and an Updated column showing each board's own GitHub updated date — the column removes itself when a snapshot carries no per-board stamps), per-board kanban whose columns are each board's own status vocabulary (data, never a hardcoded list), item detail, a roadmap over start and target dates, a command palette, an orchestration queue over a data-driven action manifest, an incidents lens for consequential matters, their evidence, and their deadlines, and the V12 Storage lens (View menu, Command-8): a multi-tenant cloud storage and content-management console over the bundled SnowfellStorageService helper, loopback-only — the service refuses any non-loopback bind unless the operator separately sets SNOWFELL_CLOUD_ALLOW_REMOTE=1 — with content-addressed deduplication by SHA-256. One window carries the navigation bar — Portfolio, Board, Staged, Orchestration, Roadmap, Incidents, Storage, Updates — and clicking a segment switches the lens in that same window: all eight lenses are visible and reachable from the one window, the filled segment always names the lens on screen, and Item Detail opens as a drill-down in the same window. No lens lives in its own window, and no segment press opens one. Every board also links back to its own GitHub Projects page: the Portfolio's GITHUB column and the Board lens each carry an “Open in GitHub” action for the board they show, opening the board's stored GitHub URL in the owner's browser. The Updates lens (Command-9) puts snapshot state on one surface: the running snapshot beside the served one, a plain line naming any gap between them, and Check Now and Apply Update as separate presses. Snapshot freshness is glanceable: the bar's Updates segment carries a filled-dot marker whenever the served snapshot differs from the running one or an update is staged, and the Portfolio header names a staged or served update in words beside the running snapshot. Changes are staged, not narrated: moving a card, adding an item, or commenting asks in plain terms — \"Move '<item>' to <status> on <board>?\" — and stages the change in a queue on the Mac; the full technical record (the exact GitHub operation, its destination, the staging store) sits behind each confirmation's Details button and in the Staged Changes panel, and nothing is sent without the owner's explicit Send Pending Changes in an armed build. Board state is derived, not mirrored: a board whose items all sit in its own terminal status presents as Complete (the raw GitHub state is kept as secondary detail) whenever the loaded snapshot carries the registry's derivation (schema v9+). Snowfell reads a pinned, hash-verified snapshot of the Academy registry and works fully offline; a newer snapshot can be fetched and verified in-app before it is swapped in. GitHub write-back is compiled OFF in this build (SNOWFELL_WRITEBACK_ENABLED = 0): actions stage locally and nothing is sent. Academy-original software under the Academy License (revocable). Unsigned test build. The Piles lens (design record 13, the pile organizational method) adds a ninth navigation segment: every item lives in exactly one pile — items with no Status value land in the Inbox, every board is a pile ordered by its own Status vocabulary, and the top of the selected pile is the next action — with Move to Pile, Make Top, Clear Top to the Done pile, custom piles, and within-stack drag reorder, all kept as local organizational state on the owner's Mac only. The Terminal lens (merge tranche M4) adds a tenth navigation segment and is the app's launch home: a true command-line interface to Minion over the one shared session core extracted in tranche M3 — every line enqueued first and drained head-first (FIFO, never superseded, never time-capped), with the bundled minion CLI binary at Contents/MacOS/minion as the same core's second front-end, both reporting the bundle's version from one stamped core build. The bridge's wire seam is unconfirmed until the owner's T4 wire capture (tranche M6): with no session cookie supplied a send stops at the auth boundary and nothing is sent; GUI Keychain cookie custody is M6 work and is not in this build.",
+      "description": "Snowfell is the Detroit Automation Academy's Jira-style board application for Intel Macs running macOS High Sierra (10.13): every Academy project board in one native window. The bundled registry snapshot (v10-0058) carries 83 GitHub Projects boards and 763 items \u2014 the Academy's GitHub across the user smit4786 and the AutomatedTechnologies organization \u2014 with a portfolio rollup (health dot, an Open / Done split per board, and an Updated column showing each board's own GitHub updated date \u2014 the column removes itself when a snapshot carries no per-board stamps), per-board kanban whose columns are each board's own status vocabulary (data, never a hardcoded list), item detail, a roadmap over start and target dates, a command palette, an orchestration queue over a data-driven action manifest, an incidents lens for consequential matters, their evidence, and their deadlines, and the V12 Storage lens (View menu, Command-8): a multi-tenant cloud storage and content-management console over the bundled SnowfellStorageService helper, loopback-only \u2014 the service refuses any non-loopback bind unless the operator separately sets SNOWFELL_CLOUD_ALLOW_REMOTE=1 \u2014 with content-addressed deduplication by SHA-256. One window carries the navigation bar \u2014 Portfolio, Board, Staged, Orchestration, Roadmap, Incidents, Storage, Updates \u2014 and clicking a segment switches the lens in that same window: all eight lenses are visible and reachable from the one window, the filled segment always names the lens on screen, and Item Detail opens as a drill-down in the same window. No lens lives in its own window, and no segment press opens one. Every board also links back to its own GitHub Projects page: the Portfolio's GITHUB column and the Board lens each carry an \u201cOpen in GitHub\u201d action for the board they show, opening the board's stored GitHub URL in the owner's browser. The Updates lens (Command-9) puts snapshot state on one surface: the running snapshot beside the served one, a plain line naming any gap between them, and Check Now and Apply Update as separate presses. Snapshot freshness is glanceable: the bar's Updates segment carries a filled-dot marker whenever the served snapshot differs from the running one or an update is staged, and the Portfolio header names a staged or served update in words beside the running snapshot. Changes are staged, not narrated: moving a card, adding an item, or commenting asks in plain terms \u2014 \"Move '<item>' to <status> on <board>?\" \u2014 and stages the change in a queue on the Mac; the full technical record (the exact GitHub operation, its destination, the staging store) sits behind each confirmation's Details button and in the Staged Changes panel, and nothing is sent without the owner's explicit Send Pending Changes in an armed build. Board state is derived, not mirrored: a board whose items all sit in its own terminal status presents as Complete (the raw GitHub state is kept as secondary detail) whenever the loaded snapshot carries the registry's derivation (schema v9+). Snowfell reads a pinned, hash-verified snapshot of the Academy registry and works fully offline; a newer snapshot can be fetched and verified in-app before it is swapped in. GitHub write-back is compiled OFF in this build (SNOWFELL_WRITEBACK_ENABLED = 0): actions stage locally and nothing is sent. Academy-original software under the Academy License (revocable). Unsigned test build. The Piles lens (design record 13, the pile organizational method) adds a ninth navigation segment: every item lives in exactly one pile \u2014 items with no Status value land in the Inbox, every board is a pile ordered by its own Status vocabulary, and the top of the selected pile is the next action \u2014 with Move to Pile, Make Top, Clear Top to the Done pile, custom piles, and within-stack drag reorder, all kept as local organizational state on the owner's Mac only. The Terminal lens (merge tranche M4) adds a tenth navigation segment and is the app's launch home: a true command-line interface to Minion over the one shared session core extracted in tranche M3 \u2014 every line enqueued first and drained head-first (FIFO, never superseded, never time-capped), with the bundled minion CLI binary at Contents/MacOS/minion as the same core's second front-end, both reporting the bundle's version from one stamped core build. The bridge's wire seam is unconfirmed until the owner's T4 wire capture (tranche M6): with no session cookie supplied a send stops at the auth boundary and nothing is sent; GUI Keychain cookie custody is M6 work and is not in this build.",
       "downloadURL": "https://github.com/AutomatedTechnologies/snowfell/releases/download/snowfell-test-9/Snowfell-test.zip",
       "iconURL": "https://detroitautomationacademy.com/store/icons/snowfell.png",
       "id": "snowfell",
@@ -248,22 +231,22 @@
       "sizeBytes": 1496077,
       "sourceURL": "https://github.com/AutomatedTechnologies/snowfell",
       "status": "testing",
-      "tagline": "The Academy's project board — every GitHub project in one native window.",
-      "version": "snowfell-test-9",
-      "buildNotes": "Snowfell gains the Terminal lens: the merged application's primary interface, as a tenth segment and the window's launch home. The Terminal is a true command-line interface to Minion over the one shared session core — every line is enqueued first and drained head-first, in order, never superseded and never cut off by a timer — and the bundled minion command-line binary in the app package is the same core's second front-end, reporting the same version. The status strip keeps session state, snapshot freshness, and queue depth in one glance. One honest limit, stated on the surface: the bridge's wire seam is unconfirmed until the owner's T4 capture, so in this build a send with no session cookie stops at the auth boundary and nothing is sent. Everything else carries over: the Piles lens with its one-pile-per-item order and NEXT ACTION card, the single-window navigation with Item Detail as an in-place drill-down, every board's “Open in GitHub” link, the Portfolio Updated column and glanceable snapshot freshness on the bundled snapshot (83 boards, 763 items), the storage helper that refuses any non-loopback bind unless the operator separately sets SNOWFELL_CLOUD_ALLOW_REMOTE=1, and the decluttered staging language with the technical record behind Details. Write-back is compiled OFF: changes stage locally and nothing is sent to GitHub. Unsigned test build; the runtime verdict is the owner's, at the Air sitting.",
-      "bundleId": "com.detroitautomationacademy.snowfell",
-      "audit": {
-        "disassembled": true,
-        "scanned": true,
-        "recompiled": true,
-        "complete": true,
-        "ref": "bundle-carried audit entry (Distro files/08 rule) attested on the shipped artifact's own Info.plist (audit dict all-true, dated 2026-11-12, the build line's carried attestation as at test-8; SDS-10 conformance dict complete on its own schema), plus THIS pass: the test-9 delta (TerminalViewController as the 10th segment and launch home over the M3 shared session core, vendored byte-identical as MinionCore/ with bridge.h at its contract hash; the minion CLI binary bundled at Contents/MacOS/minion from the same stamped core build) dissected against the merge architecture of record (minion-cli-high-sierra/files/MERGE-ARCHITECTURE-2026-11-14.md + the 2026-11-15 Piles addendum); scanned: no schema change to the snapshot, no write-back-flag change (SNOWFELL_WRITEBACK_ENABLED still 0; \"Write-back is compiled OFF\" in the shipped bytes), no satellite-window symbols in the shipped binary (test-6 lifetime fix intact), the bundled snapshot byte-identical to test-8's (v10-0058), the wire seam still unconfirmed (MINION_WIRE_CONFIRMED 0) with the auth-boundary stop present in both front-ends; recompiled from that source by estate CI (run 44113556004, macos-15, clang, x86_64, LSMinimumSystemVersion 10.13, all steps green; tree AutomatedTechnologies/snowfell @ 4358a34d build-test, identical on main); fresh-download verification 2026-11-17: bundle com.detroitautomationacademy.snowfell, 0.1.0 (snowfell-test-9), three Mach-O x86_64 executables, startup-sound.wav byte-identical to the SDS-10 master (07a11324...), bundled registry.db == canonical snapshot v10-0058 (3af8e8a8...), version stamp 0.1.0 in the bundled minion binary; local verification: 37-source syntax pass ALL SYNTAX OK (10.13 SDK), core gate 6/6, segment-sweep harness ALL PASS (61 checks) at 10 segments, estate smokes exit 0 including smoke_terminal (vendored tree byte-identical to the M3 tree of record; both core soaks PASS), StorageService suites unmodified (45/83/87/50/81) + bind clamp ALL PASS"
-      }
+      "tagline": "The Academy's project board \u2014 every GitHub project in one native window.",
+      "version": "snowfell-test-9"
     },
     {
+      "audit": {
+        "complete": true,
+        "disassembled": true,
+        "recompiled": true,
+        "ref": "bundle-carried audit entry (Distro files/08 rule) attested on the shipped artifact's own Info.plist (audit + SDS-10 conformance dicts complete, dated 2026-11-12), plus THIS pass: fresh-download dissection of the shipped zip (803,538 B, SHA-256 == GitHub asset digest == registration packet) \u2014 bundle com.detroitautomationacademy.analytics, 0.1.0 (tachometer-test-1), LSMinimumSystemVersion 10.13, startup-sound.wav byte-identical to the SDS-10 master (07a11324...), zip census 11 entries; build-line record (AutomatedTechnologies/tachometer @ 315e8816, records/BUILD-RECORD-test-1.md): complete source tree (9 sources) syntax-clean under the clang / MacOSX 10.13 SDK recipe, CPUMath harness 16/16, contract conformance 19/19, tranche suite 12/12, network grep over shipped sources clean (no network code exists in the app), executable Mach-O x86_64; recompiled from that source by estate CI (run 43279781471, run_number 1, SUCCESS) into the shipped artifact",
+        "scanned": true
+      },
+      "buildNotes": "Tachometer tachometer-test-1 \u2014 first Distro listing. The Academy's on-device analytics: per-process CPU and memory for Academy apps, itemized by role (shell, renderer, GPU, helper), stored on the device only in a segmented single-writer store, and scored in-app against the estate's budgets \u2014 PASS, FAIL, or NO DATA, never a silent pass. No network code. Unsigned test build; the runtime verdict is the owner's, at the Air sitting \u2014 install Tachometer from this listing; its first report scores the Minion avatar from device data.",
+      "bundleId": "com.detroitautomationacademy.analytics",
       "category": "Utilities",
       "datePublished": "2026-11-12",
-      "description": "Tachometer is the Detroit Automation Academy's on-device analytics application for Intel Macs running macOS High Sierra (10.13). It measures the Academy's own applications where they actually run: per-process CPU and memory, itemized by role (shell, renderer, GPU, helper), so a cost like an animated avatar's is a number read off the device, not an estimate. Samples land in a segmented, append-only store under the app's own Application Support — single writer by lock, second writer refused, never merged — with rotation and retention bounds, and the built-in budget scorer reads that stream against the estate's per-app budgets (the Minion avatar budget: at most 10% of one thread sustained), reporting PASS, FAIL, or NO DATA — unmeasured is never a silent pass. There is no network code in the app: data is generated, stored, and read on the device only. Academy-original software under the Academy License (revocable). Unsigned test build.",
+      "description": "Tachometer is the Detroit Automation Academy's on-device analytics application for Intel Macs running macOS High Sierra (10.13). It measures the Academy's own applications where they actually run: per-process CPU and memory, itemized by role (shell, renderer, GPU, helper), so a cost like an animated avatar's is a number read off the device, not an estimate. Samples land in a segmented, append-only store under the app's own Application Support \u2014 single writer by lock, second writer refused, never merged \u2014 with rotation and retention bounds, and the built-in budget scorer reads that stream against the estate's per-app budgets (the Minion avatar budget: at most 10% of one thread sustained), reporting PASS, FAIL, or NO DATA \u2014 unmeasured is never a silent pass. There is no network code in the app: data is generated, stored, and read on the device only. Academy-original software under the Academy License (revocable). Unsigned test build.",
       "downloadURL": "https://github.com/AutomatedTechnologies/tachometer/releases/download/tachometer-test-1/Tachometer-test.zip",
       "iconURL": "https://detroitautomationacademy.com/store/icons/tachometer.png",
       "id": "tachometer",
@@ -274,22 +257,22 @@
       "sizeBytes": 803538,
       "sourceURL": "https://github.com/AutomatedTechnologies/tachometer",
       "status": "testing",
-      "tagline": "On-device analytics for Academy apps — measured on the device, kept on the device.",
-      "version": "tachometer-test-1",
-      "buildNotes": "Tachometer tachometer-test-1 — first Distro listing. The Academy's on-device analytics: per-process CPU and memory for Academy apps, itemized by role (shell, renderer, GPU, helper), stored on the device only in a segmented single-writer store, and scored in-app against the estate's budgets — PASS, FAIL, or NO DATA, never a silent pass. No network code. Unsigned test build; the runtime verdict is the owner's, at the Air sitting — install Tachometer from this listing; its first report scores the Minion avatar from device data.",
-      "bundleId": "com.detroitautomationacademy.analytics",
-      "audit": {
-        "disassembled": true,
-        "scanned": true,
-        "recompiled": true,
-        "complete": true,
-        "ref": "bundle-carried audit entry (Distro files/08 rule) attested on the shipped artifact's own Info.plist (audit + SDS-10 conformance dicts complete, dated 2026-11-12), plus THIS pass: fresh-download dissection of the shipped zip (803,538 B, SHA-256 == GitHub asset digest == registration packet) — bundle com.detroitautomationacademy.analytics, 0.1.0 (tachometer-test-1), LSMinimumSystemVersion 10.13, startup-sound.wav byte-identical to the SDS-10 master (07a11324...), zip census 11 entries; build-line record (AutomatedTechnologies/tachometer @ 315e8816, records/BUILD-RECORD-test-1.md): complete source tree (9 sources) syntax-clean under the clang / MacOSX 10.13 SDK recipe, CPUMath harness 16/16, contract conformance 19/19, tranche suite 12/12, network grep over shipped sources clean (no network code exists in the app), executable Mach-O x86_64; recompiled from that source by estate CI (run 43279781471, run_number 1, SUCCESS) into the shipped artifact"
-      }
+      "tagline": "On-device analytics for Academy apps \u2014 measured on the device, kept on the device.",
+      "version": "tachometer-test-1"
     },
     {
+      "audit": {
+        "complete": true,
+        "disassembled": true,
+        "recompiled": true,
+        "ref": "bundle-carried audit entry (Distro files/08 rule) attested on the shipped artifact's own Info.plist (audit + SDS-10 conformance dicts complete, dated 2026-11-13), plus THIS pass: fresh-download dissection of the shipped zip (834,175 B, SHA-256 == GitHub release asset, downloaded back and hashed locally) \u2014 bundle com.detroitautomationacademy.arcadia, 1.0.0 (arcadia-test-1), LSMinimumSystemVersion 10.13, startup-sound.wav byte-identical to the SDS-10 master (07a11324...), bundled arcadia-catalog.json byte-identical to the served Population Wave 1 catalog (5b557f4c..., 74 records, media reference-only, hosted = 0), Arcadia.icns 189,645 B from the registered iconset in-repo, executable Mach-O 64-bit x86_64, zip census 8 entries; build-line record (AutomatedTechnologies/arcadia @ 2d3c45b6ca, Arcadia goal files/APP-V1-BUILD.md + addendum): complete source tree (9 Objective-C sources, Academy-original clean-room code) dissected \u2014 catalog browser over arcadia-catalog/1 with bundled snapshot + validated refresh, rights class and traced basis shown per title, emulator launch for user-supplied files only with the fence stated in-app, no Play surface for reference-only media; scanned: zero third-party hosts/fonts/scripts/analytics in the tree (environment blacklist), the only network fetch is the Academy catalog URL; syntax-clean under the clang / MacOSX 10.13 SDK recipe (ALL SYNTAX OK at build time); recompiled from that source by estate CI (run 43417022885, macos-15, SUCCESS) into the shipped artifact",
+        "scanned": true
+      },
+      "buildNotes": "Arcadia arcadia-test-1 \u2014 first Distro listing. The High Sierra emulation library: browse the verified catalog by shelf and genre (29 pinned emulators, 18 public-domain films, 12 homebrew games, 10 audio, 5 TV episodes), with the rights class and traced license basis shown for every title. Emulators launch with your own files only \u2014 no commercial ROMs, no BIOS, nothing hosted or linked; media is reference-only in this build. The bundled catalog snapshot refreshes in-app from the served catalog. Unsigned test build; the runtime verdict is the owner's, at the Air sitting \u2014 install Arcadia from this listing; the install is the test.",
+      "bundleId": "com.detroitautomationacademy.arcadia",
       "category": "Utilities",
       "datePublished": "2026-11-13",
-      "description": "Arcadia is the Detroit Automation Academy's emulation and public-domain media library for Intel Macs running macOS High Sierra (10.13). It browses one verified catalog (schema arcadia-catalog/1; the bundled snapshot carries 74 records — 29 emulators with their last High Sierra-compatible versions pinned with evidence, 18 public-domain films, 12 homebrew games, 10 audio records, 5 television episodes — and the app refreshes from the served catalog, adopting a new snapshot only when it validates). Every media title shows its rights class and the traced rights basis in full: the shelf is restricted to homebrew, public-domain, and openly-licensed works, license traced per title. No commercial ROMs and no BIOS or firmware ship with the app, and none are hosted or linked — emulators launch with files the user supplies, and the app says so in plain language. Media is reference-only in this build (nothing is hosted yet), so no title pretends to a Play button it does not have. Academy-original software under the Academy License (revocable). Unsigned test build.",
+      "description": "Arcadia is the Detroit Automation Academy's emulation and public-domain media library for Intel Macs running macOS High Sierra (10.13). It browses one verified catalog (schema arcadia-catalog/1; the bundled snapshot carries 74 records \u2014 29 emulators with their last High Sierra-compatible versions pinned with evidence, 18 public-domain films, 12 homebrew games, 10 audio records, 5 television episodes \u2014 and the app refreshes from the served catalog, adopting a new snapshot only when it validates). Every media title shows its rights class and the traced rights basis in full: the shelf is restricted to homebrew, public-domain, and openly-licensed works, license traced per title. No commercial ROMs and no BIOS or firmware ship with the app, and none are hosted or linked \u2014 emulators launch with files the user supplies, and the app says so in plain language. Media is reference-only in this build (nothing is hosted yet), so no title pretends to a Play button it does not have. Academy-original software under the Academy License (revocable). Unsigned test build.",
       "downloadURL": "https://github.com/AutomatedTechnologies/arcadia/releases/download/arcadia-test-1/Arcadia-test.zip",
       "iconURL": "https://detroitautomationacademy.com/store/icons/arcadia.png",
       "id": "arcadia",
@@ -300,95 +283,161 @@
       "sizeBytes": 834175,
       "sourceURL": "https://github.com/AutomatedTechnologies/arcadia",
       "status": "testing",
-      "tagline": "The High Sierra emulation library — verified emulator pins and a public-domain shelf, license traced per title.",
-      "version": "arcadia-test-1",
-      "buildNotes": "Arcadia arcadia-test-1 — first Distro listing. The High Sierra emulation library: browse the verified catalog by shelf and genre (29 pinned emulators, 18 public-domain films, 12 homebrew games, 10 audio, 5 TV episodes), with the rights class and traced license basis shown for every title. Emulators launch with your own files only — no commercial ROMs, no BIOS, nothing hosted or linked; media is reference-only in this build. The bundled catalog snapshot refreshes in-app from the served catalog. Unsigned test build; the runtime verdict is the owner's, at the Air sitting — install Arcadia from this listing; the install is the test.",
-      "bundleId": "com.detroitautomationacademy.arcadia",
-      "audit": {
-        "disassembled": true,
-        "scanned": true,
-        "recompiled": true,
-        "complete": true,
-        "ref": "bundle-carried audit entry (Distro files/08 rule) attested on the shipped artifact's own Info.plist (audit + SDS-10 conformance dicts complete, dated 2026-11-13), plus THIS pass: fresh-download dissection of the shipped zip (834,175 B, SHA-256 == GitHub release asset, downloaded back and hashed locally) — bundle com.detroitautomationacademy.arcadia, 1.0.0 (arcadia-test-1), LSMinimumSystemVersion 10.13, startup-sound.wav byte-identical to the SDS-10 master (07a11324...), bundled arcadia-catalog.json byte-identical to the served Population Wave 1 catalog (5b557f4c..., 74 records, media reference-only, hosted = 0), Arcadia.icns 189,645 B from the registered iconset in-repo, executable Mach-O 64-bit x86_64, zip census 8 entries; build-line record (AutomatedTechnologies/arcadia @ 2d3c45b6ca, Arcadia goal files/APP-V1-BUILD.md + addendum): complete source tree (9 Objective-C sources, Academy-original clean-room code) dissected — catalog browser over arcadia-catalog/1 with bundled snapshot + validated refresh, rights class and traced basis shown per title, emulator launch for user-supplied files only with the fence stated in-app, no Play surface for reference-only media; scanned: zero third-party hosts/fonts/scripts/analytics in the tree (environment blacklist), the only network fetch is the Academy catalog URL; syntax-clean under the clang / MacOSX 10.13 SDK recipe (ALL SYNTAX OK at build time); recompiled from that source by estate CI (run 43417022885, macos-15, SUCCESS) into the shipped artifact"
-      }
+      "tagline": "The High Sierra emulation library \u2014 verified emulator pins and a public-domain shelf, license traced per title.",
+      "version": "arcadia-test-1"
     },
     {
+      "audit": {
+        "complete": true,
+        "disassembled": true,
+        "recompiled": true,
+        "ref": "bundle-carried audit entry (Distro files/08 rule) attested on the shipped artifact's own Info.plist (audit dict all-true, dated 2026-11-23), plus THIS pass: fresh-download dissection of the shipped zip (43630 B, SHA-256 == GitHub release asset digest) \u2014 single bundle \"Academy Photos.app\" (renamed from Photos.app; the test-1 filename collided with Apple's own /Applications/Photos.app), bundle com.detroitautomationacademy.googlephotos UNCHANGED, CFBundleName/DisplayName/Executable \"Academy Photos\", version 1.0 (googlephotos-test-2), LSMinimumSystemVersion 10.13, CFBundleIconFile Photos with Photos.icns built by iconutil from the committed monochrome iconset, executable Mach-O 64-bit x86_64 (35,624 B), zip census 7 entries; source is the test-1 Academy-original tree with naming-only changes (Info.plist product fields, Makefile bundle assembly, workflow packaging, AppDelegate window/menu titles) \u2014 WKWebView shell, persistent WKWebsiteDataStore, desktop Safari user agent, SDS-8 welcome all unchanged from the changes/0071 dissection. No SDS-10 conformance entry attested (SDS-8 welcome only in this build line)",
+        "scanned": true
+      },
+      "buildNotes": "Photos \u2014 Academy Build, googlephotos-test-2 \u2014 the install fix. Test-1 shipped a bundle named Photos.app, which is also the name of Apple's own Photos on every High Sierra Mac, so the install stopped rather than touch Apple's app. This build installs as \"Academy Photos\" \u2014 a different name that can never collide \u2014 while keeping the same bundle identity underneath, so your sign-in session and library window carry over exactly as before. Apple's Photos is never moved, renamed, or touched. Everything else stands from test-1: your Google Photos library in a native window, sign in once and the session is kept. One honest caution, unchanged: Google sometimes refuses sign-in inside embedded web views (\"this browser or app may not be secure\") \u2014 if that happens here, the listing will say so and the approach re-opens. Unsigned test build; the runtime verdict is the owner's, at the Air sitting \u2014 install Photos from this listing; the install is the test.",
+      "bundleId": "com.detroitautomationacademy.googlephotos",
       "category": "Photography",
       "datePublished": "2026-11-23",
-      "description": "Photos — Academy Build is the Detroit Automation Academy's native macOS client for Google Photos, for Intel Macs running macOS High Sierra (10.13). Google ships no macOS application for Google Photos; this build gives the service a window, a session, and a shelf of its own: a WKWebView on photos.google.com with a desktop Safari user agent and the persistent default website data store, so the Google session survives relaunches. Google hosts stay in the window; every other link opens in the default browser. An SDS-8 welcome shows on first launch and returns from the Help menu. Academy-original clean-room code — no Google code, no Google assets, no upstream; \"Google Photos\" is named only to say what the application is a client for, and the icon is the Academy's own monochrome pictogram. One risk is named plainly: Google sign-in inside embedded web views is sometimes refused (\"this browser or app may not be secure\"); this build's mitigations are the desktop Safari user agent, the persistent data store, and no request interception — the rig session decides whether they hold. Academy-original software under the Academy License (revocable). Unsigned test build.",
+      "description": "Photos \u2014 Academy Build is the Detroit Automation Academy's native macOS client for Google Photos, for Intel Macs running macOS High Sierra (10.13). Google ships no macOS application for Google Photos; this build gives the service a window, a session, and a shelf of its own: a WKWebView on photos.google.com with a desktop Safari user agent and the persistent default website data store, so the Google session survives relaunches. Google hosts stay in the window; every other link opens in the default browser. An SDS-8 welcome shows on first launch and returns from the Help menu. Academy-original clean-room code \u2014 no Google code, no Google assets, no upstream; \"Google Photos\" is named only to say what the application is a client for, and the icon is the Academy's own monochrome pictogram. One risk is named plainly: Google sign-in inside embedded web views is sometimes refused (\"this browser or app may not be secure\"); this build's mitigations are the desktop Safari user agent, the persistent data store, and no request interception \u2014 the rig session decides whether they hold. Academy-original software under the Academy License (revocable). Unsigned test build.",
       "downloadURL": "https://github.com/AutomatedTechnologies/googlephotos/releases/download/googlephotos-test-2/Photos-test.zip",
       "iconURL": "https://detroitautomationacademy.com/store/icons/googlephotos.png",
       "id": "googlephotos",
       "license": "Academy License (revocable)",
       "minMacOS": "10.13",
-      "name": "Photos — Academy Build",
+      "name": "Photos \u2014 Academy Build",
       "sha256": "0e070f607a8a044813abc160c530b9c45f33495983f4879089f87de81bd7c2a5",
       "sizeBytes": 43630,
       "sourceURL": "https://github.com/AutomatedTechnologies/googlephotos",
       "status": "testing",
-      "tagline": "A client for Google Photos — the library in its own native window.",
-      "version": "googlephotos-test-2",
-      "buildNotes": "Photos — Academy Build, googlephotos-test-2 — the install fix. Test-1 shipped a bundle named Photos.app, which is also the name of Apple's own Photos on every High Sierra Mac, so the install stopped rather than touch Apple's app. This build installs as \"Academy Photos\" — a different name that can never collide — while keeping the same bundle identity underneath, so your sign-in session and library window carry over exactly as before. Apple's Photos is never moved, renamed, or touched. Everything else stands from test-1: your Google Photos library in a native window, sign in once and the session is kept. One honest caution, unchanged: Google sometimes refuses sign-in inside embedded web views (\"this browser or app may not be secure\") — if that happens here, the listing will say so and the approach re-opens. Unsigned test build; the runtime verdict is the owner's, at the Air sitting — install Photos from this listing; the install is the test.",
-      "bundleId": "com.detroitautomationacademy.googlephotos",
-      "audit": {
-        "disassembled": true,
-        "scanned": true,
-        "recompiled": true,
-        "complete": true,
-        "ref": "bundle-carried audit entry (Distro files/08 rule) attested on the shipped artifact's own Info.plist (audit dict all-true, dated 2026-11-23), plus THIS pass: fresh-download dissection of the shipped zip (43630 B, SHA-256 == GitHub release asset digest) — single bundle \"Academy Photos.app\" (renamed from Photos.app; the test-1 filename collided with Apple's own /Applications/Photos.app), bundle com.detroitautomationacademy.googlephotos UNCHANGED, CFBundleName/DisplayName/Executable \"Academy Photos\", version 1.0 (googlephotos-test-2), LSMinimumSystemVersion 10.13, CFBundleIconFile Photos with Photos.icns built by iconutil from the committed monochrome iconset, executable Mach-O 64-bit x86_64 (35,624 B), zip census 7 entries; source is the test-1 Academy-original tree with naming-only changes (Info.plist product fields, Makefile bundle assembly, workflow packaging, AppDelegate window/menu titles) — WKWebView shell, persistent WKWebsiteDataStore, desktop Safari user agent, SDS-8 welcome all unchanged from the changes/0071 dissection. No SDS-10 conformance entry attested (SDS-8 welcome only in this build line)"
-      }
+      "tagline": "A client for Google Photos \u2014 the library in its own native window.",
+      "version": "googlephotos-test-2"
     },
     {
+      "audit": {
+        "complete": false,
+        "disassembled": false,
+        "recompiled": false,
+        "scanned": false
+      },
+      "buildNotes": "macOS Catalina Upgrade \u2014 MacBookAir5,2, test-1 \u2014 first Distro listing. One click from High Sierra 10.13.6 to Catalina 10.15.7, the newest macOS this 2012 Air supports, installed on a new APFS volume named Catalina \u2014 your High Sierra system is never overwritten, and Option-boot takes you back. The first run changes nothing: it checks the model, power, disk space and backup, and prints the 32-bit apps Catalina cannot run, before you type ARM. Honest state: this build has not yet been run on the rig \u2014 the install verdict is the owner's, at the Air sitting; the listing is the test.",
+      "bundleId": "com.detroitautomationacademy.catalina-upgrade",
       "category": "Utilities",
-      "datePublished": "2026-11-24",
-      "description": "macOS Catalina Upgrade — MacBookAir5,2 is the Detroit Automation Academy's one-click upgrade tooling for the MacBook Air (13-inch, Mid 2012) running macOS High Sierra 10.13.6. Catalina 10.15.7 is the newest macOS Apple supports on this model (final patch Security Update 2022-005, July 2022); Big Sur drops it. Double-click Upgrade-to-Catalina.command: the first run is a dry run — model, AC power, APFS, at least 40 GB free, a Time Machine backup under 7 days old (or a typed override), and the list of 32-bit apps Catalina will not run. Type ARM and it fetches the official Catalina installer from Apple's own catalog through a pinned, hash-verified copy of installinstallmacos.py (Apache License 2.0, Greg Neagle; Academy-patched to enforce the exact-version selection the launcher passes — 10.15.7, fail closed — pin record in PIN.md), stages the installer out of the fetched disk image, verifies the staged app is the Catalina installer and that Apple's signature on it verifies, and installs to a NEW APFS volume named Catalina. The High Sierra volume is never overwritten — reboot holding Option to go back — because this machine class is the Academy's High Sierra rig and the dual-volume install is what keeps it one. No patcher, SIP intact. Academy-original tooling under the Academy License (revocable); the bundled fetcher is upstream open source under its own license. Unsigned test build. Rig runs: test-1 was stopped by Distro on 2026-11-23 (the archive held no .app bundle; changes/0076) and test-2, run on the rig on 2026-11-24, could not fetch as shipped (changes/0083). The S4 verdict on test-3 is the owner's.",
-      "downloadURL": "https://github.com/AutomatedTechnologies/catalina-upgrade/releases/download/test-3/CatalinaUpgrade-test-3.zip",
+      "datePublished": "2026-11-23",
+      "description": "macOS Catalina Upgrade \u2014 MacBookAir5,2 is the Detroit Automation Academy's one-click upgrade tooling for the MacBook Air (13-inch, Mid 2012) running macOS High Sierra 10.13.6. Catalina 10.15.7 is the newest macOS Apple supports on this model (final patch Security Update 2022-005, July 2022); Big Sur drops it. Double-click Upgrade-to-Catalina.command: the first run is a dry run \u2014 model, AC power, APFS, at least 40 GB free, a Time Machine backup under 7 days old (or a typed override), and the list of 32-bit apps Catalina will not run. Type ARM and it fetches the official Catalina installer from Apple's own catalog through a pinned, hash-verified copy of installinstallmacos.py (Apache License 2.0, Greg Neagle; pin record in PIN.md), verifies Apple's signature on the installer, and installs to a NEW APFS volume named Catalina. The High Sierra volume is never overwritten \u2014 reboot holding Option to go back \u2014 because this machine class is the Academy's High Sierra rig and the dual-volume install is what keeps it one. No patcher, SIP intact. Academy-original tooling under the Academy License (revocable); the bundled fetcher is upstream open source under its own license. Unsigned test build; not yet run on the rig \u2014 the S4 verdict is the owner's.",
+      "downloadURL": "https://github.com/AutomatedTechnologies/catalina-upgrade/releases/download/test-2/CatalinaUpgrade-test-2.zip",
       "iconURL": "https://detroitautomationacademy.com/store/icons/macos-catalina-upgrade.png",
       "id": "macos-catalina-upgrade",
       "license": "Academy License (revocable)",
       "minMacOS": "10.13",
-      "name": "macOS Catalina Upgrade — MacBookAir5,2",
-      "sha256": "b8d5a0895df2ccf72eb3f81da80cccbe99e9031c50cc674407d0d2b9203f999c",
-      "sizeBytes": 18571,
+      "name": "macOS Catalina Upgrade \u2014 MacBookAir5,2",
+      "sha256": "1ed8a767b136980da9240e88767440322438cdcab424fc377373ebfe00e5b3e4",
+      "sizeBytes": 16397,
       "sourceURL": "https://github.com/AutomatedTechnologies/catalina-upgrade",
       "status": "testing",
-      "tagline": "One click from High Sierra to Catalina — on a new volume, High Sierra untouched.",
-      "version": "test-3",
-      "buildNotes": "macOS Catalina Upgrade — MacBookAir5,2, test-3 — one click from High Sierra 10.13.6 to Catalina 10.15.7, the newest macOS this 2012 Air supports, installed on a new APFS volume named Catalina — your High Sierra system is never overwritten, and Option-boot takes you back. The first run changes nothing: it checks the model, power, disk space and backup, and prints the 32-bit apps Catalina cannot run, before you type ARM. test-3 repairs the fetch path the rig runs of test-1 (2026-11-23) and test-2 (2026-11-24) exposed: the pinned fetcher now enforces the exact 10.15.7 selection, and the launcher stages the fetched image and verifies the app inside it is the Catalina installer before use. Honest state: test-3 has not yet been run on the rig — the install verdict is the owner's, at the Air sitting; the listing is the test.",
-      "bundleId": "com.detroitautomationacademy.catalina-upgrade",
-      "audit": {
-        "disassembled": false,
-        "scanned": false,
-        "recompiled": false,
-        "complete": false
-      }
+      "tagline": "One click from High Sierra to Catalina \u2014 on a new volume, High Sierra untouched.",
+      "version": "test-2"
     },
     {
+      "audit": {},
+      "buildNotes": "Java toolchain entry registered in census change 0140 (2026-12-19); status testing.",
+      "bundleId": "",
       "category": "Audio",
-      "datePublished": "2026-11-29",
-      "description": "Spotify's own desktop client for macOS, build 1.2.20.1216 — the installer in Spotify's archived Spotify-10.13-14.dmg, the last installer Spotify published for macOS 10.13 High Sierra (and 10.14); its Info.plist reads 1.2.20.1216, verified by DM-03 from the artifact itself. (Change 0089 registered this listing as 1.2.20.1218 before the artifact was acquired; DM-03's verification corrected the version to what the bytes carry.) This is a third-party listing, not an Academy build: the client is Spotify AB's, unmodified, under Spotify's own license, and it carries no Academy audit entry. It is in the catalog because the vendor's current download page no longer works on High Sierra at all — its scripts use JavaScript the High Sierra Safari cannot parse — so the page cannot deliver any client to this OS. A Spotify account is required, as with any Spotify client. The Academy does not mirror this binary. The artifact has been acquired and verified from its own Info.plist, and its size and SHA-256 are pinned in the registry. Spotify has withdrawn this file from its own CDN, so the download is served from the Wayback Machine's archived copy of Spotify's own file; the registry's hash pin, not the transport, is the integrity guarantee. Status is testing, pending the G-2 rig install.",
+      "datePublished": "2026-12-19",
+      "description": "Music streaming ? the last Spotify client for High Sierra.",
       "downloadURL": "https://web.archive.org/web/20241231220059id_/https://download.scdn.co/Spotify-10.13-14.dmg",
-      "iconURL": "https://detroitautomationacademy.com/store/icons/spotify.png",
+      "iconURL": "",
       "id": "spotify",
-      "license": "Proprietary — Spotify AB",
+      "license": "Proprietary ? Spotify AB",
       "minMacOS": "10.13",
       "name": "Spotify",
       "sha256": "91fea9b90391c5d59647c3160cdefedf869528a5fed6d6701de59094540e50b1",
       "sizeBytes": 125106243,
-      "sourceURL": "https://www.spotify.com/us/download/other/",
+      "sourceURL": "",
       "status": "testing",
-      "tagline": "Music streaming — the last Spotify client for High Sierra.",
-      "version": "1.2.20.1216",
-      "buildNotes": "Spotify 1.2.20.1216 — the client in the last installer Spotify published for macOS 10.13/10.14 (the archived Spotify-10.13-14.dmg), listed because the vendor's download page cannot run on High Sierra's Safari (its JavaScript fails to parse there; the failure was observed on the owner's rig on 2026-11-29). Third-party client by Spotify AB, unmodified, no Academy audit entry; a Spotify account is required. Artifact state, stated plainly: the artifact has been acquired and verified from its own Info.plist (bundle com.spotify.client, version 1.2.20.1216, LSMinimumSystemVersion 10.13.0 — DM-03 verification, 2026-11-29), and this build is pinned in the registry at 125,106,243 bytes, SHA-256 91fea9b90391c5d59647c3160cdefedf869528a5fed6d6701de59094540e50b1. Version correction, stated plainly: change 0089 registered this listing as 1.2.20.1218 before the artifact was acquired; DM-03's verification found the artifact is 1.2.20.1216 (the 1218 string occurs zero times in it), and the registered version was corrected from 1218 to 1216 on that evidence in this change. Spotify has withdrawn this file from its own CDN, so the download is served from the Wayback Machine's archived copy of Spotify's own file; the registry's hash pin, not the transport, is the integrity guarantee — verify the download against the pinned SHA-256. Status is testing: the runtime verdict is the owner's, at the Air sitting — install Spotify from this listing; the install is the test.",
-      "bundleId": "com.spotify.client",
-      "audit": {
-        "disassembled": false,
-        "scanned": false,
-        "recompiled": false,
-        "complete": false
-      }
+      "tagline": "Music streaming ? the last Spotify client for High Sierra.",
+      "version": "1.2.20.1216"
+    },
+    {
+      "audit": {},
+      "buildNotes": "Java toolchain entry registered in census change 0140 (2026-12-19); status testing.",
+      "bundleId": "",
+      "category": "Development",
+      "datePublished": "2026-12-19",
+      "description": "The Java 21 LTS development kit ? the JDK the Academy Java portfolio builds on.",
+      "downloadURL": "https://api.adoptium.net/v3/binary/version/jdk-21.0.13.1%2B2/mac/x64/jdk/hotspot/normal/eclipse",
+      "iconURL": "",
+      "id": "temurin-openjdk-21",
+      "license": "GPL-2.0 WITH Classpath-exception-2.0",
+      "minMacOS": "12.0",
+      "name": "Eclipse Temurin OpenJDK 21 LTS",
+      "sha256": "1b5eff1741bb83d32e2e19aade71452bb42e40f047c01d3e178d438304c9a26d",
+      "sizeBytes": 193986883,
+      "sourceURL": "",
+      "status": "testing",
+      "tagline": "The Java 21 LTS development kit ? the JDK the Academy Java portfolio builds on.",
+      "version": "21.0.13.1+2"
+    },
+    {
+      "audit": {},
+      "buildNotes": "Java toolchain entry registered in census change 0140 (2026-12-19); status testing.",
+      "bundleId": "",
+      "category": "Development",
+      "datePublished": "2026-12-19",
+      "description": "Java build and dependency management ? Sunday-block tooling for the Academy Java portfolio.",
+      "downloadURL": "https://dlcdn.apache.org/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.tar.gz",
+      "iconURL": "",
+      "id": "apache-maven",
+      "license": "Apache-2.0",
+      "minMacOS": "12.0",
+      "name": "Apache Maven",
+      "sha256": "b1700e1b386c37af31b844749c33b478b7074646af6bd7f399eede47538176a1",
+      "sizeBytes": 9323722,
+      "sourceURL": "",
+      "status": "testing",
+      "tagline": "Java build and dependency management ? Sunday-block tooling for the Academy Java portfolio.",
+      "version": "3.10.3"
+    },
+    {
+      "audit": {},
+      "buildNotes": "Java toolchain entry registered in census change 0140 (2026-12-19); status testing.",
+      "bundleId": "",
+      "category": "Development",
+      "datePublished": "2026-12-19",
+      "description": "Java build automation ? Sunday-block tooling for the Academy Java portfolio.",
+      "downloadURL": "https://services.gradle.org/distributions/gradle-9.9.4-bin.zip",
+      "iconURL": "",
+      "id": "gradle",
+      "license": "Apache-2.0",
+      "minMacOS": "12.0",
+      "name": "Gradle",
+      "sha256": "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b",
+      "sizeBytes": 135071037,
+      "sourceURL": "",
+      "status": "testing",
+      "tagline": "Java build automation ? Sunday-block tooling for the Academy Java portfolio.",
+      "version": "9.9.4"
+    },
+    {
+      "audit": {},
+      "buildNotes": "Java toolchain entry registered in census change 0140 (2026-12-19); status testing.",
+      "bundleId": "",
+      "category": "Development",
+      "datePublished": "2026-12-19",
+      "description": "Java test framework ? console-standalone runner for the Academy Java portfolio suite.",
+      "downloadURL": "https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.14.5/junit-platform-console-standalone-1.14.5.jar",
+      "iconURL": "",
+      "id": "junit-5",
+      "license": "EPL-2.0",
+      "minMacOS": "12.0",
+      "name": "JUnit 5",
+      "sha256": "beab16fb1a3e7d474e5831a9d6411f31c2e6f58b3b3330e4fd6dd84a296211fb",
+      "sizeBytes": 3179378,
+      "sourceURL": "",
+      "status": "testing",
+      "tagline": "Java test framework ? console-standalone runner for the Academy Java portfolio suite.",
+      "version": "5.14.5"
     }
   ],
   "catalogVersion": 1,
-  "generated": "2026-11-13"
+  "generated": "2026-12-19"
 }
