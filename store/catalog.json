@@ -136,25 +136,25 @@
         "scanned": true,
         "recompiled": true,
         "complete": true,
-        "ref": "bundle-carried audit entry (Distro files/08 rule) on JavaDistro.app Info.plist (all-true, Date 2026-12-19): Academy-original source dissected line by line for the 1.1.0 Dark Mode build, scanned (no hard-coded GUI colors outside Theme.java, grep-verified), compiled from that source at Java 11 bytecode; theme tests 14/14, client tests 11/11; zip census: JavaDistro.app one level deep, launcher exec 0755, audit dict present"
+        "ref": "bundle-carried audit entry (Distro files/08 rule) on JavaDistro.app Info.plist (all-true, Date 2026-12-19): Academy-original source dissected line by line for the 1.1.1 visual redraft, scanned (no hard-coded GUI colors outside Theme.java, grep-verified), compiled from that source at Java 11 bytecode; ThemeTest 14/14, RenderTest 9/9; zip census: JavaDistro.app one level deep, launcher exec 0755, audit dict present"
       },
-      "buildNotes": "JavaDistro 1.1.0 \u2014 replacement deploy, Justin ruling 2026-12-19 18:01 EST. Supersedes distro-test-44 (Objective-C client, source unrecoverable) as the catalogue's distro entry; predecessorBundleIDs carries com.detroitautomationacademy.distro so the old client accepts the replacement as an update. Bundle com.detroitautomationacademy.javadistro carries the Academy audit entry (all-true, Date 2026-12-19: Academy-original source dissected, scanned, and compiled from that source). Dark Mode: Auto/Light/Dark with persisted override; theme tests 14/14 with offscreen renders of both palettes (dark background luminance 0.118, light 0.961); existing client tests 11/11. Rig verdict is the owner's: Refresh, update, launch, Dark Mode check on Catalina.",
+      "buildNotes": "JavaDistro 1.1.1 \u2014 visual redraft, Justin approval 2026-12-19 18:09 EST after judging the renders (1.1.0 visual quality failed his review). Warm charcoal dark / warm paper light, one brass accent, custom-painted throughout; Dark Mode Auto/Light/Dark with persisted override preserved. Supersedes 1.1.0 as the catalogue's distro entry; predecessorBundleIDs carries com.detroitautomationacademy.distro so the old client accepts the replacement as an update. Bundle com.detroitautomationacademy.javadistro carries the Academy audit entry (all-true, Date 2026-12-19). ThemeTest 14/14, RenderTest 9/9 at 1100x720. Rig verdict is the owner's: Refresh, update, launch, visual/Dark Mode check on Catalina.",
       "bundleId": "com.detroitautomationacademy.javadistro",
       "category": "Distribution",
       "datePublished": "2026-12-19",
-      "description": "JavaDistro 1.1.0 is the Detroit Automation Academy's application-store client and the replacement for the Objective-C Distro client (distro-test-44, whose source is unrecoverable). It browses the Academy catalogue, downloads Academy-maintained apps, and verifies every download by size and SHA-256 pin before it is moved into place; a mismatch deletes the partial file. Full Dark Mode support: Appearance Auto follows macOS Dark Mode, including changes while the app is running; Light and Dark override it, and the choice persists across launches. Every surface is themed in both modes \u2014 window, list, detail pane, search, buttons, progress, and dialogs. Requires Java 11 or newer (Eclipse Temurin 21 is in the catalogue) and macOS 10.14 or newer. The app is unsigned, so the first open is right-click, then Open. GUI and CLI in one dependency-free JAR; source is included in the download. Academy-original code under the Academy License (revocable).",
-      "downloadURL": "https://github.com/AutomatedTechnologies/distro/releases/download/javadistro-1.1.0/JavaDistro-1.1.0.zip",
+      "description": "JavaDistro 1.1.1 is the Detroit Automation Academy's application-store client and the replacement for the Objective-C Distro client (distro-test-44, whose source is unrecoverable). It browses the Academy catalogue, downloads Academy-maintained apps, and verifies every download by size and SHA-256 pin before it is moved into place; a mismatch deletes the partial file. Full Dark Mode support: Appearance Auto follows macOS Dark Mode, including changes while the app is running; Light and Dark override it, and the choice persists across launches. Every surface is themed in both modes \u2014 window, list, detail pane, search, buttons, progress, and dialogs. Requires Java 11 or newer (Eclipse Temurin 21 is in the catalogue) and macOS 10.14 or newer. The app is unsigned, so the first open is right-click, then Open. GUI and CLI in one dependency-free JAR; source is included in the download. Academy-original code under the Academy License (revocable).",
+      "downloadURL": "https://github.com/AutomatedTechnologies/distro/releases/download/javadistro-1.1.1/JavaDistro-1.1.1.zip",
       "iconURL": "https://detroitautomationacademy.com/store/icons/distro.png",
       "id": "distro",
       "license": "Academy License (revocable)",
       "minMacOS": "10.14",
       "name": "JavaDistro",
-      "sha256": "580977620b24f92a78ae31d0e818bf56f9dbbc2a9ceaf57be363d815ab11c429",
-      "sizeBytes": 86592,
+      "sha256": "36fc733bd997e00a979a61d2253509adf331a7e117308a94432b82dd9286c311",
+      "sizeBytes": 149224,
       "sourceURL": "https://github.com/AutomatedTechnologies/distro",
       "status": "release-candidate",
       "tagline": "The Academy's application store \u2014 browse, install, and update Academy apps, with full Dark Mode.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "predecessorBundleIDs": [
         "com.detroitautomationacademy.distro"
       ]
