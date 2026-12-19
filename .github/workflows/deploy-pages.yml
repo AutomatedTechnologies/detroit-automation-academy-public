@@ -251,7 +251,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Served-byte verification (single page)
+      - name: Served-byte verification (single page + JavaDistro)
         id: served
         timeout-minutes: 5
         run: |
@@ -279,11 +279,14 @@ jobs:
               time.sleep(10)
           code, sm = fetch("/sitemap.xml")
           locs = sm.count(b"<loc>")
-          assert code == 200 and locs == 1, f"sitemap status={code} locs={locs}"
-          for p in ("/fleet-audit.html","/vehicle-fleet.html","/signal/","/feed.xml"):
+          assert code == 200 and locs == 2, f"sitemap status={code} locs={locs}"
+          for p in ("/software/","/software/catalog.json"):
+              c,_ = fetch(p)
+              assert c == 200, f"{p} status={c} want 200"
+          for p in ("/fleet-audit.html","/vehicle-fleet.html","/signal/","/feed.xml","/software/kismac/"):
               c,_ = fetch(p)
               assert c == 404, f"{p} status={c} want 404"
-          print(f"single-page served OK: / 200 sha={got} sitemap 1 URL, removed surfaces 404")
+          print(f"single-page+JavaDistro served OK: / 200 sha={got} sitemap 2 URLs, /software/ 200, removed surfaces 404")
           print("EVIDENCE gate=served-verify class=bytes verdict=pass")
           PY
 
