@@ -509,6 +509,31 @@
       "status": "testing",
       "tagline": "Google's Gemini-powered agent desktop app for coding and knowledge work \u2014 Intel build, macOS Ventura or later.",
       "version": "2.42.0"
+    },
+    {
+      "audit": {
+        "complete": false,
+        "disassembled": false,
+        "recompiled": false,
+        "scanned": false
+      },
+      "buildNotes": "PERMANENT FLAG: published before rig read-back on Justin's explicit override of DESIGN.md \u00a79 order (rig install/Get Info/Dock/Terminal-launch/floor proof outstanding). MinionCLI 0.1.0 \u2014 first release. Native C11 single-file tool (libSystem only, no runtime), estate CI run 50687062614 (macos-15-intel, head ae5325fc): harness 20/20 on macOS, identity/package gate 25/25 on assembled bundle bytes. MinionCLI.app: CFBundleName/DisplayName MinionCLI, CFBundleVersion and CFBundleShortVersionString both 0.1.0, bundleId com.detroitautomationacademy.minioncli, LSMinimumSystemVersion 10.13, Mach-O x86_64 LC_VERSION_MIN_MACOSX 10.13.0 read back from downloaded artifact bytes, own icon, source included in the download. GUI launch opens Terminal running the doctor report (dry-run form asserted in CI; real Finder launch is rig-asserted, outstanding per the flag above). Ad-hoc signed, not notarized, no Developer ID; no About panel or menu of its own in v1. Auth boundary closed: session status reports the boundary (exit 4), no credentials handled. Zip 70,891 B, SHA-256 3604310522be32687e0ca07a88261fb81bf04c30653597306be1166f40a1510a. Census 0168, published 2026-12-20 on Justin's per-act yes.",
+      "bundleId": "com.detroitautomationacademy.minioncli",
+      "category": "Utilities",
+      "datePublished": "2026-12-20",
+      "description": "MinionCLI is the Detroit Automation Academy's command-line front-end for the Minion client, shipped as a real macOS app: MinionCLI.app (native x86_64 binary, macOS 10.13+). Launching it opens Terminal and runs the read-only doctor report; from a shell it reports version, environment, local JavaDistro catalogue contents, and session-core status. It handles no credentials: sign-in belongs to the Minion client and the shared session core, and v1 stops at that auth boundary. No Java or other runtime required. Ad-hoc signed, not notarized \u2014 right-click Open on first launch. No About panel or menu of its own in v1; Dock and Finder identity is the bundle name, icon, and Get Info. Status testing. PERMANENT FLAG: published before rig read-back on Justin's explicit override of DESIGN.md \u00a79 order (rig install/Get Info/Dock/Terminal-launch/floor proof outstanding).",
+      "downloadURL": "https://github.com/AutomatedTechnologies/minioncli/releases/download/v0.1.0/MinionCLI-0.1.0.zip",
+      "iconURL": "https://detroitautomationacademy.com/store/icons/minioncli.png",
+      "id": "minioncli",
+      "license": "Academy License (revocable)",
+      "minMacOS": "10.13",
+      "name": "MinionCLI",
+      "sha256": "3604310522be32687e0ca07a88261fb81bf04c30653597306be1166f40a1510a",
+      "sizeBytes": 70891,
+      "sourceURL": "https://github.com/AutomatedTechnologies/minioncli",
+      "status": "testing",
+      "tagline": "Terminal front-end for the Minion client \u2014 read-only status, catalogue, and environment checks. Native, macOS 10.13+.",
+      "version": "0.1.0"
     }
   ],
   "catalogVersion": 1,
