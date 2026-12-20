@@ -132,29 +132,29 @@
     },
     {
       "audit": {
-        "disassembled": true,
-        "scanned": true,
-        "recompiled": true,
         "complete": true,
-        "ref": "bundle-carried audit entry (Distro files/08 rule) on JavaDistro.app Info.plist (all-true, Date 2026-12-19): Academy-original source dissected line by line for the 1.1.1 visual redraft, scanned (no hard-coded GUI colors outside Theme.java, grep-verified), compiled from that source at Java 11 bytecode; ThemeTest 14/14, RenderTest 9/9; zip census: JavaDistro.app one level deep, launcher exec 0755, audit dict present"
+        "disassembled": true,
+        "recompiled": true,
+        "ref": "bundle-carried audit entry on JavaDistro.app Info.plist (all-true, Date 2026-12-19); 1.2.0 self-contained runtime (Temurin 17.0.8.1+1 jlink, vendor tarball checksum verified against Adoptium API); zip census 137 entries, launcher + runtime/bin/java exec 0755, audit dict present",
+        "scanned": true
       },
-      "buildNotes": "JavaDistro 1.1.1 \u2014 visual redraft, Justin approval 2026-12-19 18:09 EST after judging the renders (1.1.0 visual quality failed his review). Warm charcoal dark / warm paper light, one brass accent, custom-painted throughout; Dark Mode Auto/Light/Dark with persisted override preserved. Supersedes 1.1.0 as the catalogue's distro entry; predecessorBundleIDs carries com.detroitautomationacademy.distro so the old client accepts the replacement as an update. Bundle com.detroitautomationacademy.javadistro carries the Academy audit entry (all-true, Date 2026-12-19). ThemeTest 14/14, RenderTest 9/9 at 1100x720. Rig verdict is the owner's: Refresh, update, launch, visual/Dark Mode check on Catalina.",
+      "buildNotes": "JavaDistro 1.2.0 \u2014 bootstrap fix (Justin's catch 2026-12-19 19:22 EST: 1.1.1 required Java 11+ preinstalled, chicken-and-egg on a fresh Catalina rig). Bundles a jlink-trimmed Temurin 17.0.8.1+1 mac x64 runtime (modules java.base, java.desktop, java.net.http, java.prefs, jdk.crypto.ec; GPL-2.0+Classpath, legal/ in bundle); launcher execs the bundled java only, no JAVA_HOME/system Java. 17.0.8.1+1 is the last Temurin 17 supporting macOS 10.15 (Adoptium dropped 10.15 x64 support in 17.0.9; current 17.0.21.1+2 binary minos is 11.0, verified from Mach-O); bundled binary LC_VERSION_MIN_MACOSX 10.12.0, so floor does not rise \u2014 minMacOS stays 10.14 and High Sierra users are not cut off. UI/Dark Mode unchanged from 1.1.1; audit dict and predecessorBundleIDs preserved. Zip 30,510,299 B (runtime growth expected). ThemeTest 14/14, RenderTest 9/9; linux twin runtime (same modules) ran live catalogue --list (18 apps) and pin-verified download with clean env. GUI launch on Catalina is the owner's rig gate. Catalogue update 2026-12-19 19:56 EST (Justin's order): sidebar grouped under category headers A-Z, apps alphabetical inside (search alphabetical; uncategorized under Other, last); installed state from pin-verified artifact in ~/Downloads/JavaDistro or bundle in /Applications by bundleId; primary button Download -> Launch (installed app or .dmg/.pkg/.zip) or Open (plain file, e.g. JUnit .jar); re-checked on Refresh and after download. Minion icon integrated (JavaDistro.icns + CFBundleIconFile), header mark matched. CatalogueTest 12/12, ThemeTest 14/14, RenderTest 9/9. Supersedes earlier staged 1.2.0 zip ead1c59a (never published; version stays 1.2.0).",
       "bundleId": "com.detroitautomationacademy.javadistro",
       "category": "Distribution",
       "datePublished": "2026-12-19",
-      "description": "JavaDistro 1.1.1 is the Detroit Automation Academy's application-store client and the replacement for the Objective-C Distro client (distro-test-44, whose source is unrecoverable). It browses the Academy catalogue, downloads Academy-maintained apps, and verifies every download by size and SHA-256 pin before it is moved into place; a mismatch deletes the partial file. Full Dark Mode support: Appearance Auto follows macOS Dark Mode, including changes while the app is running; Light and Dark override it, and the choice persists across launches. Every surface is themed in both modes \u2014 window, list, detail pane, search, buttons, progress, and dialogs. Requires Java 11 or newer (Eclipse Temurin 21 is in the catalogue) and macOS 10.14 or newer. The app is unsigned, so the first open is right-click, then Open. GUI and CLI in one dependency-free JAR; source is included in the download. Academy-original code under the Academy License (revocable).",
-      "downloadURL": "https://github.com/AutomatedTechnologies/distro/releases/download/javadistro-1.1.1/JavaDistro-1.1.1.zip",
+      "description": "JavaDistro 1.2.0 is the Detroit Automation Academy's application-store client and the replacement for the Objective-C Distro client (distro-test-44, whose source is unrecoverable). It browses the Academy catalogue by category, apps alphabetical inside each category, shows installed state with a Launch or Open action once an app is present, downloads Academy-maintained apps, and verifies every download by size and SHA-256 pin before it is moved into place; a mismatch deletes the partial file. Full Dark Mode support: Appearance Auto follows macOS Dark Mode, including changes while the app is running; Light and Dark override it, and the choice persists across launches. Every surface is themed in both modes \u2014 window, list, detail pane, search, buttons, progress, and dialogs. Self-contained: bundles a trimmed Java runtime (Eclipse Temurin 17.0.8.1+1 via jlink, GPL-2.0 with Classpath Exception, license notices in the bundle), so no Java installation is required or used. Requires macOS 10.14 or newer; the bundled runtime itself runs on macOS 10.12+, so High Sierra and Catalina are both covered. The app is unsigned, so the first open is right-click, then Open. GUI and CLI in one dependency-free JAR; source is included in the download. Academy-original code under the Academy License (revocable).",
+      "downloadURL": "https://github.com/AutomatedTechnologies/distro/releases/download/javadistro-1.2.0/JavaDistro-1.2.0.zip",
       "iconURL": "https://detroitautomationacademy.com/store/icons/distro.png",
       "id": "distro",
       "license": "Academy License (revocable)",
       "minMacOS": "10.14",
       "name": "JavaDistro",
-      "sha256": "36fc733bd997e00a979a61d2253509adf331a7e117308a94432b82dd9286c311",
-      "sizeBytes": 149224,
+      "sha256": "3f39b4e7c318bf7f24ebc98918476146e278be7cd317ab5d40fbb104e383dce6",
+      "sizeBytes": 30510299,
       "sourceURL": "https://github.com/AutomatedTechnologies/distro",
       "status": "release-candidate",
-      "tagline": "The Academy's application store \u2014 browse, install, and update Academy apps, with full Dark Mode.",
-      "version": "1.1.1",
+      "tagline": "The Academy's application store \u2014 categorized, alphabetical, self-contained, full Dark Mode.",
+      "version": "1.2.0",
       "predecessorBundleIDs": [
         "com.detroitautomationacademy.distro"
       ]
@@ -366,7 +366,7 @@
       "bundleId": "",
       "category": "Development",
       "datePublished": "2026-12-19",
-      "description": "The Java 21 LTS development kit ? the JDK the Academy Java portfolio builds on.",
+      "description": "The Java 21 LTS development kit \u2014 the JDK the Academy Java portfolio builds on.",
       "downloadURL": "https://api.adoptium.net/v3/binary/version/jdk-21.0.13.1%2B2/mac/x64/jdk/hotspot/normal/eclipse",
       "iconURL": "",
       "id": "temurin-openjdk-21",
@@ -377,7 +377,7 @@
       "sizeBytes": 193986883,
       "sourceURL": "",
       "status": "testing",
-      "tagline": "The Java 21 LTS development kit ? the JDK the Academy Java portfolio builds on.",
+      "tagline": "The Java 21 LTS development kit \u2014 the JDK the Academy Java portfolio builds on.",
       "version": "21.0.13.1+2"
     },
     {
@@ -386,7 +386,7 @@
       "bundleId": "",
       "category": "Development",
       "datePublished": "2026-12-19",
-      "description": "Java build and dependency management ? Sunday-block tooling for the Academy Java portfolio.",
+      "description": "Java build and dependency management \u2014 Sunday-block tooling for the Academy Java portfolio.",
       "downloadURL": "https://dlcdn.apache.org/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.tar.gz",
       "iconURL": "",
       "id": "apache-maven",
@@ -397,7 +397,7 @@
       "sizeBytes": 9323722,
       "sourceURL": "",
       "status": "testing",
-      "tagline": "Java build and dependency management ? Sunday-block tooling for the Academy Java portfolio.",
+      "tagline": "Java build and dependency management \u2014 Sunday-block tooling for the Academy Java portfolio.",
       "version": "3.10.3"
     },
     {
@@ -406,7 +406,7 @@
       "bundleId": "",
       "category": "Development",
       "datePublished": "2026-12-19",
-      "description": "Java build automation ? Sunday-block tooling for the Academy Java portfolio.",
+      "description": "Java build automation \u2014 Sunday-block tooling for the Academy Java portfolio.",
       "downloadURL": "https://services.gradle.org/distributions/gradle-9.9.4-bin.zip",
       "iconURL": "",
       "id": "gradle",
@@ -417,7 +417,7 @@
       "sizeBytes": 135071037,
       "sourceURL": "",
       "status": "testing",
-      "tagline": "Java build automation ? Sunday-block tooling for the Academy Java portfolio.",
+      "tagline": "Java build automation \u2014 Sunday-block tooling for the Academy Java portfolio.",
       "version": "9.9.4"
     },
     {
@@ -426,7 +426,7 @@
       "bundleId": "",
       "category": "Development",
       "datePublished": "2026-12-19",
-      "description": "Java test framework ? console-standalone runner for the Academy Java portfolio suite.",
+      "description": "Java test framework \u2014 console-standalone runner for the Academy Java portfolio suite.",
       "downloadURL": "https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.14.5/junit-platform-console-standalone-1.14.5.jar",
       "iconURL": "",
       "id": "junit-5",
@@ -437,7 +437,7 @@
       "sizeBytes": 3179378,
       "sourceURL": "",
       "status": "testing",
-      "tagline": "Java test framework ? console-standalone runner for the Academy Java portfolio suite.",
+      "tagline": "Java test framework \u2014 console-standalone runner for the Academy Java portfolio suite.",
       "version": "5.14.5"
     }
   ],
