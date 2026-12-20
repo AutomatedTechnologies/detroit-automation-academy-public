@@ -439,6 +439,31 @@
       "status": "testing",
       "tagline": "Java test framework \u2014 console-standalone runner for the Academy Java portfolio suite.",
       "version": "5.14.5"
+    },
+    {
+      "audit": {
+        "complete": false,
+        "disassembled": false,
+        "recompiled": false,
+        "scanned": false
+      },
+      "buildNotes": "Fleet Audit CLI 0.1.0 \u2014 first draft, published to Distro on Justin's 2026-12-19 21:57 EST directive after rig read-back (Temurin 17.0.8.1, build exit=0, 11/11 PASS). This iteration adds the real CLI surface: --help, --version, CSV path argument with bundled sample default, clean one-line errors with exit 1 (input) / 2 (usage), no stack traces for user errors. Harness now 18/18 PASS (11 original + 7 CLI checks; bare-JDK harness, not JUnit). Compiled --release 17, UTF-8. Zip 24,250 B: runnable jar (Main-Class academy.fleet.Main), fleet-audit launcher, README, sample data, source. Java 17+ required and not self-contained \u2014 the honest draft limit; minMacOS 10.15 from Temurin 17.0.8.1 support, High Sierra not claimed. Unsigned. Rig gate: Refresh in JavaDistro, Fleet Audit CLI appears, Download, PIN OK, run.",
+      "bundleId": "",
+      "category": "Utilities",
+      "datePublished": "2026-12-19",
+      "description": "Fleet Audit CLI 0.1.0 is the Detroit Automation Academy's first-draft command-line fleet inventory tool, written in Java. It reads a device CSV export (serial,model,osVersion,enrolled,supervised,managedLostModeReady,lastCheckIn) and prints a read-only report: device count, enrolled and supervised percentages, OS and model spread, supervised devices that cannot enter Managed Lost Mode, and stale check-ins older than 30 days. Nothing in the tenant is changed; the tool only reads. Sample fleet (8 devices) included and bundled in the jar as the no-argument default. Requires Java 17 or newer, not bundled in this draft (Eclipse Temurin 17.0.8.1+1 rig-verified 2026-12-19, macOS 10.15+; no High Sierra claim). Unsigned first draft, status testing. Academy-original code under the Academy License (revocable); source included in the download.",
+      "downloadURL": "https://github.com/AutomatedTechnologies/fleet-audit-cli/releases/download/v0.1.0/Fleet-Audit-CLI-0.1.0.zip",
+      "iconURL": "https://detroitautomationacademy.com/store/icons/fleet-audit-cli.png",
+      "id": "fleet-audit-cli",
+      "license": "Academy License (revocable)",
+      "minMacOS": "10.15",
+      "name": "Fleet Audit CLI",
+      "sha256": "57c5432ded0e8aae582ef90a2c07ee404d436062c1ceb4b41b574dc26771db16",
+      "sizeBytes": 24250,
+      "sourceURL": "https://github.com/AutomatedTechnologies/fleet-audit-cli",
+      "status": "testing",
+      "tagline": "Read-only device-fleet inventory report from a CSV export \u2014 enrollment, supervision, Lost Mode gaps, stale check-ins.",
+      "version": "0.1.0"
     }
   ],
   "catalogVersion": 1,
