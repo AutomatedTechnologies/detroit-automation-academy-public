@@ -464,6 +464,31 @@
       "status": "testing",
       "tagline": "Read-only device-fleet inventory report from a CSV export \u2014 enrollment, supervision, Lost Mode gaps, stale check-ins.",
       "version": "0.1.0"
+    },
+    {
+      "audit": {
+        "complete": false,
+        "disassembled": false,
+        "recompiled": false,
+        "scanned": false
+      },
+      "buildNotes": "MontereyMigration 0.1.0 \u2014 first build, 2026-12-19, on Justin's directive that day reopening the OCLP lane foreclosed in changes/0075. Zip 67,950 B, MontereyMigration.app only, deterministic rebuild verified. Gate tests 24/24 off-machine (stubbed macOS commands, mockable inventory); no rig run yet, status testing until phase D passes on the rig. Pins: OpenCore-Patcher.pkg 2.5.1, 738,123,145 B, SHA-256 e4b65f63, runtime pkgutil signer gate (Developer ID Installer: Mykola Grymalyuk (S74BDJXQMD), notarization required); InstallAssistant.pkg Monterey 12.7.6, 12,409,187,001 B, SHA-1 c6c73988, Apple CDN pinned URL, Apple signer and anchor gates. Free-space floor 60 GB on the Catalina container; if the container cannot show it, the package STOPs and names it. Permanent flags: unsupported by Apple, SIP lowered permanently on the Monterey volume, root patches wiped by updates, no delta updates, Monterey security frozen 2024-07-29, 4 GB performance limits.",
+      "bundleId": "com.detroitautomationacademy.monterey-migration",
+      "category": "Utilities",
+      "datePublished": "2026-12-19",
+      "description": "macOS Monterey Migration \u2014 MacBookAir5,2 is the Detroit Automation Academy's gated migration tooling for the MacBook Air (13-inch, Mid 2012) running macOS Catalina 10.15.7, the newest macOS Apple supports on this model. It installs macOS Monterey 12.7.6 (build 21H1320, the final Monterey release) to a new APFS volume named Monterey beside Catalina, booted through OpenCore Legacy Patcher 2.5.1. Permanent flags, stated before anything arms: Monterey is unsupported by Apple on this model; System Integrity Protection stays lowered permanently on the Monterey volume because the Intel HD Graphics 4000 root patches require it; root patches are wiped by every macOS update and must be reapplied; updates are full downloads of about 12 GB with no delta path; Monterey security updates ended 2024-07-29; and 4 GB of RAM makes Monterey slow and swap-heavy. The internal High Sierra disk, the Ubuntu partition, external1TB data, and the Catalina volume are never touched, and rollback is an Option-boot back to Catalina. Phase A fetches the pinned OpenCore-Patcher.pkg and Apple's InstallAssistant.pkg at runtime \u2014 neither is redistributed in this package \u2014 and verifies size, hash, and package signature before use; a mismatch stops the run. Phase B builds installer media on a named, fingerprinted USB device and adds the Monterey volume. Phase C is the owner's hands, screen by screen. Phase D verifies the result read-only. Every phase is dry-run first with typed ARM before any write, and every gate fails closed with a named STOP. Unsigned test build, status testing; the rig verdict is the owner's. Academy-original tooling under the Academy License (revocable).",
+      "downloadURL": "https://github.com/AutomatedTechnologies/monterey-migration/releases/download/v0.1.0/MontereyMigration-0.1.0.zip",
+      "iconURL": "https://detroitautomationacademy.com/store/icons/macos-monterey-migration.png",
+      "id": "macos-monterey-migration",
+      "license": "Academy License (revocable)",
+      "minMacOS": "10.15",
+      "name": "macOS Monterey Migration \u2014 MacBookAir5,2",
+      "sha256": "8b633a8236c3eb54fef9be20407a6606a2f584faca4cfab3e54f81eb90e7c20a",
+      "sizeBytes": 67950,
+      "sourceURL": "https://github.com/AutomatedTechnologies/monterey-migration",
+      "status": "testing",
+      "tagline": "Catalina to Monterey 12.7.6 on a new volume \u2014 patched, gated, rollback intact.",
+      "version": "0.1.0"
     }
   ],
   "catalogVersion": 1,
