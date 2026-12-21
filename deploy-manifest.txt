@@ -3,7 +3,7 @@
 # via tools/generate_deploy_manifest.py. Do not hand-edit; regenerate.
 # Registry state: schema v11 · census pages 387 · page-bearing directories 33 (computed from page_checks).
 # Site state: AutomatedTechnologies/detroit-automation-academy-public @ afca8708d613290ed6fdde189c8781a16f1574ff + service-bulletin/ added by change 0161 · tree directories 48 = deploy 3 + excluded 45.
-# Rule: SINGLE-PAGE MODE (changes/0133, 2026-12-17 ruling) + restored directories (changes/0141+0142 JavaDistro, changes/0161 Service Bulletin): index.html + CNAME + .nojekyll + sitemap.xml + dirs service-bulletin, software, store only;
+# Rule: SINGLE-PAGE MODE (changes/0133, 2026-12-17 ruling) + restored directories (changes/0141+0142 JavaDistro, changes/0161 Service Bulletin) + restored root file privacy.html (change 0170, 2026-12-21 ruling): index.html + CNAME + .nojekyll + sitemap.xml + privacy.html + dirs service-bulletin, software, store only;
 # count-the-leak not in the site tree in this change: census 0159 site deploy outstanding, /count-the-leak/ stays 404; its publisher regenerates with both directories restored.
 # every other tree directory excluded; repo files retained.
 # A tree directory in neither the deploy set nor the exclude set fails generation and fails the deploy check — no silent drift.
@@ -11,6 +11,7 @@ file index.html
 file CNAME
 file .nojekyll
 file sitemap.xml
+file privacy.html
 dir service-bulletin
 dir software
 dir store
