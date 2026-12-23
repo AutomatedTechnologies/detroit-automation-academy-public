@@ -533,6 +533,31 @@
       "status": "testing",
       "tagline": "Xbox controller test bench \u2014 live sticks, triggers, buttons, and battery where the OS exposes it. Native, macOS 10.15+.",
       "version": "0.1.0"
+    },
+    {
+      "audit": {
+        "complete": false,
+        "disassembled": false,
+        "recompiled": false,
+        "scanned": false
+      },
+      "buildNotes": "ZeroEnvelope 0.1.0 \u2014 first release. Justin ruling 2026-12-21 02:37 EST: banking app model in the YNAB style (\"you need a budget\"), added to JavaDistro when ready, after the Xbox controller app. Native Objective-C x86_64, estate CI run 51216012026 (macos-15-intel, source 5e5c3e7a): harness and identity/package gates green in CI; identity assertions re-run on downloaded artifact bytes (plist name/display/executable, both version strings 0.1.0, bundleId com.detroitautomationacademy.zeroenvelope, LSMinimumSystemVersion 10.15, Mach-O x86_64 minos 10.15, own icon). Ad-hoc signed, not notarized, no Developer ID. Zip 68,590 B, SHA-256 39525a9278ee674a688872b7e99988e2abf6622ebd4dee17b49ce43d3b610ecf, source included in the download. Census 0172, published 2026-12-22. Rig install/Get Info/Dock/About read-back outstanding \u2014 Justin's rig act; catalogue status testing until then.",
+      "bundleId": "com.detroitautomationacademy.zeroenvelope",
+      "category": "Finance",
+      "datePublished": "2026-12-22",
+      "description": "ZeroEnvelope is the Detroit Automation Academy's envelope / zero-based budgeting model for macOS: ZeroEnvelope.app (native Objective-C x86_64, macOS 10.15+). Income lands in Ready to Assign; every dollar is assigned to a category envelope until Ready to Assign reads zero; spending draws its envelope down and overspending shows negative; a FIFO Age of Money metric reports how long money sat before it was spent. Accounts, category groups, and a transaction register are included, and the window is interactive against labelled sample data. Local-first model only: no bank connections, no credentials, no money movement, nothing leaves the machine \u2014 a model for learning the method, not a banking product. YNAB is a trademark of its owner; ZeroEnvelope is not affiliated with or endorsed by YNAB, the reference is nominative, and no YNAB assets are included. Ad-hoc signed, not notarized \u2014 right-click Open on first launch. Source included in the download. Status testing.",
+      "downloadURL": "https://github.com/AutomatedTechnologies/zeroenvelope/releases/download/v0.1.0/ZeroEnvelope-0.1.0.zip",
+      "iconURL": "https://detroitautomationacademy.com/store/icons/zeroenvelope.png",
+      "id": "zeroenvelope",
+      "license": "Academy License (revocable)",
+      "minMacOS": "10.15",
+      "name": "ZeroEnvelope",
+      "sha256": "39525a9278ee674a688872b7e99988e2abf6622ebd4dee17b49ce43d3b610ecf",
+      "sizeBytes": 68590,
+      "sourceURL": "https://github.com/AutomatedTechnologies/zeroenvelope",
+      "status": "testing",
+      "tagline": "Envelope budgeting model \u2014 Ready to Assign, category envelopes, register, Age of Money. Local sample data, native, macOS 10.15+.",
+      "version": "0.1.0"
     }
   ],
   "catalogVersion": 1,
