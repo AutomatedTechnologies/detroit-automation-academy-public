@@ -508,8 +508,33 @@
       "status": "testing",
       "tagline": "Terminal front-end for the Minion client \u2014 read-only status, catalogue, and environment checks. Native, macOS 10.13+.",
       "version": "0.1.0"
+    },
+    {
+      "audit": {
+        "complete": false,
+        "disassembled": false,
+        "recompiled": false,
+        "scanned": false
+      },
+      "buildNotes": "PadCheck 0.1.0 \u2014 first release. Justin ruling 2026-12-21 02:36 EST: \"build a version of the Xbox controller app for Mac OS and deploy it to Java Distro when it's ready.\" Native Objective-C x86_64, estate CI run 51214968345 (macos-15-intel, source cc7a91c1): harness and identity/package gates green in CI; identity assertions re-run on downloaded artifact bytes (plist name/display/executable, both version strings 0.1.0, bundleId com.detroitautomationacademy.padcheck, LSMinimumSystemVersion 10.15, Mach-O x86_64 minos 10.15, own icon). Ad-hoc signed, not notarized, no Developer ID. Zip 66,760 B, SHA-256 294ac182a2e42c97f3e63eb55482bd59c7ecc463d01c314117c7c0d831381014, source included in the download. Census 0171, published 2026-12-22. Rig install/Get Info/Dock/About read-back outstanding \u2014 Justin's rig act; catalogue status testing until then.",
+      "bundleId": "com.detroitautomationacademy.padcheck",
+      "category": "Utilities",
+      "datePublished": "2026-12-22",
+      "description": "PadCheck is the Detroit Automation Academy's Xbox controller test bench for macOS: PadCheck.app (native Objective-C x86_64, macOS 10.15+) detects controllers over Bluetooth/USB through Apple's GameController framework, picks Xbox-family pads first (any other pad is shown and labelled non-Xbox), and visualizes live input \u2014 both thumbsticks, analog trigger bars, ABXY, bumpers, D-pad, Menu/View, stick clicks, and a text summary line. Battery level and charging state show where the OS exposes them (macOS 11+); on Catalina the detail line reads battery n/a rather than inventing a number. Pairing is the operating system's job, and which Xbox models pair depends on the macOS version. Xbox is a trademark of Microsoft; PadCheck is not affiliated with or endorsed by Microsoft, compatibility is nominative, and no Microsoft assets are included. Ad-hoc signed, not notarized \u2014 right-click Open on first launch. Source included in the download. Status testing.",
+      "downloadURL": "https://github.com/AutomatedTechnologies/padcheck/releases/download/v0.1.0/PadCheck-0.1.0.zip",
+      "iconURL": "https://detroitautomationacademy.com/store/icons/padcheck.png",
+      "id": "padcheck",
+      "license": "Academy License (revocable)",
+      "minMacOS": "10.15",
+      "name": "PadCheck",
+      "sha256": "294ac182a2e42c97f3e63eb55482bd59c7ecc463d01c314117c7c0d831381014",
+      "sizeBytes": 66760,
+      "sourceURL": "https://github.com/AutomatedTechnologies/padcheck",
+      "status": "testing",
+      "tagline": "Xbox controller test bench \u2014 live sticks, triggers, buttons, and battery where the OS exposes it. Native, macOS 10.15+.",
+      "version": "0.1.0"
     }
   ],
   "catalogVersion": 1,
-  "generated": "2026-12-20"
+  "generated": "2026-12-22"
 }
