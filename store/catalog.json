@@ -446,23 +446,23 @@
         "recompiled": false,
         "scanned": false
       },
-      "buildNotes": "0.2.5 spctl notarization-gate remedy: phase A STOPped on the rig 2026-12-24 because the OCLP signature gate grepped Catalina pkgutil output for a notarization line Catalina never prints; artifact sound (pin and signer matched, spctl accepted / Notarized Developer ID). Gate now reads spctl --assess --type install -v; pins unchanged. Phase S resolved on rig 2026-12-24 (Monterey container disk5, space-readback PASS). Census 0176, published 2026-12-24, operator-failure remedy; source 8d251054, macOS CI execution gate run 51644040059 (gate suite 108/108 incl. spctl-rejected regression, shipped menu, phase S and A dry-run STOP on CI hardware, identity). Rig sequence: update to 0.2.5, menu A, ARM/OVERRIDE; downloaded OpenCore-Patcher.pkg reused after pin re-verify, then InstallAssistant download. Rig verdict outstanding.",
+      "buildNotes": "0.2.6 installer-media remedy: phase B 0.2.5 stopped on the rig 2026-12-25 demanding a removable installer device of at least 16 GB; the owner ruled the 1 TB drive already in play is the largest device that will be made available and the barrier artificial. Phase B now carves a 20 GB JHFS+ installer partition (MontereyInstaller, renamed Install macOS Monterey by createinstallmedia) from the Monterey container on that disk by shrinking the container 100 GB to 80 GB; the target volume keeps about 79 GB free against the 60 GB floor and is never erased. JHFS+, never an APFS volume: createinstallmedia rejects APFS volumes as bootable install media. A prior-run partition is reused after fingerprint identity checks. Launcher restores .command exec bits; zip modes gate-asserted 0100755. Phase S and phase A resolved on rig 2026-12-24/25. Census 0177, published 2026-12-25, operator-failure remedy; source 825c99df, macOS CI execution gate run 51831320509 (gate suite 106/106 incl. carve/reuse/bad-filesystem fixtures, shipped menu, phase S and A dry-run STOP on CI hardware, identity). Rig sequence: update to 0.2.6, menu B, ARM, type MontereyInstaller. Rig verdict outstanding.",
       "bundleId": "com.detroitautomationacademy.monterey-migration",
       "category": "Utilities",
-      "datePublished": "2026-12-24",
-      "description": "Installs macOS Monterey 12.7.6 (build 21H1320) to a new APFS volume on the external 1 TB disk of one MacBookAir5,2 (4 GB RAM, HD Graphics 4000), booted through OpenCore Legacy Patcher 2.5.1 fetched at runtime and pinned by hash. Catalina 10.15.8 boots from the internal disk and is never touched. Phase S shrinks the external1TB CoreStorage logical+physical volumes by 100 GB with diskutil coreStorage resizeStack and creates the Monterey container between the external1TB and Ubuntu stacks. Phase S requires CoreStorage encryption conversion Complete before it arms, and completes a recorded partial shrink with resizePV.; Ubuntu and both booters are accounted and untouched. Phases A/B fetch and verify pinned artifacts, build OpenCore with the OCLP command line (--build --model MacBookAir5,2 --disable_sip --disable_smb, config semantics gated before any EFI copy), install it to the external EFI partition with hash read-back including the boot path, and create USB installer media. Phase C is boot selection only. Phase E applies HD 4000 root patches by command line on Monterey, recording patched only on positive OCLP output evidence; phase D verifies. Every phase: gates, dry run, typed ARM, read-back. No OCLP GUI step anywhere. Permanent flags, stated before anything arms: Monterey unsupported by Apple on MacBookAir5,2; SIP lowered permanently on the Monterey volume; Root patches wiped by macOS updates; reapply phase E; No delta updates; Monterey security frozen 2024-07-29; 4 GB RAM performance limits; external1TB shrunk 100 GB; does not grow back. Unsigned test build, status testing; the rig verdict is the owner's. Academy-original tooling under the Academy License (revocable). 0.2.5 reads OCLP notarization from spctl, the check Catalina actually answers.",
-      "downloadURL": "https://github.com/AutomatedTechnologies/monterey-migration/releases/download/v0.2.5/MontereyMigration-0.2.5.zip",
+      "datePublished": "2026-12-25",
+      "description": "Installs macOS Monterey 12.7.6 (build 21H1320) to a new APFS volume on the external 1 TB disk of one MacBookAir5,2 (4 GB RAM, HD Graphics 4000), booted through OpenCore Legacy Patcher 2.5.1 fetched at runtime and pinned by hash. Catalina 10.15.8 boots from the internal disk and is never touched. Phase S shrinks the external1TB CoreStorage logical+physical volumes by 100 GB with diskutil coreStorage resizeStack and creates the Monterey container between the external1TB and Ubuntu stacks. Phase S requires CoreStorage encryption conversion Complete before it arms, and completes a recorded partial shrink with resizePV.; Ubuntu and both booters are accounted and untouched. Phases A/B fetch and verify pinned artifacts, build OpenCore with the OCLP command line (--build --model MacBookAir5,2 --disable_sip --disable_smb, config semantics gated before any EFI copy), install it to the external EFI partition with hash read-back including the boot path, and create USB installer media. Phase C is boot selection only. Phase E applies HD 4000 root patches by command line on Monterey, recording patched only on positive OCLP output evidence; phase D verifies. Every phase: gates, dry run, typed ARM, read-back. No OCLP GUI step anywhere. Permanent flags, stated before anything arms: Monterey unsupported by Apple on MacBookAir5,2; SIP lowered permanently on the Monterey volume; Root patches wiped by macOS updates; reapply phase E; No delta updates; Monterey security frozen 2024-07-29; 4 GB RAM performance limits; external1TB shrunk 100 GB; does not grow back. Unsigned test build, status testing; the rig verdict is the owner's. Academy-original tooling under the Academy License (revocable). 0.2.5 reads OCLP notarization from spctl, the check Catalina actually answers. 0.2.6 needs no removable installer device: media is a partition on the external disk already in play.",
+      "downloadURL": "https://github.com/AutomatedTechnologies/monterey-migration/releases/download/v0.2.6/MontereyMigration-0.2.6.zip",
       "iconURL": "https://detroitautomationacademy.com/store/icons/macos-monterey-migration.png",
       "id": "macos-monterey-migration",
       "license": "Academy License (revocable)",
       "minMacOS": "10.15",
       "name": "macOS Monterey Migration \u2014 MacBookAir5,2",
-      "sha256": "a0def8b2c8034f22c0295905a40cc519a674e0dd088b7fe7663c82ca78389cce",
-      "sizeBytes": 249329,
+      "sha256": "3b7246de9947d5d2112836da2024d1ccb21ffbca387b8167c6abb4332ce1ef5d",
+      "sizeBytes": 261714,
       "sourceURL": "https://github.com/AutomatedTechnologies/monterey-migration",
       "status": "testing",
       "tagline": "Catalina internal to Monterey external on MacBookAir5,2 \u2014 scripted phases, command line only, no OCLP GUI.",
-      "version": "0.2.5"
+      "version": "0.2.6"
     },
     {
       "audit": {},
@@ -561,5 +561,5 @@
     }
   ],
   "catalogVersion": 1,
-  "generated": "2026-12-24"
+  "generated": "2026-12-25"
 }
