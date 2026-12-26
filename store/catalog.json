@@ -1745,6 +1745,31 @@
         "scanned": false,
         "ref": "model weights entry: pin verified against vendor registry manifest/LFS oid 2026-12-26; weights not redistributed by the Academy"
       }
+    },
+    {
+      "audit": {
+        "complete": false,
+        "disassembled": false,
+        "recompiled": false,
+        "scanned": false
+      },
+      "buildNotes": "DirectConnectLLM 0.1.0 \u2014 first release. Justin directed 2026-12-26: \"Consolidate all models AS selectable in single app: DirectConnectLLM.\" One selectable list of all 46 Local LLMs: the 40 pinned downloadable entries from census 0185 (exact size + SHA-256 pins byte-equal to the census sources) plus 6 gated frontier families selectable with the full gate reason stated and Download/Pull disabled. Direct download from vendor transport (Ollama registry / Hugging Face) with resume, free-space preflight, cancel, and size+SHA-256 verification before atomic move into ~/Library/Application Support/JavaDistro/models/ under the catalogue modelFile name; weights never hosted by the Academy. Direct connect to Ollama at localhost:11434 or a custom OpenAI-compatible endpoint entered by the user, API key memory-only; embedding models route to the embed endpoint, never chat. Current Ollama does not run on macOS Catalina, so on Catalina the honest state is no local runtime connected with download/reveal/verify/delete working; no chat is ever simulated. Gate suite 704 pass / 0 fail (integrity 563, search/filter/sort 17, download 26, runtime 19, catalogue refresh 13, ui remedy 23, identity 31, renders 12); independent verifier PASS to publish exact bytes (VERIFY-REMEDY.md). macOS CI run 51984218462 (macos-15-intel, source 82cd5ef300afaeffd785b61df283f0bdc4de2bcb): exact shipped jar executed via the bundle launcher (--version, --list 40 pinned + 6 gated = 46 selectable, --show llm-tinyllama), gate suite 704/704, GUI launch smoke \u2014 success before publish. Identity assertions on assembled bytes: DirectConnectLLM name/display/executable, bundleId com.detroitautomationacademy.directconnectllm, both version strings 0.1.0, LSMinimumSystemVersion 10.15, no runtime version in identity keys, own icon, Dock/menu/About names. Zip 30,714,262 B, SHA-256 b8360a35d9b43599832cc30ef75795fdebfbf315d3046cbb270ab01db92db442; jar 84,585 B, SHA-256 06246f770ad596468626e057f7ffb0c1dc36b3da50810f41c049612ec0fbf53e; release directconnectllm-0.1.0 id 498686538, asset id 947772561, digest = pin, download-back pin match. Unsigned and not notarized \u2014 right-click Open on first launch. Source included in the download and committed under directconnectllm/ in AutomatedTechnologies/distro. Census 0186, published 2026-12-26. Rig read-back outstanding, not claimed: Refresh in JavaDistro, install DirectConnectLLM, About/Dock/menu/Get Info identity, 46 models selectable, install one small model, Launch state, reveal, runtime-absent state on Catalina. Catalogue status testing until then.",
+      "bundleId": "com.detroitautomationacademy.directconnectllm",
+      "category": "Utilities",
+      "datePublished": "2026-12-26",
+      "description": "DirectConnectLLM is the Detroit Automation Academy's single selectable list of all 46 Local LLMs models: the 40 pinned downloadable entries from census 0185, each pinned by exact size and SHA-256, plus 6 gated frontier families (DeepSeek V4.1 Flash / V4 Pro, GLM-5.3 / 5.3-Flash / 5.4, Kimi K3 / K3.1 Pro, Hy4 / Hy4.1 Flash, Muse Spark Open / Ember, MiniMax M4) shown selectable with the full gate reason stated and Download/Pull disabled, because their weights are multi-shard-only or unreleased and no single shard is installable. Search, filter by role, licence, size, and state, and read each model's variant, exact byte size, licence restriction flags, cluster-class warnings, and full SHA-256 pin before downloading. Direct download fetches the pinned GGUF from the vendor transport named in the entry (Ollama registry or Hugging Face), with resume, free-space preflight, and cancel, verifies size and SHA-256, and only then moves the file into ~/Library/Application Support/JavaDistro/models/ under the catalogue modelFile name, the same directory and filename convention JavaDistro uses, so both apps agree on installed state; weights are fetched from the vendor transport, never hosted by the Academy, and a partial or pin-mismatched download never presents as installed. Direct connect talks to Ollama at localhost:11434 (model list, streaming chat, pull) or a custom OpenAI-compatible endpoint you enter (LM Studio, llama.cpp server), with any API key held in memory only, never saved or logged; the three embedding models route to the embed endpoint, never chat. Current Ollama does not run on macOS Catalina, so on a Catalina rig the honest state is 'No local runtime connected' with download, reveal, verify, and delete working, or chat through a custom endpoint on the LAN; no chat is ever simulated. A downloaded GGUF is a file, not a running model, and multimodal pins that need a separate projector file say so in their detail text. Local only, no telemetry: network goes only to vendor download URLs, the Academy catalogue refresh, Ollama on localhost, and a custom endpoint you enter yourself. macOS 10.15 or newer, x86_64, no Java installation required (bundled trimmed Eclipse Temurin runtime, GPL-2.0 with Classpath Exception, notices in the bundle). Unsigned and not notarized \u2014 right-click Open on first launch. Source included in the download. Status testing.",
+      "downloadURL": "https://github.com/AutomatedTechnologies/distro/releases/download/directconnectllm-0.1.0/DirectConnectLLM-0.1.0.zip",
+      "iconURL": "https://detroitautomationacademy.com/store/icons/directconnectllm.png",
+      "id": "directconnectllm",
+      "license": "Academy License (revocable)",
+      "minMacOS": "10.15",
+      "name": "DirectConnectLLM",
+      "sha256": "b8360a35d9b43599832cc30ef75795fdebfbf315d3046cbb270ab01db92db442",
+      "sizeBytes": 30714262,
+      "sourceURL": "https://github.com/AutomatedTechnologies/distro",
+      "status": "testing",
+      "tagline": "All 46 local LLMs selectable in one app \u2014 40 pinned direct downloads, 6 gated families with reasons, direct connect to Ollama or a local endpoint. macOS 10.15+.",
+      "version": "0.1.0"
     }
   ],
   "catalogVersion": 1,
