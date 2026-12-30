@@ -127,3 +127,34 @@ footer{border-top:3px solid var(--rule);padding:30px 0 44px}
   .callout{padding:28px 22px}
   ol.steps li{padding-left:52px}
 }
+
+/* code view */
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.codeview{margin-top:44px}
+.codeview-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:16px}
+.codeview-head h2{margin:0}
+.codeview-head p{margin:0;color:var(--muted);max-width:52ch}
+.codeview-panel{display:grid;grid-template-columns:1.55fr 1fr;border:2px solid var(--rule);background:#101216;color:var(--paper)}
+.codeview-stage{padding:22px 22px 14px}
+#codeview-canvas{display:block;width:100%;height:440px;background:#101216}
+.codeview-caption{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#b9b2a0;margin:12px 0 4px}
+.codeview-readout{border-left:1px solid #33363f;padding:22px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.readout-title{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a9c8ec;margin:0 0 12px}
+.codeview-readout dl{margin:0 0 26px}
+.codeview-readout dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid #262a33}
+.codeview-readout dt{color:#b9b2a0;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.codeview-readout dd{margin:0;font-size:15px;font-weight:700}
+.census-list{list-style:none;margin:0 0 22px;padding:0;font-size:13.5px;line-height:1.6;color:#e8e2d2}
+.census-list li{padding:6px 0;border-bottom:1px solid #262a33}
+.census-list span{color:#fff;font-weight:700}
+.readout-note{font-size:12.5px;color:#b9b2a0;margin:0}
+@media (max-width:900px){
+  .codeview-panel{grid-template-columns:1fr}
+  .codeview-readout{border-left:0;border-top:1px solid #33363f}
+  #codeview-canvas{height:360px}
+}
+@media (max-width:560px){
+  .codeview-stage{padding:14px 14px 10px}
+  #codeview-canvas{height:330px}
+  .codeview-readout{padding:18px}
+}
