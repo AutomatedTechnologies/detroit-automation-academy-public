@@ -3,6 +3,7 @@
 # via tools/generate_deploy_manifest.py. Do not hand-edit; regenerate.
 # Registry state: schema v11 · census pages 387 · page-bearing directories 33 (computed from page_checks).
 # Site state: AutomatedTechnologies/detroit-automation-academy-public @ afca8708d613290ed6fdde189c8781a16f1574ff + service-bulletin/ added by change 0161 · tree directories 48 = deploy 3 + excluded 45.
+# Change 0192 (2026-12-30, Justin approval): Agentic Design Corp landing replaces homepage; root files fleet-audit.html, technical-skill-evaluation.html, systems-engineering.html, onboarding.html, about.html, contact.html, styles.css added to deploy set; sitemap 10 URLs.
 # Rule: SINGLE-PAGE MODE (changes/0133, 2026-12-17 ruling) + restored directories (changes/0141+0142 JavaDistro, changes/0161 Service Bulletin) + restored root file privacy.html (change 0170, 2026-12-21 ruling): index.html + CNAME + .nojekyll + sitemap.xml + privacy.html + dirs service-bulletin, software, store only;
 # count-the-leak not in the site tree in this change: census 0159 site deploy outstanding, /count-the-leak/ stays 404; its publisher regenerates with both directories restored.
 # every other tree directory excluded; repo files retained.
@@ -12,6 +13,13 @@ file CNAME
 file .nojekyll
 file sitemap.xml
 file privacy.html
+file fleet-audit.html
+file technical-skill-evaluation.html
+file systems-engineering.html
+file onboarding.html
+file about.html
+file contact.html
+file styles.css
 dir service-bulletin
 dir software
 dir store

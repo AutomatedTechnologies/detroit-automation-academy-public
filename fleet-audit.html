@@ -1,285 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Know Every Device You Own. Prove It in Five Business Days — Fleet Audit · Detroit Automation Academy</title>
-<meta name="description" content="Know every device you own. Prove it in five business days. Fleet Audit: $15,000 flat for fleets up to 2,500 devices, $7,500 to start, $7,500 on report delivery.">
-<meta property="og:title" content="Know Every Device You Own">
-<meta property="og:description" content="Ten questions your MDM should answer today. Every 'don't know' is a finding.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Detroit Automation Academy">
-<meta property="og:url" content="https://www.detroitautomationacademy.com/fleet-audit.html">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Know Every Device You Own">
-<meta name="twitter:description" content="Ten questions your MDM should answer today. Every 'don&#8217;t know' is a finding. Fleet Audit: $15,000 flat.">
-<link rel="canonical" href="https://www.detroitautomationacademy.com/fleet-audit.html">
-<link rel="icon" type="image/webp" href="/assets/logo.webp">
-<style>
-@font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-serif-400.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-serif-400-italic.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/ibm-plex-serif-600.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/ibm-plex-serif-700.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-400.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-600.woff2) format("woff2")}
-:root{color-scheme:light;--ground:#F5F5F7;--ground2:#F2F0EB;--ground3:#F7F7F7;--ground4:#EEEEEE;--ink:#1a1a18;--rule:#1a1a18;--hairline:#b9b6ae;--muted:#6b6860;--accent:#8a3324;--accent-p3:color(display-p3 .55 .19 .13);--focus:#8a3324}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--ground:#191917;--ground2:#201e1a;--ground3:#1e1e1c;--ground4:#232320;--ink:#ece9e2;--rule:#ece9e2;--hairline:#55524b;--muted:#a39e93;--accent:#e89b7d;--accent-p3:color(display-p3 .93 .62 .51);--focus:#e89b7d}}
-a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-@media (forced-colors:active){:root{--ground:Canvas;--ground2:Canvas;--ground3:Canvas;--ground4:Canvas;--ink:CanvasText;--rule:CanvasText;--hairline:CanvasText;--muted:GrayText;--accent:LinkText;--accent-p3:LinkText;--focus:Highlight}}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--ground);color:var(--ink)}
-body{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif;font-size:17px;line-height:1.55}
-.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82em}
-a{color:var(--accent);color:var(--accent-p3);text-underline-offset:2px;overflow-wrap:anywhere}
-p{overflow-wrap:break-word}
-header.register-head{border-bottom:3px double var(--rule);padding:1rem 1.25rem .75rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;background:var(--ground2)}
-header.register-head h1{font-size:1.35rem;margin:0;font-weight:600;letter-spacing:.01em}
-header.register-head nav a{margin-right:1rem}
-main{max-width:880px;margin:0 auto;padding:0 1.25rem 3rem}
-.sheet{border-bottom:1px solid var(--rule);padding:1.25rem 0 2rem;background:var(--ground)}
-.sheet.alt{background:var(--ground3)}
-.folio{border-bottom:1px solid var(--rule);padding:.4rem 0;margin:0 0 1rem;text-transform:uppercase;letter-spacing:.08em}
-h2{font-size:2.1rem;line-height:1.15;margin:.2rem 0 .8rem;font-weight:600}
-h3{font-size:1.25rem;margin:1.4rem 0 .4rem;font-weight:600}
-table.ledger{border-collapse:collapse;width:100%}
-table.ledger th,table.ledger td{border-bottom:1px solid var(--hairline);padding:.4rem .5rem .4rem 0;text-align:left;vertical-align:top}
-table.ledger td:first-child{white-space:nowrap}
-table.ledger th{border-bottom:2px solid var(--rule);font-family:"IBM Plex Mono",monospace;font-size:.78em;text-transform:uppercase;letter-spacing:.06em}
-footer{border-top:3px double var(--rule);padding:1rem 1.25rem;background:var(--ground2)}
-@media (max-width:560px){h2{font-size:1.7rem}body{font-size:16px}table.ledger td:first-child{white-space:normal}}
-
-ul.check{list-style:none;padding:0;margin:.6rem 0}
-ul.check li{border-bottom:1px solid var(--hairline);padding:.55rem 0 .55rem 2rem;position:relative}
-ul.check li::before{content:"\2610";position:absolute;left:.2rem;font-family:"IBM Plex Mono",monospace}
-code{font-family:"IBM Plex Mono",monospace;font-size:.88em}
-@media print{header.register-head,footer,.noprint{display:none}body{font-size:12pt}main{max-width:none}}
-ol.ten{padding-left:1.4rem}ol.ten li{border-bottom:1px solid var(--hairline);padding:.55rem 0}
-.price{font-size:1.3rem;font-weight:600}
-
-/* staged 2026-12-15: assessment + qualification close. No effects beyond the interaction. */
-.skip-link{position:absolute;left:1rem;top:-4rem;z-index:20;background:var(--ground);color:var(--accent);padding:.7rem 1rem;border:2px solid var(--rule);font-family:"IBM Plex Mono",monospace;font-size:.85rem}
-.skip-link:focus{top:1rem}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-ol.ten li{padding:.8rem 0}
-ol.ten p.q{margin:0 0 .55rem}
-.choices{display:flex;flex-wrap:wrap;gap:.5rem}
-.choices label{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;min-width:44px;padding:.45rem .9rem;border:1px solid var(--hairline);cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:.85rem;background:var(--ground)}
-.choices input{width:20px;height:20px;margin:0;accent-color:var(--accent);flex:none}
-.choices label:has(input:checked){border:2px solid var(--rule);padding:calc(.45rem - 1px) calc(.9rem - 1px)}
-.choices label:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
-.score{border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);padding:.8rem 0;margin-top:1rem}
-.score .big{font-size:1.3rem;font-weight:600}
-.score p{margin:.25rem 0}
-form.qualify{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.25rem;margin-top:1rem}
-form.qualify .field{display:flex;flex-direction:column;gap:.3rem}
-form.qualify .wide{grid-column:1/-1}
-form.qualify label{font-family:"IBM Plex Mono",monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
-form.qualify input{min-height:48px;padding:.6rem .7rem;border:1px solid var(--hairline);background:var(--ground);color:var(--ink);font:inherit;font-size:1rem;border-radius:0;width:100%}
-form.qualify button{min-height:52px;padding:.7rem 1.2rem;border:2px solid var(--rule);background:var(--accent);color:var(--ground);font:inherit;font-weight:600;cursor:pointer;border-radius:0}
-@media (prefers-color-scheme:dark){form.qualify button{color:#191917}}
-.note{color:var(--muted);font-size:.92rem}
-.thumb-cta{display:none}
-@media (max-width:560px){
- form.qualify{grid-template-columns:1fr}
- body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
- .thumb-cta{display:flex;align-items:center;justify-content:center;position:fixed;left:0;right:0;bottom:0;z-index:15;min-height:56px;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom));background:var(--accent);color:var(--ground);font-weight:600;text-decoration:none;border-top:2px solid var(--rule)}
- .thumb-cta[hidden]{display:none}
-}
-@media (prefers-color-scheme:dark) and (max-width:560px){.thumb-cta{color:#191917}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-@media print{.choices,.score,form.qualify,.thumb-cta,.skip-link,#kit-slot{display:none!important}body{padding-bottom:0}}
-</style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"Service","name":"Fleet Audit","provider":{"@type":"Organization","name":"Detroit Automation Academy","email":"justin@detroitautomationacademy.com","areaServed":"Detroit, Michigan"},"description":"Ten questions your MDM should answer today. Detroit-local, read-only access, written report in 5 business days.","offers":{"@type":"Offer","price":"15000","priceCurrency":"USD","url":"https://www.detroitautomationacademy.com/fleet-audit.html","description":"$15,000 flat for fleets up to 2,500 devices; above 2,500, scoped per 2,500-device block at the same rate in the SOW before deposit. $7,500 to start, $7,500 on report delivery. If the census finds zero unmanaged, unencrypted, or unassigned devices, the second $7,500 is not invoiced."}},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What does the Fleet Audit cost?","acceptedAnswer":{"@type":"Answer","text":"$15,000 flat for fleets up to 2,500 devices; above 2,500, scoped per 2,500-device block at the same rate in the SOW before deposit. $7,500 to start, $7,500 on report delivery. If the census finds zero unmanaged, unencrypted, or unassigned devices, the second $7,500 is not invoiced."}},
-{"@type":"Question","name":"How long does the Fleet Audit take?","acceptedAnswer":{"@type":"Answer","text":"Written report in five business days from data access."}},
-{"@type":"Question","name":"Does the audit change anything in our tenant?","acceptedAnswer":{"@type":"Answer","text":"Access is read-only. Nothing in your tenant is changed."}},
-{"@type":"Question","name":"How do we start?","acceptedAnswer":{"@type":"Answer","text":"Reply with your fleet size and your MDM, then a 30-minute fit call, a one-page SOW, and the $7,500 deposit. Report in five business days from data access, then the second $7,500."}}]}]}
-</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Audit — Agentic Design Corp</title>
+<meta name="description" content="Fleet Audit: a $15,000 endpoint census, balance waived if the census is clean, credited toward the $125,000 90-day Endpoint Fleet Reset.">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="register-head">
-<h1>Detroit Automation Academy</h1>
-<span class="mono">Fleet sheet · entered 14 December 2026</span>
-<nav class="mono"><a href="/">Register</a><a href="/inquire.html">Contact</a></nav>
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <a class="wordmark" href="index.html">Agentic Design <span>Corp</span></a>
+      <p class="director">Authorizing Director: Justin Smith</p>
+    </div>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="fleet-audit.html" aria-current="page">Fleet Audit</a></li>
+        <li><a href="technical-skill-evaluation.html">Technical Skill Evaluation</a></li>
+        <li><a href="systems-engineering.html">Systems Engineering</a></li>
+        <li><a href="onboarding.html">Onboarding</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
-<main id="main" tabindex="-1">
-<section class="sheet" aria-label="Fleet Audit">
-<div class="folio mono">fol. 1 · fleet audit · $15,000 flat</div>
-<h2>Know every device you own. Prove it in five business days.</h2>
-<p>Fleet Audit — <span class="price">$15,000 flat</span>, Detroit-local, read-only access, written report in five business days from data access, for fleets up to 2,500 devices. Above 2,500, scoped per 2,500-device block at the same rate, stated in the SOW before deposit. $7,500 to start, $7,500 on report delivery — and if the census finds zero unmanaged, unencrypted, or unassigned devices, the second $7,500 is not invoiced. No hourly billing.</p>
-<p>Run the check below first. It is free, it takes one minute per question, and it needs no account and no email address.</p>
-</section>
-<section class="sheet alt" aria-label="Ten questions">
-<div class="folio mono">fol. 2 · self-check · print this page</div>
-<h3>Ten questions your MDM should answer today</h3>
-<p>Mark each one: <strong>can answer</strong>, or <strong>don&rsquo;t know</strong>.</p>
-<ol class="ten">
-<li><p class="q" id="q1-text">Can you list every device your organisation owns — right now, in one minute?</p>
-<div class="choices" role="radiogroup" aria-labelledby="q1-text">
-<label><input type="radio" name="q1" value="can-answer"> Can answer</label>
-<label><input type="radio" name="q1" value="dont-know"> Don&rsquo;t know</label>
-</div></li>
-<li><p class="q" id="q2-text">For each device, can you name its owner?</p>
-<div class="choices" role="radiogroup" aria-labelledby="q2-text">
-<label><input type="radio" name="q2" value="can-answer"> Can answer</label>
-<label><input type="radio" name="q2" value="dont-know"> Don&rsquo;t know</label>
-</div></li>
-<li><p class="q" id="q3-text">For each device, can you state its operating-system version?</p>
-<div class="choices" role="radiogroup" aria-labelledby="q3-text">
-<label><input type="radio" name="q3" value="can-answer"> Can answer</label>
-<label><input type="radio" name="q3" value="dont-know"> Don&rsquo;t know</label>
-</div></li>
-<li><p class="q" id="q4-text">For each device, can you state whether its disk is encrypted?</p>
-<div class="choices" role="radiogroup" aria-labelledby="q4-text">
-<label><input type="radio" name="q4" value="can-answer"> Can answer</label>
-<label><input type="radio" name="q4" value="dont-know"> Don&rsquo;t know</label>
-</div></li>
-<li><p class="q" id="q5-text">For each device, can you state when it last checked in?</p>
-<div class="choices" role="radiogroup" aria-labelledby="q5-text">
-<label><input type="radio" name="q5" value="can-answer"> Can answer</label>
-<label><input type="radio" name="q5" value="dont-know"> Don&rsquo;t know</label>
-</div></li>
-<li><p class="q" id="q6-text">Who can wipe a lost device, and how long would that take?</p>
-<div class="choices" role="radiogroup" aria-labelledby="q6-text">
-<label><input type="radio" name="q6" value="can-answer"> Can answer</label>
-<label><input type="radio" name="q6" value="dont-know"> Don&rsquo;t know</label>
-</div></li>
-<li><p class="q" id="q7-text">When someone leaves, what happens to their device, accounts, and data — step by step?</p>
-<div class="choices" role="radiogroup" aria-labelledby="q7-text">
-<label><input type="radio" name="q7" value="can-answer"> Can answer</label>
-<label><input type="radio" name="q7" value="dont-know"> Don&rsquo;t know</label>
-</div></li>
-<li><p class="q" id="q8-text">Does a new device enrol itself in management on first boot, or does someone set it up by hand?</p>
-<div class="choices" role="radiogroup" aria-labelledby="q8-text">
-<label><input type="radio" name="q8" value="can-answer"> Can answer</label>
-<label><input type="radio" name="q8" value="dont-know"> Don&rsquo;t know</label>
-</div></li>
-<li><p class="q" id="q9-text">How many devices are behind on security patches today?</p>
-<div class="choices" role="radiogroup" aria-labelledby="q9-text">
-<label><input type="radio" name="q9" value="can-answer"> Can answer</label>
-<label><input type="radio" name="q9" value="dont-know"> Don&rsquo;t know</label>
-</div></li>
-<li><p class="q" id="q10-text">Who holds local admin rights and recovery keys — and are those keys escrowed anywhere you control?</p>
-<div class="choices" role="radiogroup" aria-labelledby="q10-text">
-<label><input type="radio" name="q10" value="can-answer"> Can answer</label>
-<label><input type="radio" name="q10" value="dont-know"> Don&rsquo;t know</label>
-</div></li>
-</ol>
-<div class="score" aria-live="polite" aria-atomic="true">
-<p class="big" id="score-line">Ten questions. Mark each one.</p>
-<p class="mono" id="score-progress">Answered 0 of 10.</p>
-</div>
-<p>Every &ldquo;don&rsquo;t know&rdquo; is a finding. The audit closes them for $15,000 flat.</p>
-</section>
-<section class="sheet" aria-label="Scope">
-<div class="folio mono">fol. 3 · scope · read-only</div>
-<h3>What the audit covers</h3>
-<ul class="check">
-<li>Enrolment and automated device enrolment (ABM/ADE) — whether new devices manage themselves.</li>
-<li>Disk encryption (FileVault) state across the fleet, and key escrow.</li>
-<li>Patch compliance — who is behind, by how much, and why.</li>
-<li>Smart Groups, policies, and configuration profiles — what is actually applied, to whom.</li>
-<li>Security controls measured against CIS benchmarks.</li>
-<li>Device census reconciled across MDM, directory, and purchasing records; unmanaged, unencrypted, and unassigned register with a named owner per finding.</li>
-<li>Remediation sequence ranked by risk, a one-page executive summary a board or insurer can read, and a walkthrough call. Written report in five business days from data access.</li>
-</ul>
-<p>Access is read-only. Nothing in your tenant is changed.</p>
-</section>
-<section class="sheet alt" aria-label="Proof and reply">
-<div class="folio mono">fol. 4 · proof · reply</div>
-<h3>Who runs it</h3>
-<p>Justin Smith, Authorizing Director, Detroit Automation Academy. Minneapolis Public Schools: ~20,000 devices, 70 buildings, load-balanced Jamf Pro, 1:1 iPad program. JPMorgan Chase &amp; Co.: Vice President, Lead Engineer &amp; Product Owner, global Mac fleet in a regulated network. Jamf Certified Expert (Jamf 400). No testimonial is claimed; the record is the evidence.</p>
-<p>Reply with your fleet size and your MDM &rarr; 30-minute fit call &rarr; one-page SOW &rarr; $7,500 deposit &rarr; data access &rarr; report in five business days &rarr; $7,500. Start date held for seven days from SOW issue.</p>
-<p><a href="mailto:justin@detroitautomationacademy.com?subject=Fleet%20Audit%20%E2%80%94%20fleet%20size%20and%20MDM">justin@detroitautomationacademy.com</a></p>
-</section>
 
-<section class="sheet" aria-label="Qualify" id="qualify">
-<div class="folio mono">fol. 5 &middot; qualify &middot; reply</div>
-<h3>Reply with your fleet size and your MDM</h3>
-<p>30-minute fit call, one-page SOW, $7,500 deposit, report in five business days from data access, then $7,500 — not invoiced if the census finds zero unmanaged, unencrypted, or unassigned devices. This form composes the reply in your own mail client, addressed to justin@detroitautomationacademy.com, with your score and answers included. Nothing is sent until you send it.</p>
-<form class="qualify" id="qualify-form">
-<div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-<div class="field"><label for="f-org">Organisation</label><input id="f-org" name="org" type="text" autocomplete="organization" required></div>
-<div class="field wide"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-<div class="field"><label for="f-fleet">Fleet size (devices)</label><input id="f-fleet" name="fleet" type="number" min="1" step="1" inputmode="numeric" required></div>
-<div class="field"><label for="f-mdm">MDM</label><input id="f-mdm" name="mdm" type="text" list="mdm-list" required>
-<datalist id="mdm-list"><option value="Jamf"></option><option value="Microsoft Intune"></option><option value="Kandji"></option><option value="Mosyle"></option><option value="None"></option><option value="Other"></option></datalist></div>
-<div class="field wide"><button type="submit">Compose reply email &mdash; $15,000 flat</button></div>
-</form>
-<p class="note">Prefer plain email? <a href="mailto:justin@detroitautomationacademy.com?subject=Fleet%20Audit%20%E2%80%94%20fleet%20size%20and%20MDM">justin@detroitautomationacademy.com</a></p>
-<!-- Kit capture slot: rendered only when KIT_FORM_ACTION in the script below is non-empty.
-     Account creation is the Director's gate; until then this slot stays hidden and the
-     mailto path above is the live path. No endpoint is invented here. -->
-<div id="kit-slot" hidden></div>
-</section>
+<main class="wrap">
+  <p class="kicker">Fleet Audit</p>
+  <h1 class="wide">If the census is clean, the balance is waived.</h1>
+  <p class="lede">That term is the offer. An audit that profits from finding defects will find them; this one is priced so a clean fleet costs you half.</p>
+
+  <section aria-labelledby="terms">
+    <h2 id="terms"><span class="no">01</span>Terms</h2>
+    <p class="sub">Stated in full before any work begins. No discovery call is required to learn the price.</p>
+    <table>
+      <caption>Fleet Audit and Endpoint Fleet Reset, terms</caption>
+      <thead>
+        <tr><th scope="col">Item</th><th scope="col">Price</th><th scope="col">Terms</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Fleet Audit</td><td>$15,000 flat</td><td>$7,500 to start; $7,500 on delivery; balance waived if the census is clean.</td></tr>
+        <tr><td>Endpoint Fleet Reset</td><td>$125,000 / 90 days</td><td>The $15,000 audit fee is credited toward the reset. Operator retainer $12,500/month thereafter.</td></tr>
+        <tr><td>Manual Override</td><td>$150/hour</td><td>Two-hour minimum; deposit upfront. For a named problem outside audit scope.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="census">
+    <h2 id="census"><span class="no">02</span>What the census counts</h2>
+    <p class="sub">Every figure is derived from the fleet's own record in the same pass that reports it.</p>
+    <ul class="plain">
+      <li><b>Enrolled:</b> devices present in management, matched to an owner and a record.</li>
+      <li><b>Current:</b> devices meeting the operating system and policy baseline the fleet claims to run.</li>
+      <li><b>Neither:</b> devices in the record but not in management; devices in management but not in the record. This is the number that matters.</li>
+      <li><b>Read-back:</b> findings are verified against the live fleet state before delivery, not against the export that produced them.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="sequence">
+    <h2 id="sequence"><span class="no">03</span>Sequence</h2>
+    <ol class="steps">
+      <li>
+        <h3>Scope in writing</h3>
+        <p>Fleet boundary, record sources, and the definition of clean are fixed before the first count. The waiver term depends on that definition, so it is never left implicit.</p>
+      </li>
+      <li>
+        <h3>Census</h3>
+        <p>Device-by-device count against enrollment and currency. Anomalies are listed with the evidence for each, not summarized away.</p>
+      </li>
+      <li>
+        <h3>Delivery and read-back</h3>
+        <p>The register is delivered and read back against live state with your team. If the census is clean, the $7,500 balance is waived. If it is not, the full $15,000 credits toward the 90-day reset.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="callout" aria-labelledby="start">
+    <h2 id="start">One census. One number.</h2>
+    <p class="big">A 30-minute scoping call fixes the fleet boundary and the definition of clean. The audit price does not move after that call.</p>
+    <p><a href="contact.html">Contact and next steps</a> · <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a> · <a href="tel:+13136137838">313-613-7838</a></p>
+  </section>
 </main>
-<footer class="mono">
-Detroit Automation Academy · Detroit, Michigan · <a href="mailto:justin@detroitautomationacademy.com">justin@detroitautomationacademy.com</a> · Fleet sheet entered 14 December 2026.
-</footer>
 
-<a class="thumb-cta" id="thumb-cta" href="#qualify">Qualify &mdash; Fleet Audit $15,000 flat</a>
-<script>
-(function(){
-"use strict";
-/* ============================================================
-   KIT_FORM_ACTION — Director gate.
-   Create the Kit account (justin@detroitautomationacademy.com),
-   create the fleet-tagged form, paste its form action URL here.
-   Empty string = Kit form hidden, mailto path is the live path.
-   Do not invent an endpoint.
-   ============================================================ */
-var KIT_FORM_ACTION = "https://app.kit.com/forms/10339013/subscriptions";
-var QUESTIONS = [
-"Can you list every device your organisation owns \u2014 right now, in one minute?",
-"For each device, can you name its owner?",
-"For each device, can you state its operating-system version?",
-"For each device, can you state whether its disk is encrypted?",
-"For each device, can you state when it last checked in?",
-"Who can wipe a lost device, and how long would that take?",
-"When someone leaves, what happens to their device, accounts, and data \u2014 step by step?",
-"Does a new device enrol itself in management on first boot, or does someone set it up by hand?",
-"How many devices are behind on security patches today?",
-"Who holds local admin rights and recovery keys \u2014 and are those keys escrowed anywhere you control?"];
-function answers(){var a=[];for(var i=1;i<=10;i++){var r=document.querySelector('input[name="q'+i+'"]:checked');a.push(r?r.value:null);}return a;}
-function score(){var a=answers(),answered=0,findings=0;a.forEach(function(v){if(v){answered++;if(v==="dont-know")findings++;}});return{answered:answered,findings:findings,answers:a};}
-function render(){var s=score();
-function scoreLine(s){var f=s.findings+(s.findings===1?" finding":" findings");
- if(s.answered===0)return "Ten questions. Mark each one.";
- if(s.answered<10)return f+" so far \u2014 "+(10-s.answered)+" still unmarked.";
- return s.findings+" of 10 you can\u2019t answer = "+f+".";}
- document.getElementById("score-line").textContent=scoreLine(s);
- document.getElementById("score-progress").textContent="Answered "+s.answered+" of 10.";
- try{sessionStorage.setItem("fleet-audit-answers",JSON.stringify(s.answers));}catch(e){}}
-document.querySelectorAll('input[type="radio"][name^="q"]').forEach(function(r){r.addEventListener("change",render);});
-try{var saved=JSON.parse(sessionStorage.getItem("fleet-audit-answers")||"[]");
- saved.forEach(function(v,i){if(v){var r=document.querySelector('input[name="q'+(i+1)+'"][value="'+v+'"]');if(r)r.checked=true;}});}catch(e){}
-render();
-function composeMailto(){
- var s=score(),f=document.getElementById("qualify-form");
- var v=function(n){return (f.elements[n].value||"").trim();};
- var lines=["Fleet Audit \u2014 qualification reply","",
-  "Name: "+v("name"),"Organisation: "+v("org"),"Work email: "+v("email"),
-  "Fleet size (devices): "+v("fleet"),"MDM: "+v("mdm"),"",
-  s.answered===10?"Self-check: "+s.findings+" of 10 I can\u2019t answer = "+s.findings+(s.findings===1?" finding.":" findings."):s.answered===0?"Self-check: not marked. Answered 0 of 10.":"Self-check: "+s.findings+(s.findings===1?" finding":" findings")+" among "+s.answered+" marked; "+(10-s.answered)+" unmarked.",""];
- QUESTIONS.forEach(function(q,i){var a=s.answers[i];
-  lines.push((i+1)+". "+q+" \u2014 "+(a==="can-answer"?"Can answer":a==="dont-know"?"Don\u2019t know":"Not answered"));});
- lines.push("","Fleet Audit: $15,000 flat for fleets up to 2,500 devices. $7,500 to start, $7,500 on report delivery; second $7,500 not invoiced if zero unmanaged, unencrypted, or unassigned devices are found. Report in five business days from data access.");
- return "mailto:justin@detroitautomationacademy.com?subject="+encodeURIComponent("Fleet Audit \u2014 fleet size and MDM")+"&body="+encodeURIComponent(lines.join("\n"));}
-window.__fleetAuditCompose = composeMailto; /* verification hook: returns the mailto, sends nothing */
-document.getElementById("qualify-form").addEventListener("submit",function(e){e.preventDefault();window.location.href=composeMailto();});
-if(KIT_FORM_ACTION){
- var slot=document.getElementById("kit-slot");slot.hidden=false;
- slot.innerHTML='<h3>Ten questions by email</h3><form class="qualify" method="post" action=""></form>';
- var kf=slot.querySelector("form");kf.action=KIT_FORM_ACTION;
- kf.innerHTML='<p>Know every device you own. Prove it in five business days. The ten questions, by email.</p><div class="field wide"><label for="kit-email">Work email</label><input id="kit-email" name="email_address" type="email" autocomplete="email" required></div><div class="field wide"><button type="submit">Subscribe for the ten questions</button></div>';
-}
-var cta=document.getElementById("thumb-cta"),qual=document.getElementById("qualify");
-if("IntersectionObserver" in window){new IntersectionObserver(function(es){cta.hidden=es[0].isIntersecting;}).observe(qual);}
-})();
-</script>
-<script src="/gatehouse.js" defer></script></body>
+<footer>
+  <div class="wrap foot">
+    <span>Agentic Design Corp · Authorizing Director: Justin Smith</span>
+    <span>Detroit Automation Academy / AutomatedTechnologies</span>
+    <span><a href="contact.html">justin@detroitautomationacademy.com</a></span>
+  </div>
+</footer>
+</body>
 </html>
