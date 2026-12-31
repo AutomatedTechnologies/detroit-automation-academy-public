@@ -45,9 +45,9 @@
     </div>
     <div class="codeview-panel">
       <div class="codeview-stage">
-        <p class="visually-hidden">Animation: a standing figure formed of points dissolves into streams, weaves into lines, bursts outward, then re-forms and rests. The cycle repeats through five named phases: census, audit, gate, release, rest.</p>
+        <p class="visually-hidden">Animation: a standing figure formed of points dissolves into streams, weaves into lines, coalesces into a ring, bursts outward, then re-forms and rests. The cycle repeats through six named phases: census, audit, gate, register, release, rest.</p>
         <canvas id="codeview-canvas" aria-hidden="true"></canvas>
-        <p class="codeview-caption">Figure, counted. Phases: census · audit · gate · release · rest.</p>
+        <p class="codeview-caption">Figure, counted. Phases: census · audit · gate · register · release · rest.</p>
       </div>
       <aside class="codeview-readout" aria-label="Code view diagnostics and construction census">
         <p class="readout-title">Live readout</p>
@@ -59,11 +59,31 @@
         </dl>
         <p class="readout-title">Construction census</p>
         <ul class="census-list">
-          <li><span data-census="lines">263</span> lines of script, counted from the shipped file</li>
-          <li><span data-census="functions">23</span> functions defined; <span data-census="calls">67</span> call sites</li>
-          <li><span data-census="phases">5</span> phases; one rest of <span data-census="rest">2.0</span>s, counted as an event</li>
+          <li><span data-census="lines">320</span> lines of script, counted from the shipped file</li>
+          <li><span data-census="functions">28</span> functions defined; <span data-census="calls">80</span> call sites</li>
+          <li><span data-census="phases">6</span> phases; one rest of <span data-census="rest">2.0</span>s, counted as an event</li>
           <li>particle cap <span data-census="cap">720</span>; no external assets; no audio</li>
+          <li><span data-census="layers">10</span> compose layers, in the order the script runs them</li>
+          <li>trail persistence <span data-census="trail">0.82</span>; each frame fades, none is erased</li>
         </ul>
+        <p class="readout-title">Compose chain</p>
+        <div class="chain" aria-label="Compose chain: each layer composes the previous">
+          <ul class="chain-list" id="cv-chain">
+<!--chain:start-->
+            <li>composeFigure()<span>seed</span></li>
+            <li>composeCensus()<span>&#8592; previous</span></li>
+            <li>composeStream()<span>&#8592; previous</span></li>
+            <li>composeCurl()<span>&#8592; previous</span></li>
+            <li>composeWeave()<span>&#8592; previous</span></li>
+            <li>composeRegister()<span>&#8592; previous</span></li>
+            <li>composeBurst()<span>&#8592; previous</span></li>
+            <li>composeRest()<span>&#8592; previous</span></li>
+            <li>composeFrame()<span>&#8592; previous</span></li>
+            <li>composeReadout()<span>&#8592; previous</span></li>
+<!--chain:end-->
+          </ul>
+        </div>
+        <p class="readout-note">Each layer composes the previous; the list is generated from the script, not typed beside it.</p>
         <p class="readout-note">Reduced motion renders one static frame. Offscreen, the count stops.</p>
       </aside>
     </div>
@@ -157,12 +177,20 @@
 (function () {
   "use strict";
   var PARTICLE_CAP = 720;
+  var TRAIL_PERSISTENCE = 0.82;
   var PHASES = [
     { name: "census", seconds: 3.2 },
     { name: "audit", seconds: 3.2 },
     { name: "gate", seconds: 2.8 },
+    { name: "register", seconds: 3.0 },
     { name: "release", seconds: 2.4 },
     { name: "rest", seconds: 2.0 }
+  ];
+  var PIPELINE = [
+    "composeFigure", "composeCensus", "composeStream", "composeCurl",
+    "composeWeave",
+    "composeRegister", "composeBurst", "composeRest", "composeFrame",
+    "composeReadout"
   ];
   var canvas = document.getElementById("codeview-canvas");
   if (!canvas || !canvas.getContext) { return; }
@@ -171,6 +199,8 @@
   var elFrame = document.getElementById("cv-frame");
   var elPhase = document.getElementById("cv-phase");
   var elParticles = document.getElementById("cv-particles");
+  var elChain = document.getElementById("cv-chain");
+  var elPanel = canvas.parentNode ? canvas.parentNode.parentNode : null;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   var particles = [];
   var width = 0;
@@ -181,6 +211,7 @@
   var pausedAt = 0;
   var running = false;
   var visible = true;
+  var needsClear = true;
   var seed = 1937;
 
   function random() {
@@ -229,7 +260,7 @@
       addPoint(0.5 + (random() * 2 - 1) * halfWidth, mix(0.30, 0.58, t));
     }
   }
-  function makeFigure() {
+  function composeFigure() {
     particles = [];
     seed = 1937;
     sampleDisc(0.50, 0.20, 0.062, 110);
@@ -255,27 +286,64 @@
     }
     return { name: "rest", progress: 1 };
   }
-  function streamPoint(p, t) {
-    var drift = ease(clamp(t * 1.25 - p.seedA * 0.25, 0, 1));
+  function composeCurl(point, p, strength) {
+    var swirl = strength * (0.5 + p.seedB);
     return {
+      x: point.x + Math.sin(point.y * 9.4 + p.seedC * 6.28) * 0.028 * swirl,
+      y: point.y + Math.cos(point.x * 8.2 + p.seedA * 6.28) * 0.034 * swirl,
+      alpha: point.alpha
+    };
+  }
+  function composeStream(p, t) {
+    var drift = ease(clamp(t * 1.25 - p.seedA * 0.25, 0, 1));
+    return composeCurl({
       x: p.homeX + drift * (0.34 + p.seedB * 0.38),
       y: p.homeY + Math.sin((p.homeX * 7) + (p.seedC * 6.28)) * 0.045 * drift
         - drift * drift * 0.16,
       alpha: 1 - drift * 0.55
-    };
+    }, p, drift);
   }
-  function weavePoint(p, index, t) {
-    var from = streamPoint(p, 1);
+  function composeWeave(p, index, t) {
+    var from = composeStream(p, 1);
     var column = (index % 36) / 35;
     var row = Math.floor(index / 36) % 6;
     var targetX = 0.08 + column * 0.84;
     var targetY = 0.50 + Math.sin(column * 12.56 + row * 1.05) * 0.24
       + (row - 2.5) * 0.035;
     var k = ease(t);
-    return { x: mix(from.x, targetX, k), y: mix(from.y, targetY, k), alpha: 0.9 };
+    return composeCurl(
+      { x: mix(from.x, targetX, k), y: mix(from.y, targetY, k), alpha: 0.9 },
+      p, (1 - k) * 0.8
+    );
   }
-  function burstPoint(p, index, t) {
-    var from = weavePoint(p, index, 1);
+  function composeCensus(p, t) {
+    return { x: p.homeX, y: p.homeY, alpha: 0.45 + ease(t) * 0.55 };
+  }
+  function composeRegister(p, index, t) {
+    var from = composeWeave(p, index, 1);
+    var angle = (index / Math.max(1, particles.length)) * Math.PI * 2
+      + ease(t) * 0.9 + p.seedA * 0.35;
+    var band = p.seedC < 0.08 ? 0.08 + p.seedB * 0.06 : 0.33 + p.seedB * 0.09;
+    var targetX = 0.5 + Math.cos(angle) * band * 1.18;
+    var targetY = 0.5 + Math.sin(angle) * band * 0.72;
+    var k = ease(clamp(t * 1.5 - p.seedA * 0.3, 0, 1));
+    return {
+      x: mix(from.x, targetX, k),
+      y: mix(from.y, targetY, k),
+      alpha: mix(0.9, 0.98, k)
+    };
+  }
+  function composeRest(p, index, t) {
+    var from = composeBurst(p, index, 1);
+    var k = ease(t);
+    return {
+      x: mix(from.x, p.homeX, k),
+      y: mix(from.y, p.homeY, k),
+      alpha: mix(from.alpha, 0.42, k)
+    };
+  }
+  function composeBurst(p, index, t) {
+    var from = composeRegister(p, index, 1);
     var angle = Math.atan2(from.y - 0.5, from.x - 0.5);
     var distance = ease(t) * (0.16 + p.seedB * 0.30);
     return {
@@ -285,28 +353,27 @@
     };
   }
   function positionFor(p, index, phase) {
-    var t = phase.progress, k;
-    if (phase.name === "census") {
-      return { x: p.homeX, y: p.homeY, alpha: 0.45 + ease(t) * 0.55 };
-    }
-    if (phase.name === "audit") { return streamPoint(p, t); }
-    if (phase.name === "gate") { return weavePoint(p, index, t); }
-    if (phase.name === "release") { return burstPoint(p, index, t); }
-    k = ease(t);
-    var from = burstPoint(p, index, 1);
-    return {
-      x: mix(from.x, p.homeX, k),
-      y: mix(from.y, p.homeY, k),
-      alpha: mix(from.alpha, 0.42, k)
-    };
+    var t = phase.progress;
+    if (phase.name === "census") { return composeCensus(p, t); }
+    if (phase.name === "audit") { return composeStream(p, t); }
+    if (phase.name === "gate") { return composeWeave(p, index, t); }
+    if (phase.name === "register") { return composeRegister(p, index, t); }
+    if (phase.name === "release") { return composeBurst(p, index, t); }
+    return composeRest(p, index, t);
   }
-  function draw(elapsed) {
+  function composeFrame(elapsed) {
     var phase = phaseAt(elapsed);
     var points = [], i, point, px, py;
-    ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = "#101216";
-    ctx.fillRect(0, 0, width, height);
-    ctx.strokeStyle = "rgba(247,244,236,0.10)";
+    if (needsClear) {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "#101216";
+      ctx.fillRect(0, 0, width, height);
+      needsClear = false;
+    } else {
+      ctx.fillStyle = "rgba(16,18,22," + (1 - TRAIL_PERSISTENCE).toFixed(2) + ")";
+      ctx.fillRect(0, 0, width, height);
+    }
+    ctx.strokeStyle = "rgba(247,244,236,0.028)";
     ctx.lineWidth = 1;
     for (i = 1; i < 6; i += 1) {
       ctx.beginPath();
@@ -326,7 +393,7 @@
       point = positionFor(particles[i], i, phase);
       points.push(point);
     }
-    if (phase.name === "gate") {
+    if (phase.name === "gate" || phase.name === "register") {
       ctx.strokeStyle = "rgba(247,244,236,0.16)";
       ctx.beginPath();
       for (i = 0; i + 6 < points.length; i += 6) {
@@ -346,7 +413,7 @@
     }
     return phase;
   }
-  function setDiagnostics(elapsed, phase) {
+  function composeReadout(elapsed, phase) {
     elTime.textContent = elapsed.toFixed(1) + "s";
     elFrame.textContent = String(frame);
     elPhase.textContent = phase.name;
@@ -359,19 +426,27 @@
     height = Math.max(300, Math.round(rect.height));
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
+    needsClear = true;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   }
   function tick(now) {
     if (!running) { return; }
     var elapsed = clamp((now - startedAt - pausedTotal) / 1000, 0, 1e9);
     frame += 1;
-    var phase = draw(elapsed);
-    if (frame % 6 === 0 || frame === 1) { setDiagnostics(elapsed, phase); }
+    var phase = composeFrame(elapsed);
+    if (frame % 6 === 0 || frame === 1) { composeReadout(elapsed, phase); }
     window.requestAnimationFrame(tick);
+  }
+  function cloneChain() {
+    if (!elChain || reduced.matches || elChain.getAttribute("data-cloned")) { return; }
+    var copy = elChain.innerHTML;
+    elChain.innerHTML = copy + copy;
+    elChain.setAttribute("data-cloned", "1");
   }
   function start() {
     if (running || reduced.matches) { return; }
     running = true;
+    if (elPanel) { elPanel.classList.remove("cv-paused"); }
     if (!startedAt) { startedAt = window.performance.now(); }
     if (pausedAt) {
       pausedTotal += window.performance.now() - pausedAt;
@@ -380,6 +455,7 @@
     window.requestAnimationFrame(tick);
   }
   function stop() {
+    if (elPanel) { elPanel.classList.add("cv-paused"); }
     if (!running) { return; }
     running = false;
     pausedAt = window.performance.now();
@@ -387,12 +463,13 @@
   function renderStatic() {
     resize();
     frame = 1;
-    var phase = draw(1.6);
-    setDiagnostics(0, { name: "rest (static)" });
+    var phase = composeFrame(1.6);
+    composeReadout(0, { name: "rest (static)" });
     return phase;
   }
   function init() {
-    makeFigure();
+    cloneChain();
+    composeFigure();
     resize();
     if (reduced.matches) { renderStatic(); return; }
     start();

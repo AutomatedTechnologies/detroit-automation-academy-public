@@ -147,7 +147,17 @@ footer{border-top:3px solid var(--rule);padding:30px 0 44px}
 .census-list{list-style:none;margin:0 0 22px;padding:0;font-size:13.5px;line-height:1.6;color:#e8e2d2}
 .census-list li{padding:6px 0;border-bottom:1px solid #262a33}
 .census-list span{color:#fff;font-weight:700}
-.readout-note{font-size:12.5px;color:#b9b2a0;margin:0}
+.readout-note{font-size:12.5px;color:#b9b2a0;margin:0 0 10px}
+.chain{height:148px;overflow:hidden;margin:0 0 14px;border-top:1px solid #262a33;border-bottom:1px solid #262a33;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent)}
+.chain-list{list-style:none;margin:0;padding:0;animation:chain-scroll 16s linear infinite}
+.chain-list li{display:flex;justify-content:space-between;gap:16px;padding:6px 2px;font-size:13.5px;color:#f4efe2;border-bottom:1px solid #1d2027}
+.chain-list li span{color:#8fa8c8;font-size:12px;letter-spacing:.06em}
+.cv-paused .chain-list{animation-play-state:paused}
+@keyframes chain-scroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .chain{height:auto;-webkit-mask-image:none;mask-image:none}
+  .chain-list{animation:none}
+}
 @media (max-width:900px){
   .codeview-panel{grid-template-columns:1fr}
   .codeview-readout{border-left:0;border-top:1px solid #33363f}
